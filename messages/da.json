@@ -1,0 +1,24 @@
+{
+  "Metadata": {
+    "title": "RepairNearMe – elektronikreparation i nærheden",
+    "description": "RepairNearMe forbinder dig med reparatører af elektronik i nærheden. Platformen er under opbygning."
+  },
+  "Layout": {
+    "skipToContent": "Gå til hovedindhold",
+    "brandMark": "Repair<accent>NearMe</accent>",
+    "homeLink":"RepairNearMe – forside",
+    "footer": "RepairNearMe · København"
+  },
+  "LanguageSwitcher": {
+    "label": "Sprog",
+    "da": "Dansk",
+    "en": "English"
+  },
+  "HomePage": {
+    "brand": "RepairNearMe",
+    "tagline": "Find det. Fiks det. Få det tilbage.",
+    "intro": "En markedsplads, der forbinder dig med reparatører af elektronik i nærheden – først i København.",
+    "statusTitle": "Under opbygning",
+    "statusBody": "Platformen er under opbygning og er endnu ikke åben for bestillinger."
+  }
+}

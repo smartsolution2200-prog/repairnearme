@@ -1,0 +1,24 @@
+{
+  "Metadata": {
+    "title": "RepairNearMe – electronics repair near you",
+    "description": "RepairNearMe connects you with electronics repair partners near you. The platform is under construction."
+  },
+  "Layout": {
+    "skipToContent": "Skip to main content",
+    "brandMark": "Repair<accent>NearMe</accent>",
+    "homeLink":"RepairNearMe – home",
+    "footer": "RepairNearMe · Copenhagen"
+  },
+  "LanguageSwitcher": {
+    "label": "Language",
+    "da": "Dansk",
+    "en": "English"
+  },
+  "HomePage": {
+    "brand": "RepairNearMe",
+    "tagline": "Find it. Fix it. Get it back.",
+    "intro": "A marketplace that connects you with electronics repair partners near you – starting in Copenhagen.",
+    "statusTitle": "Under construction",
+    "statusBody": "The platform is under construction and is not yet open for bookings."
+  }
+}

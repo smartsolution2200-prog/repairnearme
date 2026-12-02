@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+/*
+ * RepairNearMe brand tokens (spec section 10).
+ * White background, deep navy text, electric blue primary,
+ * soft grey cards, rounded cards.
+ * Contrast (WCAG): navy on white 16.9:1, white on primary 6.0:1,
+ * muted on white 7.7:1, muted on card 7.0:1. All pass AA.
+ */
+:root {
+  --background: #ffffff;
+  --foreground: #0b1b3f; /* deep navy */
+  --muted: #475467; /* secondary text */
+  --primary: #1652f0; /* electric blue */
+  --primary-hover: #0f3fc2;
+  --primary-foreground: #ffffff;
+  --card: #f3f5f9; /* soft grey */
+  --border: #e2e6ee;
+  --focus-ring: #1652f0;
+  --radius-card: 1rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-focus-ring: var(--focus-ring);
+  --radius-card: var(--radius-card);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Visible keyboard focus everywhere. */
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
