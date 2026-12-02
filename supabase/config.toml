@@ -1,0 +1,36 @@
+# Supabase CLI configuration for local development.
+# Hand-written (the CLI could not be installed yet). Keys that are not set
+# here use the Supabase CLI defaults. Docs:
+# https://supabase.com/docs/guides/local-development/cli/config
+project_id = "repairnearme"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 17
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[studio]
+enabled = true
+port = 54323
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/da", "http://localhost:3000/en"]
+jwt_expiry = 3600
+enable_signup = true
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true

@@ -43,6 +43,46 @@ A location-based marketplace that connects customers with electronics repair par
 | `npm run lint`      | Run ESLint                                            |
 | `npm run typecheck` | Generate Next.js route types, then run `tsc --noEmit` |
 
+## Database (Supabase)
+
+The schema lives in `supabase/migrations`, and database tests (pgTAP) live in `supabase/tests/database`. `supabase/seed.sql` holds only the real catalogue from spec section 11 (device types, brands, repair categories). It contains no demo partners or users.
+
+### Local database setup (one time)
+
+1. Install **Docker Desktop** and start it: `winget install Docker.DockerDesktop` (needs admin rights and a restart).
+2. Install the Supabase CLI as a dev dependency: `npm install -D supabase`.
+
+### Database scripts
+
+| Script             | What it does                                                         |
+| ------------------ | -------------------------------------------------------------------- |
+| `npm run db:start` | Start local Supabase in Docker (prints the local URL and keys)       |
+| `npm run db:reset` | Recreate the local database from migrations and `seed.sql`           |
+| `npm run db:test`  | Run the pgTAP access-rule tests                                      |
+| `npm run db:types` | Regenerate `src/lib/supabase/database.types.ts` from the local schema |
+| `npm run db:stop`  | Stop local Supabase                                                  |
+
+After `db:start`, put the printed API URL and anon key into `.env.local`.
+
+### Access model
+
+- Row Level Security is on for every table.
+- Customers see only their own profile, roles and addresses.
+- Partner staff see only their own partner. Owners and managers edit business details, locations and service areas. Only owners manage employees.
+- Anyone signed in can submit a partner application. It always starts as `pending`, and only an admin can approve, reject or suspend it, or change the CVR.
+- The public never reads partner tables directly. `search_partners_near(lat, lng, radius_km)` returns approved partners only, and hides the street (and rounds the location to about 1 km) unless the partner allows the exact address.
+- Only admins grant platform roles (`customer`, `driver`, `admin`) and edit the catalogue.
+- `audit_logs` is append-only. Admins can read it.
+
+### Creating the first admin
+
+Grant the first admin once with SQL (Supabase Studio SQL editor, or `psql` against the database), never through the app:
+
+```sql
+insert into public.user_roles (user_id, role_code)
+select id, 'admin' from auth.users where email = 'owner@example.com';
+```
+
 ## Project structure
 
 ```
@@ -52,6 +92,7 @@ src/components/      Shared UI components
 src/i18n/            next-intl routing, request config and navigation helpers
 src/lib/supabase/    Supabase clients: client.ts (browser), server.ts (server-only)
 src/proxy.ts         Locale detection and redirects (Next.js 16 "proxy", formerly middleware)
+supabase/            Supabase config, migrations, seed and pgTAP tests
 ```
 
 ## Security notes
