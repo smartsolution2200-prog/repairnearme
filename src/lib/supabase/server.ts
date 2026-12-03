@@ -1,6 +1,7 @@
 import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { getSupabaseEnv } from "./env";
 
 /**
  * Supabase client for Server Components, Server Actions and Route Handlers.
@@ -8,13 +9,7 @@ import { cookies } from "next/headers";
  * Security still applies. Create a new client per request.
  */
 export async function createClient() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !anonKey) {
-    throw new Error(
-      "Supabase is not configured: set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in .env.local",
-    );
-  }
+  const { url, anonKey } = getSupabaseEnv();
 
   const cookieStore = await cookies();
 
@@ -30,7 +25,7 @@ export async function createClient() {
           );
         } catch {
           // Called from a Server Component, where cookies are read-only.
-          // Session refresh will be handled in the proxy once auth is added.
+          // The proxy (src/proxy.ts) refreshes the session instead.
         }
       },
     },

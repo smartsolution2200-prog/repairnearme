@@ -6,7 +6,7 @@
   "Layout": {
     "skipToContent": "Skip to main content",
     "brandMark": "Repair<accent>NearMe</accent>",
-    "homeLink":"RepairNearMe – home",
+    "homeLink": "RepairNearMe – home",
     "footer": "RepairNearMe · Copenhagen"
   },
   "LanguageSwitcher": {
@@ -20,5 +20,77 @@
     "intro": "A marketplace that connects you with electronics repair partners near you – starting in Copenhagen.",
     "statusTitle": "Under construction",
     "statusBody": "The platform is under construction and is not yet open for bookings."
+  },
+  "Auth": {
+    "email": "Email",
+    "password": "Password",
+    "newPassword": "New password",
+    "confirmPassword": "Repeat password",
+    "fullName": "Name",
+    "optional": "Optional",
+    "passwordHint": "At least {min} characters.",
+    "logout": "Log out",
+    "nav": {
+      "login": "Log in",
+      "account": "My account"
+    },
+    "login": {
+      "title": "Log in",
+      "intro": "Log in to your RepairNearMe account.",
+      "submit": "Log in",
+      "pending": "Logging in…",
+      "forgotLink": "Forgot your password?",
+      "noAccount": "New to RepairNearMe?",
+      "signupLink": "Create an account"
+    },
+    "signup": {
+      "title": "Create an account",
+      "intro": "Create a free customer account with your email address.",
+      "submit": "Create account",
+      "pending": "Creating account…",
+      "haveAccount": "Already have an account?",
+      "loginLink": "Log in",
+      "successTitle": "Check your email",
+      "successBody": "If {email} can be used for a new account, we have sent a link to it. Open the link to confirm your email address, then log in."
+    },
+    "forgot": {
+      "title": "Reset your password",
+      "intro": "Enter your email address and we will send you a link to choose a new password.",
+      "submit": "Send reset link",
+      "pending": "Sending…",
+      "backToLogin": "Back to log in",
+      "successTitle": "Check your email",
+      "successBody": "If an account exists for {email}, we have sent a link to reset the password. The link works once and expires after a short time."
+    },
+    "reset": {
+      "title": "Choose a new password",
+      "intro": "Enter your new password twice.",
+      "submit": "Save new password",
+      "pending": "Saving…",
+      "requestNewLink": "Request a new link"
+    },
+    "account": {
+      "title": "My account",
+      "loading": "Loading your account…",
+      "detailsHeading": "Your details",
+      "noName": "Not added",
+      "comingSoon": "Bookings, addresses and settings will appear here as they are added to the platform.",
+      "passwordUpdated": "Your password has been changed."
+    },
+    "errors": {
+      "emailInvalid": "Enter a valid email address.",
+      "passwordTooShort": "The password must be at least {min} characters.",
+      "passwordTooLong": "The password is too long. Use at most 72 characters.",
+      "passwordsDoNotMatch": "The two passwords do not match.",
+      "nameTooLong": "The name is too long.",
+      "invalidCredentials": "The email or password is wrong.",
+      "emailNotConfirmed": "Please confirm your email address first. Open the link we sent you when you signed up.",
+      "weakPassword": "This password is too easy to guess. Choose a stronger one.",
+      "samePassword": "The new password must be different from your current one.",
+      "rateLimited": "Too many attempts. Please wait a few minutes and try again.",
+      "sessionMissing": "Your reset link has expired or was already used.",
+      "linkInvalid": "That link is invalid or has expired. Log in, or request a new link.",
+      "generic": "Something went wrong. Please try again."
+    }
   }
 }
