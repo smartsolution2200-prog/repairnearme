@@ -3,7 +3,7 @@
 _Last updated: 2026-12-03 (step 4)_
 
 ## Current phase
-Phase 1 (spec section 19) is in progress. **Step 4 (role permissions) is built and tested (PR 3).** Step 3 (auth) is merged and live. Step 1 (project setup) is done. Step 2 (database schema) is **applied to the cloud Supabase project and tested** (see Tests, 2026-12-03). The site is hosted on Vercel and connected to Supabase. Step 3 (sign up, log in, log out, password reset) is **built and checked locally and on a Vercel preview, in PR 2. The full email flow against Supabase is not tested yet** (needs the Supabase URL settings below and a test by the owner).
+Phase 1 (spec section 19) is in progress. **Step 4 (role permissions) is built and tested (PR 4).** Step 3 (auth) is merged and live. Step 1 (project setup) is done. Step 2 (database schema) is **applied to the cloud Supabase project and tested** (see Tests, 2026-12-03). The site is hosted on Vercel and connected to Supabase. Step 3 (sign up, log in, log out, password reset) is **built and checked locally and on a Vercel preview, in PR 2. The full email flow against Supabase is not tested yet** (needs the Supabase URL settings below and a test by the owner).
 
 ## Completed work
 - 2026-11-29: Added `CLAUDE.md` (Claude Code rules) to the repo root.
@@ -54,7 +54,7 @@ Phase 1 (spec section 19) is in progress. **Step 4 (role permissions) is built a
   - Password minimum length is one constant (`src/lib/auth/config.ts`, 8), mirrored in `supabase/config.toml`.
   - No new dependencies.
 
-- 2026-12-03: Phase 1 step 4, role permissions (PR 3, branch `claude/project-thread-98cgk6`):
+- 2026-12-03: Phase 1 step 4, role permissions (PR 4, branch `claude/project-thread-98cgk6`):
   - Three site areas, each checked on the server: customer (`/[locale]/account`, every signed-in user), partner (`/[locale]/partner`, active members of a partner team), admin (`/[locale]/admin`, `admin` platform role only).
   - `src/lib/auth/roles.ts`: the role rules as pure functions (parse roles and memberships, `canAccess`). Unknown roles or statuses are dropped, so bad data never grants access.
   - `src/lib/auth/access.ts`: `getUserAccess()` reads `user_roles` and active `partner_employees` (with partner name and status) using the user's own session, so RLS applies. Cached per request. If a lookup fails, no extra access (fail closed). `requireArea()` sends visitors to log in and back, gives non-admins a 404 on the admin area, and lets the partner page explain "not a partner".
