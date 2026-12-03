@@ -1,5 +1,6 @@
 import "server-only";
 import { createServerClient } from "@supabase/ssr";
+import { io } from "next/cache";
 import { cookies } from "next/headers";
 import { getSupabaseEnv } from "./env";
 
@@ -12,6 +13,9 @@ export async function createClient() {
   const { url, anonKey } = getSupabaseEnv();
 
   const cookieStore = await cookies();
+  // supabase-js reads Date.now() while loading the session. Tell Cache
+  // Components this is request-time work, so it is never prerendered.
+  await io();
 
   return createServerClient(url, anonKey, {
     cookies: {
