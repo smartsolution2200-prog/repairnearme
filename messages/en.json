@@ -92,5 +92,67 @@
       "linkInvalid": "That link is invalid or has expired. Log in, or request a new link.",
       "generic": "Something went wrong. Please try again."
     }
+  },
+  "Areas": {
+    "areasHeading": "Your areas",
+    "customerArea": "Customer account",
+    "partnerArea": "Partner area",
+    "adminArea": "Admin area",
+    "notAvailableYet": "Not available yet",
+    "partner": {
+      "title": "Partner area",
+      "loading": "Loading the partner area…",
+      "noAccessTitle": "You are not part of a partner business",
+      "noAccessBody": "The partner area is for repair shops and their staff. Partner registration is not available yet.",
+      "businessesHeading": "Your partner businesses",
+      "yourRole": "Your role",
+      "status": "Status",
+      "roles": {
+        "owner": "Owner",
+        "manager": "Manager",
+        "technician": "Technician"
+      },
+      "statuses": {
+        "pending": "Waiting for approval",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "suspended": "Suspended"
+      },
+      "comingSoon": "Jobs, prices, opening hours and payouts will appear here as they are added to the platform."
+    },
+    "admin": {
+      "title": "Admin",
+      "loading": "Loading the admin area…",
+      "intro": "You are signed in as an administrator. Only administrators can open this page.",
+      "sectionsHeading": "Admin sections",
+      "sectionsNote": "These sections are built in later phases. None of them is available yet.",
+      "sections": {
+        "dashboard": "Dashboard",
+        "liveMarketplace": "Live Marketplace",
+        "customers": "Customers",
+        "partnerShops": "Partner Shops",
+        "technicians": "Technicians",
+        "businessAccounts": "Business Accounts",
+        "allJobs": "All Repair Jobs",
+        "jobAllocation": "Job Allocation",
+        "pickupDelivery": "Pickup and Delivery",
+        "liveMap": "Live Map",
+        "payments": "Payments",
+        "commissions": "Commissions",
+        "partnerPayouts": "Partner Payouts",
+        "discounts": "Discounts and Coupons",
+        "reviews": "Reviews",
+        "support": "Customer Support",
+        "disputes": "Disputes and Refunds",
+        "reports": "Reports and Analytics",
+        "notifications": "Notifications",
+        "websiteContent": "Website Content",
+        "categories": "Categories",
+        "pricingRules": "Pricing Rules",
+        "serviceAreas": "Service Areas",
+        "settings": "Settings",
+        "auditLogs": "Audit Logs"
+      }
+    }
   }
 }

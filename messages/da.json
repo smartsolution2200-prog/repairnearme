@@ -92,5 +92,67 @@
       "linkInvalid": "Linket er ugyldigt eller udløbet. Log ind, eller bestil et nyt link.",
       "generic": "Noget gik galt. Prøv igen."
     }
+  },
+  "Areas": {
+    "areasHeading": "Dine områder",
+    "customerArea": "Kundekonto",
+    "partnerArea": "Partnerområde",
+    "adminArea": "Administration",
+    "notAvailableYet": "Ikke tilgængelig endnu",
+    "partner": {
+      "title": "Partnerområde",
+      "loading": "Henter partnerområdet…",
+      "noAccessTitle": "Du er ikke tilknyttet en partnervirksomhed",
+      "noAccessBody": "Partnerområdet er for reparationsværksteder og deres medarbejdere. Tilmelding som partner er ikke tilgængelig endnu.",
+      "businessesHeading": "Dine partnervirksomheder",
+      "yourRole": "Din rolle",
+      "status": "Status",
+      "roles": {
+        "owner": "Ejer",
+        "manager": "Leder",
+        "technician": "Tekniker"
+      },
+      "statuses": {
+        "pending": "Afventer godkendelse",
+        "approved": "Godkendt",
+        "rejected": "Afvist",
+        "suspended": "Suspenderet"
+      },
+      "comingSoon": "Opgaver, priser, åbningstider og udbetalinger vises her, efterhånden som de bliver tilføjet platformen."
+    },
+    "admin": {
+      "title": "Administration",
+      "loading": "Henter administrationen…",
+      "intro": "Du er logget ind som administrator. Kun administratorer kan åbne denne side.",
+      "sectionsHeading": "Administrationsområder",
+      "sectionsNote": "Disse områder bygges i senere faser. Ingen af dem er tilgængelige endnu.",
+      "sections": {
+        "dashboard": "Overblik",
+        "liveMarketplace": "Live markedsplads",
+        "customers": "Kunder",
+        "partnerShops": "Partnerværksteder",
+        "technicians": "Teknikere",
+        "businessAccounts": "Erhvervskonti",
+        "allJobs": "Alle reparationer",
+        "jobAllocation": "Jobfordeling",
+        "pickupDelivery": "Afhentning og levering",
+        "liveMap": "Live kort",
+        "payments": "Betalinger",
+        "commissions": "Kommissioner",
+        "partnerPayouts": "Partnerudbetalinger",
+        "discounts": "Rabatter og kuponer",
+        "reviews": "Anmeldelser",
+        "support": "Kundesupport",
+        "disputes": "Tvister og refusioner",
+        "reports": "Rapporter og analyser",
+        "notifications": "Notifikationer",
+        "websiteContent": "Hjemmesideindhold",
+        "categories": "Kategorier",
+        "pricingRules": "Prisregler",
+        "serviceAreas": "Serviceområder",
+        "settings": "Indstillinger",
+        "auditLogs": "Revisionslog"
+      }
+    }
   }
 }
