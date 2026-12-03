@@ -17,6 +17,10 @@
   --card: #f3f5f9; /* soft grey */
   --border: #e2e6ee;
   --focus-ring: #1652f0;
+  --danger: #b42318; /* error text: 6.0:1 on danger-soft */
+  --danger-soft: #fef3f2;
+  --success: #067647; /* success text: 5.3:1 on success-soft */
+  --success-soft: #ecfdf3;
   --radius-card: 1rem;
 }
 
@@ -30,6 +34,10 @@
   --color-card: var(--card);
   --color-border: var(--border);
   --color-focus-ring: var(--focus-ring);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
   --radius-card: var(--radius-card);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;

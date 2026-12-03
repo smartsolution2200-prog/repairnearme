@@ -6,6 +6,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
+import AuthNav from "@/components/auth/AuthNav";
+import { Suspense } from "react";
 import "../globals.css";
 
 const geistSans = Geist({
@@ -59,7 +61,7 @@ export default async function LocaleLayout({
             {t("skipToContent")}
           </a>
           <header className="border-b border-border">
-            <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+            <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-4 sm:px-6">
               <Link
                 href="/"
                 aria-label={t("homeLink")}
@@ -71,7 +73,17 @@ export default async function LocaleLayout({
                   ),
                 })}
               </Link>
-              <LanguageSwitcher />
+              <div className="flex flex-wrap items-center gap-1">
+                {/* Reads the session per request, so it streams in. */}
+                <Suspense
+                  fallback={
+                    <span aria-hidden="true" className="inline-block h-11 w-24" />
+                  }
+                >
+                  <AuthNav locale={locale} />
+                </Suspense>
+                <LanguageSwitcher />
+              </div>
             </div>
           </header>
           <main id="main" tabIndex={-1} className="flex flex-1 flex-col">

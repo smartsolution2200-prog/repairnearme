@@ -6,7 +6,7 @@
   "Layout": {
     "skipToContent": "Gå til hovedindhold",
     "brandMark": "Repair<accent>NearMe</accent>",
-    "homeLink":"RepairNearMe – forside",
+    "homeLink": "RepairNearMe – forside",
     "footer": "RepairNearMe · København"
   },
   "LanguageSwitcher": {
@@ -20,5 +20,77 @@
     "intro": "En markedsplads, der forbinder dig med reparatører af elektronik i nærheden – først i København.",
     "statusTitle": "Under opbygning",
     "statusBody": "Platformen er under opbygning og er endnu ikke åben for bestillinger."
+  },
+  "Auth": {
+    "email": "E-mail",
+    "password": "Adgangskode",
+    "newPassword": "Ny adgangskode",
+    "confirmPassword": "Gentag adgangskode",
+    "fullName": "Navn",
+    "optional": "Valgfrit",
+    "passwordHint": "Mindst {min} tegn.",
+    "logout": "Log ud",
+    "nav": {
+      "login": "Log ind",
+      "account": "Min konto"
+    },
+    "login": {
+      "title": "Log ind",
+      "intro": "Log ind på din RepairNearMe-konto.",
+      "submit": "Log ind",
+      "pending": "Logger ind…",
+      "forgotLink": "Glemt din adgangskode?",
+      "noAccount": "Ny hos RepairNearMe?",
+      "signupLink": "Opret en konto"
+    },
+    "signup": {
+      "title": "Opret en konto",
+      "intro": "Opret en gratis kundekonto med din e-mailadresse.",
+      "submit": "Opret konto",
+      "pending": "Opretter konto…",
+      "haveAccount": "Har du allerede en konto?",
+      "loginLink": "Log ind",
+      "successTitle": "Tjek din e-mail",
+      "successBody": "Hvis {email} kan bruges til en ny konto, har vi sendt et link dertil. Åbn linket for at bekræfte din e-mailadresse, og log derefter ind."
+    },
+    "forgot": {
+      "title": "Nulstil din adgangskode",
+      "intro": "Indtast din e-mailadresse, så sender vi dig et link, hvor du kan vælge en ny adgangskode.",
+      "submit": "Send link",
+      "pending": "Sender…",
+      "backToLogin": "Tilbage til log ind",
+      "successTitle": "Tjek din e-mail",
+      "successBody": "Hvis der findes en konto for {email}, har vi sendt et link til at nulstille adgangskoden. Linket virker én gang og udløber efter kort tid."
+    },
+    "reset": {
+      "title": "Vælg en ny adgangskode",
+      "intro": "Indtast din nye adgangskode to gange.",
+      "submit": "Gem ny adgangskode",
+      "pending": "Gemmer…",
+      "requestNewLink": "Bestil et nyt link"
+    },
+    "account": {
+      "title": "Min konto",
+      "loading": "Henter din konto…",
+      "detailsHeading": "Dine oplysninger",
+      "noName": "Ikke tilføjet",
+      "comingSoon": "Bookinger, adresser og indstillinger vises her, efterhånden som de bliver tilføjet til platformen.",
+      "passwordUpdated": "Din adgangskode er ændret."
+    },
+    "errors": {
+      "emailInvalid": "Indtast en gyldig e-mailadresse.",
+      "passwordTooShort": "Adgangskoden skal være mindst {min} tegn.",
+      "passwordTooLong": "Adgangskoden er for lang. Brug højst 72 tegn.",
+      "passwordsDoNotMatch": "De to adgangskoder er ikke ens.",
+      "nameTooLong": "Navnet er for langt.",
+      "invalidCredentials": "E-mail eller adgangskode er forkert.",
+      "emailNotConfirmed": "Bekræft først din e-mailadresse. Åbn linket, vi sendte, da du oprettede kontoen.",
+      "weakPassword": "Adgangskoden er for let at gætte. Vælg en stærkere.",
+      "samePassword": "Den nye adgangskode skal være forskellig fra den nuværende.",
+      "rateLimited": "For mange forsøg. Vent et par minutter, og prøv igen.",
+      "sessionMissing": "Dit link er udløbet eller allerede brugt.",
+      "linkInvalid": "Linket er ugyldigt eller udløbet. Log ind, eller bestil et nyt link.",
+      "generic": "Noget gik galt. Prøv igen."
+    }
   }
 }
