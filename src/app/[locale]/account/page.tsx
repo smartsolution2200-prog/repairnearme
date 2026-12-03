@@ -2,10 +2,11 @@ import { Suspense } from "react";
 import { redirect } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { authPageMetadata, initAuthPage } from "@/lib/auth/page";
-import { getCurrentUser } from "@/lib/auth/user";
+import { getUserAccess } from "@/lib/auth/access";
 import { getTranslations } from "next-intl/server";
 import LogoutButton from "@/components/auth/LogoutButton";
 import { FormMessage } from "@/components/auth/FormParts";
+import AreaLinks from "@/components/auth/AreaLinks";
 
 export function generateMetadata({ params }: PageProps<"/[locale]/account">) {
   return authPageMetadata(params, "account");
@@ -37,13 +38,14 @@ async function AccountDetails({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   // Server-side check: without a valid session the page is never rendered.
-  const user = await getCurrentUser();
-  if (!user) {
+  const result = await getUserAccess();
+  if (!result) {
     return redirect({
       href: { pathname: "/login", query: { next: `/${locale}/account` } },
       locale,
     });
   }
+  const { user, access } = result;
   const t = await getTranslations({ locale, namespace: "Auth" });
   const { passwordUpdated } = await searchParams;
 
@@ -66,6 +68,7 @@ async function AccountDetails({
           <dd className="break-all text-muted">{user.email}</dd>
         </dl>
       </section>
+      <AreaLinks locale={locale} access={access} />
       <p className="text-muted">{t("account.comingSoon")}</p>
       <LogoutButton
         locale={locale}

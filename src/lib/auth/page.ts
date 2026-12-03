@@ -20,3 +20,13 @@ export async function initAuthPage(params: Promise<{ locale: string }>) {
     t: await getTranslations({ locale, namespace: "Auth" }),
   };
 }
+
+/** Same as authPageMetadata, for the partner and admin areas. */
+export async function areaPageMetadata(
+  params: Promise<{ locale: string }>,
+  key: "partner" | "admin",
+): Promise<Metadata> {
+  const locale = toLocale((await params).locale);
+  const t = await getTranslations({ locale, namespace: "Areas" });
+  return { title: t(`${key}.title`), robots: { index: false } };
+}

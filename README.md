@@ -42,6 +42,7 @@ A location-based marketplace that connects customers with electronics repair par
 | `npm run start`     | Serve the production build                            |
 | `npm run lint`      | Run ESLint                                            |
 | `npm run typecheck` | Generate Next.js route types, then run `tsc --noEmit` |
+| `npm test`          | Unit tests (Node's built-in test runner, Node 22.18+) |
 
 ## Database (Supabase)
 
@@ -73,6 +74,18 @@ After `db:start`, put the printed API URL and anon key into `.env.local`.
 - The public never reads partner tables directly. `search_partners_near(lat, lng, radius_km)` returns approved partners only, and hides the street (and rounds the location to about 1 km) unless the partner allows the exact address.
 - Only admins grant platform roles (`customer`, `driver`, `admin`) and edit the catalogue.
 - `audit_logs` is append-only. Admins can read it.
+
+### Site areas (role permissions)
+
+The server decides who may open each area (`src/lib/auth/access.ts`, rules in `src/lib/auth/roles.ts`). It reads the user's roles with their own session, so RLS applies.
+
+| Area       | Path          | Who                                         | Others                          |
+| ---------- | ------------- | ------------------------------------------- | ------------------------------- |
+| Customer   | `/[locale]/account` | Every signed-in user                  | Visitors go to log in           |
+| Partner    | `/[locale]/partner` | Active members of a partner team      | Signed-in users see "not a partner"; visitors go to log in |
+| Admin      | `/[locale]/admin`   | Users with the `admin` platform role  | Signed-in users get a 404; visitors go to log in |
+
+If a role lookup fails, the user gets no extra access (fail closed). Only the texts that client components need are sent to the browser, so admin texts never reach other users.
 
 ### Creating the first admin
 
