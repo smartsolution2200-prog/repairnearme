@@ -1001,7 +1001,10 @@
     "reviewHint": "Shown on the shop's page without your name. You cannot change it afterwards.",
     "reviewSend": "Send review",
     "reportProblem": "Report a problem to RepairNearMe",
-    "helpLink": "Help and support"
+    "helpLink": "Help and support",
+    "printSummary": "Print or save as PDF",
+    "bookAgain": "Book the same repair again",
+    "bookAgainFor": "Book the same repair as {ref} again"
   },
   "Booking": {
     "title": "Book a repair",
@@ -1061,7 +1064,8 @@
       "generic": "Something went wrong. Nothing was booked. Please try again."
     },
     "shopClosedThen": "The shop is closed on that day. Pick another day, or the shop will suggest a time.",
-    "outsideHours": "That is outside the shop's opening hours ({from}–{to} that day). The shop may suggest another time."
+    "outsideHours": "That is outside the shop's opening hours ({from}–{to} that day). The shop may suggest another time.",
+    "rebookNote": "We filled in the device, service and address from your earlier booking. Describe the problem and check the details."
   },
   "AdminReviews": {
     "title": "Reviews",

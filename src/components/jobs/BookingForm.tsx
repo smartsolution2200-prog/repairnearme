@@ -12,7 +12,18 @@ type Props = {
   categories: Item[];
   brands: Item[];
   serviceTypes: ServiceType[];
-  initial: { category: string; contactName: string; contactPhone: string };
+  /** Starting values; a rebooking fills in the device, service and address from an earlier booking. */
+  initial: {
+    category: string;
+    contactName: string;
+    contactPhone: string;
+    brand?: string;
+    deviceModel?: string;
+    serviceType?: ServiceType;
+    street?: string;
+    postcode?: string;
+    city?: string;
+  };
   /** Earliest allowed datetime-local value, in Copenhagen time. */
   minTime: string;
   /** The shop's weekly opening hours, for a warning on the preferred time. */
@@ -29,7 +40,7 @@ export default function BookingForm({ partnerId, categories, brands, serviceType
   const [state, action] = useActionState(createBooking, { status: "idle" } as BookingState);
   const ref = useRef<HTMLFormElement>(null);
   const v = state.values;
-  const [type, setType] = useState<string>(v?.serviceType || serviceTypes[0]);
+  const [type, setType] = useState<string>(v?.serviceType || initial.serviceType || serviceTypes[0]);
   const fe = state.fieldErrors ?? {};
   const [when, setWhen] = useState<string>(v?.preferredTime ?? "");
   const open = openAt(when, hours);
@@ -76,7 +87,7 @@ export default function BookingForm({ partnerId, categories, brands, serviceType
         </div>
         <div className="flex flex-col gap-1.5">
           <label htmlFor="brand" className="text-sm font-semibold">{t("brand")}</label>
-          <select id="brand" name="brand" defaultValue={v?.brand ?? ""} className={INPUT} {...a11y("brand")}>
+          <select id="brand" name="brand" defaultValue={v?.brand ?? initial.brand ?? ""} className={INPUT} {...a11y("brand")}>
             <option value="">{t("brandOther")}</option>
             {brands.map((b) => (
               <option key={b.slug} value={b.slug}>{b.name}</option>
@@ -87,7 +98,7 @@ export default function BookingForm({ partnerId, categories, brands, serviceType
         <div className="flex flex-col gap-1.5">
           <label htmlFor="deviceModel" className="text-sm font-semibold">{t("deviceModel")}</label>
           <input id="deviceModel" name="deviceModel" maxLength={100} placeholder={t("deviceModelPlaceholder")}
-            defaultValue={v?.deviceModel ?? ""} className={INPUT} {...a11y("deviceModel")} />
+            defaultValue={v?.deviceModel ?? initial.deviceModel ?? ""} className={INPUT} {...a11y("deviceModel")} />
           {err("deviceModel")}
         </div>
         <div className="flex flex-col gap-1.5">
@@ -119,7 +130,7 @@ export default function BookingForm({ partnerId, categories, brands, serviceType
             <p className="text-sm text-muted">{t(type === "pickup" ? "addressPickup" : "addressVisit")}</p>
             <div className="flex flex-col gap-1.5">
               <label htmlFor="street" className="text-sm font-semibold">{t("street")}</label>
-              <input id="street" name="street" autoComplete="street-address" maxLength={200} defaultValue={v?.street ?? ""}
+              <input id="street" name="street" autoComplete="street-address" maxLength={200} defaultValue={v?.street ?? initial.street ?? ""}
                 className={INPUT} {...a11y("street")} />
               {err("street")}
             </div>
@@ -127,12 +138,12 @@ export default function BookingForm({ partnerId, categories, brands, serviceType
               <div className="flex flex-col gap-1.5">
                 <label htmlFor="postcode" className="text-sm font-semibold">{t("postcode")}</label>
                 <input id="postcode" name="postcode" inputMode="numeric" autoComplete="postal-code" maxLength={4}
-                  defaultValue={v?.postcode ?? ""} className={INPUT} {...a11y("postcode")} />
+                  defaultValue={v?.postcode ?? initial.postcode ?? ""} className={INPUT} {...a11y("postcode")} />
                 {err("postcode")}
               </div>
               <div className="flex flex-col gap-1.5">
                 <label htmlFor="city" className="text-sm font-semibold">{t("city")}</label>
-                <input id="city" name="city" autoComplete="address-level2" maxLength={100} defaultValue={v?.city ?? ""}
+                <input id="city" name="city" autoComplete="address-level2" maxLength={100} defaultValue={v?.city ?? initial.city ?? ""}
                   className={INPUT} {...a11y("city")} />
                 {err("city")}
               </div>

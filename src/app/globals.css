@@ -65,3 +65,10 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Printed pages (e.g. a booking summary): no site header, footer or forms. */
+@media print {
+  main form {
+    display: none !important;
+  }
+}

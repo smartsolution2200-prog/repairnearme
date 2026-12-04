@@ -68,6 +68,14 @@ async function Bookings({ locale }: { locale: Locale }) {
           </p>
           <p>{[j.category, [j.brand, j.deviceModel].filter(Boolean).join(" ")].filter(Boolean).join(" · ")}</p>
           <p className="text-sm text-muted">{t("bookedOn", { date: date.format(new Date(j.createdAt)) })}</p>
+          {j.status === "completed" || j.status === "cancelled" ? (
+            <p>
+              <Link href={{ pathname: "/book", query: { partner: j.partnerId, again: j.id } }} className="text-sm font-semibold text-primary underline"
+                aria-label={t("bookAgainFor", { ref: j.reference })}>
+                {t("bookAgain")}
+              </Link>
+            </p>
+          ) : null}
         </li>
       ))}
     </ul>

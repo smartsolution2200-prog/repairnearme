@@ -13,6 +13,7 @@ import { dateTimeFormat } from "@/lib/jobs/load";
 import { loadJob } from "@/lib/jobs/load";
 import { canCustomerCancel, canSendQuote, latestQuote } from "@/lib/jobs/status";
 import { formatKr } from "@/lib/partners/services";
+import PrintButton from "@/components/jobs/PrintButton";
 import { FormMessage } from "@/components/auth/FormParts";
 import { JobDetails, QuoteList, StatusBadge, Tracker } from "@/components/jobs/JobParts";
 
@@ -263,13 +264,20 @@ async function Booking({
 
       <p className="rounded-card border border-border p-4 text-sm">{t("paymentNote")}</p>
       <p className="text-sm text-muted">{t("notificationsNote")}</p>
-      {isCustomer || isMember ? (
-        <p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center print:hidden">
+        <PrintButton label={t("printSummary")} />
+        {isCustomer && (job.status === "completed" || job.status === "cancelled") ? (
+          <Link href={{ pathname: "/book", query: { partner: job.partnerId, again: job.id } }}
+            className="inline-flex min-h-11 items-center justify-center self-start rounded-full bg-primary px-5 font-semibold text-primary-foreground hover:bg-primary-hover">
+            {t("bookAgain")}
+          </Link>
+        ) : null}
+        {isCustomer || isMember ? (
           <Link href={{ pathname: "/support", query: { job: job.id } }} className="font-semibold text-primary underline">
             {t("reportProblem")}
           </Link>
-        </p>
-      ) : null}
+        ) : null}
+      </div>
 
       {isCustomer && canCustomerCancel(job.status) ? (
         <form action={changeJobStatus} className={CARD}>
