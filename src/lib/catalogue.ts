@@ -3,6 +3,7 @@ import { cacheLife } from "next/cache";
 import type { Locale } from "@/i18n/routing";
 import { SITE } from "@/lib/site";
 import { createPublicClient } from "@/lib/supabase/public";
+import type { Offer } from "@/lib/partners/services";
 
 export type CatalogueItem = { slug: string; name: string };
 
@@ -121,4 +122,38 @@ export async function searchPartners(
   "use cache";
   cacheLife("minutes");
   return searchNear(lat, lng, radiusKm, SITE.searchLimit);
+}
+
+/**
+ * What approved partners offer (repair categories, brands, starting prices
+ * in øre), keyed by partner id. Public-safe summary from partner_offers().
+ * Null on error.
+ */
+export async function getOffers(
+  partnerIds: string[],
+): Promise<Map<string, Offer> | null> {
+  "use cache";
+  cacheLife("minutes");
+  if (!partnerIds.length) return new Map();
+  try {
+    const { data, error } = await createPublicClient().rpc("partner_offers", {
+      p_partner_ids: partnerIds.slice(0, 100),
+    });
+    if (!error && Array.isArray(data)) {
+      return new Map(
+        (data as Record<string, unknown>[]).map((r) => [
+          r.partner_id as string,
+          {
+            categories: (r.category_slugs as string[] | null) ?? [],
+            brands: (r.brand_slugs as string[] | null) ?? [],
+            prices: (r.prices as Record<string, number> | null) ?? {},
+          },
+        ]),
+      );
+    }
+  } catch {
+    // fall through
+  }
+  cacheLife("seconds");
+  return null;
 }

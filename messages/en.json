@@ -459,7 +459,14 @@
     "distance": "{km} km away",
     "empty": "There are no approved repair partners in this area yet. Try a larger distance. We are approving our first partners in Copenhagen.",
     "emptyPartner": "Are you a repair shop? Become a partner",
-    "filterNotYet": "You chose {names}. Partners cannot be filtered by repair type or brand yet, so all partners in the area are shown."
+    "categoryLabel": "Repair",
+    "allCategories": "All repairs",
+    "brandLabel": "Brand",
+    "allBrands": "All brands",
+    "priceFrom": "From {price}",
+    "priceOnQuote": "Price on quote",
+    "brandsList": "Repairs {brands}",
+    "filtered": "Showing only partners who listed {names}."
   },
   "Partners": {
     "apply": {
@@ -618,6 +625,32 @@
         "closesBeforeOpens": "The closing time must be after the opening time."
       },
       "link": "Business settings"
+    },
+    "services": {
+      "title": "Repairs and prices",
+      "loading": "Loading repairs and prices…",
+      "back": "Back to the partner area",
+      "loadError": "Your repairs and prices could not be loaded. Please try again in a moment.",
+      "readOnly": "You can see these settings. Only the owner or a manager can change them.",
+      "notPublicYet": "Your shop is not shown to customers until it is approved. You can prepare your repairs and prices now.",
+      "repairsHeading": "Repairs you offer",
+      "repairsIntro": "Tick the repairs you do. Add a starting price, or leave it empty if you give a price after looking at the device.",
+      "priceLabel": "Price from (kr) for {name}",
+      "pricePlaceholder": "e.g. 499",
+      "priceInvalid": "Enter a price in kroner, for example 499 or 499,50.",
+      "priceNote": "Prices are shown to customers as \"from\" prices in Danish kroner, including VAT. The final price is agreed before the repair.",
+      "brandsHeading": "Brands you repair",
+      "brandsIntro": "Customers who search for a brand only see shops that repair it.",
+      "save": "Save repairs and prices",
+      "saving": "Saving…",
+      "saved": "Saved. Customers see the changes within a few minutes.",
+      "errors": {
+        "fixFields": "Please correct the prices marked below.",
+        "notAllowed": "Only the owner or a manager can change repairs and prices.",
+        "noneOffered": "Choose at least one repair you offer.",
+        "generic": "Something went wrong. Nothing was saved. Please try again."
+      },
+      "link": "Repairs and prices"
     }
   }
 }

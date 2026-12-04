@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { toLocale } from "@/lib/auth/redirects";
-import { getUserAccess } from "@/lib/auth/access";
+import { managedPartner } from "./manage";
 import { createClient } from "@/lib/supabase/server";
 import { geocode } from "@/lib/search/geocode";
 import { SITE } from "@/lib/site";
@@ -30,18 +30,6 @@ type Base = {
 export type ProfileState = Base & { fieldErrors?: ProfileErrors; values?: ProfileValues };
 export type AddressState = Base & { fieldErrors?: AddressErrors; values?: AddressValues };
 export type HoursState = Base & { dayErrors?: HoursErrors; values?: DayHours[] };
-
-/**
- * The partner this form is for, if the signed-in user is an active owner or
- * manager of it. RLS enforces the same rule again on every write.
- */
-async function managedPartner(formData: FormData): Promise<string | null> {
-  const id = String(formData.get("partnerId") ?? "");
-  if (!/^[0-9a-f-]{36}$/.test(id)) return null;
-  const result = await getUserAccess();
-  const m = result?.access.partners.find((p) => p.partnerId === id);
-  return m && (m.role === "owner" || m.role === "manager") ? id : null;
-}
 
 function done(formData: FormData) {
   const locale = toLocale(formData.get("locale"));

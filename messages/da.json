@@ -459,7 +459,14 @@
     "distance": "{km} km væk",
     "empty": "Der er endnu ingen godkendte reparationspartnere i dette område. Prøv en større afstand. Vi er ved at godkende vores første partnere i København.",
     "emptyPartner": "Har du et værksted? Bliv partner",
-    "filterNotYet": "Du valgte {names}. Partnere kan endnu ikke filtreres efter reparationstype eller mærke, så alle partnere i området vises."
+    "categoryLabel": "Reparation",
+    "allCategories": "Alle reparationer",
+    "brandLabel": "Mærke",
+    "allBrands": "Alle mærker",
+    "priceFrom": "Fra {price}",
+    "priceOnQuote": "Pris efter aftale",
+    "brandsList": "Reparerer {brands}",
+    "filtered": "Viser kun partnere, der har angivet {names}."
   },
   "Partners": {
     "apply": {
@@ -618,6 +625,32 @@
         "closesBeforeOpens": "Lukketiden skal være efter åbningstiden."
       },
       "link": "Virksomhedsindstillinger"
+    },
+    "services": {
+      "title": "Reparationer og priser",
+      "loading": "Indlæser reparationer og priser…",
+      "back": "Tilbage til partnerområdet",
+      "loadError": "Jeres reparationer og priser kunne ikke indlæses. Prøv igen om lidt.",
+      "readOnly": "Du kan se indstillingerne. Kun ejeren eller en leder kan ændre dem.",
+      "notPublicYet": "Jeres butik vises ikke for kunder, før den er godkendt. I kan forberede reparationer og priser nu.",
+      "repairsHeading": "Reparationer I tilbyder",
+      "repairsIntro": "Sæt kryds ved de reparationer, I udfører. Skriv en startpris, eller lad feltet være tomt, hvis I giver pris efter at have set enheden.",
+      "priceLabel": "Pris fra (kr.) for {name}",
+      "pricePlaceholder": "fx 499",
+      "priceInvalid": "Skriv en pris i kroner, for eksempel 499 eller 499,50.",
+      "priceNote": "Priserne vises for kunderne som \"fra\"-priser i danske kroner inklusive moms. Den endelige pris aftales før reparationen.",
+      "brandsHeading": "Mærker I reparerer",
+      "brandsIntro": "Kunder, der søger efter et mærke, ser kun butikker, der reparerer det.",
+      "save": "Gem reparationer og priser",
+      "saving": "Gemmer…",
+      "saved": "Gemt. Kunderne ser ændringerne inden for få minutter.",
+      "errors": {
+        "fixFields": "Ret venligst priserne markeret nedenfor.",
+        "notAllowed": "Kun ejeren eller en leder kan ændre reparationer og priser.",
+        "noneOffered": "Vælg mindst én reparation, I tilbyder.",
+        "generic": "Noget gik galt. Intet blev gemt. Prøv igen."
+      },
+      "link": "Reparationer og priser"
     }
   }
 }

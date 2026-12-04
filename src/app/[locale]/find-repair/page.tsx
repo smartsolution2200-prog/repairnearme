@@ -4,7 +4,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { toLocale } from "@/lib/auth/redirects";
-import { getBrands, getCategories, searchPartners, type PublicPartner } from "@/lib/catalogue";
+import { getBrands, getCategories, getOffers, searchPartners, type CatalogueItem, type PublicPartner } from "@/lib/catalogue";
+import { matchesOffer, startingPrice, type Offer } from "@/lib/partners/services";
 import { geocode } from "@/lib/search/geocode";
 import {
   matchesServices,
@@ -51,6 +52,7 @@ async function Search({ locale, searchParams }: { locale: Locale; searchParams: 
   const raw = await searchParams;
   const s = parseSearchParams(raw, SITE.searchRadiiKm);
   const t = await getTranslations({ locale, namespace: "Search" });
+  const [categories, brands] = await Promise.all([getCategories(locale), getBrands(locale)]);
   const keep: Record<string, string | string[]> = { radius: String(s.radiusKm) };
   if (s.services.length) keep.service = s.services;
   if (s.category) keep.category = s.category;
@@ -119,8 +121,10 @@ async function Search({ locale, searchParams }: { locale: Locale; searchParams: 
             ))}
           </div>
         </fieldset>
-        {s.category ? <input type="hidden" name="category" value={s.category} /> : null}
-        {s.brand ? <input type="hidden" name="brand" value={s.brand} /> : null}
+        <div className="grid gap-3 sm:grid-cols-2">
+          <CatalogueSelect id="search-category" name="category" label={t("categoryLabel")} all={t("allCategories")} items={categories} value={s.category} />
+          <CatalogueSelect id="search-brand" name="brand" label={t("brandLabel")} all={t("allBrands")} items={brands} value={s.brand} />
+        </div>
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <button
             type="submit"
@@ -159,9 +163,19 @@ async function Results({ locale, s }: { locale: Locale; s: SearchParams }) {
 
   const all = await searchPartners(origin.lat, origin.lng, s.radiusKm);
   if (all === null) return note(t("searchUnavailable"));
-  const partners = all.filter((p) => matchesServices(p, s.services));
+  const nearby = all.filter((p) => matchesServices(p, s.services));
+  // Repair type and brand come from what each partner listed.
+  const offers = await getOffers(nearby.map((p) => p.id));
+  if (offers === null) return note(t("searchUnavailable"));
+  const partners = nearby.filter((p) => matchesOffer(offers.get(p.id), s.category, s.brand));
 
   const filterNames = await activeFilterNames(locale, s);
+  const brandNames = new Map(((await getBrands(locale)) ?? []).map((b) => [b.slug, b.name]));
+  const money = new Intl.NumberFormat(locale === "da" ? "da-DK" : "en-DK", {
+    style: "currency",
+    currency: "DKK",
+    maximumFractionDigits: 0,
+  });
   const km = new Intl.NumberFormat(locale === "da" ? "da-DK" : "en-DK", {
     maximumFractionDigits: 1,
   });
@@ -172,12 +186,21 @@ async function Results({ locale, s }: { locale: Locale; s: SearchParams }) {
         {t("resultCount", { count: partners.length, km: s.radiusKm, place: origin.label })}
       </h2>
       {filterNames.length ? (
-        <p className="text-sm text-muted">{t("filterNotYet", { names: filterNames.join(", ") })}</p>
+        <p className="text-sm text-muted">{t("filtered", { names: filterNames.join(", ") })}</p>
       ) : null}
       {partners.length ? (
         <ul className="grid gap-4 sm:grid-cols-2">
           {partners.map((p) => (
-            <PartnerCard key={p.id} p={p} t={t} km={km} />
+            <PartnerCard
+              key={p.id}
+              p={p}
+              t={t}
+              km={km}
+              offer={offers.get(p.id)}
+              category={s.category}
+              money={money}
+              brandNames={brandNames}
+            />
           ))}
         </ul>
       ) : (
@@ -196,11 +219,21 @@ function PartnerCard({
   p,
   t,
   km,
+  offer,
+  category,
+  money,
+  brandNames,
 }: {
   p: PublicPartner;
   t: Awaited<ReturnType<typeof getTranslations<"Search">>>;
   km: Intl.NumberFormat;
+  offer: Offer | undefined;
+  category: string | null;
+  money: Intl.NumberFormat;
+  brandNames: Map<string, string>;
 }) {
+  const price = startingPrice(offer, category);
+  const brands = (offer?.brands ?? []).map((b) => brandNames.get(b)).filter(Boolean);
   return (
     <li className="flex flex-col gap-2 rounded-card border border-border p-5">
       <p className="flex items-center gap-2 text-lg font-semibold">
@@ -215,11 +248,17 @@ function PartnerCard({
         {p.offersPickup ? <li className="rounded-full bg-card px-3 py-1">{t("services.pickup")}</li> : null}
         {p.offersHomeVisit ? <li className="rounded-full bg-card px-3 py-1">{t("services.homeVisit")}</li> : null}
       </ul>
+      {price !== null ? (
+        <p className="font-semibold">{t("priceFrom", { price: money.format(price / 100) })}</p>
+      ) : category && offer?.categories.includes(category) ? (
+        <p className="text-sm text-muted">{t("priceOnQuote")}</p>
+      ) : null}
+      {brands.length ? <p className="text-sm text-muted">{t("brandsList", { brands: brands.join(", ") })}</p> : null}
     </li>
   );
 }
 
-/** Names of the chosen category/brand, which partners cannot be filtered by yet. */
+/** Names of the chosen category and brand, for the "showing only" note. */
 async function activeFilterNames(locale: Locale, s: SearchParams): Promise<string[]> {
   const names: string[] = [];
   if (s.category) {
@@ -231,4 +270,43 @@ async function activeFilterNames(locale: Locale, s: SearchParams): Promise<strin
     if (b) names.push(b.name);
   }
   return names;
+}
+
+function CatalogueSelect({
+  id,
+  name,
+  label,
+  all,
+  items,
+  value,
+}: {
+  id: string;
+  name: string;
+  label: string;
+  all: string;
+  items: CatalogueItem[] | null;
+  value: string | null;
+}) {
+  // Without the catalogue, keep the chosen value so the search still works.
+  if (!items) return value ? <input type="hidden" name={name} value={value} /> : null;
+  return (
+    <div className="flex flex-col gap-1">
+      <label htmlFor={id} className="text-sm font-semibold">
+        {label}
+      </label>
+      <select
+        id={id}
+        name={name}
+        defaultValue={value ?? ""}
+        className="min-h-11 rounded-xl border border-border bg-background px-3 text-base"
+      >
+        <option value="">{all}</option>
+        {items.map((i) => (
+          <option key={i.slug} value={i.slug}>
+            {i.name}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
 }
