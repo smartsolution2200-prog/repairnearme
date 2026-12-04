@@ -5,6 +5,8 @@ import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { requireArea } from "@/lib/auth/access";
 import { areaPageMetadata, initAuthPage } from "@/lib/auth/page";
+import { createClient } from "@/lib/supabase/server";
+import { AcceptInvite } from "@/components/partners/TeamForms";
 
 export function generateMetadata({ params }: PageProps<"/[locale]/partner">) {
   return areaPageMetadata(params, "partner");
@@ -39,6 +41,8 @@ async function PartnerDetails({
   const ta = await getTranslations({ locale, namespace: "Partners.apply" });
   const ts = await getTranslations({ locale, namespace: "Partners.settings" });
   const tsv = await getTranslations({ locale, namespace: "Partners.services" });
+  const tt = await getTranslations({ locale, namespace: "Partners.team" });
+  const tj = await getTranslations({ locale, namespace: "Jobs" });
   const applied = (await searchParams).applied === "1";
   const hasPending = access.partners.some((p) => p.role === "owner" && p.status === "pending");
   const applyLink = (
@@ -50,24 +54,30 @@ async function PartnerDetails({
     </Link>
   );
 
+  const invites = <PendingInvites locale={locale} />;
+
   if (!allowed) {
     return (
-      <section
-        aria-labelledby="partner-no-access-heading"
-        className="rounded-card border border-border bg-card p-6"
-      >
-        <h2 id="partner-no-access-heading" className="text-lg font-semibold">
-          {t("partner.noAccessTitle")}
-        </h2>
-        <p className="mt-2 text-muted">{t("partner.noAccessBody")}</p>
-        <p className="mt-4">{applyLink}</p>
-      </section>
+      <div className="flex flex-col gap-6">
+        {invites}
+        <section
+          aria-labelledby="partner-no-access-heading"
+          className="rounded-card border border-border bg-card p-6"
+        >
+          <h2 id="partner-no-access-heading" className="text-lg font-semibold">
+            {t("partner.noAccessTitle")}
+          </h2>
+          <p className="mt-2 text-muted">{t("partner.noAccessBody")}</p>
+          <p className="mt-4">{applyLink}</p>
+        </section>
+      </div>
     );
   }
 
   return (
     <div className="flex flex-col gap-6">
       {applied ? <FormMessage tone="success">{ta("sent")}</FormMessage> : null}
+      {invites}
       <section
         aria-labelledby="partner-businesses-heading"
         className="rounded-card border border-border bg-card p-6"
@@ -97,6 +107,18 @@ async function PartnerDetails({
               >
                 {tsv("link")}
               </Link>
+              <Link
+                href={{ pathname: "/partner/jobs", query: { id: p.partnerId } }}
+                className="ml-4 mt-2 inline-flex min-h-11 items-center font-semibold text-primary underline"
+              >
+                {tj("partnerLink")}
+              </Link>
+              <Link
+                href={{ pathname: "/partner/team", query: { id: p.partnerId } }}
+                className="ml-4 mt-2 inline-flex min-h-11 items-center font-semibold text-primary underline"
+              >
+                {tt("link")}
+              </Link>
             </li>
           ))}
         </ul>
@@ -104,5 +126,33 @@ async function PartnerDetails({
       <p className="text-muted">{t("partner.comingSoon")}</p>
       {hasPending ? null : applyLink}
     </div>
+  );
+}
+
+/** Invites sent to the signed-in user's email, with an Accept button. */
+async function PendingInvites({ locale }: { locale: Locale }) {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("my_partner_invites");
+  if (error) {
+    console.error("my partner invites lookup failed", error.code);
+    return null;
+  }
+  const rows = (data ?? []) as { invite_id: string; partner_name: string; role: "manager" | "technician" }[];
+  if (!rows.length) return null;
+  const t = await getTranslations({ locale, namespace: "Partners.team" });
+  return (
+    <section aria-labelledby="partner-invites-heading" className="rounded-card border border-primary bg-card p-6">
+      <h2 id="partner-invites-heading" className="text-lg font-semibold">
+        {t("yourInvitesHeading")}
+      </h2>
+      <ul className="mt-4 flex flex-col gap-4">
+        {rows.map((r) => (
+          <li key={r.invite_id} className="flex flex-col gap-2">
+            <p>{t("inviteLine", { name: r.partner_name, role: t(`roles.${r.role}`) })}</p>
+            <AcceptInvite inviteId={r.invite_id} partnerName={r.partner_name} />
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

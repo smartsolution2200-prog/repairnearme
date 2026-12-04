@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  parsePriceKr, oreToInput, readServices, readBrands, matchesOffer, startingPrice,
+  parsePriceKr, oreToInput, formatKr, readServices, readBrands, matchesOffer, startingPrice,
 } from "../../src/lib/partners/services.ts";
 
 test("parsePriceKr reads Danish and plain prices", () => {
@@ -54,4 +54,11 @@ test("matchesOffer and startingPrice", () => {
   assert.equal(startingPrice(offer, null), 39900);
   assert.equal(startingPrice(offer, "camera"), null);
   assert.equal(startingPrice({ categories: [], brands: [], prices: {} }, null), null);
+});
+
+test("formatKr never rounds a starting price", () => {
+  const norm = (x) => x.replace(/\s/g, " ");
+  assert.equal(norm(formatKr(49900, "da")), "499 kr.");
+  assert.equal(norm(formatKr(129950, "da")), "1.299,50 kr.");
+  assert.match(norm(formatKr(129950, "en")), /299,50/);
 });
