@@ -467,7 +467,9 @@
     "priceFrom": "From {price}",
     "priceOnQuote": "Price on quote",
     "brandsList": "Repairs {brands}",
-    "filtered": "Showing only partners who listed {names}."
+    "filtered": "Showing only partners who listed {names}.",
+    "rating": "{average} out of 5 ({count, plural, one {# review} other {# reviews}})",
+    "noReviews": "No reviews yet"
   },
   "Partners": {
     "apply": {
@@ -728,7 +730,13 @@
     "bookIntro": "Send a repair request. The shop confirms the price and time with you.",
     "bookButton": "Book this shop",
     "paymentNotYet": "Online payment is not available yet.",
-    "notBookable": "This shop cannot be booked online yet."
+    "notBookable": "This shop cannot be booked online yet.",
+    "reviewsHeading": "Reviews",
+    "stars": "{count, plural, one {# star} other {# stars}} out of 5",
+    "verifiedCustomer": "Customer who booked here",
+    "noReviewsYet": "No reviews yet.",
+    "reviewsUnavailable": "Reviews could not be loaded right now.",
+    "reviewsNote": "Only customers who booked and completed a repair through RepairNearMe can leave a review."
   },
   "AdminUsers": {
     "title": "User accounts",
@@ -955,7 +963,21 @@
     "messageEmpty": "Write a message before sending.",
     "messagesClosed": "Messages are closed because this booking was declined or cancelled.",
     "openBooking": "Messages and tracker",
-    "openBookingFor": "Messages and tracker for {ref}"
+    "openBookingFor": "Messages and tracker for {ref}",
+    "reviewThanks": "Thank you for your review.",
+    "reviewHiddenNotice": "The review is hidden from the public pages.",
+    "reviewShownNotice": "The review is shown again.",
+    "ratingRequired": "Choose 1 to 5 stars.",
+    "reviewHeading": "Review",
+    "starsOutOf": "{count, plural, one {# star} other {# stars}} out of 5",
+    "reviewIsHidden": "Hidden by RepairNearMe: not shown on the shop page.",
+    "reviewShow": "Show review again",
+    "reviewHide": "Hide review",
+    "reviewAsk": "How did the repair go?",
+    "ratingLegend": "Your rating",
+    "reviewComment": "Comment (optional)",
+    "reviewHint": "Shown on the shop's page without your name. You cannot change it afterwards.",
+    "reviewSend": "Send review"
   },
   "Booking": {
     "title": "Book a repair",

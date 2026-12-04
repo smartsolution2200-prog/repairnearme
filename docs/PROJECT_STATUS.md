@@ -1,6 +1,6 @@
 # RepairNearMe: Project Status
 
-_Last updated: 2026-12-04 (Phase 3 step 4, opening-hours warning; demo shop)_
+_Last updated: 2026-12-04 (Phase 3 step 5, reviews and ratings)_
 
 ## Current phase
 **Phase 2 is in progress. Step 1 (partner registration with admin approval, PR 7) step 2 (partner business settings, PR 8) step 3 (repairs, prices and brands, with search filters, PR 8) step 4 (team members) step 5 (public repair shop page) and step 6 (job allocation) are built and tested, together with Phase 3 step 1 (booking system and customer tracking, without payment) Phase 3 step 2 (quote approval) and step 3 (booking messages). The step 4 database change was applied by the owner on 2026-12-04.** Phase 1 is complete and live, except the map view (needs a map provider account).
@@ -138,7 +138,14 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
 - 2026-12-04: Phase 3 step 4, opening hours on the booking form: when the customer picks a preferred time on a day the shop is closed, or outside its hours that day, the form says so right away (read out by screen readers) and that the shop may suggest another time. It is a warning, not a block: the shop confirms the time. No database change.
 - 2026-12-04: Owner chose to add a clearly labelled demo shop to the live site: "DEMO – ikke en rigtig butik" (Nørrebrogade 1, 2200, screen and battery prices, Apple and Samsung, hours), its description says it is not a real shop, owned by the owner's admin account so the owner can try the booking flow. Suspend it under Admin before launch.
 
+- 2026-12-04: Phase 3 step 5, reviews and ratings:
+  - When a booking is completed, its customer sees "How did the repair go?" on the booking page: 1 to 5 stars and an optional comment, once per booking, not editable afterwards.
+  - The shop page shows the average, the number of reviews and each review's stars, comment and date, labelled "Customer who booked here" without names. Search cards show the stars and count, or "No reviews yet".
+  - Admins can hide a review (and show it again) from the booking page; hidden reviews leave the shop page and the average. Shops cannot hide reviews.
+  - Database (migration `20261205120000_partner_reviews.sql`, applied to the cloud): table `partner_reviews` (readable by the customer, the shop's team and admins; no direct writes), `submit_partner_review()`, `set_partner_review_hidden()` (admin only), and the public `partner_reviews_public()` and `partner_rating_summary()` (approved shops only, hidden reviews left out). All audit-logged.
+
 ## Files changed
+- Phase 3 step 5 (2026-12-04): `supabase/migrations/20261205120000_partner_reviews.sql` (new), `supabase/tests/database/15_partner_reviews.test.sql` (new), `src/components/reviews/Stars.tsx` (new), `src/lib/catalogue.ts`, `src/lib/jobs/{load,actions}.ts`, `src/app/[locale]/{booking,repair-shop,find-repair}/page.tsx`, `src/app/globals.css` (star colour), `messages/da.json`, `messages/en.json`, `docs/PROJECT_STATUS.md`
 - Phase 3 step 4 (2026-12-04): `src/lib/jobs/status.ts` (`openAt`), `src/components/jobs/BookingForm.tsx`, `src/app/[locale]/book/page.tsx`, `messages/da.json`, `messages/en.json`, `tests/unit/jobs.test.mjs`, `docs/PROJECT_STATUS.md`
 - Phase 3 step 3 (2026-12-04): `supabase/migrations/20261205100000_repair_job_messages.sql` (new), `supabase/tests/database/14_repair_job_messages.test.sql` (new), `src/lib/jobs/{load,actions}.ts`, `src/app/[locale]/{booking,partner/jobs,admin/jobs}/page.tsx`, `messages/da.json`, `messages/en.json`, `docs/PROJECT_STATUS.md`
 - Phase 3 step 2 (2026-12-04): `supabase/migrations/20261205090000_repair_quotes.sql` (new), `supabase/tests/database/13_repair_quotes.test.sql` (new), `src/lib/jobs/{status,load,actions}.ts`, `src/components/jobs/JobParts.tsx`, `src/app/[locale]/{booking,partner/jobs,admin/jobs}/page.tsx`, `messages/da.json`, `messages/en.json`, `tests/unit/jobs.test.mjs`, `docs/PROJECT_STATUS.md`
@@ -236,10 +243,12 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
 - 2026-12-04 Phase 3 step 4: lint, typecheck, build pass; `npm test` 45/45. Playwright (Danish, 320 px): Monday 08:00 shows the outside-hours note with 09:00–17:00, Sunday shows the closed note, open times show nothing; note linked to the field; booking flow test still passes; no overflow, no console errors.
 - 2026-12-04 Demo shop checked as a visitor on the live database: public profile, offers and search near 2200 return it.
 
+- 2026-12-04 Phase 3 step 5: lint, typecheck, build pass; `npm test` 45/45. `15_partner_reviews.test.sql` on the cloud database with the migration (one transaction, rolled back): 18/18 (no review before completion; stars 1 to 5; one per booking; no edits; other users and shops cannot review or hide; visitors see reviews and summary without names but not the table; admin hides and the review leaves the page and summary; audit log; no reviews for a shop that is not approved). Migration then applied. Playwright with local stand-ins: no form before completion; owner completes the job; customer (Danish, 320 px) must pick stars, sends 4 stars with a comment, sees it on the booking and on the shop page with "4 ud af 5 (1 anmeldelse)"; the shop has no hide button; admin hides it and the shop page shows "No reviews yet"; booking and shop page tests still pass; no unlabeled inputs, no overflow, no console errors.
+
 ## Outstanding problems
 - Demo shop `e7e752fa-12be-4dd7-b218-f61e8585829b` is live and must be suspended before launch.
 - Bookings: no payment yet (Stripe Connect account needed), no email or SMS notices to shop or customer (email/SMS provider needed; shops check `/partner/jobs`), no parcel shipping or drivers, no device photos, no live updates (messages and status show on page load; Supabase Realtime later), no booking slots (the preferred time is a wish the shop confirms by phone).
-- Shop page: no logo yet (needs file storage rules), no ratings or reviews (come with bookings), no map (needs a map provider key), no "open now" or next available time (come with booking slots).
+- Shop page: no logo yet (needs file storage rules), no map (needs a map provider key), no "open now" or next available time (come with booking slots).
 - Team invites: no email is sent yet (needs the email provider); the owner tells the person to log in with the invited email. Invites do not expire yet.
 - Search filters by repair and brand use what partners listed. Partners who have not listed any repairs or brands yet only appear when no repair or brand is chosen. Device models (spec 11) are not used yet: models are added by admins once verified, and there is no admin catalogue screen yet.
 - Partner settings: changing the shop name or description takes effect at once, without a new admin review. Opening hours, service area and services are not shown to customers yet; they come with the partner profile page and booking. Logo upload comes later (needs file storage rules).
@@ -274,6 +283,6 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
 - The homepage is a placeholder. The full homepage sections and main navigation from spec section 10 come later in Phase 1 (customer website).
 
 ## Next recommended task
-Phase 3 step 5: reviews and ratings after a completed job (one per job, shown on the shop page and search). Payments wait for a Stripe account, notifications for an email/SMS provider, the map for a map key.
+Phase 3 step 6: admin overview of reviews (list, search, hide) and a customer report button, then the admin dashboard numbers (spec "Total approved partners", jobs per status). Payments wait for a Stripe account, notifications for an email/SMS provider, the map for a map key.
 
-_Previous (done):_ Phase 3 step 4, opening-hours warning.
+_Previous (done):_ Phase 3 step 5, reviews and ratings.

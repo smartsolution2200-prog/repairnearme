@@ -467,7 +467,9 @@
     "priceFrom": "Fra {price}",
     "priceOnQuote": "Pris efter aftale",
     "brandsList": "Reparerer {brands}",
-    "filtered": "Viser kun partnere, der har angivet {names}."
+    "filtered": "Viser kun partnere, der har angivet {names}.",
+    "rating": "{average} ud af 5 ({count, plural, one {# anmeldelse} other {# anmeldelser}})",
+    "noReviews": "Ingen anmeldelser endnu"
   },
   "Partners": {
     "apply": {
@@ -728,7 +730,13 @@
     "bookIntro": "Send en reparationsforespørgsel. Butikken bekræfter pris og tidspunkt med dig.",
     "bookButton": "Book denne butik",
     "paymentNotYet": "Online betaling er ikke tilgængelig endnu.",
-    "notBookable": "Butikken kan ikke bookes online endnu."
+    "notBookable": "Butikken kan ikke bookes online endnu.",
+    "reviewsHeading": "Anmeldelser",
+    "stars": "{count, plural, one {# stjerne} other {# stjerner}} ud af 5",
+    "verifiedCustomer": "Kunde, der har booket her",
+    "noReviewsYet": "Ingen anmeldelser endnu.",
+    "reviewsUnavailable": "Anmeldelser kunne ikke hentes lige nu.",
+    "reviewsNote": "Kun kunder, der har booket og fået en reparation gennem RepairNearMe, kan skrive en anmeldelse."
   },
   "AdminUsers": {
     "title": "Brugerkonti",
@@ -955,7 +963,21 @@
     "messageEmpty": "Skriv en besked, før du sender.",
     "messagesClosed": "Beskeder er lukket, fordi bookingen blev afvist eller annulleret.",
     "openBooking": "Beskeder og status",
-    "openBookingFor": "Beskeder og status for {ref}"
+    "openBookingFor": "Beskeder og status for {ref}",
+    "reviewThanks": "Tak for din anmeldelse.",
+    "reviewHiddenNotice": "Anmeldelsen er skjult på de offentlige sider.",
+    "reviewShownNotice": "Anmeldelsen vises igen.",
+    "ratingRequired": "Vælg 1 til 5 stjerner.",
+    "reviewHeading": "Anmeldelse",
+    "starsOutOf": "{count, plural, one {# stjerne} other {# stjerner}} ud af 5",
+    "reviewIsHidden": "Skjult af RepairNearMe: vises ikke på butikkens side.",
+    "reviewShow": "Vis anmeldelsen igen",
+    "reviewHide": "Skjul anmeldelse",
+    "reviewAsk": "Hvordan gik reparationen?",
+    "ratingLegend": "Din bedømmelse",
+    "reviewComment": "Kommentar (valgfri)",
+    "reviewHint": "Vises på butikkens side uden dit navn. Du kan ikke ændre den bagefter.",
+    "reviewSend": "Send anmeldelse"
   },
   "Booking": {
     "title": "Book en reparation",

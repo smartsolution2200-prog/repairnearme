@@ -4,7 +4,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { toLocale } from "@/lib/auth/redirects";
-import { getBrands, getCategories, getOffers, searchPartners, type CatalogueItem, type PublicPartner } from "@/lib/catalogue";
+import { getBrands, getCategories, getOffers, getRatings, searchPartners, type CatalogueItem, type PublicPartner, type Rating } from "@/lib/catalogue";
+import Stars from "@/components/reviews/Stars";
 import { formatKr, matchesOffer, startingPrice, type Offer } from "@/lib/partners/services";
 import { geocode } from "@/lib/search/geocode";
 import {
@@ -168,6 +169,7 @@ async function Results({ locale, s }: { locale: Locale; s: SearchParams }) {
   const offers = await getOffers(nearby.map((p) => p.id));
   if (offers === null) return note(t("searchUnavailable"));
   const partners = nearby.filter((p) => matchesOffer(offers.get(p.id), s.category, s.brand));
+  const ratings = (await getRatings(partners.map((p) => p.id))) ?? new Map<string, Rating>();
 
   const filterNames = await activeFilterNames(locale, s);
   const brandNames = new Map(((await getBrands(locale)) ?? []).map((b) => [b.slug, b.name]));
@@ -192,6 +194,7 @@ async function Results({ locale, s }: { locale: Locale; s: SearchParams }) {
               t={t}
               km={km}
               offer={offers.get(p.id)}
+              rating={ratings.get(p.id)}
               category={s.category}
               locale={locale}
               brandNames={brandNames}
@@ -215,6 +218,7 @@ function PartnerCard({
   t,
   km,
   offer,
+  rating,
   category,
   locale,
   brandNames,
@@ -223,6 +227,7 @@ function PartnerCard({
   t: Awaited<ReturnType<typeof getTranslations<"Search">>>;
   km: Intl.NumberFormat;
   offer: Offer | undefined;
+  rating: Rating | undefined;
   category: string | null;
   locale: Locale;
   brandNames: Map<string, string>;
@@ -237,6 +242,14 @@ function PartnerCard({
           {p.name}
         </Link>
       </p>
+      {rating ? (
+        <p className="flex items-center gap-2 text-sm">
+          <Stars value={rating.average} />
+          <span>{t("rating", { average: rating.average.toLocaleString(locale === "da" ? "da-DK" : "en-GB"), count: rating.count })}</span>
+        </p>
+      ) : (
+        <p className="text-sm text-muted">{t("noReviews")}</p>
+      )}
       <p className="text-sm text-muted">
         {[p.city, t("distance", { km: km.format(p.distanceKm) })].filter(Boolean).join(" · ")}
       </p>

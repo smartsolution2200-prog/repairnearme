@@ -5,6 +5,8 @@ import type { JobStatus, QuoteStatus, ServiceType } from "./status";
 
 export type JobMessage = { id: number; sender_kind: "customer" | "partner" | "admin"; body: string; created_at: string };
 
+export type JobReview = { id: number; rating: number; comment: string | null; hidden: boolean; created_at: string };
+
 export type Quote = { id: number; amountOre: number; note: string | null; status: QuoteStatus; createdAt: string; decidedAt: string | null };
 
 export type JobRow = {
@@ -81,7 +83,7 @@ export function toJob(r: Record<string, unknown>, locale: Locale): JobRow {
 /** One job the signed-in user may see (RLS decides), or null. */
 export async function loadJob(id: string, locale: Locale) {
   const supabase = await createClient();
-  const [job, history, messages] = await Promise.all([
+  const [job, history, messages, review] = await Promise.all([
     supabase.from("repair_jobs").select(JOB_SELECT).eq("id", id).maybeSingle(),
     supabase
       .from("repair_job_status_history")
@@ -89,9 +91,10 @@ export async function loadJob(id: string, locale: Locale) {
       .eq("job_id", id)
       .order("id"),
     supabase.from("repair_job_messages").select("id, sender_kind, body, created_at").eq("job_id", id).order("id"),
+    supabase.from("partner_reviews").select("id, rating, comment, hidden, created_at").eq("job_id", id).maybeSingle(),
   ]);
-  if (job.error || history.error || messages.error) {
-    console.error("job load failed", job.error?.code, history.error?.code, messages.error?.code);
+  if (job.error || history.error || messages.error || review.error) {
+    console.error("job load failed", job.error?.code, history.error?.code, messages.error?.code, review.error?.code);
     return { error: true as const };
   }
   if (!job.data) return { job: null };
@@ -99,6 +102,7 @@ export async function loadJob(id: string, locale: Locale) {
     job: toJob(job.data as Record<string, unknown>, locale),
     history: (history.data ?? []) as { status: JobStatus; actor_kind: string; note: string | null; created_at: string }[],
     messages: (messages.data ?? []) as JobMessage[],
+    review: (review.data ?? null) as JobReview | null,
   };
 }
 

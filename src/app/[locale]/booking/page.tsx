@@ -7,7 +7,8 @@ import type { Locale } from "@/i18n/routing";
 import { toLocale } from "@/lib/auth/redirects";
 import { getUserAccess } from "@/lib/auth/access";
 import { getPartnerProfile } from "@/lib/catalogue";
-import { answerQuote, changeJobStatus, postJobMessage } from "@/lib/jobs/actions";
+import { answerQuote, changeJobStatus, postJobMessage, setReviewHidden, submitReview } from "@/lib/jobs/actions";
+import Stars from "@/components/reviews/Stars";
 import { dateTimeFormat } from "@/lib/jobs/load";
 import { loadJob } from "@/lib/jobs/load";
 import { canCustomerCancel, canSendQuote, latestQuote } from "@/lib/jobs/status";
@@ -68,7 +69,7 @@ async function Booking({
   }
   // RLS returns nothing for jobs that are not the user's.
   if (!loaded.job) notFound();
-  const { job, history, messages } = loaded;
+  const { job, history, messages, review } = loaded;
   const isCustomer = job.customerId === result.user.id;
   const isMember = result.access.partners.some((p) => p.partnerId === job.partnerId);
   const viewerBack = isCustomer ? back : (
@@ -95,9 +96,13 @@ async function Booking({
       {sp.done === "cancelled" ? <FormMessage tone="success">{t("cancelledNotice")}</FormMessage> : null}
       {sp.done === "quoteApproved" ? <FormMessage tone="success">{t("quoteApprovedNotice")}</FormMessage> : null}
       {sp.done === "quoteDeclined" ? <FormMessage tone="success">{t("quoteDeclinedNotice")}</FormMessage> : null}
+      {sp.done === "review" ? <FormMessage tone="success">{t("reviewThanks")}</FormMessage> : null}
+      {sp.done === "reviewHidden" ? <FormMessage tone="success">{t("reviewHiddenNotice")}</FormMessage> : null}
+      {sp.done === "reviewShown" ? <FormMessage tone="success">{t("reviewShownNotice")}</FormMessage> : null}
+      {sp.error === "rating" ? <FormMessage tone="error">{t("ratingRequired")}</FormMessage> : null}
       {sp.done === "message" ? <FormMessage tone="success">{t("messageSent")}</FormMessage> : null}
       {sp.error === "message" ? <FormMessage tone="error">{t("messageEmpty")}</FormMessage> : null}
-      {sp.error && sp.error !== "message" ? <FormMessage tone="error">{t("actionError")}</FormMessage> : null}
+      {sp.error && sp.error !== "message" && sp.error !== "rating" ? <FormMessage tone="error">{t("actionError")}</FormMessage> : null}
       <header className="flex flex-col gap-2">
         <p className="text-sm font-semibold text-muted">{t("referenceLabel")}</p>
         <h1 className="text-3xl font-bold tracking-tight">{job.reference}</h1>
@@ -163,6 +168,58 @@ async function Booking({
           <h2 id="quotes-heading" className="text-lg font-semibold">{t("quoteHeading")}</h2>
           <QuoteList job={job} locale={locale} />
         </section>
+      ) : null}
+
+      {review ? (
+        <section aria-labelledby="review-heading" className={CARD}>
+          <h2 id="review-heading" className="text-lg font-semibold">{t("reviewHeading")}</h2>
+          <p className="flex items-center gap-2">
+            <Stars value={review.rating} />
+            <span>{t("starsOutOf", { count: review.rating })}</span>
+          </p>
+          {review.comment ? <p className="whitespace-pre-line break-words">{review.comment}</p> : null}
+          {review.hidden ? <p className="text-sm font-semibold text-danger">{t("reviewIsHidden")}</p> : null}
+          {!isCustomer && !isMember ? (
+            <form action={setReviewHidden}>
+              <input type="hidden" name="locale" value={locale} />
+              <input type="hidden" name="jobId" value={job.id} />
+              <input type="hidden" name="reviewId" value={review.id} />
+              <input type="hidden" name="hidden" value={review.hidden ? "0" : "1"} />
+              <button type="submit" className="inline-flex min-h-11 items-center justify-center rounded-full border border-border px-5 font-semibold hover:bg-background">
+                {review.hidden ? t("reviewShow") : t("reviewHide")}
+              </button>
+            </form>
+          ) : null}
+        </section>
+      ) : isCustomer && job.status === "completed" ? (
+        <form action={submitReview} className={CARD}>
+          <input type="hidden" name="locale" value={locale} />
+          <input type="hidden" name="jobId" value={job.id} />
+          <h2 className="text-lg font-semibold">{t("reviewAsk")}</h2>
+          <fieldset className="flex flex-col gap-2">
+            <legend className="text-sm font-semibold">{t("ratingLegend")}</legend>
+            <div className="flex flex-wrap gap-2">
+              {[5, 4, 3, 2, 1].map((n) => (
+                <label key={n} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-4">
+                  <input type="radio" name="rating" value={n} required className="h-5 w-5 accent-[var(--primary)]" />
+                  <span aria-hidden="true" className="text-star">{"★".repeat(n)}</span>
+                  <span className="sr-only">{t("starsOutOf", { count: n })}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="review-comment" className="text-sm font-semibold">{t("reviewComment")}</label>
+            <textarea id="review-comment" name="comment" rows={3} maxLength={1000} aria-describedby="review-hint"
+              className="rounded-lg border border-muted bg-background px-3 py-2 text-base text-foreground" />
+            <p id="review-hint" className="text-sm text-muted">{t("reviewHint")}</p>
+          </div>
+          <div>
+            <button type="submit" className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-6 font-semibold text-primary-foreground hover:bg-primary-hover">
+              {t("reviewSend")}
+            </button>
+          </div>
+        </form>
       ) : null}
 
       <section id="messages" aria-labelledby="messages-heading" className={CARD}>

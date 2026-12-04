@@ -5,7 +5,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { toLocale } from "@/lib/auth/redirects";
-import { getBrands, getCategories, getOffers, getPartnerProfile } from "@/lib/catalogue";
+import { getBrands, getCategories, getOffers, getPartnerProfile, getRatings, getReviews } from "@/lib/catalogue";
+import Stars from "@/components/reviews/Stars";
 import { formatKr } from "@/lib/partners/services";
 import { WEEKDAYS } from "@/lib/partners/settings";
 import Icon from "@/components/site/Icon";
@@ -46,11 +47,13 @@ async function Shop({
   const ts = await getTranslations({ locale, namespace: "Search" });
   const tw = await getTranslations({ locale, namespace: "Partners.settings.weekdays" });
 
-  const [profile, offers, categories, brands] = await Promise.all([
+  const [profile, offers, categories, brands, ratings, reviews] = await Promise.all([
     getPartnerProfile(id),
     getOffers([id]),
     getCategories(locale),
     getBrands(locale),
+    getRatings([id]),
+    getReviews(id),
   ]);
   if (profile === "missing") notFound();
   const back = (
@@ -80,6 +83,8 @@ async function Shop({
     .filter(Boolean)
     .join(", ");
   const hours = new Map(profile.hours.map((h) => [h.weekday, h]));
+  const rating = ratings?.get(id);
+  const date = new Intl.DateTimeFormat(locale === "da" ? "da-DK" : "en-GB", { dateStyle: "medium", timeZone: "Europe/Copenhagen" });
 
   return (
     <>
@@ -90,6 +95,14 @@ async function Shop({
           {profile.name}
         </h1>
         {place ? <p className="text-muted">{place}</p> : null}
+        {rating ? (
+          <p className="flex items-center gap-2">
+            <Stars value={rating.average} />
+            <a href="#shop-reviews-heading" className="text-primary underline">
+              {ts("rating", { average: rating.average.toLocaleString(locale === "da" ? "da-DK" : "en-GB"), count: rating.count })}
+            </a>
+          </p>
+        ) : null}
         {profile.street ? null : <p className="text-sm text-muted">{t("addressAfterBooking")}</p>}
       </header>
 
@@ -168,6 +181,29 @@ async function Shop({
         ) : (
           <p className="text-muted">{t("noHours")}</p>
         )}
+      </section>
+
+      <section aria-labelledby="shop-reviews-heading" className={CARD}>
+        <h2 id="shop-reviews-heading" className="text-lg font-semibold">
+          {t("reviewsHeading")}
+        </h2>
+        {reviews?.length ? (
+          <ul className="flex flex-col divide-y divide-border">
+            {reviews.map((r, i) => (
+              <li key={i} className="flex flex-col gap-1 py-3">
+                <p className="flex flex-wrap items-center gap-x-3 text-sm">
+                  <Stars value={r.rating} />
+                  <span className="sr-only">{t("stars", { count: r.rating })}</span>
+                  <span className="text-muted">{t("verifiedCustomer")} · {date.format(new Date(r.createdAt))}</span>
+                </p>
+                {r.comment ? <p className="whitespace-pre-line break-words">{r.comment}</p> : null}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-muted">{reviews ? t("noReviewsYet") : t("reviewsUnavailable")}</p>
+        )}
+        <p className="text-sm text-muted">{t("reviewsNote")}</p>
       </section>
 
       <section aria-labelledby="shop-book-heading" className={CARD}>
