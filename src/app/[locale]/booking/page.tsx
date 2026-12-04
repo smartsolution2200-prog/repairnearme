@@ -100,6 +100,7 @@ async function Booking({
         { table: "repair_job_quotes", filter: `job_id=eq.${job.id}` },
       ]} />
       {sp.booked === "1" ? <FormMessage tone="success">{t("bookedNotice")}</FormMessage> : null}
+      {sp.company === "failed" ? <FormMessage tone="error">{t("companyLinkFailed")}</FormMessage> : null}
       {sp.done === "cancelled" ? <FormMessage tone="success">{t("cancelledNotice")}</FormMessage> : null}
       {sp.done === "quoteApproved" ? <FormMessage tone="success">{t("quoteApprovedNotice")}</FormMessage> : null}
       {sp.done === "quoteDeclined" ? <FormMessage tone="success">{t("quoteDeclinedNotice")}</FormMessage> : null}

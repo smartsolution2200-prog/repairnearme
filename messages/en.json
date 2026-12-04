@@ -312,7 +312,7 @@
     "business": {
       "title": "Business repairs",
       "intro": "Repairs for companies, schools and organisations in Copenhagen.",
-      "notice": "Business accounts open later. Write to {email} if you would like to hear when they are ready.",
+      "notice": "Company accounts are open: register your company, invite employees and follow the company's repairs. Monthly invoices come with online payment.",
       "sections": [
         {
           "heading": "What you will get",
@@ -321,7 +321,7 @@
           ]
         }
       ],
-      "cta": "Contact us about business repairs",
+      "cta": "Open a company account",
       "ctaSubject": "Business repairs",
       "back": "Back to the homepage"
     },
@@ -1006,7 +1006,9 @@
     "bookAgain": "Book the same repair again",
     "bookAgainFor": "Book the same repair as {ref} again",
     "addressesLink": "Saved addresses",
-    "liveUpdated": "Page updated with the latest changes."
+    "liveUpdated": "Page updated with the latest changes.",
+    "companyLink": "Company account",
+    "companyLinkFailed": "The repair is booked, but it could not be added to your company. It is in your own bookings."
   },
   "Booking": {
     "title": "Book a repair",
@@ -1070,7 +1072,10 @@
     "rebookNote": "We filled in the device, service and address from your earlier booking. Describe the problem and check the details.",
     "savedAddress": "Use a saved address",
     "savedAddressChoose": "Choose a saved address",
-    "savedAddressHint": "Fills in the fields below. You can still change them."
+    "savedAddressHint": "Fills in the fields below. You can still change them.",
+    "bookFor": "Who is the repair for?",
+    "bookForMyself": "Myself (private)",
+    "bookForHint": "Choose your company to let its owner and administrators follow the repair."
   },
   "AdminReviews": {
     "title": "Reviews",
@@ -1245,5 +1250,99 @@
     "newest": "Newest entries",
     "older": "Older entries",
     "note": "Message texts are never copied into the log."
+  },
+  "Business": {
+    "title": "Company account",
+    "loading": "Loading company account…",
+    "backToAccount": "Back to your account",
+    "intro": "Register your company so employees can book repairs for it, and the owner and company administrators can follow all of the company's repairs in one place.",
+    "noCompany": "You are not part of a company account yet. Register your company below, or ask your company's owner or administrator to invite you.",
+    "laterNote": "Consolidated invoices, repair quotes approved by the company, office pickup for many devices and repair reports come later, together with online payment.",
+    "registerHeading": "Register your company",
+    "editHeading": "Company details",
+    "fields": {
+      "name": "Company name",
+      "cvr": "CVR number",
+      "street": "Street and number",
+      "postcode": "Postcode",
+      "city": "City",
+      "invoiceEmail": "Invoice email"
+    },
+    "cvrHint": "8 digits, as in the CVR register.",
+    "invoiceEmailHint": "Where invoices will go once payments are available.",
+    "register": "Register company",
+    "save": "Save details",
+    "saving": "Saving…",
+    "errors": {
+      "required": "Fill in this field.",
+      "tooLong": "This is too long.",
+      "tooShort": "This is too short.",
+      "cvrInvalid": "Enter the 8-digit CVR number.",
+      "postcodeInvalid": "Enter a 4-digit Danish postcode.",
+      "emailInvalid": "Enter a valid email address.",
+      "cvrTaken": "A company with this CVR number is already registered. Ask its owner to invite you."
+    },
+    "formErrors": {
+      "fixFields": "Please correct the marked fields.",
+      "notAllowed": "You are not allowed to change this company.",
+      "generic": "Something went wrong. Please try again."
+    },
+    "notices": {
+      "created": "Your company is registered. You are its owner.",
+      "saved": "The company details are saved.",
+      "invited": "The invite is ready. Ask the person to log in (or sign up) with that email address and open Company account.",
+      "revoked": "The invite is withdrawn.",
+      "joined": "You have joined the company.",
+      "memberSaved": "The change is saved."
+    },
+    "pageErrors": {
+      "notAllowed": "You are not allowed to do that.",
+      "inviteEmail": "Enter a valid email address to invite.",
+      "alreadyMember": "That person is already a member.",
+      "alreadyInvited": "That email address already has an open invite.",
+      "generic": "Something went wrong. Please try again."
+    },
+    "myInvitesHeading": "You have been invited",
+    "invitedAs": "{company} invites you as {role}.",
+    "accept": "Join",
+    "acceptFor": "Join {company}",
+    "roles": {
+      "owner": "Owner",
+      "admin": "Company administrator",
+      "employee": "Employee"
+    },
+    "yourRole": "Your role: {role}",
+    "cvrLine": "CVR {cvr}",
+    "invoiceLine": "Invoices to {email}",
+    "bookForCompany": "Book a repair for the company",
+    "bookHint": "Choose a shop, then pick the company under \"Who is the repair for?\" in the booking form.",
+    "jobsHeading": "The company's repairs",
+    "jobsEmpty": "No repairs have been booked for the company yet.",
+    "jobLine": "Booked by {who} with {shop}, {date}",
+    "employeeNote": "You can book repairs for the company. Your own bookings are in",
+    "myBookings": "My bookings",
+    "teamHeading": "People",
+    "inactive": "access switched off",
+    "roleLabel": "Role",
+    "accessLabel": "Access",
+    "accessOn": "On",
+    "accessOff": "Off",
+    "saveMember": "Save",
+    "saveMemberFor": "Save changes for {who}",
+    "inviteHeading": "Invite a person",
+    "inviteHint": "No email is sent yet. After inviting, tell the person to log in or sign up with this email address and open Company account to join.",
+    "inviteEmail": "Email address",
+    "invite": "Invite",
+    "openInvites": "Open invites",
+    "revoke": "Withdraw",
+    "revokeFor": "Withdraw the invite for {email}",
+    "adminTitle": "Business accounts",
+    "adminIntro": "Companies registered on RepairNearMe, newest first. Check the CVR number in the CVR register by hand.",
+    "backToAdmin": "Back to admin",
+    "adminSearch": "Search by name, CVR or invoice email",
+    "search": "Search",
+    "adminCounts": "{members, plural, one {# person} other {# people}} · {jobs, plural, one {# repair} other {# repairs}} · registered {date}",
+    "adminHistory": "Activity for this company",
+    "adminEmpty": "No companies found."
   }
 }

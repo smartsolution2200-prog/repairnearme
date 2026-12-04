@@ -26,6 +26,8 @@ export type BookingState = {
   error?: "fixFields" | "notAvailable" | "signIn" | "generic";
   fieldErrors?: BookingErrors;
   values?: BookingValues;
+  /** The company the booking is for, kept when the form comes back with errors. */
+  businessId?: string;
 };
 
 /** A signed-in customer books a repair with an approved shop. */
@@ -33,6 +35,8 @@ export async function createBooking(_prev: BookingState, formData: FormData): Pr
   const locale = toLocale(formData.get("locale"));
   const partnerId = String(formData.get("partnerId") ?? "");
   const values = readBooking((k) => formData.get(k));
+  const rawBusiness = String(formData.get("businessId") ?? "");
+  const businessId = UUID.test(rawBusiness) ? rawBusiness : "";
   if (!(await getUserAccess())) return { status: "error", error: "signIn", values };
   if (!UUID.test(partnerId)) return { status: "error", error: "notAvailable", values };
 
@@ -51,7 +55,7 @@ export async function createBooking(_prev: BookingState, formData: FormData): Pr
     new Date(),
     copenhagenToDate,
   );
-  if (Object.keys(fieldErrors).length) return { status: "error", error: "fixFields", fieldErrors, values };
+  if (Object.keys(fieldErrors).length) return { status: "error", error: "fixFields", fieldErrors, values, businessId };
 
   const needsAddress = values.serviceType !== "dropoff";
   const supabase = await createClient();
@@ -73,10 +77,19 @@ export async function createBooking(_prev: BookingState, formData: FormData): Pr
   if (error || !row?.job_id) {
     console.error("create booking failed", error?.code, error?.hint);
     if (error?.code === "P0002" || error?.code === "22023") return { status: "error", error: "notAvailable", values };
-    return { status: "error", error: "generic", values };
+    return { status: "error", error: "generic", values, businessId };
+  }
+  // A booking for the customer's company. The database checks they are an active member.
+  let companyFailed = false;
+  if (businessId) {
+    const linked = await supabase.rpc("link_job_to_business", { p_job_id: row.job_id, p_business_id: businessId });
+    if (linked.error) {
+      console.error("company booking link failed", linked.error.code);
+      companyFailed = true;
+    }
   }
   revalidatePath(`/${locale}/bookings`);
-  return redirect({ href: { pathname: "/booking", query: { id: row.job_id, booked: "1" } }, locale });
+  return redirect({ href: { pathname: "/booking", query: { id: row.job_id, booked: "1", ...(companyFailed ? { company: "failed" } : {}) } }, locale });
 }
 
 /**

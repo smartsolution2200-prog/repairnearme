@@ -5,5 +5,5 @@ export function generateMetadata({ params }: PageProps<"/[locale]/business">) {
 }
 
 export default async function Page({ params }: PageProps<"/[locale]/business">) {
-  return <InfoPage params={params} pageKey="business" />;
+  return <InfoPage params={params} pageKey="business" ctaHref="/company" />;
 }

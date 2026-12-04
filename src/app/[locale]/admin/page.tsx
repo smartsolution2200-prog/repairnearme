@@ -28,6 +28,7 @@ const LIVE_SECTIONS = {
   reviews: "/admin/reviews",
   support: "/admin/support",
   auditLogs: "/admin/audit",
+  businessAccounts: "/admin/business",
 } as const;
 
 type Stats = {
