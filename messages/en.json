@@ -651,6 +651,61 @@
         "generic": "Something went wrong. Nothing was saved. Please try again."
       },
       "link": "Repairs and prices"
+    },
+    "team": {
+      "title": "Team",
+      "link": "Team",
+      "loading": "Loading the team…",
+      "back": "Back to the partner area",
+      "loadError": "The team could not be loaded. Please try again in a moment.",
+      "readOnly": "You can see who is on the team. Only an owner can invite people or change roles.",
+      "inviteHeading": "Invite a person",
+      "inviteIntro": "We do not send emails yet. After you invite someone, tell them to sign up or log in on RepairNearMe with this email address. The invite then waits for them in their partner area.",
+      "emailLabel": "Their email address",
+      "roleLabel": "Role",
+      "roleHint": "A manager can change the shop's settings, repairs and prices. A technician can see them.",
+      "invite": "Send invite",
+      "sending": "Saving…",
+      "invited": "Invite saved. Tell the person to log in with that email address to accept it.",
+      "openInvitesHeading": "Open invites",
+      "invitedOn": "invited {date}",
+      "revoke": "Withdraw",
+      "revokeFor": "Withdraw the invite for {email}",
+      "membersHeading": "Team members",
+      "you": "you",
+      "inactive": "no access",
+      "unnamed": "Unnamed user",
+      "roleFor": "Role for {name}",
+      "changeRole": "Change role",
+      "updated": "Saved.",
+      "deactivate": "Remove access",
+      "reactivate": "Give access again",
+      "deactivateFor": "Remove access for {name}",
+      "reactivateFor": "Give {name} access again",
+      "lastOwnerNote": "A shop always keeps at least one owner with access. Make someone else an owner first if you want to step down.",
+      "yourInvitesHeading": "You have been invited",
+      "inviteLine": "{name} has invited you to join their team as {role}.",
+      "accept": "Accept and join",
+      "accepting": "Joining…",
+      "accepted": "You are now on the team of {name}.",
+      "roles": {
+        "owner": "Owner",
+        "manager": "Manager",
+        "technician": "Technician"
+      },
+      "fieldErrors": {
+        "required": "Fill in this field.",
+        "emailInvalid": "Enter a valid email address of someone who is not already on the team."
+      },
+      "errors": {
+        "fixFields": "Please correct the field marked below.",
+        "notAllowed": "Only an owner can manage the team.",
+        "alreadyInvited": "This email address already has an open invite.",
+        "alreadyMember": "This person is already on the team.",
+        "lastOwner": "This would leave the shop without an owner. Make someone else an owner first.",
+        "notFound": "This invite is no longer open. It may have been withdrawn or already used.",
+        "generic": "Something went wrong. Nothing was changed. Please try again."
+      }
     }
   }
 }

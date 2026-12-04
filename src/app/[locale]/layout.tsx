@@ -60,6 +60,7 @@ export default async function LocaleLayout({
       apply: allMessages.Partners.apply,
       settings: allMessages.Partners.settings,
       services: allMessages.Partners.services,
+      team: allMessages.Partners.team,
     },
   };
 

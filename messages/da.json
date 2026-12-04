@@ -651,6 +651,61 @@
         "generic": "Noget gik galt. Intet blev gemt. Prøv igen."
       },
       "link": "Reparationer og priser"
+    },
+    "team": {
+      "title": "Team",
+      "link": "Team",
+      "loading": "Henter teamet…",
+      "back": "Tilbage til partnerområdet",
+      "loadError": "Teamet kunne ikke hentes. Prøv igen om lidt.",
+      "readOnly": "Du kan se, hvem der er på teamet. Kun en ejer kan invitere personer eller ændre roller.",
+      "inviteHeading": "Invitér en person",
+      "inviteIntro": "Vi sender ikke e-mails endnu. Når du har inviteret en person, så bed vedkommende oprette sig eller logge ind på RepairNearMe med denne e-mailadresse. Invitationen venter så i deres partnerområde.",
+      "emailLabel": "Personens e-mailadresse",
+      "roleLabel": "Rolle",
+      "roleHint": "En leder kan ændre butikkens indstillinger, reparationer og priser. En tekniker kan se dem.",
+      "invite": "Send invitation",
+      "sending": "Gemmer…",
+      "invited": "Invitationen er gemt. Bed personen logge ind med den e-mailadresse for at acceptere.",
+      "openInvitesHeading": "Åbne invitationer",
+      "invitedOn": "inviteret {date}",
+      "revoke": "Træk tilbage",
+      "revokeFor": "Træk invitationen til {email} tilbage",
+      "membersHeading": "Teammedlemmer",
+      "you": "dig",
+      "inactive": "ingen adgang",
+      "unnamed": "Bruger uden navn",
+      "roleFor": "Rolle for {name}",
+      "changeRole": "Skift rolle",
+      "updated": "Gemt.",
+      "deactivate": "Fjern adgang",
+      "reactivate": "Giv adgang igen",
+      "deactivateFor": "Fjern adgang for {name}",
+      "reactivateFor": "Giv {name} adgang igen",
+      "lastOwnerNote": "En butik har altid mindst én ejer med adgang. Gør en anden til ejer først, hvis du vil træde tilbage.",
+      "yourInvitesHeading": "Du er blevet inviteret",
+      "inviteLine": "{name} har inviteret dig til deres team som {role}.",
+      "accept": "Acceptér og bliv medlem",
+      "accepting": "Tilmelder…",
+      "accepted": "Du er nu på teamet hos {name}.",
+      "roles": {
+        "owner": "Ejer",
+        "manager": "Leder",
+        "technician": "Tekniker"
+      },
+      "fieldErrors": {
+        "required": "Udfyld dette felt.",
+        "emailInvalid": "Skriv en gyldig e-mailadresse på en person, der ikke allerede er på teamet."
+      },
+      "errors": {
+        "fixFields": "Ret feltet markeret nedenfor.",
+        "notAllowed": "Kun en ejer kan administrere teamet.",
+        "alreadyInvited": "Denne e-mailadresse har allerede en åben invitation.",
+        "alreadyMember": "Denne person er allerede på teamet.",
+        "lastOwner": "Så ville butikken stå uden ejer. Gør en anden til ejer først.",
+        "notFound": "Invitationen er ikke længere åben. Den kan være trukket tilbage eller allerede brugt.",
+        "generic": "Noget gik galt. Intet blev ændret. Prøv igen."
+      }
     }
   }
 }
