@@ -999,7 +999,9 @@
     "ratingLegend": "Your rating",
     "reviewComment": "Comment (optional)",
     "reviewHint": "Shown on the shop's page without your name. You cannot change it afterwards.",
-    "reviewSend": "Send review"
+    "reviewSend": "Send review",
+    "reportProblem": "Report a problem to RepairNearMe",
+    "helpLink": "Help and support"
   },
   "Booking": {
     "title": "Book a repair",
@@ -1088,5 +1090,83 @@
     "hideFor": "Hide the review of {shop} on booking {ref}",
     "showFor": "Show the review of {shop} on booking {ref} again",
     "note": "Customer names are never shown on public pages. Hiding and showing a review is recorded in the audit log."
+  },
+  "Support": {
+    "title": "Help and support",
+    "loading": "Loading…",
+    "intro": "Tell RepairNearMe about a problem with a booking, a shop or your account. Only you and RepairNearMe's team read your case.",
+    "newHeading": "Report a problem",
+    "aboutBooking": "About booking {ref}",
+    "bookingLabel": "Booking (optional)",
+    "noBooking": "Not about a booking",
+    "topicLabel": "What is it about?",
+    "topicChoose": "Choose a topic",
+    "topics": {
+      "booking": "A booking",
+      "quality": "Repair quality",
+      "price": "Price or payment",
+      "shop": "The shop's behaviour",
+      "account": "My account",
+      "other": "Something else"
+    },
+    "messageLabel": "Describe the problem",
+    "messageHint": "At least 10 characters. Do not write passwords or card numbers.",
+    "send": "Send to RepairNearMe",
+    "myCases": "Your cases",
+    "noCases": "You have no cases.",
+    "updated": "updated {date}",
+    "status": {
+      "open": "Waiting for an answer",
+      "in_progress": "Being handled",
+      "resolved": "Resolved"
+    },
+    "privacyNote": "The shop does not see your case. If we need to contact the shop, we tell you first.",
+    "errorMessage": "Describe the problem in at least 10 characters.",
+    "errorTopic": "Choose a topic.",
+    "errorTooMany": "You have 10 cases waiting. Add to one of them instead.",
+    "error": "Something went wrong. Try again.",
+    "errorEmpty": "Write a message first.",
+    "loadError": "Your cases could not be loaded. Try again in a moment.",
+    "backToSupport": "Back to help and support",
+    "backToAdmin": "Back to support cases",
+    "openedNotice": "Thank you. Your case is sent to RepairNearMe.",
+    "replyNotice": "Your message is sent.",
+    "statusNotice": "The status is changed.",
+    "openedOn": "Opened {date}",
+    "bookingLink": "Booking {ref}",
+    "openedBy": {
+      "customer": "Opened by a customer",
+      "partner": "Opened by a shop"
+    },
+    "conversation": "Conversation",
+    "fromYou": "You",
+    "from": {
+      "customer": "Customer",
+      "partner": "Shop",
+      "admin": "RepairNearMe"
+    },
+    "replyLabel": "Write a message",
+    "replySend": "Send",
+    "reopenHint": "The case is resolved. Writing again opens it again.",
+    "statusHeading": "Status",
+    "setStatus": {
+      "open": "Mark as waiting",
+      "in_progress": "Mark as being handled",
+      "resolved": "Mark as resolved"
+    },
+    "notificationsNote": "Email and text alerts are not available yet. Check this page for answers.",
+    "adminTitle": "Support cases",
+    "adminIntro": "Cases from customers and shops, most recently updated first.",
+    "backToAdminHome": "Back to admin",
+    "searchLabel": "Search case number, booking number or shop",
+    "search": "Search",
+    "filterLabel": "Show cases",
+    "filters": {
+      "waiting": "Not resolved",
+      "resolved": "Resolved",
+      "all": "All"
+    },
+    "adminEmpty": "No cases match.",
+    "replyHint": "Do not write passwords or card numbers."
   }
 }
