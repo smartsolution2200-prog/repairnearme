@@ -92,3 +92,75 @@ export function startingPrice(offer: Offer | undefined, category: string | null)
   const all = Object.values(offer.prices);
   return all.length ? Math.min(...all) : null;
 }
+
+/**
+ * Words that point a pasted price line at a repair category, in Danish and
+ * English. Matching is by catalogue slug, the category's shown name, or one of
+ * these words. They describe repairs only; no prices live here.
+ */
+export const CATEGORY_KEYWORDS: Readonly<Record<string, readonly string[]>> = {
+  "screen-replacement": ["skærm", "skaerm", "screen", "display", "lcd", "oled", "touch", "glas foran"],
+  "battery-replacement": ["batteri", "battery"],
+  "charging-port": ["ladestik", "ladeport", "charging", "charge port", "opladning", "usb-c", "lightning"],
+  camera: ["kamera", "camera", "linse", "lens"],
+  speaker: ["højttaler", "hoejttaler", "speaker", "ørehøjttaler", "earpiece"],
+  microphone: ["mikrofon", "microphone", "mic"],
+  "back-glass": ["bagglas", "bagside", "back glass", "backglass", "back cover", "bagcover"],
+  "water-damage-inspection": ["vandskade", "water damage", "væskeskade"],
+  "software-troubleshooting": ["software", "styresystem", "fejlfinding", "diagnose", "diagnosis", "diagnostics"],
+  "data-recovery-enquiry": ["datagendannelse", "data recovery", "gendannelse"],
+  "other-hardware-repair": ["knap", "knapper", "button", "buttons", "flash", "lommelygte", "sensor", "vibrator"],
+};
+
+export type PasteResult = {
+  /** Lowest price found per category, in øre ("from" price). */
+  prices: Record<string, number>;
+  /** Number of lines that gave a price. */
+  used: number;
+  /** Lines with text that could not be matched to a repair or a price. */
+  skipped: string[];
+};
+
+/** The last price-like token on a line: "899", "1.299", "499,50", "899 kr", "899,-". */
+const PRICE_TOKEN = /(\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d+(?:[.,]\d{1,2})?)\s*(?:kr\.?|dkk|-)?\s*$/i;
+
+/**
+ * Reads a pasted price list (one repair per line, e.g. copied from a shop's
+ * own website or a spreadsheet: "iPhone 13 Skærm 899 kr", "battery;499") and
+ * returns the lowest price per repair category. Lines may be separated by
+ * tabs, commas or semicolons. Longer keywords win, so "back glass" is not read
+ * as "glass" for the screen.
+ */
+export function parsePastedPrices(
+  text: string,
+  categories: readonly { slug: string; name: string }[],
+  keywords: Readonly<Record<string, readonly string[]>> = CATEGORY_KEYWORDS,
+): PasteResult {
+  const words: { slug: string; word: string }[] = [];
+  for (const c of categories) {
+    words.push({ slug: c.slug, word: c.slug.toLowerCase() }, { slug: c.slug, word: c.name.toLowerCase() });
+    for (const w of keywords[c.slug] ?? []) words.push({ slug: c.slug, word: w.toLowerCase() });
+  }
+  words.sort((a, b) => b.word.length - a.word.length);
+
+  const prices: Record<string, number> = {};
+  const skipped: string[] = [];
+  let used = 0;
+  for (const raw of text.slice(0, 100_000).split(/\r?\n/).slice(0, 2000)) {
+    // Separators become spaces; a comma between digits stays (499,50).
+    const line = raw.replace(/[\t;|]+|,(?!\d)|(?<!\d),/g, " ").replace(/\s+/g, " ").trim();
+    if (!line) continue;
+    const m = PRICE_TOKEN.exec(line);
+    const lower = line.toLowerCase();
+    const hit = words.find((w) => lower.includes(w.word));
+    const price = m ? parsePriceKr(m[1]) : null;
+    if (!hit || !price?.ok || price.ore === null) {
+      skipped.push(raw.trim().slice(0, 80));
+      continue;
+    }
+    used++;
+    const prev = prices[hit.slug];
+    if (prev === undefined || price.ore < prev) prices[hit.slug] = price.ore;
+  }
+  return { prices, used, skipped };
+}

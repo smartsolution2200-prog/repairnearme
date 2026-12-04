@@ -4,6 +4,7 @@ import type { Locale } from "@/i18n/routing";
 import { SITE } from "@/lib/site";
 import { createPublicClient } from "@/lib/supabase/public";
 import type { Offer } from "@/lib/partners/services";
+import type { ModelItem, ModelPrice } from "@/lib/search/device";
 
 export type CatalogueItem = { slug: string; name: string };
 
@@ -255,6 +256,131 @@ export async function getPartnerProfile(id: string): Promise<PartnerProfile | "m
           closesAt: (h.closes_at as string | null) ?? null,
         })),
       };
+    }
+  } catch {
+    // fall through
+  }
+  cacheLife("seconds");
+  return null;
+}
+
+export type CatalogueModel = ModelItem & { series: string | null; deviceType: string };
+
+/** Active device models with their brand slug, for the model search. Null on error. */
+export async function getModels(): Promise<CatalogueModel[] | null> {
+  "use cache";
+  cacheLife("hours");
+  try {
+    const { data, error } = await createPublicClient()
+      .from("device_models")
+      .select("id, slug, name, series, sort_order, brand:brands(slug, sort_order), type:device_types(slug)")
+      .eq("active", true)
+      .limit(5000);
+    if (!error && data) {
+      const one = <T,>(v: T | T[] | null): T | null => (Array.isArray(v) ? (v[0] ?? null) : v);
+      return data
+        .map((m) => {
+          const b = one(m.brand as unknown as { slug: string; sort_order: number } | null);
+          const t = one(m.type as unknown as { slug: string } | null);
+          return {
+            id: m.id as string,
+            slug: m.slug as string,
+            name: m.name as string,
+            series: (m.series as string | null) ?? null,
+            brand: b?.slug ?? "",
+            deviceType: t?.slug ?? "",
+            order: [b?.sort_order ?? 0, (m.sort_order as number) ?? 0] as const,
+          };
+        })
+        .filter((m) => m.brand)
+        .sort((a, b) => a.order[0] - b.order[0] || a.order[1] - b.order[1])
+        .map((m) => ({ id: m.id, slug: m.slug, name: m.name, series: m.series, brand: m.brand, deviceType: m.deviceType }));
+    }
+  } catch {
+    // fall through
+  }
+  cacheLife("seconds");
+  return null;
+}
+
+/**
+ * Prices that approved partners list for one model, keyed by partner id
+ * (partner_model_offers()). Null on error.
+ */
+export async function getModelOffers(
+  partnerIds: string[],
+  modelId: string,
+): Promise<Map<string, ModelPrice[]> | null> {
+  "use cache";
+  cacheLife("minutes");
+  if (!partnerIds.length) return new Map();
+  try {
+    const { data, error } = await createPublicClient().rpc("partner_model_offers", {
+      p_partner_ids: partnerIds.slice(0, 100),
+      p_model_id: modelId,
+    });
+    if (!error && Array.isArray(data)) {
+      const out = new Map<string, ModelPrice[]>();
+      for (const r of data as Record<string, unknown>[]) {
+        const id = r.partner_id as string;
+        out.set(id, [
+          ...(out.get(id) ?? []),
+          { category: r.category_slug as string, variant: (r.variant as string) ?? "", priceOre: r.price_ore as number },
+        ]);
+      }
+      return out;
+    }
+  } catch {
+    // fall through
+  }
+  cacheLife("seconds");
+  return null;
+}
+
+export type PriceListRow = {
+  brand: string;
+  brandName: string;
+  deviceType: string;
+  series: string | null;
+  model: string;
+  modelName: string;
+  category: string;
+  variant: string;
+  priceOre: number;
+};
+
+/** The public price list of one approved partner (partner_price_list()). Null on error. */
+export async function getPriceList(partnerId: string, locale: Locale): Promise<PriceListRow[] | null> {
+  "use cache";
+  cacheLife("minutes");
+  try {
+    // The API returns at most 1,000 rows per request, so read the list in pages (the order is fixed).
+    const PAGE = 1000;
+    const data: Record<string, unknown>[] = [];
+    let error: unknown = null;
+    for (let from = 0; from < 20000; from += PAGE) {
+      const res = await createPublicClient()
+        .rpc("partner_price_list", { p_partner_id: partnerId })
+        .range(from, from + PAGE - 1);
+      if (res.error || !Array.isArray(res.data)) {
+        error = res.error ?? "no data";
+        break;
+      }
+      data.push(...(res.data as Record<string, unknown>[]));
+      if (res.data.length < PAGE) break;
+    }
+    if (!error) {
+      return data.map((r) => ({
+        brand: r.brand_slug as string,
+        brandName: (locale === "da" ? r.brand_name_da : r.brand_name_en) as string,
+        deviceType: r.device_type as string,
+        series: (r.series as string | null) ?? null,
+        model: r.model_slug as string,
+        modelName: r.model_name as string,
+        category: r.category_slug as string,
+        variant: (r.variant as string) ?? "",
+        priceOre: r.price_ore as number,
+      }));
     }
   } catch {
     // fall through

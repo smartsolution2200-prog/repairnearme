@@ -491,7 +491,13 @@
     "brandsList": "Repairs {brands}",
     "filtered": "Showing only partners who listed {names}.",
     "rating": "{average} out of 5 ({count, plural, one {# review} other {# reviews}})",
-    "noReviews": "No reviews yet"
+    "noReviews": "No reviews yet",
+    "deviceLabel": "Device model",
+    "devicePlaceholder": "e.g. iPhone 11",
+    "cityCentre": "central Copenhagen",
+    "deviceUnknown": "We don't know the model \"{device}\" yet, so these shops are not filtered by model.",
+    "modelPrices": "Prices for {model}",
+    "seeAllPrices": "See all prices"
   },
   "Partners": {
     "apply": {
@@ -675,7 +681,16 @@
         "noneOffered": "Choose at least one repair you offer.",
         "generic": "Something went wrong. Nothing was saved. Please try again."
       },
-      "link": "Repairs and prices"
+      "link": "Repairs and prices",
+      "paste": {
+        "heading": "Paste a price list",
+        "intro": "Copy your prices from your own website or a spreadsheet and paste them here, one repair per line, for example \"iPhone 13 screen 899 kr\". We fill in the lowest price for each repair as your \"from\" price. Check the fields below, then press Save.",
+        "label": "Your price list",
+        "placeholder": "iPhone 13 screen 899 kr\nSamsung A54 battery 499 kr",
+        "fill": "Fill in prices",
+        "filled": "Filled in {repairs, plural, one {# repair} other {# repairs}} from {lines, plural, one {# line} other {# lines}}. {skipped, plural, =0 {} one {# line was not recognised.} other {# lines were not recognised.}} Check the prices below and press Save.",
+        "nothing": "No prices were recognised. Write one repair per line with its price, for example \"battery 499\"."
+      }
     },
     "team": {
       "title": "Team",
@@ -731,6 +746,36 @@
         "notFound": "This invite is no longer open. It may have been withdrawn or already used.",
         "generic": "Something went wrong. Nothing was changed. Please try again."
       }
+    },
+    "modelPrices": {
+      "title": "Prices per model",
+      "link": "Prices per model",
+      "loading": "Loading prices…",
+      "back": "Back to repairs and prices",
+      "loadError": "Your prices could not be loaded. Please try again in a moment.",
+      "intro": "{count, plural, =0 {You have no prices per model yet.} one {You have # price per model.} other {You have # prices per model.}} Customers see them on your shop page, can search for their model and book at that price.",
+      "readOnly": "You can see these prices. Only the owner or a manager can change them.",
+      "notPublicYet": "Your shop is not shown to customers until it is approved. You can prepare your prices now.",
+      "label": "Your price list",
+      "hint": "One price per line: model; repair; option; price. The option can be left out, for example \"iPhone 11; Screen replacement; OLED; 699\" or \"iPhone 11; Battery; 499\". You can paste lines from a spreadsheet. Prices you remove are hidden from customers. The \"from\" price of each repair follows your lowest model price.",
+      "placeholder": "iPhone 11; Screen replacement; OLED; 699\niPhone 11; Battery replacement; 499",
+      "save": "Save price list",
+      "saving": "Saving…",
+      "saved": "Saved {count, plural, one {# price} other {# prices}}. Customers see the changes within a few minutes.",
+      "lineError": "Line {line}: {reason}",
+      "moreErrors": "…and {count} more lines with problems.",
+      "reasons": {
+        "format": "write model; repair; option; price (the option can be left out).",
+        "model": "we don't know this model. Use the name as written in our model list.",
+        "repair": "we don't know this repair.",
+        "price": "the price must be in kroner, for example 499 or 499,50."
+      },
+      "errors": {
+        "notAllowed": "Only the owner or a manager can change prices.",
+        "fixLines": "Nothing was saved. Please correct the lines below.",
+        "tooMany": "That is too many lines for one save (at most 10,000).",
+        "generic": "Something went wrong. Nothing was saved. Please try again."
+      }
     }
   },
   "Shop": {
@@ -758,7 +803,16 @@
     "verifiedCustomer": "Customer who booked here",
     "noReviewsYet": "No reviews yet.",
     "reviewsUnavailable": "Reviews could not be loaded right now.",
-    "reviewsNote": "Only customers who booked and completed a repair through RepairNearMe can leave a review."
+    "reviewsNote": "Only customers who booked and completed a repair through RepairNearMe can leave a review.",
+    "priceListHeading": "Prices by model",
+    "priceListIntro": "Choose a brand, then your model, to see the shop's price for each repair. Prices are in Danish kroner incl. VAT. The final price is agreed before the repair.",
+    "fromPrice": "from {price}",
+    "priceListCaption": "Repair prices for {model}",
+    "colRepair": "Repair",
+    "colPrice": "Price",
+    "bookShort": "Book",
+    "bookThis": "Book {repair} for {model}",
+    "priceListBrands": "Brands with prices"
   },
   "AdminUsers": {
     "title": "User accounts",
@@ -1061,7 +1115,8 @@
       "phoneInvalid": "Enter a phone number, for example +45 12 34 56 78.",
       "postcodeInvalid": "Enter a 4-digit Danish postcode.",
       "timeInvalid": "Choose a date and time.",
-      "timePast": "Choose a time in the future."
+      "timePast": "Choose a time in the future.",
+      "noModelPrice": "This shop has no price for this model and repair. Choose another repair or option, or clear the model."
     },
     "errors": {
       "fixFields": "Please correct the fields marked below.",
@@ -1081,7 +1136,11 @@
     "bookForLabel": "Book for",
     "companyDevice": "Company device (optional)",
     "companyDeviceNone": "Not a registered device",
-    "companyDeviceHint": "Fills in the brand and model. You can still change them."
+    "companyDeviceHint": "Fills in the brand and model. You can still change them.",
+    "modelPriceHeading": "Price for your {model}",
+    "modelPriceHint": "The shop's listed price. The final price is agreed before the repair.",
+    "modelNoPrices": "This shop has not listed a price for this repair on your model. You can still book, and the shop will give you a price.",
+    "standardOption": "Standard"
   },
   "AdminReviews": {
     "title": "Reviews",

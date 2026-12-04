@@ -61,6 +61,7 @@ export default async function LocaleLayout({
       settings: allMessages.Partners.settings,
       services: allMessages.Partners.services,
       team: allMessages.Partners.team,
+      modelPrices: allMessages.Partners.modelPrices,
     },
     Booking: allMessages.Booking,
     Addresses: allMessages.Addresses,
