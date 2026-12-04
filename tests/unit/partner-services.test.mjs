@@ -55,3 +55,40 @@ test("matchesOffer and startingPrice", () => {
   assert.equal(startingPrice(offer, "camera"), null);
   assert.equal(startingPrice({ categories: [], brands: [], prices: {} }, null), null);
 });
+
+test("parsePastedPrices keeps the lowest price per repair", async () => {
+  const { parsePastedPrices } = await import("../../src/lib/partners/services.ts");
+  const cats = [
+    { slug: "screen-replacement", name: "Skærmudskiftning" },
+    { slug: "battery-replacement", name: "Batteriudskiftning" },
+    { slug: "back-glass", name: "Bagglas" },
+    { slug: "charging-port", name: "Ladestik" },
+  ];
+  const text = [
+    "iPhone 13 Skærm 899 kr",
+    "iPhone 11 skærm\t699,-",
+    "Samsung A54 battery;499",
+    "iPhone 15 Pro back glass 1.299 kr.",
+    "battery-replacement,450",
+    "Ladestik 349,50",
+    "",
+    "Opening hours 10-18 nothing here",
+    "Skærm price on request",
+  ].join("\n");
+  const r = parsePastedPrices(text, cats);
+  assert.deepEqual(r.prices, {
+    "screen-replacement": 69900,
+    "battery-replacement": 45000,
+    "back-glass": 129900,
+    "charging-port": 34950,
+  });
+  assert.equal(r.used, 6);
+  assert.equal(r.skipped.length, 2);
+});
+
+test("parsePastedPrices does not read model numbers as prices", async () => {
+  const { parsePastedPrices } = await import("../../src/lib/partners/services.ts");
+  const r = parsePastedPrices("iPhone 13 screen\nscreen 13 899", [{ slug: "screen-replacement", name: "Screen" }]);
+  // "iPhone 13 screen" has no price at the end; "screen 13 899" is 899, not 13899.
+  assert.deepEqual(r.prices, { "screen-replacement": 89900 });
+});

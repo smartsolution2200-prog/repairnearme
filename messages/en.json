@@ -650,7 +650,16 @@
         "noneOffered": "Choose at least one repair you offer.",
         "generic": "Something went wrong. Nothing was saved. Please try again."
       },
-      "link": "Repairs and prices"
+      "link": "Repairs and prices",
+      "paste": {
+        "heading": "Paste a price list",
+        "intro": "Copy your prices from your own website or a spreadsheet and paste them here, one repair per line, for example \"iPhone 13 screen 899 kr\". We fill in the lowest price for each repair as your \"from\" price. Check the fields below, then press Save.",
+        "label": "Your price list",
+        "placeholder": "iPhone 13 screen 899 kr\nSamsung A54 battery 499 kr",
+        "fill": "Fill in prices",
+        "filled": "Filled in {repairs, plural, one {# repair} other {# repairs}} from {lines, plural, one {# line} other {# lines}}. {skipped, plural, =0 {} one {# line was not recognised.} other {# lines were not recognised.}} Check the prices below and press Save.",
+        "nothing": "No prices were recognised. Write one repair per line with its price, for example \"battery 499\"."
+      }
     }
   }
 }

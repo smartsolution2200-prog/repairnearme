@@ -650,7 +650,16 @@
         "noneOffered": "Vælg mindst én reparation, I tilbyder.",
         "generic": "Noget gik galt. Intet blev gemt. Prøv igen."
       },
-      "link": "Reparationer og priser"
+      "link": "Reparationer og priser",
+      "paste": {
+        "heading": "Indsæt en prisliste",
+        "intro": "Kopiér dine priser fra din egen hjemmeside eller et regneark, og indsæt dem her, én reparation pr. linje, fx \"iPhone 13 skærm 899 kr\". Vi udfylder den laveste pris for hver reparation som din \"fra\"-pris. Tjek felterne nedenfor, og tryk derefter Gem.",
+        "label": "Din prisliste",
+        "placeholder": "iPhone 13 skærm 899 kr\nSamsung A54 batteri 499 kr",
+        "fill": "Udfyld priser",
+        "filled": "Udfyldte {repairs, plural, one {# reparation} other {# reparationer}} fra {lines, plural, one {# linje} other {# linjer}}. {skipped, plural, =0 {} one {# linje blev ikke genkendt.} other {# linjer blev ikke genkendt.}} Tjek priserne nedenfor, og tryk Gem.",
+        "nothing": "Ingen priser blev genkendt. Skriv én reparation pr. linje med prisen, fx \"batteri 499\"."
+      }
     }
   }
 }
