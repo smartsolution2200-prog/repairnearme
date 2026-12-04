@@ -1,6 +1,6 @@
 # RepairNearMe: Project Status
 
-_Last updated: 2026-12-04 (price list paste import)_
+_Last updated: 2026-12-04 (prices per device model)_
 _Last updated: 2026-12-04 (Phase 3 step 3, booking messages)_
 
 ## Current phase
@@ -140,6 +140,14 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
   - The booking page `/booking?id=` now has a Messages section for the customer, the shop's team and admins, each message marked You / Customer / shop name / RepairNearMe support with its time. Shops and admins reach it from a "Messages and tracker" link on each job (with a back link to their own list). Shop members see the booking without the customer's cancel button.
   - Messages can be written while the booking is open or completed, not after it was declined or cancelled. They cannot be edited or deleted. A note asks people not to send passwords or codes, and says email/text alerts are not available yet.
   - Database (migration `20261205100000_repair_job_messages.sql`, applied to the cloud): table `repair_job_messages` (readable by whoever can read the job; a shop that lost the job by reassignment no longer sees it; no direct writes) and `post_repair_job_message()`. The audit log records that a message was sent, not its text.
+
+- 2026-12-04: Prices per device model (branch `claude/project-thread-dzpc45`, stacked on PR 9):
+  - DB: `device_models.series`; `partner_model_prices` (partner, model, repair, optional variant, price) with member-read / owner+manager-write RLS; statement triggers keep `partner_services.price_from_ore` = lowest active model price; public `partner_price_list()` and `partner_model_offers()` (approved shops only). Migrations `20261205120000_partner_model_prices.sql` and `20261205130000_model_search.sql` are APPLIED to Supabase. `20261205140000_booking_model_price.sql` (repair_jobs.device_model_id + `create_model_repair_request()`) and `20261205150000_partner_price_import.sql` (`replace_partner_model_prices()`) are written, applied next.
+  - Data: 274 models and 1,749 prices from itsmartsolutions.dk loaded for ITSMARTSOLUTIONS (source: /mnt/project-files/repairnearme/imports/itsmartsolutions-prices-2026-12-04.txt). Huawei and MacBook pages list no prices.
+  - Search: free text like "iPhone 11 screen replacement 2200" is split into model, repair and place (`src/lib/search/device.ts`); new "Device model" field with the model list; model searches show only shops with a price for that model and list the prices. Without a place, searches around central Copenhagen.
+  - Shop page: "Prices by model" grouped brand > series > model, each price with a Book link. Booking: pick a model from the shop's list and a price option; the exact price becomes the job estimate (server re-checks it).
+  - Partner: new page `/partner/model-prices` shows the whole list as editable lines ("Model; Repair; Option; Price") and saves a pasted list; any bad line blocks the save and is reported by line number.
+  - Tests: 14 database checks for model prices and access (cloud, rolled back); `npm test` 56/56; typecheck, eslint, build OK; Playwright at 390px with a fake Supabase: owner's search "iPhone 11 screen replacement" shows ITSMARTSOLUTIONS with 499/699/1.299 kr., device field, shop page opened at the model, booking sends model + option, partner page reports a bad line then saves.
 
 ## Files changed
 - Phase 3 step 3 (2026-12-04): `supabase/migrations/20261205100000_repair_job_messages.sql` (new), `supabase/tests/database/14_repair_job_messages.test.sql` (new), `src/lib/jobs/{load,actions}.ts`, `src/app/[locale]/{booking,partner/jobs,admin/jobs}/page.tsx`, `messages/da.json`, `messages/en.json`, `docs/PROJECT_STATUS.md`
