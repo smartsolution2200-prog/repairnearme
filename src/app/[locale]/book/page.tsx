@@ -14,6 +14,20 @@ import BookingForm from "@/components/jobs/BookingForm";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
+type Slug = { slug: string } | { slug: string }[] | null;
+type RebookRow = {
+  device_model: string | null;
+  service_type: ServiceType;
+  street: string | null;
+  postcode: string | null;
+  city: string | null;
+  contact_name: string | null;
+  contact_phone: string | null;
+  category: Slug;
+  brand: Slug;
+};
+const slugOf = (v: Slug | undefined) => (Array.isArray(v) ? v[0]?.slug : v?.slug) ?? undefined;
+
 export async function generateMetadata({ params }: PageProps<"/[locale]/book">): Promise<Metadata> {
   const locale = toLocale((await params).locale);
   const t = await getTranslations({ locale, namespace: "Booking" });
@@ -53,23 +67,36 @@ async function Book({
   const sp = await searchParams;
   const partnerId = typeof sp.partner === "string" ? sp.partner.toLowerCase() : "";
   const category = typeof sp.category === "string" ? sp.category : "";
+  const againId = typeof sp.again === "string" && UUID.test(sp.again.toLowerCase()) ? sp.again.toLowerCase() : null;
   if (!UUID.test(partnerId)) notFound();
   const result = await getUserAccess();
   if (!result) {
     return redirect({
-      href: { pathname: "/login", query: { next: `/${locale}/book?partner=${partnerId}` } },
+      href: { pathname: "/login", query: { next: `/${locale}/book?partner=${partnerId}${againId ? `&again=${againId}` : ""}` } },
       locale,
     });
   }
   const t = await getTranslations({ locale, namespace: "Booking" });
   const supabase = await createClient();
-  const [profile, offers, categories, brands, me] = await Promise.all([
+  const [profile, offers, categories, brands, me, again] = await Promise.all([
     getPartnerProfile(partnerId),
     getOffers([partnerId]),
     getCategories(locale),
     getBrands(locale),
     supabase.from("profiles").select("phone").eq("id", result.user.id).maybeSingle(),
+    // A rebooking: the customer's own earlier booking with this shop (RLS limits it to the customer).
+    againId
+      ? supabase
+          .from("repair_jobs")
+          .select("device_model, service_type, street, postcode, city, contact_name, contact_phone, category:service_categories(slug), brand:brands(slug)")
+          .eq("id", againId)
+          .eq("customer_id", result.user.id)
+          .eq("partner_id", partnerId)
+          .maybeSingle()
+      : Promise.resolve({ data: null, error: null }),
   ]);
+  if (again.error) console.error("rebook load failed", again.error.code);
+  const prev = again.data as RebookRow | null;
   if (profile === "missing") notFound();
   const back = (
     <p>
@@ -103,6 +130,7 @@ async function Book({
       <header className="flex flex-col gap-2">
         <h1 className="text-3xl font-bold tracking-tight">{t("title")}</h1>
         <p className="text-muted">{t("withShop", { name: profile.name })}</p>
+        {prev ? <p className="text-sm">{t("rebookNote")}</p> : null}
       </header>
       {shopCategories.length && serviceTypes.length ? (
         <>
@@ -113,9 +141,19 @@ async function Book({
             brands={shopBrands}
             serviceTypes={serviceTypes}
             initial={{
-              category: shopCategories.some((c) => c.slug === category) ? category : shopCategories[0].slug,
-              contactName: result.user.fullName ?? "",
-              contactPhone: (me.data?.phone as string | null) ?? "",
+              category: [category, slugOf(prev?.category)].find((c) => c && shopCategories.some((x) => x.slug === c)) ?? shopCategories[0].slug,
+              contactName: prev?.contact_name ?? result.user.fullName ?? "",
+              contactPhone: prev?.contact_phone ?? (me.data?.phone as string | null) ?? "",
+              ...(prev
+                ? {
+                    brand: shopBrands.some((b) => b.slug === slugOf(prev.brand)) ? slugOf(prev.brand) : undefined,
+                    deviceModel: prev.device_model ?? undefined,
+                    serviceType: serviceTypes.includes(prev.service_type) ? prev.service_type : undefined,
+                    street: prev.street ?? undefined,
+                    postcode: prev.postcode ?? undefined,
+                    city: prev.city ?? undefined,
+                  }
+                : {}),
             }}
             minTime={copenhagenNow()}
             hours={profile.hours}
