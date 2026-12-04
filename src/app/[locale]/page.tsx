@@ -252,8 +252,10 @@ async function FeaturedPartners({ locale }: { locale: Locale }) {
           {partners.map((p) => (
             <li key={p.id} className="flex flex-col gap-2 rounded-card border border-border p-5">
               <p className="flex items-center gap-2 text-lg font-semibold">
-                <Icon name="store" className="h-5 w-5 text-primary" />
-                {p.name}
+                <Icon name="store" className="h-5 w-5 shrink-0 text-primary" />
+                <Link href={{ pathname: "/repair-shop", query: { id: p.id } }} className="text-primary underline">
+                  {p.name}
+                </Link>
               </p>
               <p className="text-sm text-muted">
                 {[p.city, t("featured.distance", { km: km.format(p.distanceKm) })]

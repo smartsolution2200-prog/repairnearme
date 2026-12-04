@@ -5,7 +5,7 @@ import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { toLocale } from "@/lib/auth/redirects";
 import { getBrands, getCategories, getOffers, searchPartners, type CatalogueItem, type PublicPartner } from "@/lib/catalogue";
-import { matchesOffer, startingPrice, type Offer } from "@/lib/partners/services";
+import { formatKr, matchesOffer, startingPrice, type Offer } from "@/lib/partners/services";
 import { geocode } from "@/lib/search/geocode";
 import {
   matchesServices,
@@ -171,11 +171,6 @@ async function Results({ locale, s }: { locale: Locale; s: SearchParams }) {
 
   const filterNames = await activeFilterNames(locale, s);
   const brandNames = new Map(((await getBrands(locale)) ?? []).map((b) => [b.slug, b.name]));
-  const money = new Intl.NumberFormat(locale === "da" ? "da-DK" : "en-DK", {
-    style: "currency",
-    currency: "DKK",
-    maximumFractionDigits: 0,
-  });
   const km = new Intl.NumberFormat(locale === "da" ? "da-DK" : "en-DK", {
     maximumFractionDigits: 1,
   });
@@ -198,7 +193,7 @@ async function Results({ locale, s }: { locale: Locale; s: SearchParams }) {
               km={km}
               offer={offers.get(p.id)}
               category={s.category}
-              money={money}
+              locale={locale}
               brandNames={brandNames}
             />
           ))}
@@ -221,7 +216,7 @@ function PartnerCard({
   km,
   offer,
   category,
-  money,
+  locale,
   brandNames,
 }: {
   p: PublicPartner;
@@ -229,7 +224,7 @@ function PartnerCard({
   km: Intl.NumberFormat;
   offer: Offer | undefined;
   category: string | null;
-  money: Intl.NumberFormat;
+  locale: Locale;
   brandNames: Map<string, string>;
 }) {
   const price = startingPrice(offer, category);
@@ -237,8 +232,10 @@ function PartnerCard({
   return (
     <li className="flex flex-col gap-2 rounded-card border border-border p-5">
       <p className="flex items-center gap-2 text-lg font-semibold">
-        <Icon name="store" className="h-5 w-5 text-primary" />
-        {p.name}
+        <Icon name="store" className="h-5 w-5 shrink-0 text-primary" />
+        <Link href={{ pathname: "/repair-shop", query: { id: p.id } }} className="text-primary underline">
+          {p.name}
+        </Link>
       </p>
       <p className="text-sm text-muted">
         {[p.city, t("distance", { km: km.format(p.distanceKm) })].filter(Boolean).join(" · ")}
@@ -249,7 +246,7 @@ function PartnerCard({
         {p.offersHomeVisit ? <li className="rounded-full bg-card px-3 py-1">{t("services.homeVisit")}</li> : null}
       </ul>
       {price !== null ? (
-        <p className="font-semibold">{t("priceFrom", { price: money.format(price / 100) })}</p>
+        <p className="font-semibold">{t("priceFrom", { price: formatKr(price, locale) })}</p>
       ) : category && offer?.categories.includes(category) ? (
         <p className="text-sm text-muted">{t("priceOnQuote")}</p>
       ) : null}

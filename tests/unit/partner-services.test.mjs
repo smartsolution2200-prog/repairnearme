@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  parsePriceKr, oreToInput, readServices, readBrands, matchesOffer, startingPrice,
+  parsePriceKr, oreToInput, formatKr, readServices, readBrands, matchesOffer, startingPrice,
 } from "../../src/lib/partners/services.ts";
 
 test("parsePriceKr reads Danish and plain prices", () => {
@@ -91,4 +91,9 @@ test("parsePastedPrices does not read model numbers as prices", async () => {
   const r = parsePastedPrices("iPhone 13 screen\nscreen 13 899", [{ slug: "screen-replacement", name: "Screen" }]);
   // "iPhone 13 screen" has no price at the end; "screen 13 899" is 899, not 13899.
   assert.deepEqual(r.prices, { "screen-replacement": 89900 });
+test("formatKr never rounds a starting price", () => {
+  const norm = (x) => x.replace(/\s/g, " ");
+  assert.equal(norm(formatKr(49900, "da")), "499 kr.");
+  assert.equal(norm(formatKr(129950, "da")), "1.299,50 kr.");
+  assert.match(norm(formatKr(129950, "en")), /299,50/);
 });

@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { redirect } from "@/i18n/navigation";
+import { Link, redirect } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { authPageMetadata, initAuthPage } from "@/lib/auth/page";
 import { getUserAccess } from "@/lib/auth/access";
@@ -47,6 +47,7 @@ async function AccountDetails({
   }
   const { user, access } = result;
   const t = await getTranslations({ locale, namespace: "Auth" });
+  const tj = await getTranslations({ locale, namespace: "Jobs" });
   const { passwordUpdated } = await searchParams;
 
   return (
@@ -68,6 +69,12 @@ async function AccountDetails({
           <dd className="break-all text-muted">{user.email}</dd>
         </dl>
       </section>
+      <Link
+        href="/bookings"
+        className="inline-flex min-h-11 items-center justify-center self-start rounded-full bg-primary px-6 font-semibold text-primary-foreground hover:bg-primary-hover"
+      >
+        {tj("myBookings")}
+      </Link>
       <AreaLinks locale={locale} access={access} />
       <p className="text-muted">{t("account.comingSoon")}</p>
       <LogoutButton

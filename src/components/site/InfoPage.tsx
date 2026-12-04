@@ -40,7 +40,7 @@ export async function InfoPage({
   params: Promise<{ locale: string }>;
   pageKey: InfoKey;
   /** A page on the site for the call to action; otherwise it opens an email. */
-  ctaHref?: "/partner/apply";
+  ctaHref?: "/partner/apply" | "/bookings";
   children?: React.ReactNode;
 }) {
   const locale = toLocale((await params).locale);

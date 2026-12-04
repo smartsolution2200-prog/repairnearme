@@ -1,0 +1,187 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "@/i18n/navigation";
+import { toLocale } from "@/lib/auth/redirects";
+import { getUserAccess } from "@/lib/auth/access";
+import { createClient } from "@/lib/supabase/server";
+import { getOffers, getPartnerProfile } from "@/lib/catalogue";
+import { parsePriceKr } from "@/lib/partners/services";
+import {
+  type BookingErrors,
+  type BookingValues,
+  type JobStatus,
+  type ServiceType,
+  JOB_STATUSES,
+  copenhagenToDate,
+  readBooking,
+  validateBooking,
+} from "./status";
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
+export type BookingState = {
+  status: "idle" | "error";
+  /** A key into Booking.errors. */
+  error?: "fixFields" | "notAvailable" | "signIn" | "generic";
+  fieldErrors?: BookingErrors;
+  values?: BookingValues;
+};
+
+/** A signed-in customer books a repair with an approved shop. */
+export async function createBooking(_prev: BookingState, formData: FormData): Promise<BookingState> {
+  const locale = toLocale(formData.get("locale"));
+  const partnerId = String(formData.get("partnerId") ?? "");
+  const values = readBooking((k) => formData.get(k));
+  if (!(await getUserAccess())) return { status: "error", error: "signIn", values };
+  if (!UUID.test(partnerId)) return { status: "error", error: "notAvailable", values };
+
+  const [profile, offers] = await Promise.all([getPartnerProfile(partnerId), getOffers([partnerId])]);
+  if (profile === "missing") return { status: "error", error: "notAvailable", values };
+  if (!profile || !offers) return { status: "error", error: "generic", values };
+  const offer = offers.get(partnerId);
+  const serviceTypes: ServiceType[] = [
+    ...(profile.offersDropoff ? (["dropoff"] as const) : []),
+    ...(profile.offersPickup ? (["pickup"] as const) : []),
+    ...(profile.offersHomeVisit ? (["home_visit"] as const) : []),
+  ];
+  const fieldErrors = validateBooking(
+    values,
+    { categories: offer?.categories ?? [], brands: offer?.brands ?? [], serviceTypes },
+    new Date(),
+    copenhagenToDate,
+  );
+  if (Object.keys(fieldErrors).length) return { status: "error", error: "fixFields", fieldErrors, values };
+
+  const needsAddress = values.serviceType !== "dropoff";
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("create_repair_request", {
+    p_partner_id: partnerId,
+    p_category_slug: values.category,
+    p_brand_slug: values.brand || null,
+    p_device_model: values.deviceModel || null,
+    p_problem: values.problem,
+    p_service_type: values.serviceType,
+    p_preferred_time: values.preferredTime ? copenhagenToDate(values.preferredTime)!.toISOString() : null,
+    p_contact_name: values.contactName,
+    p_contact_phone: values.contactPhone,
+    p_street: needsAddress ? values.street : null,
+    p_postcode: needsAddress ? values.postcode : null,
+    p_city: needsAddress ? values.city : null,
+  });
+  const row = Array.isArray(data) ? (data[0] as { job_id?: string } | undefined) : undefined;
+  if (error || !row?.job_id) {
+    console.error("create booking failed", error?.code, error?.hint);
+    if (error?.code === "P0002" || error?.code === "22023") return { status: "error", error: "notAvailable", values };
+    return { status: "error", error: "generic", values };
+  }
+  revalidatePath(`/${locale}/bookings`);
+  return redirect({ href: { pathname: "/booking", query: { id: row.job_id, booked: "1" } }, locale });
+}
+
+/**
+ * Moves a job to a new status: a shop member takes the next step, the
+ * customer cancels, or an admin cancels. The database decides who may do
+ * what; `back` says which page to return to.
+ */
+export async function changeJobStatus(formData: FormData): Promise<void> {
+  const locale = toLocale(formData.get("locale"));
+  const jobId = String(formData.get("jobId") ?? "");
+  const status = String(formData.get("status") ?? "") as JobStatus;
+  const note = String(formData.get("note") ?? "").trim().slice(0, 1000) || null;
+  const back = String(formData.get("back") ?? "");
+  const partnerId = String(formData.get("partnerId") ?? "");
+  const target =
+    back === "partner" && UUID.test(partnerId)
+      ? { pathname: "/partner/jobs" as const, query: { id: partnerId } }
+      : back === "admin"
+        ? { pathname: "/admin/jobs" as const, query: {} as Record<string, string> }
+        : { pathname: "/booking" as const, query: { id: jobId } };
+  if (!UUID.test(jobId) || !JOB_STATUSES.includes(status)) {
+    return redirect({ href: { ...target, query: { ...target.query, error: "1" } }, locale });
+  }
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("set_repair_job_status", { p_job_id: jobId, p_status: status, p_note: note });
+  if (error) console.error("job status change failed", error.code, error.hint);
+  revalidatePath(`/${locale}/booking`);
+  revalidatePath(`/${locale}/bookings`);
+  revalidatePath(`/${locale}/partner/jobs`);
+  revalidatePath(`/${locale}/admin/jobs`);
+  return redirect({
+    href: { ...target, query: { ...target.query, ...(error ? { error: "1" } : { done: status }) } },
+    locale,
+  });
+}
+
+/** An admin moves a requested or rejected job to another approved shop. */
+export async function reassignJob(formData: FormData): Promise<void> {
+  const locale = toLocale(formData.get("locale"));
+  const access = await getUserAccess();
+  if (!access?.access.platformRoles.includes("admin")) return redirect({ href: "/", locale });
+  const jobId = String(formData.get("jobId") ?? "");
+  const partnerId = String(formData.get("newPartnerId") ?? "");
+  const note = String(formData.get("note") ?? "").trim().slice(0, 1000) || null;
+  if (!UUID.test(jobId) || !UUID.test(partnerId)) {
+    return redirect({ href: { pathname: "/admin/jobs", query: { error: "1" } }, locale });
+  }
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("reassign_repair_job", { p_job_id: jobId, p_partner_id: partnerId, p_note: note });
+  if (error) console.error("job reassign failed", error.code, error.hint);
+  revalidatePath(`/${locale}/admin/jobs`);
+  return redirect({ href: { pathname: "/admin/jobs", query: error ? { error: "1" } : { done: "reassigned" } }, locale });
+}
+
+/** A shop member sends the customer a price after looking at the device. */
+export async function sendQuote(formData: FormData): Promise<void> {
+  const locale = toLocale(formData.get("locale"));
+  const jobId = String(formData.get("jobId") ?? "");
+  const partnerId = String(formData.get("partnerId") ?? "");
+  const note = String(formData.get("note") ?? "").trim().slice(0, 1000) || null;
+  const back = { pathname: "/partner/jobs" as const, query: { id: UUID.test(partnerId) ? partnerId : "" } };
+  const price = parsePriceKr(formData.get("price"));
+  if (!UUID.test(jobId) || !price.ok || price.ore == null) {
+    return redirect({ href: { ...back, query: { ...back.query, error: "price", job: jobId } }, locale });
+  }
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("send_repair_quote", { p_job_id: jobId, p_amount_ore: price.ore, p_note: note });
+  if (error) console.error("send quote failed", error.code, error.hint);
+  revalidatePath(`/${locale}/partner/jobs`);
+  revalidatePath(`/${locale}/booking`);
+  return redirect({ href: { ...back, query: { ...back.query, ...(error ? { error: "1" } : { done: "quote" }) } }, locale });
+}
+
+/** The customer approves or declines the shop's price. */
+export async function answerQuote(formData: FormData): Promise<void> {
+  const locale = toLocale(formData.get("locale"));
+  const jobId = String(formData.get("jobId") ?? "");
+  const quoteId = Number(formData.get("quoteId"));
+  const approve = formData.get("answer") === "approve";
+  const back = { pathname: "/booking" as const, query: { id: jobId } };
+  if (!UUID.test(jobId) || !Number.isSafeInteger(quoteId) || quoteId <= 0) {
+    return redirect({ href: { ...back, query: { ...back.query, error: "1" } }, locale });
+  }
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("answer_repair_quote", { p_quote_id: quoteId, p_approve: approve });
+  if (error) console.error("answer quote failed", error.code, error.hint);
+  revalidatePath(`/${locale}/booking`);
+  revalidatePath(`/${locale}/partner/jobs`);
+  return redirect({
+    href: { ...back, query: { ...back.query, ...(error ? { error: "1" } : { done: approve ? "quoteApproved" : "quoteDeclined" }) } },
+    locale,
+  });
+}
+
+/** The customer, the shop or an admin writes a message on a booking. */
+export async function postJobMessage(formData: FormData): Promise<void> {
+  const locale = toLocale(formData.get("locale"));
+  const jobId = String(formData.get("jobId") ?? "");
+  const body = String(formData.get("body") ?? "").trim().slice(0, 2000);
+  if (!UUID.test(jobId)) return redirect({ href: "/bookings", locale });
+  const back = { pathname: "/booking" as const, query: { id: jobId } };
+  if (!body) return redirect({ href: { ...back, query: { ...back.query, error: "message" } }, locale });
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("post_repair_job_message", { p_job_id: jobId, p_body: body });
+  if (error) console.error("job message failed", error.code, error.hint);
+  revalidatePath(`/${locale}/booking`);
+  return redirect({ href: { ...back, query: { ...back.query, ...(error ? { error: "1" } : { done: "message" }) } }, locale });
+}
