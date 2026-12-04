@@ -1214,5 +1214,34 @@
       "tooMany": "You can save up to 20 addresses. Delete one first.",
       "generic": "The address could not be saved. Try again."
     }
+  },
+  "AdminAudit": {
+    "title": "Audit log",
+    "loading": "Loading…",
+    "backToAdmin": "Back to admin",
+    "intro": "Every important change on the platform, newest first: who did it, when, and to what. Entries cannot be changed or deleted.",
+    "loadError": "The log could not be loaded. Try again in a moment.",
+    "areaLabel": "Area",
+    "areas": {
+      "all": "Everything",
+      "partner": "Shops and reviews",
+      "repair_job": "Bookings",
+      "support": "Support cases",
+      "role": "Roles",
+      "user": "User accounts"
+    },
+    "entityLabel": "Booking, shop, case or user id",
+    "entityHint": "Paste an id to see only its entries.",
+    "filter": "Show",
+    "empty": "No entries match.",
+    "listLabel": "Log entries",
+    "by": "By {who}",
+    "system": "the system",
+    "deletedUser": "a deleted user",
+    "details": "Details",
+    "pagesLabel": "More entries",
+    "newest": "Newest entries",
+    "older": "Older entries",
+    "note": "Message texts are never copied into the log."
   }
 }

@@ -27,6 +27,7 @@ const LIVE_SECTIONS = {
   jobAllocation: "/admin/jobs",
   reviews: "/admin/reviews",
   support: "/admin/support",
+  auditLogs: "/admin/audit",
 } as const;
 
 type Stats = {
