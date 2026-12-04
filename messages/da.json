@@ -999,7 +999,9 @@
     "ratingLegend": "Din bedømmelse",
     "reviewComment": "Kommentar (valgfri)",
     "reviewHint": "Vises på butikkens side uden dit navn. Du kan ikke ændre den bagefter.",
-    "reviewSend": "Send anmeldelse"
+    "reviewSend": "Send anmeldelse",
+    "reportProblem": "Rapportér et problem til RepairNearMe",
+    "helpLink": "Hjælp og support"
   },
   "Booking": {
     "title": "Book en reparation",
@@ -1088,5 +1090,83 @@
     "hideFor": "Skjul anmeldelsen af {shop} på booking {ref}",
     "showFor": "Vis anmeldelsen af {shop} på booking {ref} igen",
     "note": "Kundernes navne vises aldrig på offentlige sider. Når en anmeldelse skjules eller vises, registreres det i loggen."
+  },
+  "Support": {
+    "title": "Hjælp og support",
+    "loading": "Henter…",
+    "intro": "Fortæl RepairNearMe om et problem med en booking, en butik eller din konto. Kun du og RepairNearMe's team læser din sag.",
+    "newHeading": "Rapportér et problem",
+    "aboutBooking": "Om booking {ref}",
+    "bookingLabel": "Booking (valgfri)",
+    "noBooking": "Ikke om en booking",
+    "topicLabel": "Hvad drejer det sig om?",
+    "topicChoose": "Vælg et emne",
+    "topics": {
+      "booking": "En booking",
+      "quality": "Reparationens kvalitet",
+      "price": "Pris eller betaling",
+      "shop": "Butikkens opførsel",
+      "account": "Min konto",
+      "other": "Noget andet"
+    },
+    "messageLabel": "Beskriv problemet",
+    "messageHint": "Mindst 10 tegn. Skriv ikke adgangskoder eller kortnumre.",
+    "send": "Send til RepairNearMe",
+    "myCases": "Dine sager",
+    "noCases": "Du har ingen sager.",
+    "updated": "opdateret {date}",
+    "status": {
+      "open": "Venter på svar",
+      "in_progress": "Under behandling",
+      "resolved": "Løst"
+    },
+    "privacyNote": "Butikken ser ikke din sag. Hvis vi skal kontakte butikken, fortæller vi dig det først.",
+    "errorMessage": "Beskriv problemet med mindst 10 tegn.",
+    "errorTopic": "Vælg et emne.",
+    "errorTooMany": "Du har 10 sager, der venter. Skriv i en af dem i stedet.",
+    "error": "Noget gik galt. Prøv igen.",
+    "errorEmpty": "Skriv en besked først.",
+    "loadError": "Dine sager kunne ikke hentes. Prøv igen om lidt.",
+    "backToSupport": "Tilbage til hjælp og support",
+    "backToAdmin": "Tilbage til supportsager",
+    "openedNotice": "Tak. Din sag er sendt til RepairNearMe.",
+    "replyNotice": "Din besked er sendt.",
+    "statusNotice": "Status er ændret.",
+    "openedOn": "Oprettet {date}",
+    "bookingLink": "Booking {ref}",
+    "openedBy": {
+      "customer": "Oprettet af en kunde",
+      "partner": "Oprettet af en butik"
+    },
+    "conversation": "Samtale",
+    "fromYou": "Dig",
+    "from": {
+      "customer": "Kunde",
+      "partner": "Butik",
+      "admin": "RepairNearMe"
+    },
+    "replyLabel": "Skriv en besked",
+    "replySend": "Send",
+    "reopenHint": "Sagen er løst. Skriver du igen, åbnes den igen.",
+    "statusHeading": "Status",
+    "setStatus": {
+      "open": "Markér som ventende",
+      "in_progress": "Markér som under behandling",
+      "resolved": "Markér som løst"
+    },
+    "notificationsNote": "Besked på e-mail og sms er ikke tilgængelig endnu. Se denne side for svar.",
+    "adminTitle": "Supportsager",
+    "adminIntro": "Sager fra kunder og butikker, senest opdateret først.",
+    "backToAdminHome": "Tilbage til admin",
+    "searchLabel": "Søg efter sagsnummer, bookingnummer eller butik",
+    "search": "Søg",
+    "filterLabel": "Vis sager",
+    "filters": {
+      "waiting": "Ikke løst",
+      "resolved": "Løst",
+      "all": "Alle"
+    },
+    "adminEmpty": "Ingen sager passer.",
+    "replyHint": "Skriv ikke adgangskoder eller kortnumre."
   }
 }

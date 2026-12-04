@@ -75,6 +75,9 @@ async function AccountDetails({
       >
         {tj("myBookings")}
       </Link>
+      <Link href="/support" className="self-start font-semibold text-primary underline">
+        {tj("helpLink")}
+      </Link>
       <AreaLinks locale={locale} access={access} />
       <p className="text-muted">{t("account.comingSoon")}</p>
       <LogoutButton

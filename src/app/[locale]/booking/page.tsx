@@ -263,6 +263,13 @@ async function Booking({
 
       <p className="rounded-card border border-border p-4 text-sm">{t("paymentNote")}</p>
       <p className="text-sm text-muted">{t("notificationsNote")}</p>
+      {isCustomer || isMember ? (
+        <p>
+          <Link href={{ pathname: "/support", query: { job: job.id } }} className="font-semibold text-primary underline">
+            {t("reportProblem")}
+          </Link>
+        </p>
+      ) : null}
 
       {isCustomer && canCustomerCancel(job.status) ? (
         <form action={changeJobStatus} className={CARD}>
