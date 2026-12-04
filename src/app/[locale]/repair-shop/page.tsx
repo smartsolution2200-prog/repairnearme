@@ -44,6 +44,7 @@ async function Shop({
   const raw = sp.id;
   const id = typeof raw === "string" ? raw.toLowerCase() : "";
   const openModel = typeof sp.model === "string" ? sp.model.slice(0, 80) : null;
+  const pickedBrand = typeof sp.brand === "string" ? sp.brand.slice(0, 60) : null;
   if (!UUID.test(id)) notFound();
   const t = await getTranslations({ locale, namespace: "Shop" });
   const ts = await getTranslations({ locale, namespace: "Search" });
@@ -154,6 +155,7 @@ async function Shop({
           rows={priceList}
           partnerId={profile.id}
           openModel={openModel}
+          pickedBrand={pickedBrand}
           categoryNames={categoryNames}
           locale={locale}
           t={t}
@@ -268,6 +270,7 @@ function PriceList({
   rows,
   partnerId,
   openModel,
+  pickedBrand,
   categoryNames,
   locale,
   t,
@@ -276,24 +279,43 @@ function PriceList({
   rows: PriceListRow[];
   partnerId: string;
   openModel: string | null;
+  /** Only this brand's models are shown, so the page stays light; links switch brand. */
+  pickedBrand: string | null;
   categoryNames: Map<string, string>;
   locale: Locale;
   t: Awaited<ReturnType<typeof getTranslations<"Shop">>>;
   bookable: boolean;
 }) {
   const groups = groupPriceList(rows);
-  const openBrand = openModel ? rows.find((r) => r.model === openModel)?.brand : undefined;
+  const modelBrand = openModel ? rows.find((r) => r.model === openModel)?.brand : undefined;
+  const b = groups.find((g) => g.slug === pickedBrand) ?? groups.find((g) => g.slug === modelBrand) ?? groups[0];
   return (
     <section aria-labelledby="shop-prices-heading" className={CARD}>
       <h2 id="shop-prices-heading" className="text-lg font-semibold">
         {t("priceListHeading")}
       </h2>
       <p className="text-sm text-muted">{t("priceListIntro")}</p>
-      {groups.map((b) => (
-        <details key={b.slug} open={b.slug === openBrand || groups.length === 1} className="rounded-xl border border-border bg-background">
-          <summary className="min-h-11 cursor-pointer content-center px-4 font-semibold">
-            {b.name} <span className="font-normal text-muted">({b.series.reduce((n, s) => n + s.models.length, 0)})</span>
-          </summary>
+      {groups.length > 1 ? (
+        <nav aria-label={t("priceListBrands")}>
+          <ul className="flex flex-wrap gap-2">
+            {groups.map((g) => (
+              <li key={g.slug}>
+                <Link
+                  href={{ pathname: "/repair-shop", query: { id: partnerId, brand: g.slug }, hash: "shop-prices-heading" }}
+                  aria-current={g.slug === b.slug ? "page" : undefined}
+                  scroll={false}
+                  className={`inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-semibold ${
+                    g.slug === b.slug ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-foreground"
+                  }`}
+                >
+                  {g.name} <span className="ml-1 font-normal opacity-80">({g.series.reduce((n, s) => n + s.models.length, 0)})</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ) : null}
+      <div className="rounded-xl border border-border bg-background">
           <div className="flex flex-col gap-3 px-4 pb-4">
             {b.series.map((s) => (
               <div key={s.name ?? "-"} className="flex flex-col gap-1">
@@ -346,8 +368,7 @@ function PriceList({
               </div>
             ))}
           </div>
-        </details>
-      ))}
+      </div>
     </section>
   );
 }
