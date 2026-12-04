@@ -13,6 +13,7 @@ import { openCase, replyCase, setCaseStatus } from "@/lib/support/actions";
 import {
   CASE_BADGE, CASE_SELECT, CASE_STATUSES, CASE_TOPICS, type CaseMessage, type CaseRow, caseNumber, one,
 } from "@/lib/support/cases";
+import LiveRefresh from "@/components/live/LiveRefresh";
 import { FormMessage } from "@/components/auth/FormParts";
 
 const CARD = "flex flex-col gap-4 rounded-card border border-border p-5";
@@ -177,6 +178,10 @@ async function CaseDetail({ locale, id, sp, userId, isAdmin }: { locale: Locale;
       <header className="flex flex-col gap-2">
         <p className="text-sm font-semibold text-muted">{caseNumber(c.id)}</p>
         <h1 className="text-3xl font-bold tracking-tight">{t(`topics.${c.topic}`)}</h1>
+        <LiveRefresh label={t("liveUpdated")} sources={[
+          { table: "support_tickets", filter: `id=eq.${c.id}` },
+          { table: "support_ticket_messages", filter: `ticket_id=eq.${c.id}` },
+        ]} />
         <p className="flex flex-wrap items-center gap-3">
           <StatusLabel status={c.status} label={t(`status.${c.status}`)} />
           <span className="text-sm text-muted">{t("openedOn", { date: date.format(new Date(c.created_at)) })}</span>

@@ -1005,7 +1005,8 @@
     "printSummary": "Udskriv eller gem som PDF",
     "bookAgain": "Book samme reparation igen",
     "bookAgainFor": "Book samme reparation som {ref} igen",
-    "addressesLink": "Gemte adresser"
+    "addressesLink": "Gemte adresser",
+    "liveUpdated": "Siden er opdateret med de seneste ændringer."
   },
   "Booking": {
     "title": "Book en reparation",
@@ -1175,7 +1176,8 @@
       "all": "Alle"
     },
     "adminEmpty": "Ingen sager passer.",
-    "replyHint": "Skriv ikke adgangskoder eller kortnumre."
+    "replyHint": "Skriv ikke adgangskoder eller kortnumre.",
+    "liveUpdated": "Siden er opdateret med de seneste ændringer."
   },
   "Addresses": {
     "title": "Gemte adresser",

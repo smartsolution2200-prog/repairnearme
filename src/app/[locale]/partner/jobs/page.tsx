@@ -10,6 +10,7 @@ import { createClient } from "@/lib/supabase/server";
 import { changeJobStatus, sendQuote } from "@/lib/jobs/actions";
 import { JOB_SELECT, toJob, type JobRow } from "@/lib/jobs/load";
 import { JOB_STATUSES, type JobStatus, canSendQuote, isOpen, latestQuote, partnerNext, repairGate } from "@/lib/jobs/status";
+import LiveRefresh from "@/components/live/LiveRefresh";
 import { FormMessage } from "@/components/auth/FormParts";
 import { JobDetails, QuoteList, StatusBadge } from "@/components/jobs/JobParts";
 
@@ -77,6 +78,7 @@ async function PartnerJobs({
       <header className="flex flex-col gap-2">
         <h1 className="text-3xl font-bold tracking-tight">{t("partnerTitle")}</h1>
         <p className="text-muted">{membership.displayName}</p>
+        <LiveRefresh label={t("liveUpdated")} sources={[{ table: "repair_jobs", filter: `partner_id=eq.${partnerId}` }]} />
         {newCount ? <p className="font-semibold">{t("newCount", { count: newCount })}</p> : null}
       </header>
       {sp.done === "quote" ? (

@@ -1005,7 +1005,8 @@
     "printSummary": "Print or save as PDF",
     "bookAgain": "Book the same repair again",
     "bookAgainFor": "Book the same repair as {ref} again",
-    "addressesLink": "Saved addresses"
+    "addressesLink": "Saved addresses",
+    "liveUpdated": "Page updated with the latest changes."
   },
   "Booking": {
     "title": "Book a repair",
@@ -1175,7 +1176,8 @@
       "all": "All"
     },
     "adminEmpty": "No cases match.",
-    "replyHint": "Do not write passwords or card numbers."
+    "replyHint": "Do not write passwords or card numbers.",
+    "liveUpdated": "Page updated with the latest changes."
   },
   "Addresses": {
     "title": "Saved addresses",
