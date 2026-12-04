@@ -1489,5 +1489,32 @@
       "generic": "Noget gik galt. Prøv igen."
     },
     "note": "Enhedsmodeller og deres priser styres via værkstedernes prislister."
+  },
+  "AdminServiceAreas": {
+    "title": "Serviceområder",
+    "loading": "Henter serviceområder…",
+    "backToAdmin": "Tilbage til admin",
+    "intro": "Hver butiks område for afhentning og hjemmebesøg, med butikken i centrum. Butikkerne vælger det i deres egne indstillinger; her kan du ændre afstanden eller slå et område fra.",
+    "saved": "Serviceområdet er gemt.",
+    "error": "Noget gik galt. Prøv igen.",
+    "unknownShop": "Ukendt butik",
+    "offBadge": "Slået fra",
+    "line": "Inden for {km} km · {city} {name}",
+    "noCity": "ingen adresse endnu",
+    "radiusLabel": "Afstand",
+    "radiusOption": "Op til {km} km",
+    "activeLabel": "Område",
+    "on": "Til",
+    "off": "Fra",
+    "save": "Gem",
+    "saveFor": "Gem serviceområde for {name}",
+    "empty": "Ingen butik har valgt et serviceområde endnu.",
+    "note": "Afstande butikkerne kan vælge: {list} km. Kunderne ser kun godkendte butikker.",
+    "status": {
+      "pending": "Afventer godkendelse",
+      "approved": "Godkendt",
+      "rejected": "Afvist",
+      "suspended": "Suspenderet"
+    }
   }
 }

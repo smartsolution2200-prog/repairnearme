@@ -1489,5 +1489,32 @@
       "generic": "Something went wrong. Please try again."
     },
     "note": "Device models and their prices are managed through the shops' price lists."
+  },
+  "AdminServiceAreas": {
+    "title": "Service areas",
+    "loading": "Loading service areas…",
+    "backToAdmin": "Back to admin",
+    "intro": "Each shop's pickup and home visit area, centred on the shop. Shops set it in their own settings; here you can change the distance or switch an area off.",
+    "saved": "Service area saved.",
+    "error": "Something went wrong. Try again.",
+    "unknownShop": "Unknown shop",
+    "offBadge": "Switched off",
+    "line": "Within {km} km · {city} {name}",
+    "noCity": "no address yet",
+    "radiusLabel": "Distance",
+    "radiusOption": "Up to {km} km",
+    "activeLabel": "Area",
+    "on": "On",
+    "off": "Off",
+    "save": "Save",
+    "saveFor": "Save service area for {name}",
+    "empty": "No shop has set a service area yet.",
+    "note": "Distances shops can choose: {list} km. Customers only see approved shops.",
+    "status": {
+      "pending": "Waiting for approval",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "suspended": "Suspended"
+    }
   }
 }
