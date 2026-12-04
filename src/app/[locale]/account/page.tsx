@@ -75,6 +75,9 @@ async function AccountDetails({
       >
         {tj("myBookings")}
       </Link>
+      <Link href="/addresses" className="self-start font-semibold text-primary underline">
+        {tj("addressesLink")}
+      </Link>
       <Link href="/support" className="self-start font-semibold text-primary underline">
         {tj("helpLink")}
       </Link>

@@ -1004,7 +1004,8 @@
     "helpLink": "Help and support",
     "printSummary": "Print or save as PDF",
     "bookAgain": "Book the same repair again",
-    "bookAgainFor": "Book the same repair as {ref} again"
+    "bookAgainFor": "Book the same repair as {ref} again",
+    "addressesLink": "Saved addresses"
   },
   "Booking": {
     "title": "Book a repair",
@@ -1065,7 +1066,10 @@
     },
     "shopClosedThen": "The shop is closed on that day. Pick another day, or the shop will suggest a time.",
     "outsideHours": "That is outside the shop's opening hours ({from}–{to} that day). The shop may suggest another time.",
-    "rebookNote": "We filled in the device, service and address from your earlier booking. Describe the problem and check the details."
+    "rebookNote": "We filled in the device, service and address from your earlier booking. Describe the problem and check the details.",
+    "savedAddress": "Use a saved address",
+    "savedAddressChoose": "Choose a saved address",
+    "savedAddressHint": "Fills in the fields below. You can still change them."
   },
   "AdminReviews": {
     "title": "Reviews",
@@ -1172,5 +1176,43 @@
     },
     "adminEmpty": "No cases match.",
     "replyHint": "Do not write passwords or card numbers."
+  },
+  "Addresses": {
+    "title": "Saved addresses",
+    "loading": "Loading…",
+    "backToAccount": "Back to my account",
+    "intro": "Save the addresses you use for pickup and home visits. You can pick them when you book.",
+    "listLabel": "Your saved addresses",
+    "noLabel": "Address",
+    "isDefault": "Default address",
+    "setDefault": "Make default",
+    "makeDefaultFor": "Make {address} the default",
+    "delete": "Delete",
+    "deleteFor": "Delete {address}",
+    "empty": "You have no saved addresses yet.",
+    "addHeading": "Add an address",
+    "label": "Name (optional)",
+    "labelPlaceholder": "For example Home or Work",
+    "street": "Street and number",
+    "postcode": "Postcode",
+    "city": "City",
+    "makeDefault": "Use as my default address",
+    "save": "Save address",
+    "saving": "Saving…",
+    "addedNotice": "The address is saved.",
+    "defaultNotice": "The default address is changed.",
+    "deletedNotice": "The address is deleted.",
+    "error": "Something went wrong. Try again.",
+    "privacyNote": "Only you can see your saved addresses. A shop sees an address only on a booking you send to it.",
+    "errors": {
+      "required": "Fill this in.",
+      "tooLong": "This is too long.",
+      "postcodeInvalid": "Use a 4-digit Danish postcode."
+    },
+    "formErrors": {
+      "fixFields": "Check the fields marked below.",
+      "tooMany": "You can save up to 20 addresses. Delete one first.",
+      "generic": "The address could not be saved. Try again."
+    }
   }
 }
