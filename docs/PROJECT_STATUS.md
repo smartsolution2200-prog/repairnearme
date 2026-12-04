@@ -3,7 +3,7 @@
 _Last updated: 2026-12-04 (Phase 3 step 3, booking messages)_
 
 ## Current phase
-**Phase 2 is in progress. Step 1 (partner registration with admin approval, PR 7) step 2 (partner business settings, PR 8) step 3 (repairs, prices and brands, with search filters, PR 8) step 4 (team members) step 5 (public repair shop page) and step 6 (job allocation) are built and tested, together with Phase 3 step 1 (booking system and customer tracking, without payment) Phase 3 step 2 (quote approval) and step 3 (booking messages). The step 4 database change waits for the owner to confirm it.** Phase 1 is complete and live, except the map view (needs a map provider account).
+**Phase 2 is in progress. Step 1 (partner registration with admin approval, PR 7) step 2 (partner business settings, PR 8) step 3 (repairs, prices and brands, with search filters, PR 8) step 4 (team members) step 5 (public repair shop page) and step 6 (job allocation) are built and tested, together with Phase 3 step 1 (booking system and customer tracking, without payment) Phase 3 step 2 (quote approval) and step 3 (booking messages). The step 4 database change was applied by the owner on 2026-12-04.** Phase 1 is complete and live, except the map view (needs a map provider account).
 
 Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built and tested (PR 6).** Steps 1 to 5 are merged and live. After step 6, Phase 1 is complete except the map view (needs a map provider account). Step 3 (auth) is merged and live. Step 1 (project setup) is done. Step 2 (database schema) is **applied to the cloud Supabase project and tested** (see Tests, 2026-12-03). The site is hosted on Vercel and connected to Supabase. Step 3 (sign up, log in, log out, password reset) is **built and checked locally and on a Vercel preview, in PR 2. The full email flow against Supabase is not tested yet** (needs the Supabase URL settings below and a test by the owner).
 
@@ -227,6 +227,8 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
 
 - 2026-12-04 Phase 3 step 3: lint, typecheck, build pass; `npm test` 44/44. `14_repair_job_messages.test.sql` on the cloud database with the migration (one transaction, rolled back): 17/17 (customer, technician and admin write; text trimmed and empty refused; no direct writes or edits; other customers and shops read and write nothing; no messages on a cancelled job; audit log without the text; visitors refused). Migration then applied. Playwright with local stand-ins: customer (Danish, 320 px) sends a message, empty send blocked; technician opens it from the jobs list, has a back link to jobs and no cancel button, answers; admin opens it from the admin list and sees both with the shop name; other user gets 404; after cancelling, the form is replaced by a "closed" note; no horizontal scroll, no console errors.
 
+- 2026-12-04 Phase 2 step 4, after the owner applied `20261204180000_partner_team.sql` in the Supabase SQL editor: `09_partner_team.test.sql` on the cloud database (one transaction, rolled back): 23/23 pass, including the owner no longer adding users directly.
+
 ## Outstanding problems
 - Bookings: no payment yet (Stripe Connect account needed), no email or SMS notices to shop or customer (email/SMS provider needed; shops check `/partner/jobs`), no parcel shipping or drivers, no device photos, no live updates (messages and status show on page load; Supabase Realtime later), no booking slots (the preferred time is a wish the shop confirms by phone).
 - Shop page: no logo yet (needs file storage rules), no ratings or reviews (come with bookings), no map (needs a map provider key), no "open now" or next available time (come with booking slots).
@@ -264,6 +266,6 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
 - The homepage is a placeholder. The full homepage sections and main navigation from spec section 10 come later in Phase 1 (customer website).
 
 ## Next recommended task
-Phase 3 step 4: shop opening hours and availability for the preferred time (warn when the shop is closed), then reviews and ratings after a completed job (spec "ratings"). Device photos wait for storage rules. First, apply the step 4 database change when the owner is at the PC. Payments wait for a Stripe account, notifications for an email/SMS provider.
+Phase 3 step 4: shop opening hours and availability for the preferred time (warn when the shop is closed), then reviews and ratings after a completed job (spec "ratings"). Device photos wait for storage rules. Payments wait for a Stripe account, notifications for an email/SMS provider.
 
 _Previous (done):_ Phase 3 step 3, booking messages.
