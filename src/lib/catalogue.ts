@@ -28,14 +28,17 @@ async function readCatalogue(
       .select("slug, name_da, name_en")
       .eq("active", true)
       .order("sort_order");
-    if (error || !data) return null;
-    return data.map((b) => ({
-      slug: b.slug as string,
-      name: (locale === "da" ? b.name_da : b.name_en) as string,
-    }));
+    if (!error && data) {
+      return data.map((b) => ({
+        slug: b.slug as string,
+        name: (locale === "da" ? b.name_da : b.name_en) as string,
+      }));
+    }
   } catch {
-    return null;
+    // fall through
   }
+  cacheLife("seconds"); // do not keep a failure cached for hours
+  return null;
 }
 
 /** Active repair categories (spec section 11). Null when unavailable. */
@@ -55,6 +58,45 @@ export async function getBrands(locale: Locale): Promise<CatalogueItem[] | null>
   return readCatalogue("brands", locale);
 }
 
+type PartnerRow = Record<string, unknown>;
+
+function toPartner(p: PartnerRow): PublicPartner {
+  return {
+    id: p.partner_id as string,
+    name: p.display_name as string,
+    city: (p.city as string | null) ?? null,
+    distanceKm: Number(p.distance_km),
+    offersDropoff: Boolean(p.offers_dropoff),
+    offersPickup: Boolean(p.offers_pickup),
+    offersHomeVisit: Boolean(p.offers_home_visit),
+  };
+}
+
+/**
+ * Runs the public search. Called inside "use cache" functions: a failure
+ * returns null and shortens the cache to seconds, so it does not stick.
+ */
+async function searchNear(
+  lat: number,
+  lng: number,
+  radiusKm: number,
+  limit: number,
+): Promise<PublicPartner[] | null> {
+  try {
+    const { data, error } = await createPublicClient().rpc("search_partners_near", {
+      p_lat: lat,
+      p_lng: lng,
+      p_radius_km: radiusKm,
+      p_limit: limit,
+    });
+    if (!error && Array.isArray(data)) return (data as PartnerRow[]).map(toPartner);
+  } catch {
+    // fall through
+  }
+  cacheLife("seconds");
+  return null;
+}
+
 /**
  * Approved partners near the launch city, via the public search function
  * (approved partners and public-safe fields only). Returns null on error.
@@ -62,24 +104,21 @@ export async function getBrands(locale: Locale): Promise<CatalogueItem[] | null>
 export async function getFeaturedPartners(): Promise<PublicPartner[] | null> {
   "use cache";
   cacheLife("minutes");
-  try {
-    const { data, error } = await createPublicClient().rpc("search_partners_near", {
-      p_lat: SITE.launchCity.lat,
-      p_lng: SITE.launchCity.lng,
-      p_radius_km: SITE.featuredRadiusKm,
-      p_limit: SITE.featuredLimit,
-    });
-    if (error || !Array.isArray(data)) return null;
-    return data.map((p) => ({
-      id: p.partner_id as string,
-      name: p.display_name as string,
-      city: (p.city as string | null) ?? null,
-      distanceKm: Number(p.distance_km),
-      offersDropoff: Boolean(p.offers_dropoff),
-      offersPickup: Boolean(p.offers_pickup),
-      offersHomeVisit: Boolean(p.offers_home_visit),
-    }));
-  } catch {
-    return null;
-  }
+  return searchNear(
+    SITE.launchCity.lat,
+    SITE.launchCity.lng,
+    SITE.featuredRadiusKm,
+    SITE.featuredLimit,
+  );
+}
+
+/** Approved partners within the radius, nearest first. Null on error. */
+export async function searchPartners(
+  lat: number,
+  lng: number,
+  radiusKm: number,
+): Promise<PublicPartner[] | null> {
+  "use cache";
+  cacheLife("minutes");
+  return searchNear(lat, lng, radiusKm, SITE.searchLimit);
 }

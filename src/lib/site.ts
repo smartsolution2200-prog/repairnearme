@@ -10,4 +10,14 @@ export const SITE = {
   /** Radius and count for the homepage "featured local repair providers". */
   featuredRadiusKm: 15,
   featuredLimit: 6,
+  /** Radius choices on the search page (km); the first is the default. */
+  searchRadiiKm: [5, 2, 10, 25] as const,
+  /** Maximum partners returned by one search. */
+  searchLimit: 50,
+  /** Address lookup provider (server-side only). Searches stay in Denmark. */
+  geocoder: {
+    url: "https://nominatim.openstreetmap.org/search",
+    userAgent: "RepairNearMe/1.0 (+https://repairnearme.dk)",
+    countryCode: "dk",
+  },
 } as const;

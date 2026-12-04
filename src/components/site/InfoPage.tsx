@@ -5,7 +5,6 @@ import { toLocale } from "@/lib/auth/redirects";
 import { SITE } from "@/lib/site";
 
 export type InfoKey =
-  | "findRepair"
   | "howItWorks"
   | "business"
   | "becomePartner"
