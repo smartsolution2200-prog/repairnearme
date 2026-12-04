@@ -563,6 +563,61 @@
         "suspended": "Suspendér",
         "reactivate": "Genaktivér"
       }
+    },
+    "settings": {
+      "title": "Virksomhedsindstillinger",
+      "loading": "Indlæser indstillinger…",
+      "back": "Tilbage til partnerområdet",
+      "loadError": "Indstillingerne kunne ikke indlæses. Prøv igen om lidt.",
+      "readOnly": "Du kan se indstillingerne. Kun ejeren eller en leder kan ændre dem.",
+      "groups": {
+        "profile": "Virksomhedsprofil",
+        "address": "Butikkens adresse og serviceområde",
+        "hours": "Åbningstider"
+      },
+      "addressIntro": "Kunderne ser jeres by og afstand. Vejen ser de først, når de har booket.",
+      "radiusLabel": "Område for afhentning og hjemmebesøg",
+      "radiusOption": "Op til {km} km fra butikken",
+      "radiusHint": "Hvor langt fra butikken I henter enheder eller besøger kunder, hvis I tilbyder det.",
+      "hoursIntro": "Tiderne er dansk tid. Sæt kryds i Lukket for dage, hvor I holder lukket.",
+      "hoursNotSaved": "Tiderne er kun et forslag og er ikke gemt endnu. Tjek dem, og tryk Gem.",
+      "closed": "Lukket",
+      "opensLabel": "{day} åbner",
+      "closesLabel": "{day} lukker",
+      "weekdays": {
+        "1": "Mandag",
+        "2": "Tirsdag",
+        "3": "Onsdag",
+        "4": "Torsdag",
+        "5": "Fredag",
+        "6": "Lørdag",
+        "7": "Søndag"
+      },
+      "save": "Gem",
+      "saving": "Gemmer…",
+      "saved": "Gemt.",
+      "errors": {
+        "fixFields": "Ret venligst felterne markeret nedenfor.",
+        "notAllowed": "Kun ejeren eller en leder kan ændre indstillingerne.",
+        "addressNotFound": "Vi kunne ikke finde adressen i Danmark. Tjek vej, postnummer og by.",
+        "lookupUnavailable": "Adresseopslaget virker ikke lige nu. Prøv igen om nogle minutter.",
+        "generic": "Noget gik galt. Intet blev gemt. Prøv igen."
+      },
+      "fieldErrors": {
+        "required": "Udfyld dette felt.",
+        "tooLong": "Teksten er for lang.",
+        "emailInvalid": "Skriv en gyldig e-mailadresse.",
+        "phoneInvalid": "Skriv et gyldigt telefonnummer.",
+        "websiteInvalid": "Skriv en gyldig webadresse.",
+        "postcodeInvalid": "Skriv et dansk postnummer på 4 cifre.",
+        "servicesRequired": "Vælg mindst én ydelse.",
+        "radiusInvalid": "Vælg en af afstandene på listen."
+      },
+      "dayErrors": {
+        "timeInvalid": "Udfyld begge tider, eller sæt kryds i Lukket.",
+        "closesBeforeOpens": "Lukketiden skal være efter åbningstiden."
+      },
+      "link": "Virksomhedsindstillinger"
     }
   }
 }

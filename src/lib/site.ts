@@ -14,6 +14,8 @@ export const SITE = {
   searchRadiiKm: [5, 2, 10, 25] as const,
   /** Maximum partners returned by one search. */
   searchLimit: 50,
+  /** Service radius choices (km) a partner can pick for pickup and home visits. */
+  partnerServiceRadiiKm: [3, 5, 10, 15, 25] as const,
   /** Address lookup provider (server-side only). Searches stay in Denmark. */
   geocoder: {
     url: "https://nominatim.openstreetmap.org/search",

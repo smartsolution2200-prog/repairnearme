@@ -56,7 +56,7 @@ export default async function LocaleLayout({
     LanguageSwitcher: allMessages.LanguageSwitcher,
     Nav: allMessages.Nav,
     Search: allMessages.Search,
-    Partners: { apply: allMessages.Partners.apply },
+    Partners: { apply: allMessages.Partners.apply, settings: allMessages.Partners.settings },
   };
 
   return (

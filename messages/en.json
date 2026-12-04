@@ -563,6 +563,61 @@
         "suspended": "Suspend",
         "reactivate": "Reactivate"
       }
+    },
+    "settings": {
+      "title": "Business settings",
+      "loading": "Loading business settings…",
+      "back": "Back to the partner area",
+      "loadError": "The settings could not be loaded. Please try again in a moment.",
+      "readOnly": "You can see these settings. Only the owner or a manager can change them.",
+      "groups": {
+        "profile": "Business profile",
+        "address": "Shop address and service area",
+        "hours": "Opening hours"
+      },
+      "addressIntro": "Customers see your city and distance. They see the street only after they book.",
+      "radiusLabel": "Pickup and home visit area",
+      "radiusOption": "Up to {km} km from the shop",
+      "radiusHint": "How far from your shop you collect devices or visit customers, if you offer that.",
+      "hoursIntro": "Times are Danish time. Tick Closed for days you are closed.",
+      "hoursNotSaved": "These hours are only a suggestion and are not saved yet. Check them and press Save.",
+      "closed": "Closed",
+      "opensLabel": "{day} opens",
+      "closesLabel": "{day} closes",
+      "weekdays": {
+        "1": "Monday",
+        "2": "Tuesday",
+        "3": "Wednesday",
+        "4": "Thursday",
+        "5": "Friday",
+        "6": "Saturday",
+        "7": "Sunday"
+      },
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Saved.",
+      "errors": {
+        "fixFields": "Please correct the fields marked below.",
+        "notAllowed": "Only the owner or a manager can change these settings.",
+        "addressNotFound": "We could not find this address in Denmark. Check the street, postcode and city.",
+        "lookupUnavailable": "The address lookup is not available right now. Please try again in a few minutes.",
+        "generic": "Something went wrong. Nothing was saved. Please try again."
+      },
+      "fieldErrors": {
+        "required": "Fill in this field.",
+        "tooLong": "This is too long.",
+        "emailInvalid": "Enter a valid email address.",
+        "phoneInvalid": "Enter a valid phone number.",
+        "websiteInvalid": "Enter a valid web address.",
+        "postcodeInvalid": "Enter a 4-digit Danish postcode.",
+        "servicesRequired": "Choose at least one service.",
+        "radiusInvalid": "Choose one of the distances in the list."
+      },
+      "dayErrors": {
+        "timeInvalid": "Enter both times, or tick Closed.",
+        "closesBeforeOpens": "The closing time must be after the opening time."
+      },
+      "link": "Business settings"
     }
   }
 }
