@@ -66,7 +66,7 @@
       "loading": "Henter din konto…",
       "detailsHeading": "Dine oplysninger",
       "noName": "Ikke tilføjet",
-      "comingSoon": "Bookinger, adresser og indstillinger vises her, efterhånden som de bliver tilføjet til platformen.",
+      "comingSoon": "Gemte adresser og indstillinger vises her, efterhånden som de bliver tilføjet platformen.",
       "passwordUpdated": "Din adgangskode er ændret."
     },
     "errors": {
@@ -328,8 +328,9 @@
     "track": {
       "title": "Følg min reparation",
       "intro": "Følg din reparation trin for trin.",
-      "notice": "Sporing af reparationer starter, når der åbnes for booking. Du finder så dine reparationer under Min konto.",
-      "back": "Tilbage til forsiden"
+      "notice": "Log ind for at følge dine reparationer trin for trin under Mine bookinger.",
+      "back": "Tilbage til forsiden",
+      "cta": "Mine bookinger"
     },
     "privacy": {
       "title": "Privatlivspolitik",
@@ -724,7 +725,10 @@
     "hoursUnknown": "Ikke angivet",
     "closed": "Lukket",
     "bookHeading": "Book en reparation",
-    "bookingNotYet": "Online booking er ikke tilgængelig endnu. Den kommer snart, med betaling gennem RepairNearMe."
+    "bookIntro": "Send en reparationsforespørgsel. Butikken bekræfter pris og tidspunkt med dig.",
+    "bookButton": "Book denne butik",
+    "paymentNotYet": "Online betaling er ikke tilgængelig endnu.",
+    "notBookable": "Butikken kan ikke bookes online endnu."
   },
   "AdminUsers": {
     "title": "Brugerkonti",
@@ -746,5 +750,218 @@
     "confirmed": "E-mailen er bekræftet. Personen kan logge ind nu.",
     "error": "Noget gik galt. Intet blev ændret. Prøv igen.",
     "note": "Bekræft kun en e-mail, når du ved, at kontoen tilhører personen, for eksempel efter at de har kontaktet dig fra den adresse. Hver bekræftelse gemmes i revisionsloggen. Der vises op til 200 konti; søg for at finde andre."
+  },
+  "Jobs": {
+    "loading": "Henter…",
+    "bookingTitle": "Din booking",
+    "myBookings": "Mine bookinger",
+    "backToBookings": "Tilbage til mine bookinger",
+    "backToPartner": "Tilbage til partnerområdet",
+    "backToAdmin": "Tilbage til adminområdet",
+    "loadError": "Det kunne ikke hentes lige nu. Prøv igen om lidt.",
+    "bookedNotice": "Din forespørgsel er sendt til butikken. Du kan følge den her.",
+    "cancelledNotice": "Din booking er annulleret.",
+    "actionError": "Det lykkedes ikke. Intet blev ændret. Jobbet kan allerede være gået videre; genindlæs siden og prøv igen.",
+    "referenceLabel": "Bookingnummer",
+    "shopUnavailable": "Butikken er ikke længere på listen.",
+    "trackerHeading": "Status",
+    "detailsHeading": "Detaljer",
+    "stepDone": "(udført)",
+    "stepNotYet": "(ikke endnu)",
+    "reason": "Begrundelse: {note}",
+    "rejectedHelp": "Du kan booke en anden butik. Vores team kan også flytte din forespørgsel til en anden butik og giver besked her.",
+    "cancelledHelp": "Der sker ikke mere med denne booking.",
+    "repair": "Reparation",
+    "device": "Enhed",
+    "problem": "Problem",
+    "service": "Service",
+    "preferredTime": "Ønsket tidspunkt",
+    "noPreferredTime": "Intet ønske",
+    "address": "Adresse",
+    "estimate": "Prisoverslag",
+    "estimateFrom": "Fra {price} (butikkens fra-pris)",
+    "estimateQuote": "Pris efter aftale",
+    "contact": "Kontakt",
+    "booked": "Booket",
+    "paymentNote": "Online betaling er ikke tilgængelig endnu. Butikken aftaler den endelige pris med dig, før den reparerer noget. Du bliver ikke opkrævet gennem RepairNearMe, før online betaling åbner.",
+    "notificationsNote": "Opdateringer på e-mail og sms er ikke tilgængelige endnu. Se denne side for den seneste status.",
+    "cancelHeading": "Annullér bookingen",
+    "cancelHelp": "Du kan annullere, indtil butikken har din enhed.",
+    "cancel": "Annullér booking",
+    "noBookings": "Du har ingen bookinger endnu.",
+    "findRepair": "Find en reparation",
+    "bookedOn": "Booket {date}",
+    "partnerTitle": "Opgaver",
+    "partnerLink": "Opgaver",
+    "newCount": "{count, plural, one {# ny forespørgsel} other {# nye forespørgsler}} venter på svar",
+    "updatedTo": "Opdateret: {status}.",
+    "partnerNotificationsNote": "Besked på e-mail og sms er ikke tilgængelig endnu. Se denne side for nye forespørgsler.",
+    "filterLabel": "Vis opgaver",
+    "openJobs": "Åbne ({count})",
+    "closedJobs": "Lukkede ({count})",
+    "noOpenJobs": "Ingen åbne opgaver lige nu.",
+    "noClosedJobs": "Ingen lukkede opgaver endnu.",
+    "onlyOwnerDecides": "En ejer eller leder accepterer eller afviser nye forespørgsler.",
+    "accept": "Acceptér",
+    "acceptFor": "Acceptér {ref}",
+    "reject": "Afvis",
+    "rejectFor": "Afvis {ref}",
+    "rejectReason": "Begrundelse for afvisning (valgfri, vises for kunden)",
+    "adminTitle": "Reparationsopgaver",
+    "adminFilters": {
+      "attention": "Kræver handling",
+      "open": "Åbne",
+      "closed": "Lukkede"
+    },
+    "adminEmpty": "Ingen opgaver her.",
+    "reassignTo": "Flyt til butik",
+    "reassign": "Flyt opgave",
+    "reassignedNotice": "Opgaven er flyttet. Den nye butik ser den som en ny forespørgsel.",
+    "adminDone": "Opgaven er opdateret.",
+    "adminCancel": "Annullér opgave",
+    "cancelFor": "Annullér {ref}",
+    "adminNote": "Kun forespurgte eller afviste opgaver kan flyttes til en anden butik. En opgave, som en butik har accepteret, flyttes aldrig. Hver ændring gemmes i revisionsloggen.",
+    "status": {
+      "requested": "Forespørgsel sendt",
+      "accepted": "Accepteret af butikken",
+      "rejected": "Afvist af butikken",
+      "cancelled": "Annulleret",
+      "technician_on_the_way": "Tekniker på vej",
+      "device_received": "Enhed modtaget",
+      "in_repair": "Reparation i gang",
+      "repair_completed": "Reparation færdig",
+      "ready_for_collection": "Klar til afhentning",
+      "out_for_delivery": "På vej tilbage til dig",
+      "completed": "Afsluttet"
+    },
+    "tracker": {
+      "requested": "Forespørgsel sendt",
+      "accepted": "Accepteret af butikken",
+      "rejected": "Afvist af butikken",
+      "cancelled": "Annulleret",
+      "technician_on_the_way": "Tekniker på vej",
+      "device_received": "Enhed modtaget",
+      "in_repair": "Reparation i gang",
+      "repair_completed": "Reparation færdig",
+      "ready_for_collection": "Klar til afhentning",
+      "out_for_delivery": "På vej tilbage til dig",
+      "completed": "Afsluttet"
+    },
+    "action": {
+      "accepted": "Acceptér",
+      "rejected": "Afvis",
+      "technician_on_the_way": "Tekniker er på vej",
+      "device_received": "Enhed modtaget",
+      "in_repair": "Start reparation",
+      "repair_completed": "Reparation færdig",
+      "ready_for_collection": "Klar til afhentning",
+      "out_for_delivery": "Sendt retur til kunden",
+      "completed": "Afslut job (udleveret)"
+    },
+    "next": {
+      "requested": {
+        "dropoff": "Venter på, at butikken accepterer din forespørgsel.",
+        "pickup": "Venter på, at butikken accepterer din forespørgsel.",
+        "home_visit": "Venter på, at butikken accepterer din forespørgsel."
+      },
+      "accepted": {
+        "dropoff": "Aflever din enhed i butikken. Butikken ringer måske for at aftale et tidspunkt.",
+        "pickup": "Butikken ringer til dig for at aftale afhentningen.",
+        "home_visit": "Butikken ringer til dig for at bekræfte besøget."
+      },
+      "technician_on_the_way": {
+        "dropoff": "",
+        "pickup": "",
+        "home_visit": "Teknikeren er på vej til dig."
+      },
+      "device_received": {
+        "dropoff": "Butikken har din enhed og går i gang med reparationen.",
+        "pickup": "Butikken har din enhed og går i gang med reparationen.",
+        "home_visit": ""
+      },
+      "in_repair": {
+        "dropoff": "Din enhed bliver repareret.",
+        "pickup": "Din enhed bliver repareret.",
+        "home_visit": "Din enhed bliver repareret."
+      },
+      "repair_completed": {
+        "dropoff": "Butikken giver besked, når du kan hente den.",
+        "pickup": "Butikken sender din enhed retur.",
+        "home_visit": "Teknikeren afslutter besøget."
+      },
+      "ready_for_collection": {
+        "dropoff": "Hent din enhed i butikken.",
+        "pickup": "",
+        "home_visit": ""
+      },
+      "out_for_delivery": {
+        "dropoff": "",
+        "pickup": "Din enhed er på vej tilbage til dig.",
+        "home_visit": ""
+      }
+    },
+    "serviceTypes": {
+      "dropoff": "Indlevering i butik",
+      "pickup": "Afhentning og levering",
+      "home_visit": "Besøg hjemme eller på arbejdet"
+    }
+  },
+  "Booking": {
+    "title": "Book en reparation",
+    "loading": "Henter…",
+    "back": "Tilbage til butikken",
+    "withShop": "Hos {name}",
+    "unavailable": "Booking er ikke tilgængelig lige nu. Prøv igen om lidt.",
+    "notBookable": "Butikken har ikke angivet sine reparationer endnu og kan derfor ikke bookes online.",
+    "from": "fra {price}",
+    "noPasswords": "Skriv aldrig din enheds kode eller adgangskoder her. Butikken spørger ved fremmøde, hvis den skal bruge dem til test.",
+    "deviceHeading": "Din enhed",
+    "category": "Reparation",
+    "brand": "Mærke",
+    "brandOther": "Andet eller ikke på listen",
+    "deviceModel": "Model (valgfri)",
+    "deviceModelPlaceholder": "f.eks. iPhone 13",
+    "problem": "Hvad er der galt?",
+    "problemHint": "For eksempel: knust skærm, batteriet aflades hurtigt, lader ikke.",
+    "serviceHeading": "Hvordan skal reparationen foregå?",
+    "serviceTypes": {
+      "dropoff": "Indlevering i butik",
+      "pickup": "Afhentning og levering",
+      "home_visit": "Besøg hjemme eller på arbejdet"
+    },
+    "serviceHints": {
+      "dropoff": "Du afleverer enheden i butikken.",
+      "pickup": "Butikken henter enheden og bringer den tilbage.",
+      "home_visit": "En tekniker kommer til dig."
+    },
+    "addressPickup": "Hvor skal enheden hentes?",
+    "addressVisit": "Hvor skal teknikeren komme?",
+    "street": "Gade og nummer",
+    "postcode": "Postnummer",
+    "city": "By",
+    "preferredTime": "Ønsket tidspunkt (valgfrit)",
+    "preferredTimeHint": "Butikken bekræfter tidspunktet med dig.",
+    "contactHeading": "Dine kontaktoplysninger",
+    "contactName": "Navn",
+    "contactPhone": "Telefon",
+    "contactPhoneHint": "Kun butikken, der reparerer din enhed, kan se det.",
+    "paymentNote": "Online betaling er ikke tilgængelig endnu. Du sender en reparationsforespørgsel; butikken bekræfter pris og tidspunkt med dig.",
+    "submit": "Send reparationsforespørgsel",
+    "sending": "Sender…",
+    "fieldErrors": {
+      "required": "Udfyld dette felt.",
+      "tooLong": "Det er for langt.",
+      "tooShort": "Beskriv problemet med lidt flere ord.",
+      "phoneInvalid": "Skriv et telefonnummer, for eksempel +45 12 34 56 78.",
+      "postcodeInvalid": "Skriv et dansk postnummer med 4 cifre.",
+      "timeInvalid": "Vælg dato og tidspunkt.",
+      "timePast": "Vælg et tidspunkt i fremtiden."
+    },
+    "errors": {
+      "fixFields": "Ret felterne markeret nedenfor.",
+      "notAvailable": "Butikken kan ikke tage denne booking lige nu. Vælg en anden reparation eller butik.",
+      "signIn": "Log ind igen for at booke.",
+      "generic": "Noget gik galt. Intet blev booket. Prøv igen."
+    }
   }
 }

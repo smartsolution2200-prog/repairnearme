@@ -62,6 +62,7 @@ export default async function LocaleLayout({
       services: allMessages.Partners.services,
       team: allMessages.Partners.team,
     },
+    Booking: allMessages.Booking,
   };
 
   return (

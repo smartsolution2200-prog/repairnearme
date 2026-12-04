@@ -18,7 +18,12 @@ const SECTIONS = [
   "categories", "pricingRules", "serviceAreas", "settings", "auditLogs",
 ] as const;
 
-const LIVE_SECTIONS = { customers: "/admin/users", partnerShops: "/admin/partners" } as const;
+const LIVE_SECTIONS = {
+  customers: "/admin/users",
+  partnerShops: "/admin/partners",
+  allJobs: "/admin/jobs",
+  jobAllocation: "/admin/jobs",
+} as const;
 
 export default async function AdminPage({
   params,

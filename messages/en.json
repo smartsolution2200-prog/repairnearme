@@ -66,7 +66,7 @@
       "loading": "Loading your account…",
       "detailsHeading": "Your details",
       "noName": "Not added",
-      "comingSoon": "Bookings, addresses and settings will appear here as they are added to the platform.",
+      "comingSoon": "Saved addresses and settings will appear here as they are added to the platform.",
       "passwordUpdated": "Your password has been changed."
     },
     "errors": {
@@ -328,8 +328,9 @@
     "track": {
       "title": "Track my repair",
       "intro": "Follow your repair step by step.",
-      "notice": "Repair tracking starts when bookings open. You will then find your repairs under My account.",
-      "back": "Back to the homepage"
+      "notice": "Log in to follow your repairs step by step under My bookings.",
+      "back": "Back to the homepage",
+      "cta": "My bookings"
     },
     "privacy": {
       "title": "Privacy policy",
@@ -724,7 +725,10 @@
     "hoursUnknown": "Not given",
     "closed": "Closed",
     "bookHeading": "Book a repair",
-    "bookingNotYet": "Online booking is not available yet. It is coming soon, with payment through RepairNearMe."
+    "bookIntro": "Send a repair request. The shop confirms the price and time with you.",
+    "bookButton": "Book this shop",
+    "paymentNotYet": "Online payment is not available yet.",
+    "notBookable": "This shop cannot be booked online yet."
   },
   "AdminUsers": {
     "title": "User accounts",
@@ -746,5 +750,218 @@
     "confirmed": "The email is confirmed. The person can log in now.",
     "error": "Something went wrong. Nothing was changed. Please try again.",
     "note": "Only confirm an email when you know the account belongs to that person, for example after they contacted you from that address. Each confirmation is saved in the audit log. Up to 200 accounts are shown; search to find others."
+  },
+  "Jobs": {
+    "loading": "Loading…",
+    "bookingTitle": "Your booking",
+    "myBookings": "My bookings",
+    "backToBookings": "Back to my bookings",
+    "backToPartner": "Back to the partner area",
+    "backToAdmin": "Back to the admin area",
+    "loadError": "This could not be loaded right now. Please try again in a moment.",
+    "bookedNotice": "Your request has been sent to the shop. You can follow it here.",
+    "cancelledNotice": "Your booking is cancelled.",
+    "actionError": "That did not work. Nothing was changed. The job may have moved on already; reload the page and try again.",
+    "referenceLabel": "Booking number",
+    "shopUnavailable": "The shop is no longer listed.",
+    "trackerHeading": "Status",
+    "detailsHeading": "Details",
+    "stepDone": "(done)",
+    "stepNotYet": "(not yet)",
+    "reason": "Reason: {note}",
+    "rejectedHelp": "You can book another shop. Our team may also move your request to another shop and will tell you here.",
+    "cancelledHelp": "Nothing more will happen with this booking.",
+    "repair": "Repair",
+    "device": "Device",
+    "problem": "Problem",
+    "service": "Service",
+    "preferredTime": "Preferred time",
+    "noPreferredTime": "No preference",
+    "address": "Address",
+    "estimate": "Price estimate",
+    "estimateFrom": "From {price} (the shop's listed starting price)",
+    "estimateQuote": "Price on quote",
+    "contact": "Contact",
+    "booked": "Booked",
+    "paymentNote": "Online payment is not available yet. The shop confirms the final price with you before it repairs anything. You will not be charged through RepairNearMe until online payment opens.",
+    "notificationsNote": "Email and text message updates are not available yet. Check this page for the latest status.",
+    "cancelHeading": "Cancel the booking",
+    "cancelHelp": "You can cancel until the shop has your device.",
+    "cancel": "Cancel booking",
+    "noBookings": "You have no bookings yet.",
+    "findRepair": "Find a repair",
+    "bookedOn": "Booked {date}",
+    "partnerTitle": "Jobs",
+    "partnerLink": "Jobs",
+    "newCount": "{count, plural, one {# new request} other {# new requests}} waiting for an answer",
+    "updatedTo": "Updated: {status}.",
+    "partnerNotificationsNote": "Email and text message alerts are not available yet. Check this page for new requests.",
+    "filterLabel": "Show jobs",
+    "openJobs": "Open ({count})",
+    "closedJobs": "Closed ({count})",
+    "noOpenJobs": "No open jobs right now.",
+    "noClosedJobs": "No closed jobs yet.",
+    "onlyOwnerDecides": "An owner or manager accepts or declines new requests.",
+    "accept": "Accept",
+    "acceptFor": "Accept {ref}",
+    "reject": "Decline",
+    "rejectFor": "Decline {ref}",
+    "rejectReason": "Reason for declining (optional, shown to the customer)",
+    "adminTitle": "Repair jobs",
+    "adminFilters": {
+      "attention": "Needs attention",
+      "open": "Open",
+      "closed": "Closed"
+    },
+    "adminEmpty": "No jobs here.",
+    "reassignTo": "Move to shop",
+    "reassign": "Move job",
+    "reassignedNotice": "The job was moved. The new shop sees it as a new request.",
+    "adminDone": "The job is updated.",
+    "adminCancel": "Cancel job",
+    "cancelFor": "Cancel {ref}",
+    "adminNote": "Only requested or declined jobs can be moved to another shop. A job a shop has accepted is never moved. Every change is saved in the audit log.",
+    "status": {
+      "requested": "Request sent",
+      "accepted": "Accepted by the shop",
+      "rejected": "Declined by the shop",
+      "cancelled": "Cancelled",
+      "technician_on_the_way": "Technician on the way",
+      "device_received": "Device received",
+      "in_repair": "Repair in progress",
+      "repair_completed": "Repair completed",
+      "ready_for_collection": "Ready for collection",
+      "out_for_delivery": "On the way back to you",
+      "completed": "Completed"
+    },
+    "tracker": {
+      "requested": "Request sent",
+      "accepted": "Accepted by the shop",
+      "rejected": "Declined by the shop",
+      "cancelled": "Cancelled",
+      "technician_on_the_way": "Technician on the way",
+      "device_received": "Device received",
+      "in_repair": "Repair in progress",
+      "repair_completed": "Repair completed",
+      "ready_for_collection": "Ready for collection",
+      "out_for_delivery": "On the way back to you",
+      "completed": "Completed"
+    },
+    "action": {
+      "accepted": "Accept",
+      "rejected": "Decline",
+      "technician_on_the_way": "Technician is on the way",
+      "device_received": "Device received",
+      "in_repair": "Start repair",
+      "repair_completed": "Repair completed",
+      "ready_for_collection": "Ready for collection",
+      "out_for_delivery": "Sent back to customer",
+      "completed": "Close job (handed over)"
+    },
+    "next": {
+      "requested": {
+        "dropoff": "Waiting for the shop to accept your request.",
+        "pickup": "Waiting for the shop to accept your request.",
+        "home_visit": "Waiting for the shop to accept your request."
+      },
+      "accepted": {
+        "dropoff": "Bring your device to the shop. The shop may call you to agree a time.",
+        "pickup": "The shop will call you to arrange the collection.",
+        "home_visit": "The shop will call you to confirm the visit."
+      },
+      "technician_on_the_way": {
+        "dropoff": "",
+        "pickup": "",
+        "home_visit": "The technician is on the way to you."
+      },
+      "device_received": {
+        "dropoff": "The shop has your device and will start the repair.",
+        "pickup": "The shop has your device and will start the repair.",
+        "home_visit": ""
+      },
+      "in_repair": {
+        "dropoff": "Your device is being repaired.",
+        "pickup": "Your device is being repaired.",
+        "home_visit": "Your device is being repaired."
+      },
+      "repair_completed": {
+        "dropoff": "The shop will tell you when you can collect it.",
+        "pickup": "The shop will send your device back.",
+        "home_visit": "The technician will finish the visit."
+      },
+      "ready_for_collection": {
+        "dropoff": "Collect your device at the shop.",
+        "pickup": "",
+        "home_visit": ""
+      },
+      "out_for_delivery": {
+        "dropoff": "",
+        "pickup": "Your device is on its way back to you.",
+        "home_visit": ""
+      }
+    },
+    "serviceTypes": {
+      "dropoff": "Shop drop-off",
+      "pickup": "Pickup and return delivery",
+      "home_visit": "Home or workplace visit"
+    }
+  },
+  "Booking": {
+    "title": "Book a repair",
+    "loading": "Loading…",
+    "back": "Back to the shop",
+    "withShop": "With {name}",
+    "unavailable": "Booking is not available right now. Please try again in a moment.",
+    "notBookable": "This shop has not listed its repairs yet, so it cannot be booked online.",
+    "from": "from {price}",
+    "noPasswords": "Never write your device's passcode or passwords here. The shop will ask in person if it needs them for testing.",
+    "deviceHeading": "Your device",
+    "category": "Repair",
+    "brand": "Brand",
+    "brandOther": "Other or not listed",
+    "deviceModel": "Model (optional)",
+    "deviceModelPlaceholder": "e.g. iPhone 13",
+    "problem": "What is wrong?",
+    "problemHint": "For example: cracked screen, battery drains fast, does not charge.",
+    "serviceHeading": "How should the repair happen?",
+    "serviceTypes": {
+      "dropoff": "Shop drop-off",
+      "pickup": "Pickup and return delivery",
+      "home_visit": "Home or workplace visit"
+    },
+    "serviceHints": {
+      "dropoff": "You bring the device to the shop.",
+      "pickup": "The shop collects the device and returns it.",
+      "home_visit": "A technician comes to you."
+    },
+    "addressPickup": "Where should the device be collected?",
+    "addressVisit": "Where should the technician come?",
+    "street": "Street and number",
+    "postcode": "Postcode",
+    "city": "City",
+    "preferredTime": "Preferred time (optional)",
+    "preferredTimeHint": "The shop confirms the time with you.",
+    "contactHeading": "Your contact details",
+    "contactName": "Name",
+    "contactPhone": "Phone",
+    "contactPhoneHint": "Only the shop handling your repair sees it.",
+    "paymentNote": "Online payment is not available yet. This sends a repair request; the shop confirms the price and time with you.",
+    "submit": "Send repair request",
+    "sending": "Sending…",
+    "fieldErrors": {
+      "required": "Fill in this field.",
+      "tooLong": "This is too long.",
+      "tooShort": "Please describe the problem in a few more words.",
+      "phoneInvalid": "Enter a phone number, for example +45 12 34 56 78.",
+      "postcodeInvalid": "Enter a 4-digit Danish postcode.",
+      "timeInvalid": "Choose a date and time.",
+      "timePast": "Choose a time in the future."
+    },
+    "errors": {
+      "fixFields": "Please correct the fields marked below.",
+      "notAvailable": "This shop cannot take this booking right now. Choose another repair or shop.",
+      "signIn": "Please log in again to book.",
+      "generic": "Something went wrong. Nothing was booked. Please try again."
+    }
   }
 }

@@ -5,5 +5,5 @@ export function generateMetadata({ params }: PageProps<"/[locale]/track">) {
 }
 
 export default async function Page({ params }: PageProps<"/[locale]/track">) {
-  return <InfoPage params={params} pageKey="track" />;
+  return <InfoPage params={params} pageKey="track" ctaHref="/bookings" />;
 }

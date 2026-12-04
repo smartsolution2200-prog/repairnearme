@@ -174,7 +174,22 @@ async function Shop({
         <h2 id="shop-book-heading" className="text-lg font-semibold">
           {t("bookHeading")}
         </h2>
-        <p>{t("bookingNotYet")}</p>
+        {repairs.length && (profile.offersDropoff || profile.offersPickup || profile.offersHomeVisit) ? (
+          <>
+            <p>{t("bookIntro")}</p>
+            <p>
+              <Link
+                href={{ pathname: "/book", query: { partner: profile.id } }}
+                className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-6 font-semibold text-primary-foreground hover:bg-primary-hover"
+              >
+                {t("bookButton")}
+              </Link>
+            </p>
+            <p className="text-sm text-muted">{t("paymentNotYet")}</p>
+          </>
+        ) : (
+          <p>{t("notBookable")}</p>
+        )}
       </section>
     </>
   );

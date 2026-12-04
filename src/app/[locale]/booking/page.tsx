@@ -1,0 +1,126 @@
+import { Suspense } from "react";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Link, redirect } from "@/i18n/navigation";
+import type { Locale } from "@/i18n/routing";
+import { toLocale } from "@/lib/auth/redirects";
+import { getUserAccess } from "@/lib/auth/access";
+import { getPartnerProfile } from "@/lib/catalogue";
+import { changeJobStatus } from "@/lib/jobs/actions";
+import { loadJob } from "@/lib/jobs/load";
+import { canCustomerCancel } from "@/lib/jobs/status";
+import { FormMessage } from "@/components/auth/FormParts";
+import { JobDetails, StatusBadge, Tracker } from "@/components/jobs/JobParts";
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+const CARD = "flex flex-col gap-4 rounded-card border border-border bg-card p-5";
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/booking">): Promise<Metadata> {
+  const locale = toLocale((await params).locale);
+  const t = await getTranslations({ locale, namespace: "Jobs" });
+  return { title: t("bookingTitle"), robots: { index: false } };
+}
+
+export default async function BookingPage({ params, searchParams }: PageProps<"/[locale]/booking">) {
+  const locale = toLocale((await params).locale);
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: "Jobs" });
+  return (
+    <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-12 sm:px-6">
+      <Suspense fallback={<p className="text-muted">{t("loading")}</p>}>
+        <Booking locale={locale} searchParams={searchParams} />
+      </Suspense>
+    </div>
+  );
+}
+
+async function Booking({
+  locale,
+  searchParams,
+}: {
+  locale: Locale;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const sp = await searchParams;
+  const id = typeof sp.id === "string" ? sp.id.toLowerCase() : "";
+  if (!UUID.test(id)) notFound();
+  const result = await getUserAccess();
+  if (!result) {
+    return redirect({ href: { pathname: "/login", query: { next: `/${locale}/booking?id=${id}` } }, locale });
+  }
+  const t = await getTranslations({ locale, namespace: "Jobs" });
+  const loaded = await loadJob(id, locale);
+  const back = (
+    <p>
+      <Link href="/bookings" className="text-sm font-semibold text-primary underline">{t("backToBookings")}</Link>
+    </p>
+  );
+  if ("error" in loaded) {
+    return (
+      <>
+        {back}
+        <p role="alert" className="rounded-card border border-danger bg-danger-soft p-4 text-danger">{t("loadError")}</p>
+      </>
+    );
+  }
+  // RLS returns nothing for jobs that are not the user's.
+  if (!loaded.job) notFound();
+  const { job, history } = loaded;
+  const isCustomer = job.customerId === result.user.id;
+  const shop = await getPartnerProfile(job.partnerId);
+  const shopName = shop && shop !== "missing" ? shop.name : null;
+
+  return (
+    <>
+      {back}
+      {sp.booked === "1" ? <FormMessage tone="success">{t("bookedNotice")}</FormMessage> : null}
+      {sp.done === "cancelled" ? <FormMessage tone="success">{t("cancelledNotice")}</FormMessage> : null}
+      {sp.error ? <FormMessage tone="error">{t("actionError")}</FormMessage> : null}
+      <header className="flex flex-col gap-2">
+        <p className="text-sm font-semibold text-muted">{t("referenceLabel")}</p>
+        <h1 className="text-3xl font-bold tracking-tight">{job.reference}</h1>
+        <p>
+          <StatusBadge status={job.status} label={t(`status.${job.status}`)} />
+        </p>
+        <p className="text-muted">
+          {shopName ? (
+            <Link href={{ pathname: "/repair-shop", query: { id: job.partnerId } }} className="text-primary underline">
+              {shopName}
+            </Link>
+          ) : (
+            t("shopUnavailable")
+          )}
+        </p>
+      </header>
+
+      <section aria-labelledby="tracker-heading" className={CARD}>
+        <h2 id="tracker-heading" className="text-lg font-semibold">{t("trackerHeading")}</h2>
+        <Tracker job={job} history={history} locale={locale} />
+      </section>
+
+      <section aria-labelledby="details-heading" className={CARD}>
+        <h2 id="details-heading" className="text-lg font-semibold">{t("detailsHeading")}</h2>
+        <JobDetails job={job} locale={locale} showContact />
+      </section>
+
+      <p className="rounded-card border border-border p-4 text-sm">{t("paymentNote")}</p>
+      <p className="text-sm text-muted">{t("notificationsNote")}</p>
+
+      {isCustomer && canCustomerCancel(job.status) ? (
+        <form action={changeJobStatus} className={CARD}>
+          <input type="hidden" name="locale" value={locale} />
+          <input type="hidden" name="jobId" value={job.id} />
+          <input type="hidden" name="status" value="cancelled" />
+          <h2 className="text-lg font-semibold">{t("cancelHeading")}</h2>
+          <p className="text-sm text-muted">{t("cancelHelp")}</p>
+          <div>
+            <button type="submit" className="inline-flex min-h-11 items-center justify-center rounded-full border border-danger px-5 font-semibold text-danger hover:bg-danger-soft">
+              {t("cancel")}
+            </button>
+          </div>
+        </form>
+      ) : null}
+    </>
+  );
+}
