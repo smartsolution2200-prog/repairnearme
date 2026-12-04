@@ -7,6 +7,7 @@ import { toLocale } from "@/lib/auth/redirects";
 import { getUserAccess } from "@/lib/auth/access";
 import { createClient } from "@/lib/supabase/server";
 import { dateTimeFormat, JOB_SELECT, toJob } from "@/lib/jobs/load";
+import LiveRefresh from "@/components/live/LiveRefresh";
 import { StatusBadge } from "@/components/jobs/JobParts";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/bookings">): Promise<Metadata> {
@@ -57,6 +58,8 @@ async function Bookings({ locale }: { locale: Locale }) {
     );
   }
   return (
+    <>
+    <LiveRefresh label={t("liveUpdated")} sources={[{ table: "repair_jobs", filter: `customer_id=eq.${result.user.id}` }]} />
     <ul className="flex flex-col gap-4">
       {jobs.map((j) => (
         <li key={j.id} className="flex flex-col gap-2 rounded-card border border-border p-5">
@@ -79,5 +82,6 @@ async function Bookings({ locale }: { locale: Locale }) {
         </li>
       ))}
     </ul>
+    </>
   );
 }

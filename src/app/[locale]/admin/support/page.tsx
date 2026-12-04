@@ -8,6 +8,7 @@ import { requireArea } from "@/lib/auth/access";
 import { createClient } from "@/lib/supabase/server";
 import { dateTimeFormat } from "@/lib/jobs/load";
 import { CASE_BADGE, CASE_SELECT, type CaseRow, caseNumber, one } from "@/lib/support/cases";
+import LiveRefresh from "@/components/live/LiveRefresh";
 import { FormMessage } from "@/components/auth/FormParts";
 
 const FILTERS = ["waiting", "resolved", "all"] as const;
@@ -64,6 +65,7 @@ async function AdminSupport({
         <Link href="/admin" className="text-sm font-semibold text-primary underline">{t("backToAdminHome")}</Link>
       </p>
       <h1 className="text-3xl font-bold tracking-tight">{t("adminTitle")}</h1>
+      <LiveRefresh label={t("liveUpdated")} sources={[{ table: "support_tickets" }]} />
       <p className="text-muted">{t("adminIntro")}</p>
       {error ? <FormMessage tone="error">{t("loadError")}</FormMessage> : null}
 

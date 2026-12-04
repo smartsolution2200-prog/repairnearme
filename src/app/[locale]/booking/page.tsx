@@ -13,6 +13,7 @@ import { dateTimeFormat } from "@/lib/jobs/load";
 import { loadJob } from "@/lib/jobs/load";
 import { canCustomerCancel, canSendQuote, latestQuote } from "@/lib/jobs/status";
 import { formatKr } from "@/lib/partners/services";
+import LiveRefresh from "@/components/live/LiveRefresh";
 import PrintButton from "@/components/jobs/PrintButton";
 import { FormMessage } from "@/components/auth/FormParts";
 import { JobDetails, QuoteList, StatusBadge, Tracker } from "@/components/jobs/JobParts";
@@ -93,6 +94,11 @@ async function Booking({
   return (
     <>
       {viewerBack}
+      <LiveRefresh label={t("liveUpdated")} sources={[
+        { table: "repair_jobs", filter: `id=eq.${job.id}` },
+        { table: "repair_job_messages", filter: `job_id=eq.${job.id}` },
+        { table: "repair_job_quotes", filter: `job_id=eq.${job.id}` },
+      ]} />
       {sp.booked === "1" ? <FormMessage tone="success">{t("bookedNotice")}</FormMessage> : null}
       {sp.done === "cancelled" ? <FormMessage tone="success">{t("cancelledNotice")}</FormMessage> : null}
       {sp.done === "quoteApproved" ? <FormMessage tone="success">{t("quoteApprovedNotice")}</FormMessage> : null}
