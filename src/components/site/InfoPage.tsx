@@ -1,0 +1,86 @@
+import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import { toLocale } from "@/lib/auth/redirects";
+import { SITE } from "@/lib/site";
+
+export type InfoKey =
+  | "findRepair"
+  | "howItWorks"
+  | "business"
+  | "becomePartner"
+  | "track"
+  | "privacy"
+  | "cookies"
+  | "terms";
+
+type Section = { heading: string; body: string[] };
+
+export async function infoPageMetadata(
+  params: Promise<{ locale: string }>,
+  key: InfoKey,
+): Promise<Metadata> {
+  const locale = toLocale((await params).locale);
+  const t = await getTranslations({ locale, namespace: `Pages.${key}` });
+  return { title: t("title"), description: t("intro") };
+}
+
+/**
+ * A plain content page whose text lives in messages under Pages.<key>:
+ * title, intro, optional notice, sections[{heading, body[]}], optional cta.
+ */
+export async function InfoPage({
+  params,
+  pageKey,
+  children,
+}: {
+  params: Promise<{ locale: string }>;
+  pageKey: InfoKey;
+  children?: React.ReactNode;
+}) {
+  const locale = toLocale((await params).locale);
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: `Pages.${pageKey}` });
+  const sections = (t.has("sections") ? t.raw("sections") : []) as Section[];
+  const email = SITE.contactEmail;
+
+  return (
+    <article className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-4 py-12 sm:px-6">
+      <header className="flex flex-col gap-3">
+        <h1 className="hyphens-auto break-words text-3xl font-bold tracking-tight sm:text-4xl">{t("title")}</h1>
+        <p className="text-lg leading-8 text-muted">{t("intro")}</p>
+        {t.has("notice") ? (
+          <p className="rounded-card border border-border bg-card p-4 text-sm font-semibold">
+            {t("notice", { email })}
+          </p>
+        ) : null}
+      </header>
+      {children}
+      {sections.map((s) => (
+        <section key={s.heading} className="flex flex-col gap-3">
+          <h2 className="text-2xl font-bold tracking-tight">{s.heading}</h2>
+          {s.body.map((p) => (
+            <p key={p} className="leading-7 text-muted">
+              {p.replaceAll("{email}", email)}
+            </p>
+          ))}
+        </section>
+      ))}
+      {t.has("cta") ? (
+        <p>
+          <a
+            href={`mailto:${email}?subject=${encodeURIComponent(t("ctaSubject"))}`}
+            className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-6 font-semibold text-primary-foreground hover:bg-primary-hover"
+          >
+            {t("cta")}
+          </a>
+        </p>
+      ) : null}
+      <p className="text-sm text-muted">
+        <Link href="/" className="underline hover:text-foreground">
+          {t.has("back") ? t("back") : "RepairNearMe"}
+        </Link>
+      </p>
+    </article>
+  );
+}

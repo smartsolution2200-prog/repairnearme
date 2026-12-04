@@ -1,9 +1,9 @@
 # RepairNearMe: Project Status
 
-_Last updated: 2026-12-03 (step 4)_
+_Last updated: 2026-12-04 (step 5)_
 
 ## Current phase
-Phase 1 (spec section 19) is in progress. **Step 4 (role permissions) is built and tested (PR 4).** Step 3 (auth) is merged and live. Step 1 (project setup) is done. Step 2 (database schema) is **applied to the cloud Supabase project and tested** (see Tests, 2026-12-03). The site is hosted on Vercel and connected to Supabase. Step 3 (sign up, log in, log out, password reset) is **built and checked locally and on a Vercel preview, in PR 2. The full email flow against Supabase is not tested yet** (needs the Supabase URL settings below and a test by the owner).
+Phase 1 (spec section 19) is in progress. **Step 5 (customer website) is built and tested (PR 5).** Step 4 (role permissions) is merged and live. Step 3 (auth) is merged and live. Step 1 (project setup) is done. Step 2 (database schema) is **applied to the cloud Supabase project and tested** (see Tests, 2026-12-03). The site is hosted on Vercel and connected to Supabase. Step 3 (sign up, log in, log out, password reset) is **built and checked locally and on a Vercel preview, in PR 2. The full email flow against Supabase is not tested yet** (needs the Supabase URL settings below and a test by the owner).
 
 ## Completed work
 - 2026-11-29: Added `CLAUDE.md` (Claude Code rules) to the repo root.
@@ -63,7 +63,16 @@ Phase 1 (spec section 19) is in progress. **Step 4 (role permissions) is built a
   - Unit tests with Node's built-in runner (`npm test`), no new dependency. New pgTAP file `05_role_access.test.sql`.
   - Driver area waits for Phase 4; business roles for Phase 6.
 
+- 2026-12-04: Phase 1 step 5, customer website (PR 5):
+  - Main navigation from spec 10 (Home, Find a repair, How it works, Business repairs, Become a partner, Track my repair, Log in) with `aria-current`. On small screens it folds into a "Menu" disclosure built on `<details>` (works without JavaScript, closes after navigating).
+  - Homepage with the spec 10 sections: hero with address/postcode search (goes to `/find-repair?q=`), repair categories and popular brands read from the catalogue tables, the four service options, featured partners from `search_partners_near` (approved partners only; honest empty state today), how it works, pickup and delivery (marked "opens later"), business repairs, reviews (empty state: only real reviews will be shown), become a partner, and a new footer with contact and legal links.
+  - New pages: how it works, business repairs, become a partner, track my repair, find a repair (placeholder until step 6), privacy policy, cookie policy, terms. Business and partner pages offer contact by email until their portals exist.
+  - The privacy and cookie policies describe what the site does today (Supabase in Frankfurt, Vercel hosting, only necessary cookies). They are marked for review before bookings open. Terms only cover the marketplace role and accounts; booking, payment, refund and warranty terms come before bookings open.
+  - Public catalogue data uses a cookie-less anon client (`src/lib/supabase/public.ts`) and `"use cache"`, so it can be shared between visitors. Site settings (contact email, launch city, featured radius and count) are in `src/lib/site.ts`.
+  - Admin promotion: `info@repairnearme.dk` was given the admin role on 2026-12-04 after the owner approved it (audit log `role.granted`).
+
 ## Files changed
+- Step 5 (2026-12-04): `src/app/[locale]/layout.tsx`, `src/app/[locale]/page.tsx`, `src/app/[locale]/{find-repair,how-it-works,business,become-partner,track,privacy,cookies,terms}/page.tsx` (new), `src/components/site/{Icon,MainNav,nav,SiteFooter,ServiceOptions,HowItWorksSteps,InfoPage}.tsx|ts` (new), `src/lib/catalogue.ts` (new), `src/lib/site.ts` (new), `src/lib/supabase/public.ts` (new), `messages/da.json`, `messages/en.json`, `docs/PROJECT_STATUS.md`
 - Step 4 (2026-12-03): `src/lib/auth/roles.ts` (new), `src/lib/auth/access.ts` (new), `src/lib/auth/page.ts`, `src/components/auth/AreaLinks.tsx` (new), `src/app/[locale]/partner/page.tsx` (new), `src/app/[locale]/admin/page.tsx` (new), `src/app/[locale]/account/page.tsx`, `src/app/[locale]/layout.tsx`, `messages/da.json`, `messages/en.json`, `tests/unit/roles.test.mjs` (new), `supabase/tests/database/05_role_access.test.sql` (new), `package.json` (`test` script), `README.md`, `docs/PROJECT_STATUS.md`
 - Step 3 (2026-12-03): `src/proxy.ts`, `src/lib/supabase/env.ts` (new), `src/lib/supabase/proxy.ts` (new), `src/lib/supabase/client.ts`, `src/lib/supabase/server.ts`, `src/lib/auth/{actions,config,page,redirects,user,validation}.ts` (new), `src/components/auth/{AuthForms,FormParts,AuthNav,LogoutButton}.tsx` (new), `src/app/[locale]/{login,signup,forgot-password,reset-password,account}/page.tsx` (new), `src/app/api/auth/confirm/route.ts` (new), `src/app/[locale]/layout.tsx`, `src/app/globals.css` (error/success colours), `messages/da.json`, `messages/en.json`, `supabase/config.toml`, `docs/PROJECT_STATUS.md`
 - `package.json`, `package-lock.json`, `tsconfig.json`, `next.config.ts`, `eslint.config.mjs`, `.gitignore`, `.env.example`, `README.md`, `AGENTS.md` (generated by create-next-app/`next dev`)
@@ -108,8 +117,11 @@ Phase 1 (spec section 19) is in progress. **Step 4 (role permissions) is built a
 - 2026-12-03 step 4, `05_role_access.test.sql` on the cloud database (one transaction, rolled back): 14/14 pass. Covers own roles only, no self-promotion to admin, no joining a partner team, partner membership with name and status, inactive members excluded, admin sees admin role, visitors read nothing.
 - 2026-12-03 step 4, Playwright on `next start` with a local stand-in for the Supabase API (the container cannot reach Supabase): visitors on `/da/admin`, `/en/partner`, `/da/account` go to log in with the right `next`; customer: account yes, partner shows "not a partner", admin 404; partner owner: partner area lists the business, role and "Waiting for approval", admin 404; admin: admin area shows; a user whose role lookups fail gets no extra access. Admin texts are absent from public pages and from the 404 page. No horizontal scroll at 320 px; Tab order on the account page reaches the area link and Log out. No console errors.
 
+- 2026-12-04 step 5: `npm run lint` pass, `npm run typecheck` pass, `npm run build` pass, `npm test` 6/6.
+- 2026-12-04 step 5, Playwright on `next start` with a local stand-in for Supabase: 10 pages in both languages return 200 at 320 px and 1280 px with one `h1`, a page title, no unlabeled inputs, no untranslated keys and no horizontal scroll; the active menu item has `aria-current`; the hero search goes to `/en/find-repair?q=...`; the mobile menu opens, navigates and closes, and works with JavaScript off; keyboard Tab order runs skip link > logo > menu > Log in > languages > search; featured partners show name, city, distance in Danish number format and service badges when the database returns partners, and the empty state when it returns none. No console errors.
+
 ## Outstanding problems
-- No admin account exists yet. Grant the owner's account admin with the SQL in README "Creating the first admin" (Claude's attempt was blocked by the safety check, which is correct for a privilege grant).
+- Legal texts (privacy, cookies, terms) need review by a Danish lawyer before launch, plus the company's legal name, CVR and address as data controller. Booking, payment, cancellation, refund and warranty terms are still to be written (spec 14).
 - Non-admins get the 404 page, but the HTTP status is 200 and the tab title says "Admin" (the page streams). The admin content itself is never sent.
 - Password reset and the email-link landing page are not tested end to end yet (see Tests). Test them the next time someone uses "Forgot password".
 - Supabase's built-in email only sends to the Supabase team's own addresses, a few per hour. Real customers need a custom SMTP email provider (not chosen yet). Optional later: switch the email templates to `{{ .SiteURL }}/api/auth/confirm?token_hash={{ .TokenHash }}&type=...` so links work when opened on another device.
@@ -137,7 +149,7 @@ Phase 1 (spec section 19) is in progress. **Step 4 (role permissions) is built a
 - The homepage is a placeholder. The full homepage sections and main navigation from spec section 10 come later in Phase 1 (customer website).
 
 ## Next recommended task
-Phase 1 step 5: customer website (spec section 10 homepage sections and main navigation), then step 6 location search. Still open: run `03_addresses.test.sql` in the cloud and generate the database types.
+Phase 1 step 6: location search on `/find-repair` (address/postcode, current location, radius, list of approved partners). Needs a geocoding/map provider for addresses and the map (see Outstanding problems). Still open: run `03_addresses.test.sql` in the cloud and generate the database types.
 
 _Previous (done):_ Phase 1 step 4, role permissions.
 

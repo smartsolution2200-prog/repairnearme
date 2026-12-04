@@ -6,20 +6,12 @@
   "Layout": {
     "skipToContent": "Gå til hovedindhold",
     "brandMark": "Repair<accent>NearMe</accent>",
-    "homeLink": "RepairNearMe – forside",
-    "footer": "RepairNearMe · København"
+    "homeLink": "RepairNearMe – forside"
   },
   "LanguageSwitcher": {
     "label": "Sprog",
     "da": "Dansk",
     "en": "English"
-  },
-  "HomePage": {
-    "brand": "RepairNearMe",
-    "tagline": "Find det. Fiks det. Få det tilbage.",
-    "intro": "En markedsplads, der forbinder dig med reparatører af elektronik i nærheden – først i København.",
-    "statusTitle": "Under opbygning",
-    "statusBody": "Platformen er under opbygning og er endnu ikke åben for bestillinger."
   },
   "Auth": {
     "email": "E-mail",
@@ -153,6 +145,285 @@
         "settings": "Indstillinger",
         "auditLogs": "Revisionslog"
       }
+    }
+  },
+  "Nav": {
+    "label": "Hovedmenu",
+    "menu": "Menu",
+    "home": "Forside",
+    "findRepair": "Find en reparation",
+    "howItWorks": "Sådan virker det",
+    "business": "Erhvervsreparationer",
+    "becomePartner": "Bliv partner",
+    "track": "Følg min reparation"
+  },
+  "Footer": {
+    "tagline": "Find det. Fiks det. Få det tilbage.",
+    "role": "RepairNearMe er en markedsplads. Reparationerne udføres af selvstændige reparationspartnere.",
+    "siteHeading": "RepairNearMe",
+    "legalHeading": "Juridisk",
+    "contactHeading": "Kontakt",
+    "city": "København, Danmark",
+    "privacy": "Privatlivspolitik",
+    "cookies": "Cookiepolitik",
+    "terms": "Vilkår og betingelser",
+    "copyright": "© RepairNearMe"
+  },
+  "Home": {
+    "hero": {
+      "eyebrow": "Elektronikreparation i København",
+      "title": "Find det. Fiks det. Få det tilbage.",
+      "intro": "Sammenlign lokale værksteder og mobile teknikere, vælg indlevering, hjemmebesøg, afhentning eller forsendelse, og følg din reparation, til du har din enhed tilbage.",
+      "searchLabel": "Find en reparation i nærheden",
+      "inputLabel": "Din adresse eller dit postnummer",
+      "inputPlaceholder": "f.eks. 2200 København N",
+      "submit": "Find reparation",
+      "notOpen": "RepairNearMe åbner snart. Der kan ikke bookes endnu."
+    },
+    "categories": {
+      "heading": "Hvad skal repareres?"
+    },
+    "services": {
+      "heading": "Fire måder at få det repareret på",
+      "intro": "Vælg det, der passer dig. Hver partner viser, hvilke muligheder de tilbyder."
+    },
+    "brands": {
+      "heading": "Populære mærker"
+    },
+    "featured": {
+      "heading": "Reparationspartnere i nærheden",
+      "distance": "{km} km fra centrum",
+      "dropoff": "Indlevering i butik",
+      "pickup": "Afhentning og levering",
+      "homeVisit": "Hjemmebesøg",
+      "empty": "Vi er ved at godkende vores første reparationspartnere i København. De vises her, så snart de er godkendt.",
+      "emptyCta": "Har du et værksted?"
+    },
+    "how": {
+      "heading": "Sådan virker det",
+      "more": "Læs mere om, hvordan det virker"
+    },
+    "pickup": {
+      "heading": "Afhentning og levering",
+      "body": "Kan du ikke nå hen til et værksted? En chauffør henter din enhed, kører den til reparationspartneren og bringer den tilbage, når den er repareret. Du kan følge hvert trin.",
+      "note": "Afhentning og levering åbner senere. Vi viser det her, når det er klar."
+    },
+    "business": {
+      "heading": "Reparationer for virksomheder",
+      "body": "Hold virksomhedens telefoner, tablets og computere kørende. Én konto til alle enheder og medarbejdere, med fakturaer til bogføringen.",
+      "cta": "Erhvervsreparationer"
+    },
+    "reviews": {
+      "heading": "Kundeanmeldelser",
+      "empty": "Anmeldelser vises her, når kunder har fået repareret via RepairNearMe. Vi viser kun anmeldelser fra rigtige, gennemførte reparationer."
+    },
+    "partner": {
+      "heading": "Bliv reparationspartner",
+      "body": "Har du et reparationsværksted, eller arbejder du som mobil tekniker i København? Få nye kunder, styr dine opgaver og få betaling gennem én platform.",
+      "cta": "Bliv partner"
+    }
+  },
+  "Services": {
+    "dropoff": {
+      "title": "Indlevering i butik",
+      "body": "Vælg et værksted i nærheden, aflever din enhed, og hent den, når den er repareret."
+    },
+    "mobile": {
+      "title": "Mobil tekniker",
+      "body": "En tekniker kommer hjem til dig eller på din arbejdsplads på et tidspunkt, du vælger."
+    },
+    "pickup": {
+      "title": "Afhentning og retur",
+      "body": "En chauffør henter din enhed, kører den til værkstedet og bringer den tilbage efter reparationen."
+    },
+    "parcel": {
+      "title": "Send som pakke",
+      "body": "Send din enhed til værkstedet, og få den retur med sporbar levering."
+    }
+  },
+  "HowItWorks": {
+    "steps": {
+      "find": {
+        "title": "Find en reparation",
+        "body": "Indtast din adresse, vælg enhed og problem, og se reparationspartnere i nærheden."
+      },
+      "choose": {
+        "title": "Vælg og book",
+        "body": "Sammenlign priser, anmeldelser og servicemuligheder, og book og betal sikkert gennem platformen."
+      },
+      "repair": {
+        "title": "Følg reparationen",
+        "body": "Se hvert trin i et klart sprog: modtaget, undersøgt, repareret, testet."
+      },
+      "back": {
+        "title": "Få den tilbage",
+        "body": "Hent din enhed, eller få den leveret, og skriv en anmeldelse."
+      }
+    }
+  },
+  "Pages": {
+    "findRepair": {
+      "title": "Find en reparation",
+      "intro": "Søg efter reparationspartnere tæt på din adresse.",
+      "notice": "Søgning efter sted åbner sammen med vores første godkendte reparationspartnere. Indtil da er der ingen resultater at vise.",
+      "back": "Tilbage til forsiden"
+    },
+    "howItWorks": {
+      "title": "Sådan virker det",
+      "intro": "RepairNearMe forbinder dig med lokale værksteder og teknikere. Her kan du se, hvad der sker fra søgning til en enhed, der virker.",
+      "sections": [
+        {
+          "heading": "Hvem reparerer min enhed?",
+          "body": [
+            "Reparationerne udføres af selvstændige reparationspartnere, som RepairNearMe har tjekket og godkendt. RepairNearMe driver markedspladsen: søgning, booking, betaling og sporing."
+          ]
+        },
+        {
+          "heading": "Hvad koster det?",
+          "body": [
+            "Hver partner sætter selv sine priser. Du ser prisen, før du booker. Finder partneren noget andet under fejlfindingen, godkender du en eventuel ny pris, før de fortsætter."
+          ]
+        },
+        {
+          "heading": "Skal jeg oplyse min kode?",
+          "body": [
+            "Nej. Vi beder aldrig om din enheds adgangskode eller pinkode i bookingformularen."
+          ]
+        }
+      ],
+      "back": "Tilbage til forsiden"
+    },
+    "business": {
+      "title": "Erhvervsreparationer",
+      "intro": "Reparationer for virksomheder, skoler og organisationer i København.",
+      "notice": "Erhvervskonti åbner senere. Skriv til {email}, hvis du vil have besked, når de er klar.",
+      "sections": [
+        {
+          "heading": "Det får du",
+          "body": [
+            "Én virksomhedskonto med flere medarbejdere og adresser, booking af mange enheder på én gang, godkendelsesregler, månedlige fakturaer og reparationshistorik for hver enhed."
+          ]
+        }
+      ],
+      "cta": "Kontakt os om erhvervsreparationer",
+      "ctaSubject": "Erhvervsreparationer",
+      "back": "Tilbage til forsiden"
+    },
+    "becomePartner": {
+      "title": "Bliv reparationspartner",
+      "intro": "For reparationsværksteder og mobile teknikere i København.",
+      "notice": "Tilmelding som partner online åbner snart. Skriv til {email}, så kontakter vi dig, når den er klar.",
+      "sections": [
+        {
+          "heading": "Derfor skal du være med",
+          "body": [
+            "Bliv fundet af kunder i nærheden, modtag bookinger, hvor enhed og problem er beskrevet på forhånd, og følg alle opgaver ét sted."
+          ]
+        },
+        {
+          "heading": "Sådan foregår det",
+          "body": [
+            "Du ansøger med virksomhedens oplysninger og CVR-nummer. Vi gennemgår alle ansøgninger, før dit værksted bliver vist for kunderne."
+          ]
+        }
+      ],
+      "cta": "Kontakt os om at blive partner",
+      "ctaSubject": "Partnertilmelding",
+      "back": "Tilbage til forsiden"
+    },
+    "track": {
+      "title": "Følg min reparation",
+      "intro": "Følg din reparation trin for trin.",
+      "notice": "Sporing af reparationer starter, når der åbnes for booking. Du finder så dine reparationer under Min konto.",
+      "back": "Tilbage til forsiden"
+    },
+    "privacy": {
+      "title": "Privatlivspolitik",
+      "intro": "Sådan behandler RepairNearMe dine personoplysninger.",
+      "notice": "Politikken beskriver, hvad hjemmesiden gør i dag. Den bliver gennemgået og udvidet, før der åbnes for booking. Spørgsmål: {email}.",
+      "sections": [
+        {
+          "heading": "Hvem er ansvarlig",
+          "body": [
+            "RepairNearMe, København, Danmark, er dataansvarlig for behandlingen af dine personoplysninger på denne hjemmeside. Kontakt: {email}."
+          ]
+        },
+        {
+          "heading": "Hvad vi indsamler",
+          "body": [
+            "Når du opretter en konto: din e-mailadresse, din adgangskode (gemmes kun i krypteret form hos vores login-leverandør), dit navn, hvis du vælger at oplyse det, og dit foretrukne sprog.",
+            "Når du bruger siden: de tekniske oplysninger, der skal til for at holde dig logget ind og drive siden sikkert, f.eks. din IP-adresse i serverlogs."
+          ]
+        },
+        {
+          "heading": "Hvorfor vi bruger dem",
+          "body": [
+            "For at oprette og drive din konto og holde den sikker (opfyldelse af en aftale, GDPR artikel 6, stk. 1, litra b) og for at beskytte tjenesten mod misbrug (legitim interesse, artikel 6, stk. 1, litra f)."
+          ]
+        },
+        {
+          "heading": "Hvem behandler dem for os",
+          "body": [
+            "Supabase (database og login) med servere i Frankfurt, Tyskland. Vercel (hosting af hjemmesiden), som kan behandle forespørgsler i USA under EU-US Data Privacy Framework.",
+            "Vi sælger ikke dine oplysninger og bruger dem ikke til reklamer."
+          ]
+        },
+        {
+          "heading": "Hvor længe vi gemmer dem",
+          "body": [
+            "Så længe du har en konto. Når du beder os slette din konto, sletter vi dine personoplysninger, medmindre loven kræver, at vi gemmer dem."
+          ]
+        },
+        {
+          "heading": "Dine rettigheder",
+          "body": [
+            "Du kan bede om indsigt i dine oplysninger, berigtigelse, sletning og en kopi i et maskinlæsbart format, og du kan gøre indsigelse mod eller begrænse behandlingen. Skriv til {email}.",
+            "Du kan klage til Datatilsynet, www.datatilsynet.dk."
+          ]
+        }
+      ],
+      "back": "Tilbage til forsiden"
+    },
+    "cookies": {
+      "title": "Cookiepolitik",
+      "intro": "Hvilke cookies RepairNearMe bruger.",
+      "sections": [
+        {
+          "heading": "Kun nødvendige cookies",
+          "body": [
+            "Vi bruger kun cookies, som hjemmesiden skal bruge for at virke. De sporer dig ikke og bruges ikke til statistik eller reklamer, så vi beder ikke om samtykke til dem.",
+            "Login-cookie (navnet starter med \"sb-\"): holder dig logget ind. Sættes kun, når du logger ind. Fjernes, når du logger ud.",
+            "Sprog-cookie (NEXT_LOCALE): husker, om du valgte dansk eller engelsk. Gemmes i op til et år."
+          ]
+        },
+        {
+          "heading": "Hvis det ændrer sig",
+          "body": [
+            "Hvis vi tilføjer statistik- eller marketingcookies, beder vi om dit samtykke først og opdaterer denne side."
+          ]
+        }
+      ],
+      "back": "Tilbage til forsiden"
+    },
+    "terms": {
+      "title": "Vilkår og betingelser",
+      "intro": "Vilkårene for at bruge RepairNearMe.",
+      "notice": "Der kan ikke bookes på RepairNearMe endnu. De fulde vilkår for booking, betaling, afbestilling, refusion og reparationsgaranti bliver offentliggjort her, før der åbnes for booking.",
+      "sections": [
+        {
+          "heading": "Vores rolle",
+          "body": [
+            "RepairNearMe er en markedsplads. Vi forbinder kunder med selvstændige reparationspartnere. Selve reparationen udføres af den partner, du vælger."
+          ]
+        },
+        {
+          "heading": "Din konto",
+          "body": [
+            "Hold dine loginoplysninger for dig selv. Du er ansvarlig for det, der sker via din konto. Kontakt {email}, hvis du tror, at andre har brugt den."
+          ]
+        }
+      ],
+      "back": "Tilbage til forsiden"
     }
   }
 }
