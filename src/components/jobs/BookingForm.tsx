@@ -4,7 +4,7 @@ import { useActionState, useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { FormMessage, SubmitButton } from "@/components/auth/FormParts";
 import { type BookingState, createBooking } from "@/lib/jobs/actions";
-import type { BookingField, ServiceType } from "@/lib/jobs/status";
+import { type BookingField, type ServiceType, type ShopHours, openAt } from "@/lib/jobs/status";
 
 type Item = { slug: string; name: string; price?: string };
 type Props = {
@@ -15,13 +15,15 @@ type Props = {
   initial: { category: string; contactName: string; contactPhone: string };
   /** Earliest allowed datetime-local value, in Copenhagen time. */
   minTime: string;
+  /** The shop's weekly opening hours, for a warning on the preferred time. */
+  hours: ShopHours[];
 };
 
 const INPUT =
   "min-h-11 w-full rounded-lg border border-muted bg-background px-3 text-base text-foreground aria-invalid:border-danger";
 const CARD = "flex flex-col gap-4 rounded-card border border-border bg-card p-5";
 
-export default function BookingForm({ partnerId, categories, brands, serviceTypes, initial, minTime }: Props) {
+export default function BookingForm({ partnerId, categories, brands, serviceTypes, initial, minTime, hours }: Props) {
   const t = useTranslations("Booking");
   const locale = useLocale();
   const [state, action] = useActionState(createBooking, { status: "idle" } as BookingState);
@@ -29,6 +31,9 @@ export default function BookingForm({ partnerId, categories, brands, serviceType
   const v = state.values;
   const [type, setType] = useState<string>(v?.serviceType || serviceTypes[0]);
   const fe = state.fieldErrors ?? {};
+  const [when, setWhen] = useState<string>(v?.preferredTime ?? "");
+  const open = openAt(when, hours);
+  const day = open === "outside" ? hours.find((h) => h.weekday === isoWeekday(when)) : undefined;
 
   useEffect(() => {
     if (state.status === "idle") return;
@@ -137,8 +142,16 @@ export default function BookingForm({ partnerId, categories, brands, serviceType
         <div className="flex flex-col gap-1.5">
           <label htmlFor="preferredTime" className="text-sm font-semibold">{t("preferredTime")}</label>
           <input id="preferredTime" name="preferredTime" type="datetime-local" min={minTime} step={900}
-            defaultValue={v?.preferredTime ?? ""} className={INPUT} {...a11y("preferredTime", "preferredTime-hint")} />
+            defaultValue={v?.preferredTime ?? ""} onChange={(e) => setWhen(e.target.value)}
+            className={INPUT} {...a11y("preferredTime", "preferredTime-hint preferredTime-hours")} />
           <p id="preferredTime-hint" className="text-sm text-muted">{t("preferredTimeHint")}</p>
+          <p id="preferredTime-hours" aria-live="polite" className="text-sm font-semibold">
+            {open === "closed"
+              ? t("shopClosedThen")
+              : open === "outside" && day?.opensAt && day.closesAt
+                ? t("outsideHours", { from: day.opensAt.slice(0, 5), to: day.closesAt.slice(0, 5) })
+                : ""}
+          </p>
           {err("preferredTime")}
         </div>
       </fieldset>
@@ -166,4 +179,11 @@ export default function BookingForm({ partnerId, categories, brands, serviceType
       </div>
     </form>
   );
+}
+
+function isoWeekday(local: string): number {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(local);
+  if (!m) return 0;
+  const js = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay();
+  return js === 0 ? 7 : js;
 }

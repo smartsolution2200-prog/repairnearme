@@ -118,6 +118,7 @@ async function Book({
               contactPhone: (me.data?.phone as string | null) ?? "",
             }}
             minTime={copenhagenNow()}
+            hours={profile.hours}
           />
         </>
       ) : (
