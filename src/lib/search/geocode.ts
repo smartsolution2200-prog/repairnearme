@@ -68,5 +68,9 @@ async function lookup(q: string): Promise<GeocodeResult> {
 export function shortLabel(displayName: unknown, fallback: string): string {
   if (typeof displayName !== "string" || !displayName.trim()) return fallback.slice(0, 200);
   const parts = [...new Set(displayName.split(",").map((x) => x.trim()).filter(Boolean))];
+  // Nominatim puts the house number first ("20, Nørrebrogade"): use Danish order.
+  if (parts.length > 1 && /^\d{1,3}[a-zA-Z]?$/.test(parts[0])) {
+    parts.splice(0, 2, `${parts[1]} ${parts[0]}`);
+  }
   return parts.slice(0, 3).join(", ").slice(0, 200);
 }
