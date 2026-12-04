@@ -1013,6 +1013,8 @@
       "notAvailable": "This shop cannot take this booking right now. Choose another repair or shop.",
       "signIn": "Please log in again to book.",
       "generic": "Something went wrong. Nothing was booked. Please try again."
-    }
+    },
+    "shopClosedThen": "The shop is closed on that day. Pick another day, or the shop will suggest a time.",
+    "outsideHours": "That is outside the shop's opening hours ({from}–{to} that day). The shop may suggest another time."
   }
 }

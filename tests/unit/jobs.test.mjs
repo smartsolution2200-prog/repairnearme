@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   nextStatuses, trackerSteps, canCustomerCancel, isOpen, readBooking, validateBooking, copenhagenToDate,
-  repairGate, partnerNext, canSendQuote, latestQuote,
+  repairGate, partnerNext, canSendQuote, latestQuote, openAt,
 } from "../../src/lib/jobs/status.ts";
 
 test("nextStatuses follows the service type", () => {
@@ -95,4 +95,18 @@ test("the latest price ignores replaced ones", () => {
   assert.equal(latestQuote([]), null);
   assert.equal(latestQuote([{ id: 1, status: "approved" }, { id: 2, status: "withdrawn" }]).id, 1);
   assert.equal(latestQuote([{ id: 3, status: "pending" }, { id: 1, status: "declined" }]).id, 3);
+});
+
+test("preferred time is checked against opening hours", () => {
+  const hours = [
+    { weekday: 5, closed: false, opensAt: "10:00:00", closesAt: "18:00:00" },
+    { weekday: 7, closed: true, opensAt: null, closesAt: null },
+  ];
+  assert.equal(openAt("2026-12-04T10:00", hours), "open"); // Friday
+  assert.equal(openAt("2026-12-04T17:45", hours), "open");
+  assert.equal(openAt("2026-12-04T18:00", hours), "outside");
+  assert.equal(openAt("2026-12-04T08:30", hours), "outside");
+  assert.equal(openAt("2026-12-06T12:00", hours), "closed"); // Sunday
+  assert.equal(openAt("2026-12-05T12:00", hours), "unknown"); // Saturday not given
+  assert.equal(openAt("", hours), "unknown");
 });

@@ -1,6 +1,6 @@
 # RepairNearMe: Project Status
 
-_Last updated: 2026-12-04 (Phase 3 step 3, booking messages)_
+_Last updated: 2026-12-04 (Phase 3 step 4, opening-hours warning; demo shop)_
 
 ## Current phase
 **Phase 2 is in progress. Step 1 (partner registration with admin approval, PR 7) step 2 (partner business settings, PR 8) step 3 (repairs, prices and brands, with search filters, PR 8) step 4 (team members) step 5 (public repair shop page) and step 6 (job allocation) are built and tested, together with Phase 3 step 1 (booking system and customer tracking, without payment) Phase 3 step 2 (quote approval) and step 3 (booking messages). The step 4 database change was applied by the owner on 2026-12-04.** Phase 1 is complete and live, except the map view (needs a map provider account).
@@ -135,7 +135,11 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
   - Messages can be written while the booking is open or completed, not after it was declined or cancelled. They cannot be edited or deleted. A note asks people not to send passwords or codes, and says email/text alerts are not available yet.
   - Database (migration `20261205100000_repair_job_messages.sql`, applied to the cloud): table `repair_job_messages` (readable by whoever can read the job; a shop that lost the job by reassignment no longer sees it; no direct writes) and `post_repair_job_message()`. The audit log records that a message was sent, not its text.
 
+- 2026-12-04: Phase 3 step 4, opening hours on the booking form: when the customer picks a preferred time on a day the shop is closed, or outside its hours that day, the form says so right away (read out by screen readers) and that the shop may suggest another time. It is a warning, not a block: the shop confirms the time. No database change.
+- 2026-12-04: Owner chose to add a clearly labelled demo shop to the live site: "DEMO – ikke en rigtig butik" (Nørrebrogade 1, 2200, screen and battery prices, Apple and Samsung, hours), its description says it is not a real shop, owned by the owner's admin account so the owner can try the booking flow. Suspend it under Admin before launch.
+
 ## Files changed
+- Phase 3 step 4 (2026-12-04): `src/lib/jobs/status.ts` (`openAt`), `src/components/jobs/BookingForm.tsx`, `src/app/[locale]/book/page.tsx`, `messages/da.json`, `messages/en.json`, `tests/unit/jobs.test.mjs`, `docs/PROJECT_STATUS.md`
 - Phase 3 step 3 (2026-12-04): `supabase/migrations/20261205100000_repair_job_messages.sql` (new), `supabase/tests/database/14_repair_job_messages.test.sql` (new), `src/lib/jobs/{load,actions}.ts`, `src/app/[locale]/{booking,partner/jobs,admin/jobs}/page.tsx`, `messages/da.json`, `messages/en.json`, `docs/PROJECT_STATUS.md`
 - Phase 3 step 2 (2026-12-04): `supabase/migrations/20261205090000_repair_quotes.sql` (new), `supabase/tests/database/13_repair_quotes.test.sql` (new), `src/lib/jobs/{status,load,actions}.ts`, `src/components/jobs/JobParts.tsx`, `src/app/[locale]/{booking,partner/jobs,admin/jobs}/page.tsx`, `messages/da.json`, `messages/en.json`, `tests/unit/jobs.test.mjs`, `docs/PROJECT_STATUS.md`
 - Phase 2 step 6 + Phase 3 step 1 (2026-12-04): `supabase/migrations/20261204240000_repair_jobs.sql` (new), `supabase/tests/database/12_repair_jobs.test.sql` (new), `src/lib/jobs/{status,actions,load}.ts` (new), `src/components/jobs/{BookingForm,JobParts}.tsx` (new), `src/app/[locale]/{book,booking,bookings,partner/jobs,admin/jobs}/page.tsx` (new), `src/app/[locale]/repair-shop/page.tsx`, `src/app/[locale]/partner/page.tsx`, `src/app/[locale]/admin/page.tsx`, `src/app/[locale]/account/page.tsx`, `src/app/[locale]/track/page.tsx`, `src/components/site/InfoPage.tsx`, `src/app/[locale]/layout.tsx`, `messages/da.json`, `messages/en.json`, `tests/unit/jobs.test.mjs` (new), `docs/PROJECT_STATUS.md`
@@ -229,7 +233,11 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
 
 - 2026-12-04 Phase 2 step 4, after the owner applied `20261204180000_partner_team.sql` in the Supabase SQL editor: `09_partner_team.test.sql` on the cloud database (one transaction, rolled back): 23/23 pass, including the owner no longer adding users directly.
 
+- 2026-12-04 Phase 3 step 4: lint, typecheck, build pass; `npm test` 45/45. Playwright (Danish, 320 px): Monday 08:00 shows the outside-hours note with 09:00–17:00, Sunday shows the closed note, open times show nothing; note linked to the field; booking flow test still passes; no overflow, no console errors.
+- 2026-12-04 Demo shop checked as a visitor on the live database: public profile, offers and search near 2200 return it.
+
 ## Outstanding problems
+- Demo shop `e7e752fa-12be-4dd7-b218-f61e8585829b` is live and must be suspended before launch.
 - Bookings: no payment yet (Stripe Connect account needed), no email or SMS notices to shop or customer (email/SMS provider needed; shops check `/partner/jobs`), no parcel shipping or drivers, no device photos, no live updates (messages and status show on page load; Supabase Realtime later), no booking slots (the preferred time is a wish the shop confirms by phone).
 - Shop page: no logo yet (needs file storage rules), no ratings or reviews (come with bookings), no map (needs a map provider key), no "open now" or next available time (come with booking slots).
 - Team invites: no email is sent yet (needs the email provider); the owner tells the person to log in with the invited email. Invites do not expire yet.
@@ -266,6 +274,6 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
 - The homepage is a placeholder. The full homepage sections and main navigation from spec section 10 come later in Phase 1 (customer website).
 
 ## Next recommended task
-Phase 3 step 4: shop opening hours and availability for the preferred time (warn when the shop is closed), then reviews and ratings after a completed job (spec "ratings"). Device photos wait for storage rules. Payments wait for a Stripe account, notifications for an email/SMS provider.
+Phase 3 step 5: reviews and ratings after a completed job (one per job, shown on the shop page and search). Payments wait for a Stripe account, notifications for an email/SMS provider, the map for a map key.
 
-_Previous (done):_ Phase 3 step 3, booking messages.
+_Previous (done):_ Phase 3 step 4, opening-hours warning.

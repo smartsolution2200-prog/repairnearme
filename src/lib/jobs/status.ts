@@ -178,3 +178,24 @@ export function copenhagenToDate(local: string): Date | null {
   const result = new Date(guess - (shown - guess));
   return Number.isNaN(result.getTime()) ? null : result;
 }
+
+export type ShopHours = { weekday: number; closed: boolean; opensAt: string | null; closesAt: string | null };
+
+/**
+ * Whether the shop is open at a preferred time, given as a datetime-local
+ * value in Copenhagen time ("2026-12-05T10:30"). "unknown" when the shop gave
+ * no hours for that day or the value is malformed. A warning only: the shop
+ * confirms the time.
+ */
+export function openAt(local: string, hours: ShopHours[]): "open" | "closed" | "outside" | "unknown" {
+  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(local);
+  if (!m) return "unknown";
+  const js = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay(); // 0 = Sunday
+  const weekday = js === 0 ? 7 : js;
+  const day = hours.find((h) => h.weekday === weekday);
+  if (!day) return "unknown";
+  if (day.closed) return "closed";
+  if (!day.opensAt || !day.closesAt) return "unknown";
+  const t = `${m[4]}:${m[5]}`;
+  return t >= day.opensAt.slice(0, 5) && t < day.closesAt.slice(0, 5) ? "open" : "outside";
+}
