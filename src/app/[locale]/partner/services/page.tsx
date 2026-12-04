@@ -60,6 +60,7 @@ async function Services({
   const canEdit = membership.role === "owner" || membership.role === "manager";
 
   const t = await getTranslations({ locale, namespace: "Partners.services" });
+  const tm = await getTranslations({ locale, namespace: "Partners.modelPrices" });
   const supabase = await createClient();
   const [categories, brands, services, partnerBrands] = await Promise.all([
     getCategories(locale),
@@ -80,6 +81,14 @@ async function Services({
       </p>
       <h1 className="hyphens-auto break-words text-3xl font-bold tracking-tight">{t("title")}</h1>
       <p className="text-muted">{membership.displayName}</p>
+      <p>
+        <Link
+          href={{ pathname: "/partner/model-prices", query: { id: partnerId } }}
+          className="inline-flex min-h-11 items-center font-semibold text-primary underline"
+        >
+          {tm("link")}
+        </Link>
+      </p>
     </header>
   );
 

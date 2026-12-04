@@ -5,7 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { toLocale } from "@/lib/auth/redirects";
-import { getBrands, getCategories, getOffers, getPartnerProfile, getRatings, getReviews } from "@/lib/catalogue";
+import { getBrands, getCategories, getOffers, getPartnerProfile, getPriceList, getRatings, getReviews, type PriceListRow } from "@/lib/catalogue";
 import Stars from "@/components/reviews/Stars";
 import { formatKr } from "@/lib/partners/services";
 import { WEEKDAYS } from "@/lib/partners/settings";
@@ -40,20 +40,23 @@ async function Shop({
   locale: Locale;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const raw = (await searchParams).id;
+  const sp = await searchParams;
+  const raw = sp.id;
   const id = typeof raw === "string" ? raw.toLowerCase() : "";
+  const openModel = typeof sp.model === "string" ? sp.model.slice(0, 80) : null;
   if (!UUID.test(id)) notFound();
   const t = await getTranslations({ locale, namespace: "Shop" });
   const ts = await getTranslations({ locale, namespace: "Search" });
   const tw = await getTranslations({ locale, namespace: "Partners.settings.weekdays" });
 
-  const [profile, offers, categories, brands, ratings, reviews] = await Promise.all([
+  const [profile, offers, categories, brands, ratings, reviews, priceList] = await Promise.all([
     getPartnerProfile(id),
     getOffers([id]),
     getCategories(locale),
     getBrands(locale),
     getRatings([id]),
     getReviews(id),
+    getPriceList(id, locale),
   ]);
   if (profile === "missing") notFound();
   const back = (
@@ -146,6 +149,18 @@ async function Shop({
         {repairs.length ? <p className="text-sm text-muted">{t("priceNote")}</p> : null}
       </section>
 
+      {priceList?.length ? (
+        <PriceList
+          rows={priceList}
+          partnerId={profile.id}
+          openModel={openModel}
+          categoryNames={categoryNames}
+          locale={locale}
+          t={t}
+          bookable={profile.offersDropoff || profile.offersPickup || profile.offersHomeVisit}
+        />
+      ) : null}
+
       {brandList.length ? (
         <section aria-labelledby="shop-brands-heading" className={CARD}>
           <h2 id="shop-brands-heading" className="text-lg font-semibold">
@@ -228,5 +243,111 @@ async function Shop({
         )}
       </section>
     </>
+  );
+}
+
+type ModelGroup = { slug: string; name: string; rows: PriceListRow[] };
+type BrandGroup = { slug: string; name: string; series: { name: string | null; models: ModelGroup[] }[] };
+
+/** Rows (already sorted by brand and model) grouped as brand > series > model. */
+function groupPriceList(rows: PriceListRow[]): BrandGroup[] {
+  const brands: BrandGroup[] = [];
+  for (const r of rows) {
+    let b = brands.at(-1);
+    if (!b || b.slug !== r.brand) brands.push((b = { slug: r.brand, name: r.brandName, series: [] }));
+    let s = b.series.find((x) => x.name === r.series);
+    if (!s) b.series.push((s = { name: r.series, models: [] }));
+    let m = s.models.find((x) => x.slug === r.model);
+    if (!m) s.models.push((m = { slug: r.model, name: r.modelName, rows: [] }));
+    m.rows.push(r);
+  }
+  return brands;
+}
+
+function PriceList({
+  rows,
+  partnerId,
+  openModel,
+  categoryNames,
+  locale,
+  t,
+  bookable,
+}: {
+  rows: PriceListRow[];
+  partnerId: string;
+  openModel: string | null;
+  categoryNames: Map<string, string>;
+  locale: Locale;
+  t: Awaited<ReturnType<typeof getTranslations<"Shop">>>;
+  bookable: boolean;
+}) {
+  const groups = groupPriceList(rows);
+  const openBrand = openModel ? rows.find((r) => r.model === openModel)?.brand : undefined;
+  return (
+    <section aria-labelledby="shop-prices-heading" className={CARD}>
+      <h2 id="shop-prices-heading" className="text-lg font-semibold">
+        {t("priceListHeading")}
+      </h2>
+      <p className="text-sm text-muted">{t("priceListIntro")}</p>
+      {groups.map((b) => (
+        <details key={b.slug} open={b.slug === openBrand || groups.length === 1} className="rounded-xl border border-border bg-background">
+          <summary className="min-h-11 cursor-pointer content-center px-4 font-semibold">
+            {b.name} <span className="font-normal text-muted">({b.series.reduce((n, s) => n + s.models.length, 0)})</span>
+          </summary>
+          <div className="flex flex-col gap-3 px-4 pb-4">
+            {b.series.map((s) => (
+              <div key={s.name ?? "-"} className="flex flex-col gap-1">
+                {s.name ? <h3 className="pt-2 text-sm font-semibold text-muted">{s.name}</h3> : null}
+                {s.models.map((m) => (
+                  <details key={m.slug} id={`model-${m.slug}`} open={m.slug === openModel} className="border-t border-border">
+                    <summary className="min-h-11 cursor-pointer content-center">
+                      {m.name}{" "}
+                      <span className="text-sm text-muted">
+                        {t("fromPrice", { price: formatKr(Math.min(...m.rows.map((r) => r.priceOre)), locale) })}
+                      </span>
+                    </summary>
+                    <table className="mb-2 w-full text-left text-sm">
+                      <caption className="sr-only">{t("priceListCaption", { model: m.name })}</caption>
+                      <thead className="sr-only">
+                        <tr>
+                          <th scope="col">{t("colRepair")}</th>
+                          <th scope="col">{t("colPrice")}</th>
+                          {bookable ? <th scope="col">{t("bookShort")}</th> : null}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {m.rows.map((r) => (
+                          <tr key={`${r.category}-${r.variant}`} className="border-t border-border/60">
+                            <th scope="row" className="py-1.5 pr-3 font-normal">
+                              {categoryNames.get(r.category) ?? r.category}
+                              {r.variant ? <span className="text-muted"> · {r.variant}</span> : null}
+                            </th>
+                            <td className="py-1.5 text-right font-semibold whitespace-nowrap">{formatKr(r.priceOre, locale)}</td>
+                            {bookable ? (
+                              <td className="py-1.5 pl-3 text-right">
+                                <Link
+                                  href={{
+                                    pathname: "/book",
+                                    query: { partner: partnerId, model: m.slug, repair: r.category, variant: r.variant },
+                                  }}
+                                  className="inline-flex min-h-9 items-center font-semibold text-primary underline"
+                                  aria-label={t("bookThis", { repair: categoryNames.get(r.category) ?? r.category, model: m.name })}
+                                >
+                                  {t("bookShort")}
+                                </Link>
+                              </td>
+                            ) : null}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </details>
+                ))}
+              </div>
+            ))}
+          </div>
+        </details>
+      ))}
+    </section>
   );
 }

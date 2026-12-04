@@ -16,6 +16,8 @@ export type SearchParams = {
   services: ServiceFilter[];
   category: string | null;
   brand: string | null;
+  /** Device model as typed or picked ("iPhone 11"), trimmed, at most 80 characters. */
+  device: string | null;
 };
 
 type Raw = Record<string, string | string[] | undefined>;
@@ -41,7 +43,8 @@ const slug = (v: string | undefined) =>
 
 export function parseSearchParams(raw: Raw, radii: readonly number[]): SearchParams {
   // Strip control characters, trim and cap the length.
-  const qRaw = (first(raw.q) ?? "").replace(/[\u0000-\u001f\u007f]/g, " ").trim();
+  const clean = (v: string | string[] | undefined) => (first(v) ?? "").replace(/[\u0000-\u001f\u007f]/g, " ").trim();
+  const qRaw = clean(raw.q);
   const q = qRaw.length >= 2 ? qRaw.slice(0, 200) : null;
 
   const lat = num(first(raw.lat));
@@ -68,6 +71,7 @@ export function parseSearchParams(raw: Raw, radii: readonly number[]): SearchPar
     services,
     category: slug(first(raw.category)),
     brand: slug(first(raw.brand)),
+    device: clean(raw.device).slice(0, 80) || null,
   };
 }
 

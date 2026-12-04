@@ -5,7 +5,7 @@ import { redirect } from "@/i18n/navigation";
 import { toLocale } from "@/lib/auth/redirects";
 import { getUserAccess } from "@/lib/auth/access";
 import { createClient } from "@/lib/supabase/server";
-import { getOffers, getPartnerProfile } from "@/lib/catalogue";
+import { getModelOffers, getModels, getOffers, getPartnerProfile } from "@/lib/catalogue";
 import { parsePriceKr } from "@/lib/partners/services";
 import {
   type BookingErrors,
@@ -55,15 +55,20 @@ export async function createBooking(_prev: BookingState, formData: FormData): Pr
     new Date(),
     copenhagenToDate,
   );
+  // A model picked from the shop's price list must have a price for the repair.
+  const model = values.modelSlug ? (await getModels())?.find((m) => m.slug === values.modelSlug) : undefined;
+  if (values.modelSlug) {
+    const prices = model ? (await getModelOffers([partnerId], model.id))?.get(partnerId) : undefined;
+    if (!prices?.some((p) => p.category === values.category && p.variant === values.variant)) {
+      fieldErrors.deviceModel = "noModelPrice";
+    }
+  }
   if (Object.keys(fieldErrors).length) return { status: "error", error: "fixFields", fieldErrors, values, businessId };
 
   const needsAddress = values.serviceType !== "dropoff";
-  const supabase = await createClient();
-  const { data, error } = await supabase.rpc("create_repair_request", {
+  const common = {
     p_partner_id: partnerId,
     p_category_slug: values.category,
-    p_brand_slug: values.brand || null,
-    p_device_model: values.deviceModel || null,
     p_problem: values.problem,
     p_service_type: values.serviceType,
     p_preferred_time: values.preferredTime ? copenhagenToDate(values.preferredTime)!.toISOString() : null,
@@ -72,7 +77,15 @@ export async function createBooking(_prev: BookingState, formData: FormData): Pr
     p_street: needsAddress ? values.street : null,
     p_postcode: needsAddress ? values.postcode : null,
     p_city: needsAddress ? values.city : null,
-  });
+  };
+  const supabase = await createClient();
+  const { data, error } = model
+    ? await supabase.rpc("create_model_repair_request", { ...common, p_model_slug: model.slug, p_variant: values.variant })
+    : await supabase.rpc("create_repair_request", {
+        ...common,
+        p_brand_slug: values.brand || null,
+        p_device_model: values.deviceModel || null,
+      });
   const row = Array.isArray(data) ? (data[0] as { job_id?: string } | undefined) : undefined;
   if (error || !row?.job_id) {
     console.error("create booking failed", error?.code, error?.hint);

@@ -7,7 +7,7 @@ const RADII = [5, 2, 10, 25];
 
 test("empty query gives defaults", () => {
   assert.deepEqual(parseSearchParams({}, RADII), {
-    q: null, point: null, radiusKm: 5, services: [], category: null, brand: null,
+    q: null, point: null, radiusKm: 5, services: [], category: null, brand: null, device: null,
   });
 });
 
@@ -52,4 +52,10 @@ test("matchesServices requires every chosen service", () => {
   assert.equal(matchesServices(p, []), true);
   assert.equal(matchesServices(p, ["dropoff", "homeVisit"]), true);
   assert.equal(matchesServices(p, ["dropoff", "pickup"]), false);
+});
+
+test("device is trimmed, cleaned and capped", () => {
+  assert.equal(parseSearchParams({ device: "  iPhone 11\n" }, RADII).device, "iPhone 11");
+  assert.equal(parseSearchParams({ device: "x".repeat(200) }, RADII).device.length, 80);
+  assert.equal(parseSearchParams({ device: "   " }, RADII).device, null);
 });
