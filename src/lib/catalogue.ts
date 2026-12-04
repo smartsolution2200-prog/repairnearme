@@ -157,3 +157,57 @@ export async function getOffers(
   cacheLife("seconds");
   return null;
 }
+
+export type PartnerProfile = {
+  id: string;
+  name: string;
+  description: string | null;
+  offersDropoff: boolean;
+  offersPickup: boolean;
+  offersHomeVisit: boolean;
+  /** Only set when the partner shows its exact address. */
+  street: string | null;
+  postcode: string | null;
+  city: string | null;
+  serviceRadiusKm: number | null;
+  hours: { weekday: number; closed: boolean; opensAt: string | null; closesAt: string | null }[];
+};
+
+/**
+ * Public profile of one approved partner (partner_public_profile()).
+ * "missing" when there is no approved partner with that id, null on error.
+ */
+export async function getPartnerProfile(id: string): Promise<PartnerProfile | "missing" | null> {
+  "use cache";
+  cacheLife("minutes");
+  try {
+    const { data, error } = await createPublicClient().rpc("partner_public_profile", { p_partner_id: id });
+    if (!error && Array.isArray(data)) {
+      const r = data[0] as Record<string, unknown> | undefined;
+      if (!r) return "missing";
+      const hours = Array.isArray(r.opening_hours) ? (r.opening_hours as Record<string, unknown>[]) : [];
+      return {
+        id: r.partner_id as string,
+        name: r.display_name as string,
+        description: (r.description as string | null) ?? null,
+        offersDropoff: !!r.offers_dropoff,
+        offersPickup: !!r.offers_pickup,
+        offersHomeVisit: !!r.offers_home_visit,
+        street: (r.street as string | null) ?? null,
+        postcode: (r.postcode as string | null) ?? null,
+        city: (r.city as string | null) ?? null,
+        serviceRadiusKm: r.service_radius_km == null ? null : Number(r.service_radius_km),
+        hours: hours.map((h) => ({
+          weekday: Number(h.weekday),
+          closed: !!h.closed,
+          opensAt: (h.opens_at as string | null) ?? null,
+          closesAt: (h.closes_at as string | null) ?? null,
+        })),
+      };
+    }
+  } catch {
+    // fall through
+  }
+  cacheLife("seconds");
+  return null;
+}

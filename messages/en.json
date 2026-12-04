@@ -707,5 +707,23 @@
         "generic": "Something went wrong. Nothing was changed. Please try again."
       }
     }
+  },
+  "Shop": {
+    "title": "Repair shop",
+    "loading": "Loading the repair shop…",
+    "back": "Back to the search",
+    "unavailable": "This repair shop could not be loaded right now. Please try again in a moment.",
+    "addressAfterBooking": "The exact address is shared when you book.",
+    "radius": "Pickup and home visits cover addresses within {km} km of the shop.",
+    "repairsHeading": "Repairs and prices",
+    "noRepairs": "This shop has not listed its repairs yet.",
+    "priceNote": "Prices are starting prices in Danish kroner, including VAT, set by the shop. The final price is agreed before the repair.",
+    "brandsHeading": "Brands",
+    "hoursHeading": "Opening hours",
+    "noHours": "This shop has not added its opening hours yet.",
+    "hoursUnknown": "Not given",
+    "closed": "Closed",
+    "bookHeading": "Book a repair",
+    "bookingNotYet": "Online booking is not available yet. It is coming soon, with payment through RepairNearMe."
   }
 }

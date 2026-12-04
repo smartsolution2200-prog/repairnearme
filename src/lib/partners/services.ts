@@ -34,6 +34,17 @@ export function oreToInput(ore: number | null, locale: string): string {
   return locale === "da" ? text.replace(".", ",") : text;
 }
 
+/** A price in øre as Danish kroner for customers; øre are shown only when not whole kroner. */
+export function formatKr(ore: number, locale: string): string {
+  const whole = ore % 100 === 0;
+  return new Intl.NumberFormat(locale === "da" ? "da-DK" : "en-DK", {
+    style: "currency",
+    currency: "DKK",
+    minimumFractionDigits: whole ? 0 : 2,
+    maximumFractionDigits: whole ? 0 : 2,
+  }).format(ore / 100);
+}
+
 export type ServiceRow = { slug: string; offered: boolean; priceOre: number | null };
 export type ServicesErrors = Partial<Record<string, "priceInvalid">>;
 

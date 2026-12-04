@@ -707,5 +707,23 @@
         "generic": "Noget gik galt. Intet blev ændret. Prøv igen."
       }
     }
+  },
+  "Shop": {
+    "title": "Reparationsbutik",
+    "loading": "Henter reparationsbutikken…",
+    "back": "Tilbage til søgningen",
+    "unavailable": "Butikken kunne ikke hentes lige nu. Prøv igen om lidt.",
+    "addressAfterBooking": "Den præcise adresse deles, når du booker.",
+    "radius": "Afhentning og hjemmebesøg dækker adresser inden for {km} km fra butikken.",
+    "repairsHeading": "Reparationer og priser",
+    "noRepairs": "Butikken har ikke angivet sine reparationer endnu.",
+    "priceNote": "Priserne er fra-priser i danske kroner inkl. moms, fastsat af butikken. Den endelige pris aftales før reparationen.",
+    "brandsHeading": "Mærker",
+    "hoursHeading": "Åbningstider",
+    "noHours": "Butikken har ikke angivet sine åbningstider endnu.",
+    "hoursUnknown": "Ikke angivet",
+    "closed": "Lukket",
+    "bookHeading": "Book en reparation",
+    "bookingNotYet": "Online booking er ikke tilgængelig endnu. Den kommer snart, med betaling gennem RepairNearMe."
   }
 }
