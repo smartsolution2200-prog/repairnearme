@@ -904,7 +904,41 @@
       "dropoff": "Shop drop-off",
       "pickup": "Pickup and return delivery",
       "home_visit": "Home or workplace visit"
-    }
+    },
+    "agreedPrice": "Agreed price",
+    "quoteHeading": "Prices from the shop",
+    "quoteStatus": {
+      "pending": "Waiting for the customer",
+      "approved": "Approved",
+      "declined": "Declined",
+      "withdrawn": "Replaced by a new price"
+    },
+    "quoteSentAt": "Sent {date}",
+    "quoteAnsweredAt": "answered {date}",
+    "quoteWaitingHeading": "The shop has sent a price",
+    "quoteAnswerHelp": "Approve to let the shop start the repair. Decline and the shop will not repair the device and will hand it back. You pay the shop directly: online payment is not available yet.",
+    "quoteApprove": "Approve price",
+    "quoteDecline": "Decline price",
+    "quoteApprovedNotice": "You approved the price. The shop can start the repair.",
+    "quoteDeclinedNotice": "You declined the price. The shop will hand your device back without repair.",
+    "nextQuotePending": "The shop has sent a price. Approve or decline it on this page.",
+    "nextQuoteDeclined": "You declined the price. The shop will hand your device back.",
+    "sendQuoteHeading": "Send a price to the customer",
+    "sendNewQuoteHeading": "Send a new price",
+    "sendQuoteHelp": "After looking at the device, send the final price incl. VAT. A new price replaces one the customer has not answered yet. The customer sees it on their booking page (email and text alerts are not available yet).",
+    "quotePrice": "Price incl. VAT (kr.)",
+    "quoteNote": "What the price covers (optional)",
+    "sendQuote": "Send price",
+    "sendQuoteFor": "Send price for {ref}",
+    "quoteSentNotice": "Price sent. The customer can now approve or decline it.",
+    "quotePriceError": "Enter a price like 499 or 1.299,50.",
+    "gate": {
+      "needsQuote": "This booking had no listed price. Send a price and wait for the customer's approval before starting the repair.",
+      "waiting": "Waiting for the customer to approve the price before the repair can start.",
+      "declined": "The customer declined the price. Send a new price or hand the device back without repair."
+    },
+    "returnUnrepaired": "Hand back without repair",
+    "stepSkipped": "skipped"
   },
   "Booking": {
     "title": "Book a repair",

@@ -45,6 +45,53 @@ export function trackerSteps(type: ServiceType): JobStatus[] {
   return ["requested", "accepted", ...middle, "in_repair", "repair_completed", ...end, "completed"];
 }
 
+export type QuoteStatus = "pending" | "approved" | "declined" | "withdrawn";
+
+/** Statuses in which the shop can send a price (mirrors send_repair_quote). */
+export function canSendQuote(status: JobStatus): boolean {
+  return status === "device_received" || status === "technician_on_the_way";
+}
+
+/** The step that hands the device back without a repair. */
+export function returnStep(type: ServiceType): JobStatus {
+  return type === "dropoff" ? "ready_for_collection" : type === "pickup" ? "out_for_delivery" : "completed";
+}
+
+/**
+ * Whether the repair may start, given the booking's listed "from" price and
+ * the status of the latest price sent (withdrawn ones ignored). Mirrors
+ * set_repair_job_status: "ok", "needsQuote" (price on quote, none sent yet),
+ * "waiting" (customer has not answered) or "declined".
+ */
+export function repairGate(
+  quotedPriceOre: number | null,
+  latestQuote: QuoteStatus | null,
+): "ok" | "needsQuote" | "waiting" | "declined" {
+  if (latestQuote === "approved") return "ok";
+  if (latestQuote === "pending") return "waiting";
+  if (latestQuote === "declined") return "declined";
+  return quotedPriceOre != null ? "ok" : "needsQuote";
+}
+
+/** The steps a shop member may take now, with the price rules applied. */
+export function partnerNext(
+  status: JobStatus,
+  type: ServiceType,
+  quotedPriceOre: number | null,
+  latestQuote: QuoteStatus | null,
+): JobStatus[] {
+  const next = nextStatuses(status, type);
+  if (!canSendQuote(status)) return next;
+  const gate = repairGate(quotedPriceOre, latestQuote);
+  if (gate === "declined") return [returnStep(type)];
+  return gate === "ok" ? next : [];
+}
+
+/** The latest price that is not withdrawn, from a list in any order. */
+export function latestQuote<T extends { id: number; status: QuoteStatus }>(quotes: T[]): T | null {
+  return quotes.filter((q) => q.status !== "withdrawn").sort((a, b) => b.id - a.id)[0] ?? null;
+}
+
 export function canCustomerCancel(status: JobStatus): boolean {
   return status === "requested" || status === "accepted";
 }

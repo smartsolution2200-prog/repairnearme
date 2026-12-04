@@ -3,6 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   nextStatuses, trackerSteps, canCustomerCancel, isOpen, readBooking, validateBooking, copenhagenToDate,
+  repairGate, partnerNext, canSendQuote, latestQuote,
 } from "../../src/lib/jobs/status.ts";
 
 test("nextStatuses follows the service type", () => {
@@ -66,4 +67,32 @@ test("copenhagenToDate handles winter and summer time", () => {
   assert.equal(copenhagenToDate("2026-12-05T10:30").toISOString(), "2026-12-05T09:30:00.000Z");
   assert.equal(copenhagenToDate("2026-07-01T10:30").toISOString(), "2026-07-01T08:30:00.000Z");
   assert.equal(copenhagenToDate("2026-13-01T10:30"), null);
+});
+
+test("the repair starts only with an approved price or a listed price", () => {
+  assert.equal(repairGate(49900, null), "ok");
+  assert.equal(repairGate(null, null), "needsQuote");
+  assert.equal(repairGate(null, "pending"), "waiting");
+  assert.equal(repairGate(49900, "pending"), "waiting");
+  assert.equal(repairGate(null, "approved"), "ok");
+  assert.equal(repairGate(49900, "declined"), "declined");
+});
+
+test("shop steps follow the price rules", () => {
+  assert.deepEqual(partnerNext("device_received", "dropoff", null, null), []);
+  assert.deepEqual(partnerNext("device_received", "dropoff", 49900, null), ["in_repair"]);
+  assert.deepEqual(partnerNext("device_received", "dropoff", null, "approved"), ["in_repair"]);
+  assert.deepEqual(partnerNext("device_received", "dropoff", null, "declined"), ["ready_for_collection"]);
+  assert.deepEqual(partnerNext("device_received", "pickup", null, "declined"), ["out_for_delivery"]);
+  assert.deepEqual(partnerNext("technician_on_the_way", "home_visit", null, "declined"), ["completed"]);
+  assert.deepEqual(partnerNext("in_repair", "dropoff", null, "declined"), ["repair_completed"]);
+  assert.equal(canSendQuote("device_received"), true);
+  assert.equal(canSendQuote("accepted"), false);
+  assert.equal(canSendQuote("in_repair"), false);
+});
+
+test("the latest price ignores replaced ones", () => {
+  assert.equal(latestQuote([]), null);
+  assert.equal(latestQuote([{ id: 1, status: "approved" }, { id: 2, status: "withdrawn" }]).id, 1);
+  assert.equal(latestQuote([{ id: 3, status: "pending" }, { id: 1, status: "declined" }]).id, 3);
 });

@@ -6,6 +6,7 @@ import { toLocale } from "@/lib/auth/redirects";
 import { getUserAccess } from "@/lib/auth/access";
 import { createClient } from "@/lib/supabase/server";
 import { getOffers, getPartnerProfile } from "@/lib/catalogue";
+import { parsePriceKr } from "@/lib/partners/services";
 import {
   type BookingErrors,
   type BookingValues,
@@ -128,4 +129,44 @@ export async function reassignJob(formData: FormData): Promise<void> {
   if (error) console.error("job reassign failed", error.code, error.hint);
   revalidatePath(`/${locale}/admin/jobs`);
   return redirect({ href: { pathname: "/admin/jobs", query: error ? { error: "1" } : { done: "reassigned" } }, locale });
+}
+
+/** A shop member sends the customer a price after looking at the device. */
+export async function sendQuote(formData: FormData): Promise<void> {
+  const locale = toLocale(formData.get("locale"));
+  const jobId = String(formData.get("jobId") ?? "");
+  const partnerId = String(formData.get("partnerId") ?? "");
+  const note = String(formData.get("note") ?? "").trim().slice(0, 1000) || null;
+  const back = { pathname: "/partner/jobs" as const, query: { id: UUID.test(partnerId) ? partnerId : "" } };
+  const price = parsePriceKr(formData.get("price"));
+  if (!UUID.test(jobId) || !price.ok || price.ore == null) {
+    return redirect({ href: { ...back, query: { ...back.query, error: "price", job: jobId } }, locale });
+  }
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("send_repair_quote", { p_job_id: jobId, p_amount_ore: price.ore, p_note: note });
+  if (error) console.error("send quote failed", error.code, error.hint);
+  revalidatePath(`/${locale}/partner/jobs`);
+  revalidatePath(`/${locale}/booking`);
+  return redirect({ href: { ...back, query: { ...back.query, ...(error ? { error: "1" } : { done: "quote" }) } }, locale });
+}
+
+/** The customer approves or declines the shop's price. */
+export async function answerQuote(formData: FormData): Promise<void> {
+  const locale = toLocale(formData.get("locale"));
+  const jobId = String(formData.get("jobId") ?? "");
+  const quoteId = Number(formData.get("quoteId"));
+  const approve = formData.get("answer") === "approve";
+  const back = { pathname: "/booking" as const, query: { id: jobId } };
+  if (!UUID.test(jobId) || !Number.isSafeInteger(quoteId) || quoteId <= 0) {
+    return redirect({ href: { ...back, query: { ...back.query, error: "1" } }, locale });
+  }
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("answer_repair_quote", { p_quote_id: quoteId, p_approve: approve });
+  if (error) console.error("answer quote failed", error.code, error.hint);
+  revalidatePath(`/${locale}/booking`);
+  revalidatePath(`/${locale}/partner/jobs`);
+  return redirect({
+    href: { ...back, query: { ...back.query, ...(error ? { error: "1" } : { done: approve ? "quoteApproved" : "quoteDeclined" }) } },
+    locale,
+  });
 }

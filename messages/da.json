@@ -904,7 +904,41 @@
       "dropoff": "Indlevering i butik",
       "pickup": "Afhentning og levering",
       "home_visit": "Besøg hjemme eller på arbejdet"
-    }
+    },
+    "agreedPrice": "Aftalt pris",
+    "quoteHeading": "Priser fra værkstedet",
+    "quoteStatus": {
+      "pending": "Venter på kunden",
+      "approved": "Godkendt",
+      "declined": "Afvist",
+      "withdrawn": "Erstattet af en ny pris"
+    },
+    "quoteSentAt": "Sendt {date}",
+    "quoteAnsweredAt": "besvaret {date}",
+    "quoteWaitingHeading": "Værkstedet har sendt en pris",
+    "quoteAnswerHelp": "Godkend, så værkstedet kan starte reparationen. Afviser du, reparerer værkstedet ikke enheden og giver den tilbage. Du betaler værkstedet direkte: online betaling er ikke tilgængelig endnu.",
+    "quoteApprove": "Godkend pris",
+    "quoteDecline": "Afvis pris",
+    "quoteApprovedNotice": "Du har godkendt prisen. Værkstedet kan starte reparationen.",
+    "quoteDeclinedNotice": "Du har afvist prisen. Værkstedet giver dig enheden tilbage uden reparation.",
+    "nextQuotePending": "Værkstedet har sendt en pris. Godkend eller afvis den på denne side.",
+    "nextQuoteDeclined": "Du har afvist prisen. Værkstedet giver dig enheden tilbage.",
+    "sendQuoteHeading": "Send en pris til kunden",
+    "sendNewQuoteHeading": "Send en ny pris",
+    "sendQuoteHelp": "Når du har set på enheden, så send den endelige pris inkl. moms. En ny pris erstatter en, kunden ikke har svaret på endnu. Kunden ser den på sin bookingside (mail og sms er ikke tilgængelige endnu).",
+    "quotePrice": "Pris inkl. moms (kr.)",
+    "quoteNote": "Hvad prisen dækker (valgfrit)",
+    "sendQuote": "Send pris",
+    "sendQuoteFor": "Send pris for {ref}",
+    "quoteSentNotice": "Prisen er sendt. Kunden kan nu godkende eller afvise den.",
+    "quotePriceError": "Skriv en pris som 499 eller 1.299,50.",
+    "gate": {
+      "needsQuote": "Denne booking havde ingen fast pris. Send en pris, og vent på kundens godkendelse, før reparationen starter.",
+      "waiting": "Venter på, at kunden godkender prisen, før reparationen kan starte.",
+      "declined": "Kunden har afvist prisen. Send en ny pris, eller giv enheden tilbage uden reparation."
+    },
+    "returnUnrepaired": "Giv tilbage uden reparation",
+    "stepSkipped": "sprunget over"
   },
   "Booking": {
     "title": "Book en reparation",

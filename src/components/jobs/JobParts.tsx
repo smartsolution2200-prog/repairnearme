@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { formatKr } from "@/lib/partners/services";
 import { dateTimeFormat, type JobRow } from "@/lib/jobs/load";
-import { type JobStatus, trackerSteps } from "@/lib/jobs/status";
+import { type JobStatus, canSendQuote, latestQuote, trackerSteps } from "@/lib/jobs/status";
 
 type History = { status: JobStatus; note: string | null; created_at: string }[];
 
@@ -28,7 +28,9 @@ export async function Tracker({ job, history, locale }: { job: JobRow; history: 
   return (
     <ol className="flex flex-col">
       {steps.map((s, i) => {
-        const done = !ended && currentIndex >= i;
+        // A step skipped on the way (a device handed back without repair) stays open.
+        const done = !ended && currentIndex >= i && (reached.has(s) || currentIndex === i);
+        const skipped = !ended && currentIndex > i && !done;
         const current = !ended && currentIndex === i;
         const at = reached.get(s);
         return (
@@ -43,10 +45,10 @@ export async function Tracker({ job, history, locale }: { job: JobRow; history: 
             <div className="pb-4">
               <p className={done ? "font-semibold" : "text-muted"}>
                 {t(`tracker.${s}`)}
-                <span className="sr-only"> {done ? t("stepDone") : t("stepNotYet")}</span>
+                {skipped ? <span> ({t("stepSkipped")})</span> : <span className="sr-only"> {done ? t("stepDone") : t("stepNotYet")}</span>}
               </p>
               {done && at ? <p className="text-sm text-muted">{date.format(new Date(at))}</p> : null}
-              {current && s !== "completed" ? <p className="text-sm">{t(`next.${s}.${job.serviceType}`)}</p> : null}
+              {current && s !== "completed" ? <p className="text-sm">{nextText(job, s, t)}</p> : null}
             </div>
           </li>
         );
@@ -63,6 +65,41 @@ export async function Tracker({ job, history, locale }: { job: JobRow; history: 
         </li>
       ) : null}
     </ol>
+  );
+}
+
+function nextText(job: JobRow, s: JobStatus, t: Awaited<ReturnType<typeof getTranslations<"Jobs">>>) {
+  const q = canSendQuote(s) ? latestQuote(job.quotes) : null;
+  if (q?.status === "pending") return t("nextQuotePending");
+  if (q?.status === "declined") return t("nextQuoteDeclined");
+  return t(`next.${s}.${job.serviceType}`);
+}
+
+/** The prices a shop sent for a job, newest first. */
+export async function QuoteList({ job, locale }: { job: JobRow; locale: Locale }) {
+  const t = await getTranslations({ locale, namespace: "Jobs" });
+  const date = dateTimeFormat(locale);
+  if (!job.quotes.length) return null;
+  return (
+    <ul className="flex flex-col divide-y divide-border">
+      {job.quotes.map((q) => (
+        <li key={q.id} className="flex flex-col gap-1 py-2">
+          <p className="flex flex-wrap items-baseline justify-between gap-x-4">
+            <span className={q.status === "withdrawn" ? "text-muted line-through" : "text-lg font-semibold"}>
+              {formatKr(q.amountOre, locale)}
+            </span>
+            <span className={`text-sm font-semibold ${q.status === "declined" ? "text-danger" : q.status === "approved" ? "text-success" : "text-muted"}`}>
+              {t(`quoteStatus.${q.status}`)}
+            </span>
+          </p>
+          {q.note ? <p className="whitespace-pre-line break-words text-sm">{q.note}</p> : null}
+          <p className="text-sm text-muted">
+            {t("quoteSentAt", { date: date.format(new Date(q.createdAt)) })}
+            {q.decidedAt ? ` · ${t("quoteAnsweredAt", { date: date.format(new Date(q.decidedAt)) })}` : ""}
+          </p>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -104,6 +141,12 @@ export async function JobDetails({
       ) : null}
       <dt className="text-muted">{t("estimate")}</dt>
       <dd>{job.quotedPriceOre != null ? t("estimateFrom", { price: formatKr(job.quotedPriceOre, locale) }) : t("estimateQuote")}</dd>
+      {job.approvedPriceOre != null ? (
+        <>
+          <dt className="text-muted">{t("agreedPrice")}</dt>
+          <dd className="font-semibold">{formatKr(job.approvedPriceOre, locale)}</dd>
+        </>
+      ) : null}
       {showContact ? (
         <>
           <dt className="text-muted">{t("contact")}</dt>

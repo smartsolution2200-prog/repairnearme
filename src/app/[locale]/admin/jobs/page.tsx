@@ -10,7 +10,7 @@ import { changeJobStatus, reassignJob } from "@/lib/jobs/actions";
 import { JOB_SELECT, toJob } from "@/lib/jobs/load";
 import { isOpen } from "@/lib/jobs/status";
 import { FormMessage } from "@/components/auth/FormParts";
-import { JobDetails, StatusBadge } from "@/components/jobs/JobParts";
+import { JobDetails, QuoteList, StatusBadge } from "@/components/jobs/JobParts";
 
 const FILTERS = ["attention", "open", "closed"] as const;
 type Filter = (typeof FILTERS)[number];
@@ -109,6 +109,7 @@ async function AdminJobs({
               </div>
               {job.status === "rejected" && job.partnerNote ? <p className="text-sm">{t("reason", { note: job.partnerNote })}</p> : null}
               <JobDetails job={job} locale={locale} showContact />
+              <QuoteList job={job} locale={locale} />
               <div className="flex flex-col gap-4 border-t border-border pt-4 sm:flex-row sm:items-end sm:justify-between">
                 {attention(job.status) ? (
                   <form action={reassignJob} className="flex flex-col gap-2 sm:flex-row sm:items-end">

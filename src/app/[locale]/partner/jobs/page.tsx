@@ -7,11 +7,11 @@ import type { Locale } from "@/i18n/routing";
 import { toLocale } from "@/lib/auth/redirects";
 import { getUserAccess } from "@/lib/auth/access";
 import { createClient } from "@/lib/supabase/server";
-import { changeJobStatus } from "@/lib/jobs/actions";
+import { changeJobStatus, sendQuote } from "@/lib/jobs/actions";
 import { JOB_SELECT, toJob, type JobRow } from "@/lib/jobs/load";
-import { isOpen, nextStatuses } from "@/lib/jobs/status";
+import { JOB_STATUSES, type JobStatus, canSendQuote, isOpen, latestQuote, partnerNext, repairGate } from "@/lib/jobs/status";
 import { FormMessage } from "@/components/auth/FormParts";
-import { JobDetails, StatusBadge } from "@/components/jobs/JobParts";
+import { JobDetails, QuoteList, StatusBadge } from "@/components/jobs/JobParts";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const PRIMARY =
@@ -79,8 +79,13 @@ async function PartnerJobs({
         <p className="text-muted">{membership.displayName}</p>
         {newCount ? <p className="font-semibold">{t("newCount", { count: newCount })}</p> : null}
       </header>
-      {sp.done ? <FormMessage tone="success">{t("updatedTo", { status: t(`status.${String(sp.done)}`) })}</FormMessage> : null}
-      {sp.error || error ? <FormMessage tone="error">{t("actionError")}</FormMessage> : null}
+      {sp.done === "quote" ? (
+        <FormMessage tone="success">{t("quoteSentNotice")}</FormMessage>
+      ) : typeof sp.done === "string" && (JOB_STATUSES as readonly string[]).includes(sp.done) ? (
+        <FormMessage tone="success">{t("updatedTo", { status: t(`status.${sp.done as JobStatus}`) })}</FormMessage>
+      ) : null}
+      {sp.error === "price" ? <FormMessage tone="error">{t("quotePriceError")}</FormMessage> : null}
+      {(sp.error && sp.error !== "price") || error ? <FormMessage tone="error">{t("actionError")}</FormMessage> : null}
       <p className="text-sm text-muted">{t("partnerNotificationsNote")}</p>
 
       <nav aria-label={t("filterLabel")}>
@@ -112,6 +117,12 @@ async function PartnerJobs({
                 <StatusBadge status={j.status} label={t(`status.${j.status}`)} />
               </div>
               <JobDetails job={j} locale={locale} showContact />
+              {j.quotes.length ? (
+                <section aria-label={t("quoteHeading")} className="flex flex-col gap-1">
+                  <h3 className="font-semibold">{t("quoteHeading")}</h3>
+                  <QuoteList job={j} locale={locale} />
+                </section>
+              ) : null}
               <JobActions job={j} locale={locale} partnerId={partnerId} canDecide={canDecide} t={t} />
             </li>
           ))}
@@ -145,7 +156,35 @@ function JobActions({
   canDecide: boolean;
   t: Awaited<ReturnType<typeof getTranslations<"Jobs">>>;
 }) {
-  const next = nextStatuses(job.status, job.serviceType);
+  const latest = latestQuote(job.quotes);
+  const next = partnerNext(job.status, job.serviceType, job.quotedPriceOre, latest?.status ?? null);
+  if (canSendQuote(job.status)) {
+    const gate = repairGate(job.quotedPriceOre, latest?.status ?? null);
+    return (
+      <div className="flex flex-col gap-4 border-t border-border pt-4">
+        {gate !== "ok" ? <p className="text-sm font-semibold">{t(`gate.${gate}`)}</p> : null}
+        <StepButtons job={job} locale={locale} partnerId={partnerId} next={next} t={t} />
+        <form action={sendQuote} className="flex flex-col gap-3 rounded-card border border-border p-4">
+          <Hidden job={job} locale={locale} partnerId={partnerId} />
+          <h3 className="font-semibold">{latest ? t("sendNewQuoteHeading") : t("sendQuoteHeading")}</h3>
+          <p className="text-sm text-muted">{t("sendQuoteHelp")}</p>
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor={`price-${job.id}`} className="text-sm font-semibold">{t("quotePrice")}</label>
+            <input id={`price-${job.id}`} name="price" inputMode="decimal" required maxLength={12}
+              className="min-h-11 w-40 rounded-lg border border-muted bg-background px-3 text-base text-foreground" />
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor={`quote-note-${job.id}`} className="text-sm font-semibold">{t("quoteNote")}</label>
+            <textarea id={`quote-note-${job.id}`} name="note" rows={2} maxLength={1000}
+              className="rounded-lg border border-muted bg-background px-3 py-2 text-base text-foreground" />
+          </div>
+          <div>
+            <button type="submit" className={PRIMARY} aria-label={t("sendQuoteFor", { ref: job.reference })}>{t("sendQuote")}</button>
+          </div>
+        </form>
+      </div>
+    );
+  }
   if (!next.length) return null;
   if (job.status === "requested") {
     if (!canDecide) return <p className="text-sm text-muted">{t("onlyOwnerDecides")}</p>;
@@ -170,12 +209,34 @@ function JobActions({
     );
   }
   return (
-    <div className="flex flex-wrap gap-3 border-t border-border pt-4">
+    <div className="border-t border-border pt-4">
+      <StepButtons job={job} locale={locale} partnerId={partnerId} next={next} t={t} />
+    </div>
+  );
+}
+
+function StepButtons({
+  job,
+  locale,
+  partnerId,
+  next,
+  t,
+}: {
+  job: JobRow;
+  locale: string;
+  partnerId: string;
+  next: JobStatus[];
+  t: Awaited<ReturnType<typeof getTranslations<"Jobs">>>;
+}) {
+  if (!next.length) return null;
+  const unrepaired = latestQuote(job.quotes)?.status === "declined";
+  return (
+    <div className="flex flex-wrap gap-3">
       {next.map((s) => (
         <form key={s} action={changeJobStatus}>
           <Hidden job={job} locale={locale} partnerId={partnerId} />
           <input type="hidden" name="status" value={s} />
-          <button type="submit" className={PRIMARY}>{t(`action.${s}`)}</button>
+          <button type="submit" className={PRIMARY}>{unrepaired ? t("returnUnrepaired") : t(`action.${s}`)}</button>
         </form>
       ))}
     </div>

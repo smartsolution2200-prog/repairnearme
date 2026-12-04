@@ -1,7 +1,9 @@
 import "server-only";
 import type { Locale } from "@/i18n/routing";
 import { createClient } from "@/lib/supabase/server";
-import type { JobStatus, ServiceType } from "./status";
+import type { JobStatus, QuoteStatus, ServiceType } from "./status";
+
+export type Quote = { id: number; amountOre: number; note: string | null; status: QuoteStatus; createdAt: string; decidedAt: string | null };
 
 export type JobRow = {
   id: string;
@@ -20,6 +22,9 @@ export type JobRow = {
   postcode: string | null;
   city: string | null;
   quotedPriceOre: number | null;
+  approvedPriceOre: number | null;
+  /** Prices sent by the shop, newest first. */
+  quotes: Quote[];
   status: JobStatus;
   statusChangedAt: string;
   partnerNote: string | null;
@@ -27,7 +32,7 @@ export type JobRow = {
 };
 
 export const JOB_SELECT =
-  "id, reference, partner_id, customer_id, device_model, problem_description, service_type, preferred_time, contact_name, contact_phone, street, postcode, city, quoted_price_ore, status, status_changed_at, partner_note, created_at, category:service_categories(name_da, name_en), brand:brands(name_da, name_en)";
+  "id, reference, partner_id, customer_id, device_model, problem_description, service_type, preferred_time, contact_name, contact_phone, street, postcode, city, quoted_price_ore, approved_price_ore, status, status_changed_at, partner_note, created_at, category:service_categories(name_da, name_en), brand:brands(name_da, name_en), quotes:repair_job_quotes(id, amount_ore, note, status, created_at, decided_at)";
 
 const one = (v: unknown) => (Array.isArray(v) ? v[0] : v) as { name_da?: string; name_en?: string } | null;
 
@@ -53,6 +58,17 @@ export function toJob(r: Record<string, unknown>, locale: Locale): JobRow {
     postcode: (r.postcode as string | null) ?? null,
     city: (r.city as string | null) ?? null,
     quotedPriceOre: (r.quoted_price_ore as number | null) ?? null,
+    approvedPriceOre: (r.approved_price_ore as number | null) ?? null,
+    quotes: ((r.quotes as Record<string, unknown>[] | null) ?? [])
+      .map((q) => ({
+        id: Number(q.id),
+        amountOre: q.amount_ore as number,
+        note: (q.note as string | null) ?? null,
+        status: q.status as QuoteStatus,
+        createdAt: q.created_at as string,
+        decidedAt: (q.decided_at as string | null) ?? null,
+      }))
+      .sort((a, b) => b.id - a.id),
     status: r.status as JobStatus,
     statusChangedAt: r.status_changed_at as string,
     partnerNote: (r.partner_note as string | null) ?? null,
