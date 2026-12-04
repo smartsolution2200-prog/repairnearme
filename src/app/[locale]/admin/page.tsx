@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { requireArea } from "@/lib/auth/access";
 import { areaPageMetadata, initAuthPage } from "@/lib/auth/page";
@@ -8,7 +9,7 @@ export function generateMetadata({ params }: PageProps<"/[locale]/admin">) {
   return areaPageMetadata(params, "admin");
 }
 
-// Admin navigation from the spec (section 2.C). Each section is built later.
+// Admin navigation from the spec (section 2.C). Sections not in LIVE_SECTIONS are built later.
 const SECTIONS = [
   "dashboard", "liveMarketplace", "customers", "partnerShops", "technicians",
   "businessAccounts", "allJobs", "jobAllocation", "pickupDelivery", "liveMap",
@@ -16,6 +17,8 @@ const SECTIONS = [
   "support", "disputes", "reports", "notifications", "websiteContent",
   "categories", "pricingRules", "serviceAreas", "settings", "auditLogs",
 ] as const;
+
+const LIVE_SECTIONS = { partnerShops: "/admin/partners" } as const;
 
 export default async function AdminPage({
   params,
@@ -45,15 +48,26 @@ async function AdminDetails({ locale }: { locale: Locale }) {
         </h2>
         <p className="mt-1 text-muted">{t("admin.sectionsNote")}</p>
         <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {SECTIONS.map((key) => (
-            <li
-              key={key}
-              className="flex min-h-11 flex-col justify-center rounded-card border border-border bg-card px-4 py-3"
-            >
-              <span className="font-semibold">{t(`admin.sections.${key}`)}</span>
-              <span className="text-sm text-muted">{t("notAvailableYet")}</span>
-            </li>
-          ))}
+          {SECTIONS.map((key) => {
+            const href = LIVE_SECTIONS[key as keyof typeof LIVE_SECTIONS];
+            return (
+              <li key={key}>
+                {href ? (
+                  <Link
+                    href={href}
+                    className="flex min-h-11 flex-col justify-center rounded-card border border-primary bg-card px-4 py-3 hover:bg-background"
+                  >
+                    <span className="font-semibold underline">{t(`admin.sections.${key}`)}</span>
+                  </Link>
+                ) : (
+                  <div className="flex min-h-11 flex-col justify-center rounded-card border border-border bg-card px-4 py-3">
+                    <span className="font-semibold">{t(`admin.sections.${key}`)}</span>
+                    <span className="text-sm text-muted">{t("notAvailableYet")}</span>
+                  </div>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </section>
     </>

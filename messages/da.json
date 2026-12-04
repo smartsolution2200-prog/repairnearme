@@ -95,7 +95,7 @@
       "title": "Partnerområde",
       "loading": "Henter partnerområdet…",
       "noAccessTitle": "Du er ikke tilknyttet en partnervirksomhed",
-      "noAccessBody": "Partnerområdet er for reparationsværksteder og deres medarbejdere. Tilmelding som partner er ikke tilgængelig endnu.",
+      "noAccessBody": "Partnerområdet er for reparationsbutikker og deres medarbejdere. Driver du en reparationsvirksomhed? Ansøg om at blive partner.",
       "businessesHeading": "Dine partnervirksomheder",
       "yourRole": "Din rolle",
       "status": "Status",
@@ -117,7 +117,7 @@
       "loading": "Henter administrationen…",
       "intro": "Du er logget ind som administrator. Kun administratorer kan åbne denne side.",
       "sectionsHeading": "Administrationsområder",
-      "sectionsNote": "Disse områder bygges i senere faser. Ingen af dem er tilgængelige endnu.",
+      "sectionsNote": "Sektioner, der er klar, er links. De andre bygges i senere faser.",
       "sections": {
         "dashboard": "Overblik",
         "liveMarketplace": "Live markedsplads",
@@ -306,7 +306,7 @@
     "becomePartner": {
       "title": "Bliv reparationspartner",
       "intro": "For reparationsværksteder og mobile teknikere i København.",
-      "notice": "Tilmelding som partner online åbner snart. Skriv til {email}, så kontakter vi dig, når den er klar.",
+      "notice": "Ansøgningen er åben. Opret en konto eller log ind, og udfyld formularen. Det tager cirka fem minutter.",
       "sections": [
         {
           "heading": "Derfor skal du være med",
@@ -321,7 +321,7 @@
           ]
         }
       ],
-      "cta": "Kontakt os om at blive partner",
+      "cta": "Ansøg nu",
       "ctaSubject": "Partnertilmelding",
       "back": "Tilbage til forsiden"
     },
@@ -460,5 +460,109 @@
     "empty": "Der er endnu ingen godkendte reparationspartnere i dette område. Prøv en større afstand. Vi er ved at godkende vores første partnere i København.",
     "emptyPartner": "Har du et værksted? Bliv partner",
     "filterNotYet": "Du valgte {names}. Partnere kan endnu ikke filtreres efter reparationstype eller mærke, så alle partnere i området vises."
+  },
+  "Partners": {
+    "apply": {
+      "title": "Ansøg om at blive reparationspartner",
+      "intro": "Fortæl os om din reparationsvirksomhed. Vi gennemgår alle ansøgninger, før din butik vises for kunder.",
+      "loading": "Indlæser…",
+      "alreadyPending": "Din ansøgning for {name} venter på godkendelse. Vi kontakter dig, når den er gennemgået.",
+      "toPartnerArea": "Gå til partnerområdet",
+      "optional": "valgfri",
+      "groups": {
+        "company": "Virksomhed",
+        "contact": "Kontaktperson",
+        "address": "Butikkens adresse",
+        "services": "Ydelser I tilbyder"
+      },
+      "fields": {
+        "legalName": "Virksomhedsnavn (juridisk)",
+        "displayName": "Butiksnavn som kunderne ser",
+        "cvr": "CVR-nummer",
+        "website": "Hjemmeside",
+        "description": "Om din butik",
+        "contactName": "Navn",
+        "email": "E-mail",
+        "phone": "Telefon",
+        "street": "Vej og husnummer",
+        "postcode": "Postnummer",
+        "city": "By"
+      },
+      "hints": {
+        "cvr": "8 cifre, som registreret hos Erhvervsstyrelsen.",
+        "website": "For eksempel fixshop.dk",
+        "description": "Valgfri. Hvad I reparerer, og hvad kunderne bør vide (højst 2000 tegn).",
+        "street": "Kunderne ser først jeres vej, når de har booket.",
+        "services": "Vælg mindst én."
+      },
+      "services": {
+        "dropoff": "Kunden afleverer enheden i butikken",
+        "pickup": "Afhentning og levering",
+        "homeVisit": "Reparation hjemme hos kunden"
+      },
+      "fieldErrors": {
+        "required": "Udfyld dette felt.",
+        "tooLong": "Teksten er for lang.",
+        "cvrInvalid": "Skriv et CVR-nummer på 8 cifre.",
+        "emailInvalid": "Skriv en gyldig e-mailadresse.",
+        "phoneInvalid": "Skriv et gyldigt telefonnummer.",
+        "websiteInvalid": "Skriv en gyldig webadresse.",
+        "postcodeInvalid": "Skriv et dansk postnummer på 4 cifre.",
+        "servicesRequired": "Vælg mindst én ydelse.",
+        "addressNotFound": "Adressen blev ikke fundet."
+      },
+      "errors": {
+        "fixFields": "Ret venligst felterne markeret nedenfor.",
+        "addressNotFound": "Vi kunne ikke finde adressen i Danmark. Tjek vej, postnummer og by.",
+        "lookupUnavailable": "Adresseopslaget virker ikke lige nu. Prøv igen om nogle minutter.",
+        "cvrTaken": "En partner med dette CVR-nummer er allerede registreret. Kontakt os, hvis det er din virksomhed.",
+        "pendingExists": "Du har allerede en ansøgning, der venter på godkendelse.",
+        "generic": "Noget gik galt. Din ansøgning blev ikke sendt. Prøv igen."
+      },
+      "review": "Når du sender, bekræfter du, at oplysningerne er korrekte. Vi tjekker dit CVR-nummer og kontakter dig på e-mail.",
+      "submit": "Send ansøgning",
+      "pending": "Sender…",
+      "sent": "Tak. Din ansøgning er sendt og venter på godkendelse.",
+      "applyLink": "Ansøg om at blive partner"
+    },
+    "admin": {
+      "title": "Partnerbutikker",
+      "loading": "Indlæser partnerbutikker…",
+      "back": "Tilbage til admin",
+      "done": {
+        "approved": "Partneren er godkendt og vises nu for kunder.",
+        "rejected": "Ansøgningen er afvist.",
+        "suspended": "Partneren er suspenderet og skjult for kunder."
+      },
+      "error": "Ændringen kunne ikke gemmes. Prøv igen.",
+      "filterLabel": "Filtrér efter status",
+      "empty": "Ingen partnere med denne status.",
+      "submitted": "Ansøgt {date}",
+      "fields": {
+        "legalName": "Juridisk navn",
+        "cvr": "CVR",
+        "contactName": "Kontakt",
+        "email": "E-mail",
+        "phone": "Telefon",
+        "website": "Hjemmeside",
+        "address": "Adresse",
+        "services": "Ydelser",
+        "description": "Om",
+        "reason": "Begrundelse"
+      },
+      "checkCvr": "Tjek i CVR-registret",
+      "services": {
+        "dropoff": "Aflevering",
+        "pickup": "Afhentning og levering",
+        "homeVisit": "Hjemmebesøg"
+      },
+      "reasonLabel": "Begrundelse (valgfri, gemmes med beslutningen)",
+      "actions": {
+        "approved": "Godkend",
+        "rejected": "Afvis",
+        "suspended": "Suspendér",
+        "reactivate": "Genaktivér"
+      }
+    }
   }
 }

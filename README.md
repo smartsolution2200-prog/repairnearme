@@ -85,6 +85,8 @@ The server decides who may open each area (`src/lib/auth/access.ts`, rules in `s
 | Partner    | `/[locale]/partner` | Active members of a partner team      | Signed-in users see "not a partner"; visitors go to log in |
 | Admin      | `/[locale]/admin`   | Users with the `admin` platform role  | Signed-in users get a 404; visitors go to log in |
 
+Partner applications: any signed-in user can apply at `/[locale]/partner/apply`. The application is saved as pending by `submit_partner_application()`, and admins approve, reject or suspend it at `/[locale]/admin/partners`. Only approved partners appear in the public search.
+
 If a role lookup fails, the user gets no extra access (fail closed). Only the texts that client components need are sent to the browser, so admin texts never reach other users.
 
 ### Creating the first admin

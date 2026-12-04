@@ -95,7 +95,7 @@
       "title": "Partner area",
       "loading": "Loading the partner area…",
       "noAccessTitle": "You are not part of a partner business",
-      "noAccessBody": "The partner area is for repair shops and their staff. Partner registration is not available yet.",
+      "noAccessBody": "The partner area is for repair shops and their staff. Do you run a repair business? Apply to become a partner.",
       "businessesHeading": "Your partner businesses",
       "yourRole": "Your role",
       "status": "Status",
@@ -117,7 +117,7 @@
       "loading": "Loading the admin area…",
       "intro": "You are signed in as an administrator. Only administrators can open this page.",
       "sectionsHeading": "Admin sections",
-      "sectionsNote": "These sections are built in later phases. None of them is available yet.",
+      "sectionsNote": "Sections that are ready are links. The others are built in later phases.",
       "sections": {
         "dashboard": "Dashboard",
         "liveMarketplace": "Live Marketplace",
@@ -306,7 +306,7 @@
     "becomePartner": {
       "title": "Become a repair partner",
       "intro": "For repair shops and mobile technicians in Copenhagen.",
-      "notice": "Online partner registration opens soon. Write to {email} and we will contact you when it is ready.",
+      "notice": "Applications are open. Create an account or log in, then fill in the form. It takes about five minutes.",
       "sections": [
         {
           "heading": "Why join",
@@ -321,7 +321,7 @@
           ]
         }
       ],
-      "cta": "Contact us about becoming a partner",
+      "cta": "Apply now",
       "ctaSubject": "Partner registration",
       "back": "Back to the homepage"
     },
@@ -460,5 +460,109 @@
     "empty": "There are no approved repair partners in this area yet. Try a larger distance. We are approving our first partners in Copenhagen.",
     "emptyPartner": "Are you a repair shop? Become a partner",
     "filterNotYet": "You chose {names}. Partners cannot be filtered by repair type or brand yet, so all partners in the area are shown."
+  },
+  "Partners": {
+    "apply": {
+      "title": "Apply to become a repair partner",
+      "intro": "Tell us about your repair business. We review every application before your shop is shown to customers.",
+      "loading": "Loading…",
+      "alreadyPending": "Your application for {name} is waiting for review. We will contact you when it has been reviewed.",
+      "toPartnerArea": "Go to the partner area",
+      "optional": "optional",
+      "groups": {
+        "company": "Company",
+        "contact": "Contact person",
+        "address": "Shop address",
+        "services": "Services you offer"
+      },
+      "fields": {
+        "legalName": "Company name (legal)",
+        "displayName": "Shop name shown to customers",
+        "cvr": "CVR number",
+        "website": "Website",
+        "description": "About your shop",
+        "contactName": "Name",
+        "email": "Email",
+        "phone": "Phone",
+        "street": "Street and number",
+        "postcode": "Postcode",
+        "city": "City"
+      },
+      "hints": {
+        "cvr": "8 digits, as registered with the Danish Business Authority.",
+        "website": "For example fixshop.dk",
+        "description": "Optional. What you repair and anything customers should know (max 2000 characters).",
+        "street": "Customers only see your street after they book.",
+        "services": "Choose at least one."
+      },
+      "services": {
+        "dropoff": "Customers drop off the device at the shop",
+        "pickup": "Pickup and delivery",
+        "homeVisit": "Repair at the customer's home"
+      },
+      "fieldErrors": {
+        "required": "Fill in this field.",
+        "tooLong": "This is too long.",
+        "cvrInvalid": "Enter an 8-digit CVR number.",
+        "emailInvalid": "Enter a valid email address.",
+        "phoneInvalid": "Enter a valid phone number.",
+        "websiteInvalid": "Enter a valid web address.",
+        "postcodeInvalid": "Enter a 4-digit Danish postcode.",
+        "servicesRequired": "Choose at least one service.",
+        "addressNotFound": "Address not found."
+      },
+      "errors": {
+        "fixFields": "Please correct the fields marked below.",
+        "addressNotFound": "We could not find this address in Denmark. Check the street, postcode and city.",
+        "lookupUnavailable": "The address lookup is not available right now. Please try again in a few minutes.",
+        "cvrTaken": "A partner with this CVR number is already registered. Contact us if this is your company.",
+        "pendingExists": "You already have an application waiting for review.",
+        "generic": "Something went wrong. Your application was not sent. Please try again."
+      },
+      "review": "By sending, you confirm the details are correct. We check your CVR number and contact you by email.",
+      "submit": "Send application",
+      "pending": "Sending…",
+      "sent": "Thank you. Your application has been sent and is waiting for review.",
+      "applyLink": "Apply to become a partner"
+    },
+    "admin": {
+      "title": "Partner shops",
+      "loading": "Loading partner shops…",
+      "back": "Back to admin",
+      "done": {
+        "approved": "The partner has been approved and is now shown to customers.",
+        "rejected": "The application has been rejected.",
+        "suspended": "The partner has been suspended and is hidden from customers."
+      },
+      "error": "The change could not be saved. Please try again.",
+      "filterLabel": "Filter by status",
+      "empty": "No partners with this status.",
+      "submitted": "Applied {date}",
+      "fields": {
+        "legalName": "Legal name",
+        "cvr": "CVR",
+        "contactName": "Contact",
+        "email": "Email",
+        "phone": "Phone",
+        "website": "Website",
+        "address": "Address",
+        "services": "Services",
+        "description": "About",
+        "reason": "Reason"
+      },
+      "checkCvr": "Check in the CVR register",
+      "services": {
+        "dropoff": "Drop-off",
+        "pickup": "Pickup and delivery",
+        "homeVisit": "Home visit"
+      },
+      "reasonLabel": "Reason (optional, saved with the decision)",
+      "actions": {
+        "approved": "Approve",
+        "rejected": "Reject",
+        "suspended": "Suspend",
+        "reactivate": "Reactivate"
+      }
+    }
   }
 }
