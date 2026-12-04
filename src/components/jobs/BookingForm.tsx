@@ -38,15 +38,13 @@ type Props = {
   savedAddresses?: SavedAddress[];
   /** Companies the customer belongs to; the booking can be made for one of them. */
   companies?: { id: string; name: string }[];
-  /** Active devices of those companies, to pick the one being repaired. */
-  devices?: { id: string; businessId: string; label: string; brand: string | null; deviceModel: string | null }[];
 };
 
 const INPUT =
   "min-h-11 w-full rounded-lg border border-muted bg-background px-3 text-base text-foreground aria-invalid:border-danger";
 const CARD = "flex flex-col gap-4 rounded-card border border-border bg-card p-5";
 
-export default function BookingForm({ partnerId, categories, brands, models, serviceTypes, initial, minTime, hours, savedAddresses = [], companies = [], devices = [] }: Props) {
+export default function BookingForm({ partnerId, categories, brands, models, serviceTypes, initial, minTime, hours, savedAddresses = [], companies = [] }: Props) {
   const t = useTranslations("Booking");
   const locale = useLocale();
   const [state, action] = useActionState(createBooking, { status: "idle" } as BookingState);
@@ -54,8 +52,6 @@ export default function BookingForm({ partnerId, categories, brands, models, ser
   const v = state.values;
   const [type, setType] = useState<string>(v?.serviceType || initial.serviceType || serviceTypes[0]);
   const fe = state.fieldErrors ?? {};
-  const [company, setCompany] = useState<string>(state.businessId ?? "");
-  const companyDevices = devices.filter((d) => d.businessId === company);
   const [when, setWhen] = useState<string>(v?.preferredTime ?? "");
   const open = openAt(when, hours);
   const day = open === "outside" ? hours.find((h) => h.weekday === isoWeekday(when)) : undefined;
@@ -91,39 +87,6 @@ export default function BookingForm({ partnerId, categories, brands, models, ser
     <form ref={ref} action={action} noValidate className="flex flex-col gap-6" key={key}>
       <input type="hidden" name="locale" value={locale} />
       <input type="hidden" name="partnerId" value={partnerId} />
-      {companies.length ? (
-        <fieldset className={CARD}>
-          <legend className="px-1 text-lg font-semibold">{t("bookFor")}</legend>
-          <div className="flex flex-col gap-1.5">
-            <label htmlFor="businessId" className="text-sm font-semibold">{t("bookForLabel")}</label>
-            <select id="businessId" name="businessId" value={company} onChange={(e) => setCompany(e.target.value)}
-              className={INPUT} aria-describedby="businessId-hint">
-              <option value="">{t("bookForMyself")}</option>
-              {companies.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-            </select>
-            <p id="businessId-hint" className="text-sm text-muted">{t("bookForHint")}</p>
-          </div>
-          {companyDevices.length ? (
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor="businessDeviceId" className="text-sm font-semibold">{t("companyDevice")}</label>
-              <select id="businessDeviceId" name="businessDeviceId" defaultValue={state.businessDeviceId ?? ""} key={company}
-                className={INPUT} aria-describedby="businessDeviceId-hint"
-                onChange={(e) => {
-                  const d = companyDevices.find((x) => x.id === e.target.value);
-                  const form = ref.current;
-                  if (!d || !form) return;
-                  const brand = form.elements.namedItem("brand");
-                  if (brand instanceof HTMLSelectElement && d.brand && brands.some((b) => b.slug === d.brand)) brand.value = d.brand;
-                  if (d.deviceModel) setModelText(d.deviceModel);
-                }}>
-                <option value="">{t("companyDeviceNone")}</option>
-                {companyDevices.map((d) => <option key={d.id} value={d.id}>{d.label}</option>)}
-              </select>
-              <p id="businessDeviceId-hint" className="text-sm text-muted">{t("companyDeviceHint")}</p>
-            </div>
-          ) : null}
-        </fieldset>
-      ) : null}
       {state.status === "error" ? <FormMessage tone="error">{t(`errors.${state.error ?? "generic"}`)}</FormMessage> : null}
 
       <fieldset className={CARD}>
@@ -269,7 +232,16 @@ export default function BookingForm({ partnerId, categories, brands, models, ser
 
       <fieldset className={CARD}>
         <legend className="px-1 text-lg font-semibold">{t("contactHeading")}</legend>
-
+        {companies.length ? (
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="businessId" className="text-sm font-semibold">{t("bookFor")}</label>
+            <select id="businessId" name="businessId" defaultValue={state.businessId ?? ""} className={INPUT} aria-describedby="businessId-hint">
+              <option value="">{t("bookForMyself")}</option>
+              {companies.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+            </select>
+            <p id="businessId-hint" className="text-sm text-muted">{t("bookForHint")}</p>
+          </div>
+        ) : null}
         <div className="flex flex-col gap-1.5">
           <label htmlFor="contactName" className="text-sm font-semibold">{t("contactName")}</label>
           <input id="contactName" name="contactName" autoComplete="name" maxLength={200}
