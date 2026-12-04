@@ -37,6 +37,8 @@ async function PartnerDetails({
   const { access, allowed } = await requireArea("partner", locale);
   const t = await getTranslations({ locale, namespace: "Areas" });
   const ta = await getTranslations({ locale, namespace: "Partners.apply" });
+  const ts = await getTranslations({ locale, namespace: "Partners.settings" });
+  const tsv = await getTranslations({ locale, namespace: "Partners.services" });
   const applied = (await searchParams).applied === "1";
   const hasPending = access.partners.some((p) => p.role === "owner" && p.status === "pending");
   const applyLink = (
@@ -83,6 +85,18 @@ async function PartnerDetails({
                 <dt className="text-muted">{t("partner.status")}</dt>
                 <dd>{t(`partner.statuses.${p.status}`)}</dd>
               </dl>
+              <Link
+                href={{ pathname: "/partner/settings", query: { id: p.partnerId } }}
+                className="mt-2 inline-flex min-h-11 items-center font-semibold text-primary underline"
+              >
+                {ts("link")}
+              </Link>
+              <Link
+                href={{ pathname: "/partner/services", query: { id: p.partnerId } }}
+                className="ml-4 mt-2 inline-flex min-h-11 items-center font-semibold text-primary underline"
+              >
+                {tsv("link")}
+              </Link>
             </li>
           ))}
         </ul>
