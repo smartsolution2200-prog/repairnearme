@@ -7,6 +7,8 @@ import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import AuthNav from "@/components/auth/AuthNav";
+import MainNav from "@/components/site/MainNav";
+import SiteFooter from "@/components/site/SiteFooter";
 import { Suspense } from "react";
 import "../globals.css";
 
@@ -52,6 +54,7 @@ export default async function LocaleLayout({
   const clientMessages = {
     Auth: allMessages.Auth,
     LanguageSwitcher: allMessages.LanguageSwitcher,
+    Nav: allMessages.Nav,
   };
 
   return (
@@ -68,7 +71,7 @@ export default async function LocaleLayout({
             {t("skipToContent")}
           </a>
           <header className="border-b border-border">
-            <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-4 sm:px-6">
+            <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-6">
               <Link
                 href="/"
                 aria-label={t("homeLink")}
@@ -80,6 +83,7 @@ export default async function LocaleLayout({
                   ),
                 })}
               </Link>
+              <MainNav />
               <div className="flex flex-wrap items-center gap-1">
                 {/* Reads the session per request, so it streams in. */}
                 <Suspense
@@ -96,11 +100,7 @@ export default async function LocaleLayout({
           <main id="main" tabIndex={-1} className="flex flex-1 flex-col">
             {children}
           </main>
-          <footer className="border-t border-border">
-            <p className="mx-auto w-full max-w-5xl px-4 py-6 text-sm text-muted sm:px-6">
-              {t("footer")}
-            </p>
-          </footer>
+          <SiteFooter locale={locale} />
         </NextIntlClientProvider>
       </body>
     </html>

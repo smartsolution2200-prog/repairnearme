@@ -6,20 +6,12 @@
   "Layout": {
     "skipToContent": "Skip to main content",
     "brandMark": "Repair<accent>NearMe</accent>",
-    "homeLink": "RepairNearMe – home",
-    "footer": "RepairNearMe · Copenhagen"
+    "homeLink": "RepairNearMe – home"
   },
   "LanguageSwitcher": {
     "label": "Language",
     "da": "Dansk",
     "en": "English"
-  },
-  "HomePage": {
-    "brand": "RepairNearMe",
-    "tagline": "Find it. Fix it. Get it back.",
-    "intro": "A marketplace that connects you with electronics repair partners near you – starting in Copenhagen.",
-    "statusTitle": "Under construction",
-    "statusBody": "The platform is under construction and is not yet open for bookings."
   },
   "Auth": {
     "email": "Email",
@@ -153,6 +145,285 @@
         "settings": "Settings",
         "auditLogs": "Audit Logs"
       }
+    }
+  },
+  "Nav": {
+    "label": "Main",
+    "menu": "Menu",
+    "home": "Home",
+    "findRepair": "Find a repair",
+    "howItWorks": "How it works",
+    "business": "Business repairs",
+    "becomePartner": "Become a partner",
+    "track": "Track my repair"
+  },
+  "Footer": {
+    "tagline": "Find it. Fix it. Get it back.",
+    "role": "RepairNearMe is a marketplace. Repairs are carried out by independent repair partners.",
+    "siteHeading": "RepairNearMe",
+    "legalHeading": "Legal",
+    "contactHeading": "Contact",
+    "city": "Copenhagen, Denmark",
+    "privacy": "Privacy policy",
+    "cookies": "Cookie policy",
+    "terms": "Terms and conditions",
+    "copyright": "© RepairNearMe"
+  },
+  "Home": {
+    "hero": {
+      "eyebrow": "Electronics repair in Copenhagen",
+      "title": "Find it. Fix it. Get it back.",
+      "intro": "Compare local repair shops and mobile technicians, choose drop-off, a home visit, pickup or parcel, and follow your repair until you have your device back.",
+      "searchLabel": "Find a repair near you",
+      "inputLabel": "Your address or postcode",
+      "inputPlaceholder": "e.g. 2200 København N",
+      "submit": "Find repair",
+      "notOpen": "RepairNearMe is opening soon. Bookings are not open yet."
+    },
+    "categories": {
+      "heading": "What needs fixing?"
+    },
+    "services": {
+      "heading": "Four ways to get it repaired",
+      "intro": "Choose what suits you. Each partner shows which options they offer."
+    },
+    "brands": {
+      "heading": "Popular brands"
+    },
+    "featured": {
+      "heading": "Repair partners near you",
+      "distance": "{km} km from the city centre",
+      "dropoff": "Shop drop-off",
+      "pickup": "Pickup and delivery",
+      "homeVisit": "Home visit",
+      "empty": "We are approving our first repair partners in Copenhagen. They will be listed here as soon as they are approved.",
+      "emptyCta": "Are you a repair shop?"
+    },
+    "how": {
+      "heading": "How it works",
+      "more": "Read more about how it works"
+    },
+    "pickup": {
+      "heading": "Home pickup and delivery",
+      "body": "Can't get to a shop? A driver collects your device, takes it to the repair partner and brings it back when it's fixed. You can follow each step.",
+      "note": "Pickup and delivery opens later. We will show it here when it is available."
+    },
+    "business": {
+      "heading": "Repairs for businesses",
+      "body": "Keep your company's phones, tablets and laptops working. One account for all your devices and employees, with invoices for your bookkeeping.",
+      "cta": "Business repairs"
+    },
+    "reviews": {
+      "heading": "Customer reviews",
+      "empty": "Reviews will appear here once customers have completed repairs through RepairNearMe. We only show reviews from real, completed repairs."
+    },
+    "partner": {
+      "heading": "Become a repair partner",
+      "body": "Run a repair shop or work as a mobile technician in Copenhagen? Get new customers, manage your jobs and get paid through one platform.",
+      "cta": "Become a partner"
+    }
+  },
+  "Services": {
+    "dropoff": {
+      "title": "Shop drop-off",
+      "body": "Choose a shop near you, hand in your device and collect it when it's repaired."
+    },
+    "mobile": {
+      "title": "Mobile technician",
+      "body": "A technician comes to your home or workplace at a time you choose."
+    },
+    "pickup": {
+      "title": "Pickup and return",
+      "body": "A driver collects your device, takes it to the shop and returns it after the repair."
+    },
+    "parcel": {
+      "title": "Send by parcel",
+      "body": "Post your device to the repair shop and get it back by tracked delivery."
+    }
+  },
+  "HowItWorks": {
+    "steps": {
+      "find": {
+        "title": "Find a repair",
+        "body": "Enter your address, choose your device and the problem, and see repair partners near you."
+      },
+      "choose": {
+        "title": "Choose and book",
+        "body": "Compare prices, reviews and service options, then book and pay securely through the platform."
+      },
+      "repair": {
+        "title": "Follow the repair",
+        "body": "See each step in plain language: received, diagnosed, repaired, tested."
+      },
+      "back": {
+        "title": "Get it back",
+        "body": "Collect your device, or get it delivered, and leave a review."
+      }
+    }
+  },
+  "Pages": {
+    "findRepair": {
+      "title": "Find a repair",
+      "intro": "Search for repair partners near your address.",
+      "notice": "Location search opens together with our first approved repair partners. Until then there are no results to show.",
+      "back": "Back to the homepage"
+    },
+    "howItWorks": {
+      "title": "How it works",
+      "intro": "RepairNearMe connects you with local repair shops and technicians. Here is what happens from search to a working device.",
+      "sections": [
+        {
+          "heading": "Who repairs my device?",
+          "body": [
+            "Repairs are carried out by independent repair partners that RepairNearMe has checked and approved. RepairNearMe runs the marketplace: search, booking, payment and tracking."
+          ]
+        },
+        {
+          "heading": "What does it cost?",
+          "body": [
+            "Each partner sets their own prices. You see the price before you book. If the partner finds something else during diagnosis, you approve any new price before they continue."
+          ]
+        },
+        {
+          "heading": "Do I need to give my passcode?",
+          "body": [
+            "No. We never ask for your device password or passcode in the booking form."
+          ]
+        }
+      ],
+      "back": "Back to the homepage"
+    },
+    "business": {
+      "title": "Business repairs",
+      "intro": "Repairs for companies, schools and organisations in Copenhagen.",
+      "notice": "Business accounts open later. Write to {email} if you would like to hear when they are ready.",
+      "sections": [
+        {
+          "heading": "What you will get",
+          "body": [
+            "One company account with several employees and locations, booking for many devices at once, approval rules, monthly invoices and repair history for every device."
+          ]
+        }
+      ],
+      "cta": "Contact us about business repairs",
+      "ctaSubject": "Business repairs",
+      "back": "Back to the homepage"
+    },
+    "becomePartner": {
+      "title": "Become a repair partner",
+      "intro": "For repair shops and mobile technicians in Copenhagen.",
+      "notice": "Online partner registration opens soon. Write to {email} and we will contact you when it is ready.",
+      "sections": [
+        {
+          "heading": "Why join",
+          "body": [
+            "Get found by customers near you, receive bookings with the device and problem described up front, and follow every job in one dashboard."
+          ]
+        },
+        {
+          "heading": "How it works",
+          "body": [
+            "You apply with your company details and CVR number. We review every application before your shop is shown to customers."
+          ]
+        }
+      ],
+      "cta": "Contact us about becoming a partner",
+      "ctaSubject": "Partner registration",
+      "back": "Back to the homepage"
+    },
+    "track": {
+      "title": "Track my repair",
+      "intro": "Follow your repair step by step.",
+      "notice": "Repair tracking starts when bookings open. You will then find your repairs under My account.",
+      "back": "Back to the homepage"
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "intro": "How RepairNearMe processes your personal data.",
+      "notice": "This policy describes what the website does today. It will be reviewed and expanded before bookings open. Questions: {email}.",
+      "sections": [
+        {
+          "heading": "Who is responsible",
+          "body": [
+            "RepairNearMe, Copenhagen, Denmark, is responsible for the processing of your personal data on this website. Contact: {email}."
+          ]
+        },
+        {
+          "heading": "What we collect",
+          "body": [
+            "When you create an account: your email address, your password (stored only in scrambled form by our login provider), your name if you choose to give it, and your preferred language.",
+            "When you use the site: the technical data needed to keep you logged in and to run the site securely, such as your IP address in server logs."
+          ]
+        },
+        {
+          "heading": "Why we use it",
+          "body": [
+            "To create and run your account and keep it secure (performance of a contract, GDPR article 6(1)(b)), and to protect the service against misuse (legitimate interest, article 6(1)(f))."
+          ]
+        },
+        {
+          "heading": "Who processes it for us",
+          "body": [
+            "Supabase (database and login), with servers in Frankfurt, Germany. Vercel (website hosting), which may process requests in the United States under the EU-US Data Privacy Framework.",
+            "We do not sell your data and do not use it for advertising."
+          ]
+        },
+        {
+          "heading": "How long we keep it",
+          "body": [
+            "As long as you have an account. When you ask us to delete your account, we delete your personal data unless the law requires us to keep it."
+          ]
+        },
+        {
+          "heading": "Your rights",
+          "body": [
+            "You can ask for access to your data, correction, deletion, a copy in a portable format, and you can object to or restrict processing. Write to {email}.",
+            "You can complain to the Danish Data Protection Agency (Datatilsynet), www.datatilsynet.dk."
+          ]
+        }
+      ],
+      "back": "Back to the homepage"
+    },
+    "cookies": {
+      "title": "Cookie policy",
+      "intro": "Which cookies RepairNearMe uses.",
+      "sections": [
+        {
+          "heading": "Necessary cookies only",
+          "body": [
+            "We only use cookies that the website needs to work. They do not track you and are not used for statistics or advertising, so we do not ask for consent for them.",
+            "Login cookie (name starts with \"sb-\"): keeps you logged in. Set only when you log in. Removed when you log out.",
+            "Language cookie (NEXT_LOCALE): remembers whether you chose Danish or English. Kept for up to one year."
+          ]
+        },
+        {
+          "heading": "If this changes",
+          "body": [
+            "If we ever add statistics or marketing cookies, we will ask for your consent first and update this page."
+          ]
+        }
+      ],
+      "back": "Back to the homepage"
+    },
+    "terms": {
+      "title": "Terms and conditions",
+      "intro": "The terms for using RepairNearMe.",
+      "notice": "RepairNearMe is not open for bookings yet. Full terms for bookings, payment, cancellation, refunds and repair warranty will be published here before bookings open.",
+      "sections": [
+        {
+          "heading": "Our role",
+          "body": [
+            "RepairNearMe is a marketplace. We connect customers with independent repair partners. The repair itself is carried out by the partner you choose."
+          ]
+        },
+        {
+          "heading": "Your account",
+          "body": [
+            "Keep your login details to yourself. You are responsible for what happens through your account. Contact {email} if you think someone else has used it."
+          ]
+        }
+      ],
+      "back": "Back to the homepage"
     }
   }
 }
