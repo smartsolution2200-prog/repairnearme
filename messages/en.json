@@ -262,12 +262,6 @@
     }
   },
   "Pages": {
-    "findRepair": {
-      "title": "Find a repair",
-      "intro": "Search for repair partners near your address.",
-      "notice": "Location search opens together with our first approved repair partners. Until then there are no results to show.",
-      "back": "Back to the homepage"
-    },
     "howItWorks": {
       "title": "How it works",
       "intro": "RepairNearMe connects you with local repair shops and technicians. Here is what happens from search to a working device.",
@@ -369,6 +363,13 @@
           ]
         },
         {
+          "heading": "Searching by address or location",
+          "body": [
+            "When you search by address or postcode, our server sends the text you typed to OpenStreetMap's address service (Nominatim) to find the place on the map. It is not linked to your account.",
+            "\"Use my current location\" only asks your browser for your position when you press the button. The position is used for that one search and is not stored."
+          ]
+        },
+        {
           "heading": "How long we keep it",
           "body": [
             "As long as you have an account. When you ask us to delete your account, we delete your personal data unless the law requires us to keep it."
@@ -425,5 +426,39 @@
       ],
       "back": "Back to the homepage"
     }
+  },
+  "Search": {
+    "title": "Find a repair",
+    "intro": "Search for approved repair partners near an address, a postcode or your current location.",
+    "loading": "Loading search…",
+    "formLabel": "Search for repair partners",
+    "inputLabel": "Address or postcode",
+    "inputPlaceholder": "e.g. Nørrebrogade 1 or 2200",
+    "radiusLabel": "Distance",
+    "radiusOption": "Within {km} km",
+    "servicesLegend": "Service options",
+    "services": {
+      "dropoff": "Shop drop-off",
+      "pickup": "Pickup and delivery",
+      "homeVisit": "Home visit"
+    },
+    "submit": "Search",
+    "useLocation": "Use my current location",
+    "locating": "Finding your location…",
+    "locate": {
+      "denied": "Location access was not allowed. Type an address or postcode instead.",
+      "unavailable": "We could not find your location. Type an address or postcode instead.",
+      "unsupported": "Your browser cannot share your location. Type an address or postcode instead."
+    },
+    "yourLocation": "your location",
+    "prompt": "Type an address or postcode, or use your current location, to see repair partners near you.",
+    "notFound": "We could not find \"{q}\" in Denmark. Check the spelling or try a postcode.",
+    "geocodeUnavailable": "Address search is not available right now. Try again in a moment, or use your current location.",
+    "searchUnavailable": "The search is not available right now. Please try again in a moment.",
+    "resultCount": "{count, plural, =0 {No repair partners} one {# repair partner} other {# repair partners}} within {km} km of {place}",
+    "distance": "{km} km away",
+    "empty": "There are no approved repair partners in this area yet. Try a larger distance. We are approving our first partners in Copenhagen.",
+    "emptyPartner": "Are you a repair shop? Become a partner",
+    "filterNotYet": "You chose {names}. Partners cannot be filtered by repair type or brand yet, so all partners in the area are shown."
   }
 }

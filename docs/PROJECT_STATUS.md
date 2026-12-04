@@ -1,9 +1,9 @@
 # RepairNearMe: Project Status
 
-_Last updated: 2026-12-04 (step 5)_
+_Last updated: 2026-12-04 (step 6)_
 
 ## Current phase
-Phase 1 (spec section 19) is in progress. **Step 5 (customer website) is built and tested (PR 5).** Step 4 (role permissions) is merged and live. Step 3 (auth) is merged and live. Step 1 (project setup) is done. Step 2 (database schema) is **applied to the cloud Supabase project and tested** (see Tests, 2026-12-03). The site is hosted on Vercel and connected to Supabase. Step 3 (sign up, log in, log out, password reset) is **built and checked locally and on a Vercel preview, in PR 2. The full email flow against Supabase is not tested yet** (needs the Supabase URL settings below and a test by the owner).
+Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built and tested (PR 6).** Steps 1 to 5 are merged and live. After step 6, Phase 1 is complete except the map view (needs a map provider account). Step 3 (auth) is merged and live. Step 1 (project setup) is done. Step 2 (database schema) is **applied to the cloud Supabase project and tested** (see Tests, 2026-12-03). The site is hosted on Vercel and connected to Supabase. Step 3 (sign up, log in, log out, password reset) is **built and checked locally and on a Vercel preview, in PR 2. The full email flow against Supabase is not tested yet** (needs the Supabase URL settings below and a test by the owner).
 
 ## Completed work
 - 2026-11-29: Added `CLAUDE.md` (Claude Code rules) to the repo root.
@@ -71,7 +71,16 @@ Phase 1 (spec section 19) is in progress. **Step 5 (customer website) is built a
   - Public catalogue data uses a cookie-less anon client (`src/lib/supabase/public.ts`) and `"use cache"`, so it can be shared between visitors. Site settings (contact email, launch city, featured radius and count) are in `src/lib/site.ts`.
   - Admin promotion: `info@repairnearme.dk` was given the admin role on 2026-12-04 after the owner approved it (audit log `role.granted`).
 
+- 2026-12-04: Phase 1 step 6, location search on `/find-repair` (PR 6):
+  - Search by address or postcode, or "Use my current location" (browser permission asked only when the button is pressed; position rounded to about 1 m, used for that search only, never stored). Radius choice (2, 5, 10, 25 km; list in `src/lib/site.ts`) and service filters (shop drop-off, pickup and delivery, home visit).
+  - Results come from `search_partners_near` (approved partners only, public-safe fields), nearest first, with city, distance in local number format and service badges. Clear states for: no search yet, address not found in Denmark, address lookup down, search down, and no partners in the area.
+  - Address lookup runs on the server through OpenStreetMap Nominatim (free, no key, Denmark only, cached for a day per text, failures cached for seconds). Provider URL and user agent are in `src/lib/site.ts`. The old Danish DAWA API closed on 1 October 2026, so it was not an option.
+  - Category and brand links from the homepage are kept, and the page says honestly that partners cannot be filtered by repair type or brand yet (partner services come in Phase 2). Rating, price, next appointment and repair time are not shown because no such data exists yet.
+  - All query parameters are validated in `src/lib/search/params.ts` (length limits, Denmark-only coordinates, allowed radii and filters, slugs only).
+  - Privacy policy updated to explain the address lookup and location use.
+
 ## Files changed
+- Step 6 (2026-12-04): `src/app/[locale]/find-repair/page.tsx`, `src/components/search/LocateButton.tsx` (new), `src/lib/search/params.ts` (new), `src/lib/search/geocode.ts` (new), `src/lib/catalogue.ts`, `src/lib/site.ts`, `src/components/site/InfoPage.tsx`, `src/app/[locale]/layout.tsx`, `messages/da.json`, `messages/en.json`, `tests/unit/search-params.test.mjs` (new), `docs/PROJECT_STATUS.md`
 - Step 5 (2026-12-04): `src/app/[locale]/layout.tsx`, `src/app/[locale]/page.tsx`, `src/app/[locale]/{find-repair,how-it-works,business,become-partner,track,privacy,cookies,terms}/page.tsx` (new), `src/components/site/{Icon,MainNav,nav,SiteFooter,ServiceOptions,HowItWorksSteps,InfoPage}.tsx|ts` (new), `src/lib/catalogue.ts` (new), `src/lib/site.ts` (new), `src/lib/supabase/public.ts` (new), `messages/da.json`, `messages/en.json`, `docs/PROJECT_STATUS.md`
 - Step 4 (2026-12-03): `src/lib/auth/roles.ts` (new), `src/lib/auth/access.ts` (new), `src/lib/auth/page.ts`, `src/components/auth/AreaLinks.tsx` (new), `src/app/[locale]/partner/page.tsx` (new), `src/app/[locale]/admin/page.tsx` (new), `src/app/[locale]/account/page.tsx`, `src/app/[locale]/layout.tsx`, `messages/da.json`, `messages/en.json`, `tests/unit/roles.test.mjs` (new), `supabase/tests/database/05_role_access.test.sql` (new), `package.json` (`test` script), `README.md`, `docs/PROJECT_STATUS.md`
 - Step 3 (2026-12-03): `src/proxy.ts`, `src/lib/supabase/env.ts` (new), `src/lib/supabase/proxy.ts` (new), `src/lib/supabase/client.ts`, `src/lib/supabase/server.ts`, `src/lib/auth/{actions,config,page,redirects,user,validation}.ts` (new), `src/components/auth/{AuthForms,FormParts,AuthNav,LogoutButton}.tsx` (new), `src/app/[locale]/{login,signup,forgot-password,reset-password,account}/page.tsx` (new), `src/app/api/auth/confirm/route.ts` (new), `src/app/[locale]/layout.tsx`, `src/app/globals.css` (error/success colours), `messages/da.json`, `messages/en.json`, `supabase/config.toml`, `docs/PROJECT_STATUS.md`
@@ -120,7 +129,12 @@ Phase 1 (spec section 19) is in progress. **Step 5 (customer website) is built a
 - 2026-12-04 step 5: `npm run lint` pass, `npm run typecheck` pass, `npm run build` pass, `npm test` 6/6.
 - 2026-12-04 step 5, Playwright on `next start` with a local stand-in for Supabase: 10 pages in both languages return 200 at 320 px and 1280 px with one `h1`, a page title, no unlabeled inputs, no untranslated keys and no horizontal scroll; the active menu item has `aria-current`; the hero search goes to `/en/find-repair?q=...`; the mobile menu opens, navigates and closes, and works with JavaScript off; keyboard Tab order runs skip link > logo > menu > Log in > languages > search; featured partners show name, city, distance in Danish number format and service badges when the database returns partners, and the empty state when it returns none. No console errors.
 
+- 2026-12-04 step 6: lint pass, typecheck pass, build pass, `npm test` 13/13 (7 new tests for search input validation and service filters).
+- 2026-12-04 step 6, Playwright on `next start` with local stand-ins for Supabase and the address service: empty page prompt; postcode search lists partners nearest first; pickup filter keeps only matching partners (Danish plural "1 reparationspartner"); unknown text and a London result both give "not found in Denmark"; a failing address service shows "not available" (and no longer sticks in the cache); category and brand show the honest "cannot filter yet" note; coordinates outside Denmark are ignored; homepage search lands on results; "Use my current location" with permission searches with rounded coordinates and keeps radius and filters; denied permission shows a clear message. No horizontal scroll at 360 px, no console errors. Step 5 pages re-checked.
+
 ## Outstanding problems
+- No map yet on the search page (spec 3 asks for Google Maps or Mapbox, a movable pin and a map view). Needs a Mapbox or Google Maps account and key. The list works without it.
+- Address lookup uses the free OpenStreetMap Nominatim service, which allows only light use (about 1 request per second, no autocomplete). Before real launch traffic, switch to a paid geocoder (Mapbox or Google, same account as the map) by changing `src/lib/site.ts` and `src/lib/search/geocode.ts`.
 - Legal texts (privacy, cookies, terms) need review by a Danish lawyer before launch, plus the company's legal name, CVR and address as data controller. Booking, payment, cancellation, refund and warranty terms are still to be written (spec 14).
 - Non-admins get the 404 page, but the HTTP status is 200 and the tab title says "Admin" (the page streams). The admin content itself is never sent.
 - Password reset and the email-link landing page are not tested end to end yet (see Tests). Test them the next time someone uses "Forgot password".
@@ -149,7 +163,7 @@ Phase 1 (spec section 19) is in progress. **Step 5 (customer website) is built a
 - The homepage is a placeholder. The full homepage sections and main navigation from spec section 10 come later in Phase 1 (customer website).
 
 ## Next recommended task
-Phase 1 step 6: location search on `/find-repair` (address/postcode, current location, radius, list of approved partners). Needs a geocoding/map provider for addresses and the map (see Outstanding problems). Still open: run `03_addresses.test.sql` in the cloud and generate the database types.
+Phase 2 step 1: partner registration (online application with company details and CVR, admin approval queue in the admin area). The map view waits for a map provider key. Still open: run `03_addresses.test.sql` in the cloud and generate the database types.
 
 _Previous (done):_ Phase 1 step 4, role permissions.
 

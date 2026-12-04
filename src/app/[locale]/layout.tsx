@@ -55,6 +55,7 @@ export default async function LocaleLayout({
     Auth: allMessages.Auth,
     LanguageSwitcher: allMessages.LanguageSwitcher,
     Nav: allMessages.Nav,
+    Search: allMessages.Search,
   };
 
   return (

@@ -262,12 +262,6 @@
     }
   },
   "Pages": {
-    "findRepair": {
-      "title": "Find en reparation",
-      "intro": "Søg efter reparationspartnere tæt på din adresse.",
-      "notice": "Søgning efter sted åbner sammen med vores første godkendte reparationspartnere. Indtil da er der ingen resultater at vise.",
-      "back": "Tilbage til forsiden"
-    },
     "howItWorks": {
       "title": "Sådan virker det",
       "intro": "RepairNearMe forbinder dig med lokale værksteder og teknikere. Her kan du se, hvad der sker fra søgning til en enhed, der virker.",
@@ -369,6 +363,13 @@
           ]
         },
         {
+          "heading": "Søgning efter adresse eller placering",
+          "body": [
+            "Når du søger efter en adresse eller et postnummer, sender vores server den tekst, du har skrevet, til OpenStreetMaps adressetjeneste (Nominatim) for at finde stedet på kortet. Den kobles ikke til din konto.",
+            "\"Brug min nuværende placering\" beder kun din browser om din position, når du trykker på knappen. Positionen bruges til den ene søgning og gemmes ikke."
+          ]
+        },
+        {
           "heading": "Hvor længe vi gemmer dem",
           "body": [
             "Så længe du har en konto. Når du beder os slette din konto, sletter vi dine personoplysninger, medmindre loven kræver, at vi gemmer dem."
@@ -425,5 +426,39 @@
       ],
       "back": "Tilbage til forsiden"
     }
+  },
+  "Search": {
+    "title": "Find en reparation",
+    "intro": "Søg efter godkendte reparationspartnere tæt på en adresse, et postnummer eller din nuværende placering.",
+    "loading": "Henter søgning…",
+    "formLabel": "Søg efter reparationspartnere",
+    "inputLabel": "Adresse eller postnummer",
+    "inputPlaceholder": "f.eks. Nørrebrogade 1 eller 2200",
+    "radiusLabel": "Afstand",
+    "radiusOption": "Inden for {km} km",
+    "servicesLegend": "Servicemuligheder",
+    "services": {
+      "dropoff": "Indlevering i butik",
+      "pickup": "Afhentning og levering",
+      "homeVisit": "Hjemmebesøg"
+    },
+    "submit": "Søg",
+    "useLocation": "Brug min nuværende placering",
+    "locating": "Finder din placering…",
+    "locate": {
+      "denied": "Adgang til placering blev ikke tilladt. Skriv en adresse eller et postnummer i stedet.",
+      "unavailable": "Vi kunne ikke finde din placering. Skriv en adresse eller et postnummer i stedet.",
+      "unsupported": "Din browser kan ikke dele din placering. Skriv en adresse eller et postnummer i stedet."
+    },
+    "yourLocation": "din placering",
+    "prompt": "Skriv en adresse eller et postnummer, eller brug din nuværende placering, for at se reparationspartnere i nærheden.",
+    "notFound": "Vi kunne ikke finde \"{q}\" i Danmark. Tjek stavningen, eller prøv et postnummer.",
+    "geocodeUnavailable": "Adressesøgning er ikke tilgængelig lige nu. Prøv igen om lidt, eller brug din nuværende placering.",
+    "searchUnavailable": "Søgningen er ikke tilgængelig lige nu. Prøv igen om lidt.",
+    "resultCount": "{count, plural, =0 {Ingen reparationspartnere} one {# reparationspartner} other {# reparationspartnere}} inden for {km} km fra {place}",
+    "distance": "{km} km væk",
+    "empty": "Der er endnu ingen godkendte reparationspartnere i dette område. Prøv en større afstand. Vi er ved at godkende vores første partnere i København.",
+    "emptyPartner": "Har du et værksted? Bliv partner",
+    "filterNotYet": "Du valgte {names}. Partnere kan endnu ikke filtreres efter reparationstype eller mærke, så alle partnere i området vises."
   }
 }
