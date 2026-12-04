@@ -6,7 +6,7 @@ import { Link, redirect } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { toLocale } from "@/lib/auth/redirects";
 import { getUserAccess } from "@/lib/auth/access";
-import { getBrands, getCategories, getOffers, getPartnerProfile } from "@/lib/catalogue";
+import { getBrands, getCategories, getOffers, getPartnerProfile, getPriceList } from "@/lib/catalogue";
 import { formatKr } from "@/lib/partners/services";
 import type { ServiceType } from "@/lib/jobs/status";
 import { createClient } from "@/lib/supabase/server";
@@ -68,23 +68,31 @@ async function Book({
 }) {
   const sp = await searchParams;
   const partnerId = typeof sp.partner === "string" ? sp.partner.toLowerCase() : "";
-  const category = typeof sp.category === "string" ? sp.category : "";
+  const category = typeof sp.category === "string" ? sp.category : typeof sp.repair === "string" ? sp.repair : "";
+  const pickedModel = typeof sp.model === "string" ? sp.model.slice(0, 80) : "";
+  const pickedVariant = typeof sp.variant === "string" ? sp.variant.slice(0, 60) : "";
   const againId = typeof sp.again === "string" && UUID.test(sp.again.toLowerCase()) ? sp.again.toLowerCase() : null;
   if (!UUID.test(partnerId)) notFound();
   const result = await getUserAccess();
   if (!result) {
     return redirect({
-      href: { pathname: "/login", query: { next: `/${locale}/book?partner=${partnerId}${againId ? `&again=${againId}` : ""}` } },
+      href: {
+        pathname: "/login",
+        query: {
+          next: `/${locale}/book?${new URLSearchParams({ partner: partnerId, ...(category ? { repair: category } : {}), ...(pickedModel ? { model: pickedModel, variant: pickedVariant } : {}), ...(againId ? { again: againId } : {}) })}`,
+        },
+      },
       locale,
     });
   }
   const t = await getTranslations({ locale, namespace: "Booking" });
   const supabase = await createClient();
-  const [profile, offers, categories, brands, me, again, saved, companies] = await Promise.all([
+  const [profile, offers, categories, brands, priceList, me, again, saved, companies] = await Promise.all([
     getPartnerProfile(partnerId),
     getOffers([partnerId]),
     getCategories(locale),
     getBrands(locale),
+    getPriceList(partnerId, locale),
     supabase.from("profiles").select("phone").eq("id", result.user.id).maybeSingle(),
     // A rebooking: the customer's own earlier booking with this shop (RLS limits it to the customer).
     againId
@@ -130,6 +138,14 @@ async function Book({
     .filter((c) => offer?.categories.includes(c.slug))
     .map((c) => ({ ...c, price: offer?.prices[c.slug] != null ? t("from", { price: formatKr(offer.prices[c.slug], locale) }) : undefined }));
   const shopBrands = brands.filter((b) => offer?.brands.includes(b.slug));
+  // The shop's models with their prices, for picking an exact price.
+  const models: { slug: string; name: string; brand: string; prices: { category: string; variant: string; price: string }[] }[] = [];
+  for (const r of priceList ?? []) {
+    let m = models.at(-1);
+    if (!m || m.slug !== r.model) models.push((m = { slug: r.model, name: r.modelName, brand: r.brand, prices: [] }));
+    m.prices.push({ category: r.category, variant: r.variant, price: formatKr(r.priceOre, locale) });
+  }
+  const initialModel = models.find((m) => m.slug === pickedModel);
   const serviceTypes: ServiceType[] = [
     ...(profile.offersDropoff ? (["dropoff"] as const) : []),
     ...(profile.offersPickup ? (["pickup"] as const) : []),
@@ -151,9 +167,12 @@ async function Book({
             partnerId={partnerId}
             categories={shopCategories}
             brands={shopBrands}
+            models={models}
             serviceTypes={serviceTypes}
             initial={{
               category: [category, slugOf(prev?.category)].find((c) => c && shopCategories.some((x) => x.slug === c)) ?? shopCategories[0].slug,
+              model: initialModel?.name ?? "",
+              variant: initialModel ? pickedVariant : "",
               contactName: prev?.contact_name ?? result.user.fullName ?? "",
               contactPhone: prev?.contact_phone ?? (me.data?.phone as string | null) ?? "",
               // The default saved address, unless a rebooking brings its own address.

@@ -491,7 +491,13 @@
     "brandsList": "Reparerer {brands}",
     "filtered": "Viser kun partnere, der har angivet {names}.",
     "rating": "{average} ud af 5 ({count, plural, one {# anmeldelse} other {# anmeldelser}})",
-    "noReviews": "Ingen anmeldelser endnu"
+    "noReviews": "Ingen anmeldelser endnu",
+    "deviceLabel": "Model",
+    "devicePlaceholder": "fx iPhone 11",
+    "cityCentre": "det centrale København",
+    "deviceUnknown": "Vi kender ikke modellen \"{device}\" endnu, så værkstederne er ikke filtreret efter model.",
+    "modelPrices": "Priser for {model}",
+    "seeAllPrices": "Se alle priser"
   },
   "Partners": {
     "apply": {
@@ -675,7 +681,16 @@
         "noneOffered": "Vælg mindst én reparation, I tilbyder.",
         "generic": "Noget gik galt. Intet blev gemt. Prøv igen."
       },
-      "link": "Reparationer og priser"
+      "link": "Reparationer og priser",
+      "paste": {
+        "heading": "Indsæt en prisliste",
+        "intro": "Kopiér dine priser fra din egen hjemmeside eller et regneark, og indsæt dem her, én reparation pr. linje, fx \"iPhone 13 skærm 899 kr\". Vi udfylder den laveste pris for hver reparation som din \"fra\"-pris. Tjek felterne nedenfor, og tryk derefter Gem.",
+        "label": "Din prisliste",
+        "placeholder": "iPhone 13 skærm 899 kr\nSamsung A54 batteri 499 kr",
+        "fill": "Udfyld priser",
+        "filled": "Udfyldte {repairs, plural, one {# reparation} other {# reparationer}} fra {lines, plural, one {# linje} other {# linjer}}. {skipped, plural, =0 {} one {# linje blev ikke genkendt.} other {# linjer blev ikke genkendt.}} Tjek priserne nedenfor, og tryk Gem.",
+        "nothing": "Ingen priser blev genkendt. Skriv én reparation pr. linje med prisen, fx \"batteri 499\"."
+      }
     },
     "team": {
       "title": "Team",
@@ -731,6 +746,36 @@
         "notFound": "Invitationen er ikke længere åben. Den kan være trukket tilbage eller allerede brugt.",
         "generic": "Noget gik galt. Intet blev ændret. Prøv igen."
       }
+    },
+    "modelPrices": {
+      "title": "Priser pr. model",
+      "link": "Priser pr. model",
+      "loading": "Henter priser…",
+      "back": "Tilbage til reparationer og priser",
+      "loadError": "Dine priser kunne ikke hentes. Prøv igen om lidt.",
+      "intro": "{count, plural, =0 {Du har ingen priser pr. model endnu.} one {Du har # pris pr. model.} other {Du har # priser pr. model.}} Kunderne ser dem på din værkstedsside, kan søge efter deres model og booke til den pris.",
+      "readOnly": "Du kan se priserne. Kun ejeren eller en leder kan ændre dem.",
+      "notPublicYet": "Dit værksted vises ikke for kunder, før det er godkendt. Du kan forberede dine priser nu.",
+      "label": "Din prisliste",
+      "hint": "Én pris pr. linje: model; reparation; variant; pris. Varianten kan udelades, fx \"iPhone 11; Skærmudskiftning; OLED; 699\" eller \"iPhone 11; Batteri; 499\". Du kan indsætte linjer fra et regneark. Priser, du fjerner, skjules for kunderne. \"Fra\"-prisen for hver reparation følger din laveste modelpris.",
+      "placeholder": "iPhone 11; Skærmudskiftning; OLED; 699\niPhone 11; Batteriudskiftning; 499",
+      "save": "Gem prisliste",
+      "saving": "Gemmer…",
+      "saved": "Gemte {count, plural, one {# pris} other {# priser}}. Kunderne ser ændringerne inden for få minutter.",
+      "lineError": "Linje {line}: {reason}",
+      "moreErrors": "…og {count} linjer mere med fejl.",
+      "reasons": {
+        "format": "skriv model; reparation; variant; pris (varianten kan udelades).",
+        "model": "vi kender ikke denne model. Brug navnet, som det står i vores modelliste.",
+        "repair": "vi kender ikke denne reparation.",
+        "price": "prisen skal være i kroner, fx 499 eller 499,50."
+      },
+      "errors": {
+        "notAllowed": "Kun ejeren eller en leder kan ændre priser.",
+        "fixLines": "Intet blev gemt. Ret linjerne nedenfor.",
+        "tooMany": "Det er for mange linjer på én gang (højst 10.000).",
+        "generic": "Noget gik galt. Intet blev gemt. Prøv igen."
+      }
     }
   },
   "Shop": {
@@ -758,7 +803,15 @@
     "verifiedCustomer": "Kunde, der har booket her",
     "noReviewsYet": "Ingen anmeldelser endnu.",
     "reviewsUnavailable": "Anmeldelser kunne ikke hentes lige nu.",
-    "reviewsNote": "Kun kunder, der har booket og fået en reparation gennem RepairNearMe, kan skrive en anmeldelse."
+    "reviewsNote": "Kun kunder, der har booket og fået en reparation gennem RepairNearMe, kan skrive en anmeldelse.",
+    "priceListHeading": "Priser pr. model",
+    "priceListIntro": "Vælg dit mærke og din model for at se værkstedets pris for hver reparation. Priserne er i danske kroner inkl. moms. Den endelige pris aftales før reparationen.",
+    "fromPrice": "fra {price}",
+    "priceListCaption": "Reparationspriser for {model}",
+    "colRepair": "Reparation",
+    "colPrice": "Pris",
+    "bookShort": "Book",
+    "bookThis": "Book {repair} til {model}"
   },
   "AdminUsers": {
     "title": "Brugerkonti",
@@ -1059,7 +1112,8 @@
       "phoneInvalid": "Skriv et telefonnummer, for eksempel +45 12 34 56 78.",
       "postcodeInvalid": "Skriv et dansk postnummer med 4 cifre.",
       "timeInvalid": "Vælg dato og tidspunkt.",
-      "timePast": "Vælg et tidspunkt i fremtiden."
+      "timePast": "Vælg et tidspunkt i fremtiden.",
+      "noModelPrice": "Værkstedet har ingen pris for denne model og reparation. Vælg en anden reparation eller mulighed, eller ryd modellen."
     },
     "errors": {
       "fixFields": "Ret felterne markeret nedenfor.",
@@ -1075,7 +1129,11 @@
     "savedAddressHint": "Udfylder felterne nedenfor. Du kan stadig ændre dem.",
     "bookFor": "Hvem er reparationen for?",
     "bookForMyself": "Mig selv (privat)",
-    "bookForHint": "Vælg din virksomhed, så ejeren og administratorerne kan følge reparationen."
+    "bookForHint": "Vælg din virksomhed, så ejeren og administratorerne kan følge reparationen.",
+    "modelPriceHeading": "Pris for din {model}",
+    "modelPriceHint": "Værkstedets listepris. Den endelige pris aftales før reparationen.",
+    "modelNoPrices": "Værkstedet har ikke angivet en pris for denne reparation på din model. Du kan stadig booke, og værkstedet giver dig en pris.",
+    "standardOption": "Standard"
   },
   "AdminReviews": {
     "title": "Anmeldelser",
