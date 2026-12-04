@@ -1443,5 +1443,51 @@
       "noRepairs": "No repairs yet.",
       "empty": "No devices registered yet."
     }
+  },
+  "AdminCatalogue": {
+    "title": "Catalogue",
+    "loading": "Loading catalogue…",
+    "backToAdmin": "Back to admin",
+    "intro": "Repair categories and brands that shops choose from and customers search by. Hiding one removes it from search and new bookings; earlier bookings keep it.",
+    "kindsLabel": "Catalogue lists",
+    "kinds": {
+      "categories": "Repair categories",
+      "brands": "Brands"
+    },
+    "nameDa": "Name in Danish",
+    "nameEn": "Name in English",
+    "slug": "Web address name (optional)",
+    "slugHint": "Lowercase letters, numbers and hyphens. Made from the English name if left empty, and cannot be changed later.",
+    "sortOrder": "Order",
+    "sortHint": "Lower numbers are shown first.",
+    "save": "Save",
+    "add": "Add",
+    "addHeading": {
+      "categories": "Add a repair category",
+      "brands": "Add a brand"
+    },
+    "edit": "Edit {name}",
+    "hide": "Hide",
+    "show": "Show again",
+    "hideFor": "Hide {name}",
+    "showFor": "Show {name} again",
+    "hiddenBadge": "Hidden",
+    "rowLine": "Danish: {da} · English: {en} · {slug} · order {order}",
+    "empty": "Nothing here yet.",
+    "notices": {
+      "added": "Added.",
+      "saved": "Saved.",
+      "hidden": "Hidden from search and new bookings.",
+      "shown": "Shown again."
+    },
+    "errors": {
+      "nameDa": "Enter the Danish name (up to 120 characters).",
+      "nameEn": "Enter the English name (up to 120 characters).",
+      "slug": "The web address name can only use lowercase letters, numbers and hyphens.",
+      "sortOrder": "Order must be a whole number.",
+      "slugTaken": "That web address name is already used. Choose another.",
+      "generic": "Something went wrong. Please try again."
+    },
+    "note": "Device models and their prices are managed through the shops' price lists."
   }
 }

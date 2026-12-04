@@ -1443,5 +1443,51 @@
       "noRepairs": "Ingen reparationer endnu.",
       "empty": "Ingen enheder registreret endnu."
     }
+  },
+  "AdminCatalogue": {
+    "title": "Katalog",
+    "loading": "Henter katalog…",
+    "backToAdmin": "Tilbage til admin",
+    "intro": "Reparationstyper og mærker, som værksteder vælger imellem, og som kunder søger på. Skjuler du en, forsvinder den fra søgning og nye bookinger; tidligere bookinger beholder den.",
+    "kindsLabel": "Katalogets lister",
+    "kinds": {
+      "categories": "Reparationstyper",
+      "brands": "Mærker"
+    },
+    "nameDa": "Navn på dansk",
+    "nameEn": "Navn på engelsk",
+    "slug": "Navn i webadressen (valgfrit)",
+    "slugHint": "Små bogstaver, tal og bindestreger. Laves ud fra det engelske navn, hvis feltet er tomt, og kan ikke ændres bagefter.",
+    "sortOrder": "Rækkefølge",
+    "sortHint": "Lave tal vises først.",
+    "save": "Gem",
+    "add": "Tilføj",
+    "addHeading": {
+      "categories": "Tilføj en reparationstype",
+      "brands": "Tilføj et mærke"
+    },
+    "edit": "Redigér {name}",
+    "hide": "Skjul",
+    "show": "Vis igen",
+    "hideFor": "Skjul {name}",
+    "showFor": "Vis {name} igen",
+    "hiddenBadge": "Skjult",
+    "rowLine": "Dansk: {da} · Engelsk: {en} · {slug} · rækkefølge {order}",
+    "empty": "Intet her endnu.",
+    "notices": {
+      "added": "Tilføjet.",
+      "saved": "Gemt.",
+      "hidden": "Skjult fra søgning og nye bookinger.",
+      "shown": "Vises igen."
+    },
+    "errors": {
+      "nameDa": "Skriv det danske navn (højst 120 tegn).",
+      "nameEn": "Skriv det engelske navn (højst 120 tegn).",
+      "slug": "Navnet i webadressen må kun have små bogstaver, tal og bindestreger.",
+      "sortOrder": "Rækkefølgen skal være et helt tal.",
+      "slugTaken": "Det navn i webadressen er allerede brugt. Vælg et andet.",
+      "generic": "Noget gik galt. Prøv igen."
+    },
+    "note": "Enhedsmodeller og deres priser styres via værkstedernes prislister."
   }
 }
