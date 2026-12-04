@@ -115,6 +115,10 @@ async function PartnerJobs({
               <div className="flex flex-wrap items-center gap-3">
                 <h2 className="text-lg font-semibold">{j.reference}</h2>
                 <StatusBadge status={j.status} label={t(`status.${j.status}`)} />
+                <Link href={{ pathname: "/booking", query: { id: j.id } }} className="text-sm font-semibold text-primary underline"
+                  aria-label={t("openBookingFor", { ref: j.reference })}>
+                  {t("openBooking")}
+                </Link>
               </div>
               <JobDetails job={j} locale={locale} showContact />
               {j.quotes.length ? (

@@ -938,7 +938,24 @@
       "declined": "Kunden har afvist prisen. Send en ny pris, eller giv enheden tilbage uden reparation."
     },
     "returnUnrepaired": "Giv tilbage uden reparation",
-    "stepSkipped": "sprunget over"
+    "stepSkipped": "sprunget over",
+    "backToPartnerJobs": "Tilbage til opgaver",
+    "messagesHeading": "Beskeder",
+    "noMessages": "Ingen beskeder endnu.",
+    "messageFromYou": "Dig",
+    "messageFrom": {
+      "customer": "Kunde",
+      "partner": "{shop}",
+      "admin": "RepairNearMe support"
+    },
+    "messageLabel": "Skriv en besked",
+    "messageHint": "Send ikke adgangskoder eller koder. Mail og sms er ikke tilgængelige endnu, så den anden part ser din besked, når de åbner denne booking.",
+    "messageSend": "Send besked",
+    "messageSent": "Beskeden er sendt.",
+    "messageEmpty": "Skriv en besked, før du sender.",
+    "messagesClosed": "Beskeder er lukket, fordi bookingen blev afvist eller annulleret.",
+    "openBooking": "Beskeder og status",
+    "openBookingFor": "Beskeder og status for {ref}"
   },
   "Booking": {
     "title": "Book en reparation",

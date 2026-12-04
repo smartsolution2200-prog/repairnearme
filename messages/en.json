@@ -938,7 +938,24 @@
       "declined": "The customer declined the price. Send a new price or hand the device back without repair."
     },
     "returnUnrepaired": "Hand back without repair",
-    "stepSkipped": "skipped"
+    "stepSkipped": "skipped",
+    "backToPartnerJobs": "Back to jobs",
+    "messagesHeading": "Messages",
+    "noMessages": "No messages yet.",
+    "messageFromYou": "You",
+    "messageFrom": {
+      "customer": "Customer",
+      "partner": "{shop}",
+      "admin": "RepairNearMe support"
+    },
+    "messageLabel": "Write a message",
+    "messageHint": "Do not send passwords or codes. Email and text alerts are not available yet, so the other side sees your message when they open this booking.",
+    "messageSend": "Send message",
+    "messageSent": "Message sent.",
+    "messageEmpty": "Write a message before sending.",
+    "messagesClosed": "Messages are closed because this booking was declined or cancelled.",
+    "openBooking": "Messages and tracker",
+    "openBookingFor": "Messages and tracker for {ref}"
   },
   "Booking": {
     "title": "Book a repair",

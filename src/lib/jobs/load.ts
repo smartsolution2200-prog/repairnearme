@@ -3,6 +3,8 @@ import type { Locale } from "@/i18n/routing";
 import { createClient } from "@/lib/supabase/server";
 import type { JobStatus, QuoteStatus, ServiceType } from "./status";
 
+export type JobMessage = { id: number; sender_kind: "customer" | "partner" | "admin"; body: string; created_at: string };
+
 export type Quote = { id: number; amountOre: number; note: string | null; status: QuoteStatus; createdAt: string; decidedAt: string | null };
 
 export type JobRow = {
@@ -79,22 +81,24 @@ export function toJob(r: Record<string, unknown>, locale: Locale): JobRow {
 /** One job the signed-in user may see (RLS decides), or null. */
 export async function loadJob(id: string, locale: Locale) {
   const supabase = await createClient();
-  const [job, history] = await Promise.all([
+  const [job, history, messages] = await Promise.all([
     supabase.from("repair_jobs").select(JOB_SELECT).eq("id", id).maybeSingle(),
     supabase
       .from("repair_job_status_history")
       .select("status, actor_kind, note, created_at")
       .eq("job_id", id)
       .order("id"),
+    supabase.from("repair_job_messages").select("id, sender_kind, body, created_at").eq("job_id", id).order("id"),
   ]);
-  if (job.error || history.error) {
-    console.error("job load failed", job.error?.code, history.error?.code);
+  if (job.error || history.error || messages.error) {
+    console.error("job load failed", job.error?.code, history.error?.code, messages.error?.code);
     return { error: true as const };
   }
   if (!job.data) return { job: null };
   return {
     job: toJob(job.data as Record<string, unknown>, locale),
     history: (history.data ?? []) as { status: JobStatus; actor_kind: string; note: string | null; created_at: string }[],
+    messages: (messages.data ?? []) as JobMessage[],
   };
 }
 

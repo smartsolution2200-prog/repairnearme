@@ -170,3 +170,18 @@ export async function answerQuote(formData: FormData): Promise<void> {
     locale,
   });
 }
+
+/** The customer, the shop or an admin writes a message on a booking. */
+export async function postJobMessage(formData: FormData): Promise<void> {
+  const locale = toLocale(formData.get("locale"));
+  const jobId = String(formData.get("jobId") ?? "");
+  const body = String(formData.get("body") ?? "").trim().slice(0, 2000);
+  if (!UUID.test(jobId)) return redirect({ href: "/bookings", locale });
+  const back = { pathname: "/booking" as const, query: { id: jobId } };
+  if (!body) return redirect({ href: { ...back, query: { ...back.query, error: "message" } }, locale });
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("post_repair_job_message", { p_job_id: jobId, p_body: body });
+  if (error) console.error("job message failed", error.code, error.hint);
+  revalidatePath(`/${locale}/booking`);
+  return redirect({ href: { ...back, query: { ...back.query, ...(error ? { error: "1" } : { done: "message" }) } }, locale });
+}

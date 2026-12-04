@@ -106,6 +106,10 @@ async function AdminJobs({
                 <h2 className="text-lg font-semibold">{job.reference}</h2>
                 <StatusBadge status={job.status} label={t(`status.${job.status}`)} />
                 <span className="text-muted">{shop}</span>
+                <Link href={{ pathname: "/booking", query: { id: job.id } }} className="text-sm font-semibold text-primary underline"
+                  aria-label={t("openBookingFor", { ref: job.reference })}>
+                  {t("openBooking")}
+                </Link>
               </div>
               {job.status === "rejected" && job.partnerNote ? <p className="text-sm">{t("reason", { note: job.partnerNote })}</p> : null}
               <JobDetails job={job} locale={locale} showContact />
