@@ -1004,7 +1004,8 @@
     "helpLink": "Hjælp og support",
     "printSummary": "Udskriv eller gem som PDF",
     "bookAgain": "Book samme reparation igen",
-    "bookAgainFor": "Book samme reparation som {ref} igen"
+    "bookAgainFor": "Book samme reparation som {ref} igen",
+    "addressesLink": "Gemte adresser"
   },
   "Booking": {
     "title": "Book en reparation",
@@ -1065,7 +1066,10 @@
     },
     "shopClosedThen": "Butikken har lukket den dag. Vælg en anden dag, eller butikken foreslår et tidspunkt.",
     "outsideHours": "Det er uden for butikkens åbningstid ({from}–{to} den dag). Butikken kan foreslå et andet tidspunkt.",
-    "rebookNote": "Vi har udfyldt enhed, service og adresse fra din tidligere booking. Beskriv problemet, og tjek oplysningerne."
+    "rebookNote": "Vi har udfyldt enhed, service og adresse fra din tidligere booking. Beskriv problemet, og tjek oplysningerne.",
+    "savedAddress": "Brug en gemt adresse",
+    "savedAddressChoose": "Vælg en gemt adresse",
+    "savedAddressHint": "Udfylder felterne nedenfor. Du kan stadig ændre dem."
   },
   "AdminReviews": {
     "title": "Anmeldelser",
@@ -1172,5 +1176,43 @@
     },
     "adminEmpty": "Ingen sager passer.",
     "replyHint": "Skriv ikke adgangskoder eller kortnumre."
+  },
+  "Addresses": {
+    "title": "Gemte adresser",
+    "loading": "Henter…",
+    "backToAccount": "Tilbage til min konto",
+    "intro": "Gem de adresser, du bruger til afhentning og hjemmebesøg. Du kan vælge dem, når du booker.",
+    "listLabel": "Dine gemte adresser",
+    "noLabel": "Adresse",
+    "isDefault": "Standardadresse",
+    "setDefault": "Gør til standard",
+    "makeDefaultFor": "Gør {address} til standard",
+    "delete": "Slet",
+    "deleteFor": "Slet {address}",
+    "empty": "Du har ingen gemte adresser endnu.",
+    "addHeading": "Tilføj en adresse",
+    "label": "Navn (valgfri)",
+    "labelPlaceholder": "For eksempel Hjem eller Arbejde",
+    "street": "Gade og nummer",
+    "postcode": "Postnummer",
+    "city": "By",
+    "makeDefault": "Brug som min standardadresse",
+    "save": "Gem adresse",
+    "saving": "Gemmer…",
+    "addedNotice": "Adressen er gemt.",
+    "defaultNotice": "Standardadressen er ændret.",
+    "deletedNotice": "Adressen er slettet.",
+    "error": "Noget gik galt. Prøv igen.",
+    "privacyNote": "Kun du kan se dine gemte adresser. En butik ser kun en adresse på en booking, du sender til den.",
+    "errors": {
+      "required": "Udfyld dette felt.",
+      "tooLong": "Det er for langt.",
+      "postcodeInvalid": "Brug et dansk postnummer med 4 cifre."
+    },
+    "formErrors": {
+      "fixFields": "Tjek felterne nedenfor.",
+      "tooMany": "Du kan gemme op til 20 adresser. Slet en først.",
+      "generic": "Adressen kunne ikke gemmes. Prøv igen."
+    }
   }
 }

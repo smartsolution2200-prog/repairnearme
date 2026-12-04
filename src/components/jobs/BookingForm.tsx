@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { FormMessage, SubmitButton } from "@/components/auth/FormParts";
 import { type BookingState, createBooking } from "@/lib/jobs/actions";
 import { type BookingField, type ServiceType, type ShopHours, openAt } from "@/lib/jobs/status";
+import { type SavedAddress, addressLine } from "@/lib/addresses/validation";
 
 type Item = { slug: string; name: string; price?: string };
 type Props = {
@@ -28,13 +29,15 @@ type Props = {
   minTime: string;
   /** The shop's weekly opening hours, for a warning on the preferred time. */
   hours: ShopHours[];
+  /** The customer's saved addresses, offered for pickup and home visits. */
+  savedAddresses?: SavedAddress[];
 };
 
 const INPUT =
   "min-h-11 w-full rounded-lg border border-muted bg-background px-3 text-base text-foreground aria-invalid:border-danger";
 const CARD = "flex flex-col gap-4 rounded-card border border-border bg-card p-5";
 
-export default function BookingForm({ partnerId, categories, brands, serviceTypes, initial, minTime, hours }: Props) {
+export default function BookingForm({ partnerId, categories, brands, serviceTypes, initial, minTime, hours, savedAddresses = [] }: Props) {
   const t = useTranslations("Booking");
   const locale = useLocale();
   const [state, action] = useActionState(createBooking, { status: "idle" } as BookingState);
@@ -128,6 +131,25 @@ export default function BookingForm({ partnerId, categories, brands, serviceType
         {needsAddress ? (
           <div className="flex flex-col gap-4 border-t border-border pt-4">
             <p className="text-sm text-muted">{t(type === "pickup" ? "addressPickup" : "addressVisit")}</p>
+            {savedAddresses.length ? (
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor="savedAddress" className="text-sm font-semibold">{t("savedAddress")}</label>
+                <select id="savedAddress" defaultValue="" className={INPUT} aria-describedby="savedAddress-hint"
+                  onChange={(e) => {
+                    const a = savedAddresses.find((x) => x.id === e.target.value);
+                    const form = ref.current;
+                    if (!a || !form) return;
+                    for (const [k, val] of [["street", a.street], ["postcode", a.postcode], ["city", a.city]] as const) {
+                      const input = form.elements.namedItem(k);
+                      if (input instanceof HTMLInputElement) input.value = val;
+                    }
+                  }}>
+                  <option value="">{t("savedAddressChoose")}</option>
+                  {savedAddresses.map((a) => <option key={a.id} value={a.id}>{addressLine(a)}</option>)}
+                </select>
+                <p id="savedAddress-hint" className="text-sm text-muted">{t("savedAddressHint")}</p>
+              </div>
+            ) : null}
             <div className="flex flex-col gap-1.5">
               <label htmlFor="street" className="text-sm font-semibold">{t("street")}</label>
               <input id="street" name="street" autoComplete="street-address" maxLength={200} defaultValue={v?.street ?? initial.street ?? ""}

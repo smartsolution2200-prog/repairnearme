@@ -11,6 +11,7 @@ import { formatKr } from "@/lib/partners/services";
 import type { ServiceType } from "@/lib/jobs/status";
 import { createClient } from "@/lib/supabase/server";
 import BookingForm from "@/components/jobs/BookingForm";
+import { toSavedAddress } from "@/lib/addresses/validation";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
@@ -78,7 +79,7 @@ async function Book({
   }
   const t = await getTranslations({ locale, namespace: "Booking" });
   const supabase = await createClient();
-  const [profile, offers, categories, brands, me, again] = await Promise.all([
+  const [profile, offers, categories, brands, me, again, saved] = await Promise.all([
     getPartnerProfile(partnerId),
     getOffers([partnerId]),
     getCategories(locale),
@@ -94,7 +95,16 @@ async function Book({
           .eq("partner_id", partnerId)
           .maybeSingle()
       : Promise.resolve({ data: null, error: null }),
+    supabase
+      .from("addresses")
+      .select("id, label, street, postcode, city, is_default")
+      .eq("user_id", result.user.id)
+      .order("is_default", { ascending: false })
+      .order("created_at", { ascending: true }),
   ]);
+  if (saved.error) console.error("saved addresses load failed", saved.error.code);
+  const savedAddresses = (saved.data ?? []).map((r) => toSavedAddress(r as Record<string, unknown>));
+  const home = savedAddresses.find((a) => a.isDefault);
   if (again.error) console.error("rebook load failed", again.error.code);
   const prev = again.data as RebookRow | null;
   if (profile === "missing") notFound();
@@ -144,19 +154,20 @@ async function Book({
               category: [category, slugOf(prev?.category)].find((c) => c && shopCategories.some((x) => x.slug === c)) ?? shopCategories[0].slug,
               contactName: prev?.contact_name ?? result.user.fullName ?? "",
               contactPhone: prev?.contact_phone ?? (me.data?.phone as string | null) ?? "",
+              // The default saved address, unless a rebooking brings its own address.
+              ...(home ? { street: home.street, postcode: home.postcode, city: home.city } : {}),
               ...(prev
                 ? {
                     brand: shopBrands.some((b) => b.slug === slugOf(prev.brand)) ? slugOf(prev.brand) : undefined,
                     deviceModel: prev.device_model ?? undefined,
                     serviceType: serviceTypes.includes(prev.service_type) ? prev.service_type : undefined,
-                    street: prev.street ?? undefined,
-                    postcode: prev.postcode ?? undefined,
-                    city: prev.city ?? undefined,
+                    ...(prev.street ? { street: prev.street, postcode: prev.postcode ?? "", city: prev.city ?? "" } : {}),
                   }
                 : {}),
             }}
             minTime={copenhagenNow()}
             hours={profile.hours}
+            savedAddresses={savedAddresses}
           />
         </>
       ) : (
