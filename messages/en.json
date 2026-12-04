@@ -805,13 +805,14 @@
     "reviewsUnavailable": "Reviews could not be loaded right now.",
     "reviewsNote": "Only customers who booked and completed a repair through RepairNearMe can leave a review.",
     "priceListHeading": "Prices by model",
-    "priceListIntro": "Choose your brand and model to see the shop's price for each repair. Prices are in Danish kroner incl. VAT. The final price is agreed before the repair.",
+    "priceListIntro": "Choose a brand, then your model, to see the shop's price for each repair. Prices are in Danish kroner incl. VAT. The final price is agreed before the repair.",
     "fromPrice": "from {price}",
     "priceListCaption": "Repair prices for {model}",
     "colRepair": "Repair",
     "colPrice": "Price",
     "bookShort": "Book",
-    "bookThis": "Book {repair} for {model}"
+    "bookThis": "Book {repair} for {model}",
+    "priceListBrands": "Brands with prices"
   },
   "AdminUsers": {
     "title": "User accounts",

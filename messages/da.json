@@ -811,7 +811,8 @@
     "colRepair": "Reparation",
     "colPrice": "Pris",
     "bookShort": "Book",
-    "bookThis": "Book {repair} til {model}"
+    "bookThis": "Book {repair} til {model}",
+    "priceListBrands": "Mærker med priser"
   },
   "AdminUsers": {
     "title": "Brugerkonti",
