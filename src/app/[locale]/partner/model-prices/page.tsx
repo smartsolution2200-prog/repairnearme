@@ -53,12 +53,28 @@ async function ModelPrices({
   const t = await getTranslations({ locale, namespace: "Partners.modelPrices" });
 
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("partner_model_prices")
-    .select("variant, price_ore, model:device_models(name, sort_order, brand:brands(sort_order)), category:service_categories(name_da, name_en, sort_order)")
-    .eq("partner_id", partnerId)
-    .eq("active", true)
-    .limit(20000);
+  // The API returns at most 1,000 rows per request. Read every page (in key order), because
+  // saving this list switches off any price that is missing from it.
+  const PAGE = 1000;
+  const data: Record<string, unknown>[] = [];
+  let error: { code?: string } | null = null;
+  for (let from = 0; from < 20000; from += PAGE) {
+    const res = await supabase
+      .from("partner_model_prices")
+      .select("variant, price_ore, model:device_models(name, sort_order, brand:brands(sort_order)), category:service_categories(name_da, name_en, sort_order)")
+      .eq("partner_id", partnerId)
+      .eq("active", true)
+      .order("model_id")
+      .order("category_id")
+      .order("variant")
+      .range(from, from + PAGE - 1);
+    if (res.error) {
+      error = res.error;
+      break;
+    }
+    data.push(...(res.data as Record<string, unknown>[]));
+    if (res.data.length < PAGE) break;
+  }
 
   const header = (
     <header className="flex flex-col gap-2">

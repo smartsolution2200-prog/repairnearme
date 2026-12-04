@@ -354,9 +354,23 @@ export async function getPriceList(partnerId: string, locale: Locale): Promise<P
   "use cache";
   cacheLife("minutes");
   try {
-    const { data, error } = await createPublicClient().rpc("partner_price_list", { p_partner_id: partnerId });
-    if (!error && Array.isArray(data)) {
-      return (data as Record<string, unknown>[]).map((r) => ({
+    // The API returns at most 1,000 rows per request, so read the list in pages (the order is fixed).
+    const PAGE = 1000;
+    const data: Record<string, unknown>[] = [];
+    let error: unknown = null;
+    for (let from = 0; from < 20000; from += PAGE) {
+      const res = await createPublicClient()
+        .rpc("partner_price_list", { p_partner_id: partnerId })
+        .range(from, from + PAGE - 1);
+      if (res.error || !Array.isArray(res.data)) {
+        error = res.error ?? "no data";
+        break;
+      }
+      data.push(...(res.data as Record<string, unknown>[]));
+      if (res.data.length < PAGE) break;
+    }
+    if (!error) {
+      return data.map((r) => ({
         brand: r.brand_slug as string,
         brandName: (locale === "da" ? r.brand_name_da : r.brand_name_en) as string,
         deviceType: r.device_type as string,
