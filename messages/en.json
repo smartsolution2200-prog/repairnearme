@@ -144,6 +144,28 @@
         "serviceAreas": "Service Areas",
         "settings": "Settings",
         "auditLogs": "Audit Logs"
+      },
+      "stats": {
+        "accounts": "Accounts",
+        "customersWithBookings": "Customers with a booking",
+        "partnersApproved": "Approved shops",
+        "partnersPending": "Shops awaiting approval",
+        "partnersActive": "Shops with bookings (30 days)",
+        "jobsTotal": "Repair bookings",
+        "jobsOpen": "Open bookings",
+        "jobsAwaiting": "Awaiting a shop",
+        "jobsCompleted": "Completed",
+        "jobsCancelled": "Cancelled",
+        "avgPrice": "Average agreed price (completed)",
+        "avgHours": "Average time to completion",
+        "reviews": "Reviews",
+        "reviewsHidden": "Hidden reviews",
+        "avgRating": "Average rating",
+        "none": "None yet",
+        "hours": "{n} hours",
+        "rating": "{n} of 5",
+        "error": "The numbers could not be loaded. Try again in a moment.",
+        "moneyNote": "Transaction value, commission, payouts and refunds will appear here once online payment is connected. They are not available yet."
       }
     }
   },
@@ -1038,5 +1060,33 @@
     },
     "shopClosedThen": "The shop is closed on that day. Pick another day, or the shop will suggest a time.",
     "outsideHours": "That is outside the shop's opening hours ({from}–{to} that day). The shop may suggest another time."
+  },
+  "AdminReviews": {
+    "title": "Reviews",
+    "loading": "Loading reviews…",
+    "backToAdmin": "Back to admin",
+    "intro": "All reviews from customers, newest first. Hidden reviews do not appear on shop pages or in the rating.",
+    "hiddenNotice": "The review is hidden from the public pages.",
+    "shownNotice": "The review is shown on the public pages again.",
+    "error": "Something went wrong. Try again.",
+    "searchLabel": "Search shop, comment or booking number",
+    "search": "Search",
+    "filterLabel": "Show reviews",
+    "filters": {
+      "all": "All",
+      "low": "1 or 2 stars",
+      "hidden": "Hidden"
+    },
+    "empty": "No reviews match.",
+    "stars": "{n} out of 5 stars",
+    "hiddenBadge": "Hidden",
+    "noComment": "No comment.",
+    "openBooking": "Booking {ref}",
+    "openBookingFor": "Open booking {ref}",
+    "hide": "Hide",
+    "show": "Show again",
+    "hideFor": "Hide the review of {shop} on booking {ref}",
+    "showFor": "Show the review of {shop} on booking {ref} again",
+    "note": "Customer names are never shown on public pages. Hiding and showing a review is recorded in the audit log."
   }
 }

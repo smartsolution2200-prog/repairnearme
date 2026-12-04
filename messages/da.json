@@ -144,6 +144,28 @@
         "serviceAreas": "Serviceområder",
         "settings": "Indstillinger",
         "auditLogs": "Revisionslog"
+      },
+      "stats": {
+        "accounts": "Konti",
+        "customersWithBookings": "Kunder med en booking",
+        "partnersApproved": "Godkendte butikker",
+        "partnersPending": "Butikker der venter på godkendelse",
+        "partnersActive": "Butikker med bookinger (30 dage)",
+        "jobsTotal": "Reparationsbookinger",
+        "jobsOpen": "Åbne bookinger",
+        "jobsAwaiting": "Venter på en butik",
+        "jobsCompleted": "Afsluttede",
+        "jobsCancelled": "Annullerede",
+        "avgPrice": "Gennemsnitlig aftalt pris (afsluttede)",
+        "avgHours": "Gennemsnitlig tid til afslutning",
+        "reviews": "Anmeldelser",
+        "reviewsHidden": "Skjulte anmeldelser",
+        "avgRating": "Gennemsnitlig bedømmelse",
+        "none": "Ingen endnu",
+        "hours": "{n} timer",
+        "rating": "{n} af 5",
+        "error": "Tallene kunne ikke hentes. Prøv igen om lidt.",
+        "moneyNote": "Transaktionsværdi, kommission, udbetalinger og refusioner vises her, når onlinebetaling er koblet på. De er ikke tilgængelige endnu."
       }
     }
   },
@@ -1038,5 +1060,33 @@
     },
     "shopClosedThen": "Butikken har lukket den dag. Vælg en anden dag, eller butikken foreslår et tidspunkt.",
     "outsideHours": "Det er uden for butikkens åbningstid ({from}–{to} den dag). Butikken kan foreslå et andet tidspunkt."
+  },
+  "AdminReviews": {
+    "title": "Anmeldelser",
+    "loading": "Henter anmeldelser…",
+    "backToAdmin": "Tilbage til admin",
+    "intro": "Alle anmeldelser fra kunder, nyeste først. Skjulte anmeldelser vises ikke på butikkens side eller i bedømmelsen.",
+    "hiddenNotice": "Anmeldelsen er skjult på de offentlige sider.",
+    "shownNotice": "Anmeldelsen vises igen på de offentlige sider.",
+    "error": "Noget gik galt. Prøv igen.",
+    "searchLabel": "Søg efter butik, kommentar eller bookingnummer",
+    "search": "Søg",
+    "filterLabel": "Vis anmeldelser",
+    "filters": {
+      "all": "Alle",
+      "low": "1 eller 2 stjerner",
+      "hidden": "Skjulte"
+    },
+    "empty": "Ingen anmeldelser passer.",
+    "stars": "{n} ud af 5 stjerner",
+    "hiddenBadge": "Skjult",
+    "noComment": "Ingen kommentar.",
+    "openBooking": "Booking {ref}",
+    "openBookingFor": "Åbn booking {ref}",
+    "hide": "Skjul",
+    "show": "Vis igen",
+    "hideFor": "Skjul anmeldelsen af {shop} på booking {ref}",
+    "showFor": "Vis anmeldelsen af {shop} på booking {ref} igen",
+    "note": "Kundernes navne vises aldrig på offentlige sider. Når en anmeldelse skjules eller vises, registreres det i loggen."
   }
 }
