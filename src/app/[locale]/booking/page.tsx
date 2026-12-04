@@ -74,7 +74,14 @@ async function Booking({
   const { job, history, messages, review } = loaded;
   const isCustomer = job.customerId === result.user.id;
   const isMember = result.access.partners.some((p) => p.partnerId === job.partnerId);
-  const viewerBack = isCustomer ? back : (
+  const isAdmin = result.access.platformRoles.includes("admin");
+  // An owner or administrator of the company the repair was booked for: read only.
+  const isCompany = !isCustomer && !isMember && !isAdmin;
+  const viewerBack = isCustomer ? back : isCompany ? (
+    <p>
+      <Link href="/company" className="text-sm font-semibold text-primary underline">{t("backToCompany")}</Link>
+    </p>
+  ) : (
     <p>
       {isMember ? (
         <Link href={{ pathname: "/partner/jobs", query: { id: job.partnerId } }} className="text-sm font-semibold text-primary underline">{t("backToPartnerJobs")}</Link>
@@ -85,7 +92,7 @@ async function Booking({
   );
   const date = dateTimeFormat(locale);
   const canWrite = job.status !== "rejected" && job.status !== "cancelled";
-  const me = isCustomer ? "customer" : isMember ? "partner" : "admin";
+  const me = isCustomer ? "customer" : isMember ? "partner" : isAdmin ? "admin" : "company";
   const shop = await getPartnerProfile(job.partnerId);
   const shopName = shop && shop !== "missing" ? shop.name : null;
   const latest = latestQuote(job.quotes);
@@ -187,7 +194,7 @@ async function Booking({
           </p>
           {review.comment ? <p className="whitespace-pre-line break-words">{review.comment}</p> : null}
           {review.hidden ? <p className="text-sm font-semibold text-danger">{t("reviewIsHidden")}</p> : null}
-          {!isCustomer && !isMember ? (
+          {isAdmin && !isCustomer && !isMember ? (
             <form action={setReviewHidden}>
               <input type="hidden" name="locale" value={locale} />
               <input type="hidden" name="jobId" value={job.id} />
@@ -250,7 +257,9 @@ async function Booking({
         ) : (
           <p className="text-muted">{t("noMessages")}</p>
         )}
-        {canWrite ? (
+        {isCompany ? (
+          <p className="text-sm text-muted">{t("companyReadOnly")}</p>
+        ) : canWrite ? (
           <form action={postJobMessage} className="flex flex-col gap-2">
             <input type="hidden" name="locale" value={locale} />
             <input type="hidden" name="jobId" value={job.id} />

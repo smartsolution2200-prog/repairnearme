@@ -1008,7 +1008,9 @@
     "addressesLink": "Gemte adresser",
     "liveUpdated": "Siden er opdateret med de seneste ændringer.",
     "companyLink": "Virksomhedskonto",
-    "companyLinkFailed": "Reparationen er booket, men den kunne ikke føjes til din virksomhed. Den ligger under dine egne bookinger."
+    "companyLinkFailed": "Reparationen er booket, men den kunne ikke føjes til din virksomhed. Den ligger under dine egne bookinger.",
+    "backToCompany": "Tilbage til virksomhedskontoen",
+    "companyReadOnly": "Du ser reparationen som virksomheden. Medarbejderen, der bookede den, skriver med værkstedet."
   },
   "Booking": {
     "title": "Book en reparation",
@@ -1075,7 +1077,11 @@
     "savedAddressHint": "Udfylder felterne nedenfor. Du kan stadig ændre dem.",
     "bookFor": "Hvem er reparationen for?",
     "bookForMyself": "Mig selv (privat)",
-    "bookForHint": "Vælg din virksomhed, så ejeren og administratorerne kan følge reparationen."
+    "bookForHint": "Vælg din virksomhed, så ejeren og administratorerne kan følge reparationen.",
+    "bookForLabel": "Book for",
+    "companyDevice": "Virksomhedsenhed (valgfrit)",
+    "companyDeviceNone": "Ikke en registreret enhed",
+    "companyDeviceHint": "Udfylder mærke og model. Du kan stadig ændre dem."
   },
   "AdminReviews": {
     "title": "Anmeldelser",
@@ -1293,14 +1299,21 @@
       "invited": "Invitationen er klar. Bed personen logge ind (eller oprette en konto) med den e-mailadresse og åbne Virksomhedskonto.",
       "revoked": "Invitationen er trukket tilbage.",
       "joined": "Du er nu med i virksomheden.",
-      "memberSaved": "Ændringen er gemt."
+      "memberSaved": "Ændringen er gemt.",
+      "deviceAdded": "Enheden er tilføjet.",
+      "deviceSaved": "Enheden er gemt.",
+      "deviceRetired": "Enheden er taget ud af brug. Dens reparationer bliver i historikken.",
+      "deviceRestored": "Enheden er i brug igen."
     },
     "pageErrors": {
       "notAllowed": "Det må du ikke.",
       "inviteEmail": "Skriv en gyldig e-mailadresse for at invitere.",
       "alreadyMember": "Personen er allerede med.",
       "alreadyInvited": "Den e-mailadresse har allerede en åben invitation.",
-      "generic": "Noget gik galt. Prøv igen."
+      "generic": "Noget gik galt. Prøv igen.",
+      "deviceLabel": "Giv enheden et navn (højst 100 tegn).",
+      "deviceField": "Et af enhedens felter er for langt.",
+      "serialTaken": "Der findes allerede en virksomhedsenhed med dette serienummer eller IMEI."
     },
     "myInvitesHeading": "Du er inviteret",
     "invitedAs": "{company} inviterer dig som {role}.",
@@ -1343,6 +1356,33 @@
     "search": "Søg",
     "adminCounts": "{members, plural, one {# person} other {# personer}} · {jobs, plural, one {# reparation} other {# reparationer}} · registreret {date}",
     "adminHistory": "Aktivitet for virksomheden",
-    "adminEmpty": "Ingen virksomheder fundet."
+    "adminEmpty": "Ingen virksomheder fundet.",
+    "device": {
+      "heading": "Virksomhedens enheder",
+      "introManage": "Registrér virksomhedens telefoner, tablets og computere. Medarbejdere vælger en enhed, når de booker en reparation, og hver enhed har sin egen reparationshistorik.",
+      "introEmployee": "Virksomhedens registrerede enheder. Vælg en, når du booker en reparation for virksomheden.",
+      "label": "Enhedens navn",
+      "brand": "Mærke",
+      "noBrand": "Ikke valgt",
+      "model": "Model",
+      "serial": "Serienummer eller IMEI (valgfrit)",
+      "assignedTo": "Bruges af (valgfrit)",
+      "notes": "Noter (valgfrit)",
+      "add": "Tilføj enhed",
+      "save": "Gem enhed",
+      "addHeading": "Tilføj en enhed",
+      "edit": "Redigér {device}",
+      "retire": "Tag ud af brug",
+      "restore": "Brug igen",
+      "retireFor": "Tag {device} ud af brug",
+      "restoreFor": "Brug {device} igen",
+      "retired": "Ude af brug",
+      "serialLine": "Serienr. {serial}",
+      "usedBy": "Bruges af {who}",
+      "noDetails": "Ingen oplysninger endnu",
+      "repairsFor": "Reparationer af {device}",
+      "noRepairs": "Ingen reparationer endnu.",
+      "empty": "Ingen enheder registreret endnu."
+    }
   }
 }
