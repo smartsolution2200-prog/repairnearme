@@ -31,13 +31,15 @@ type Props = {
   hours: ShopHours[];
   /** The customer's saved addresses, offered for pickup and home visits. */
   savedAddresses?: SavedAddress[];
+  /** Companies the customer belongs to; the booking can be made for one of them. */
+  companies?: { id: string; name: string }[];
 };
 
 const INPUT =
   "min-h-11 w-full rounded-lg border border-muted bg-background px-3 text-base text-foreground aria-invalid:border-danger";
 const CARD = "flex flex-col gap-4 rounded-card border border-border bg-card p-5";
 
-export default function BookingForm({ partnerId, categories, brands, serviceTypes, initial, minTime, hours, savedAddresses = [] }: Props) {
+export default function BookingForm({ partnerId, categories, brands, serviceTypes, initial, minTime, hours, savedAddresses = [], companies = [] }: Props) {
   const t = useTranslations("Booking");
   const locale = useLocale();
   const [state, action] = useActionState(createBooking, { status: "idle" } as BookingState);
@@ -191,6 +193,16 @@ export default function BookingForm({ partnerId, categories, brands, serviceType
 
       <fieldset className={CARD}>
         <legend className="px-1 text-lg font-semibold">{t("contactHeading")}</legend>
+        {companies.length ? (
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="businessId" className="text-sm font-semibold">{t("bookFor")}</label>
+            <select id="businessId" name="businessId" defaultValue={state.businessId ?? ""} className={INPUT} aria-describedby="businessId-hint">
+              <option value="">{t("bookForMyself")}</option>
+              {companies.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+            </select>
+            <p id="businessId-hint" className="text-sm text-muted">{t("bookForHint")}</p>
+          </div>
+        ) : null}
         <div className="flex flex-col gap-1.5">
           <label htmlFor="contactName" className="text-sm font-semibold">{t("contactName")}</label>
           <input id="contactName" name="contactName" autoComplete="name" maxLength={200}

@@ -12,6 +12,7 @@ import type { ServiceType } from "@/lib/jobs/status";
 import { createClient } from "@/lib/supabase/server";
 import BookingForm from "@/components/jobs/BookingForm";
 import { toSavedAddress } from "@/lib/addresses/validation";
+import { myCompanies } from "@/lib/business/load";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
@@ -79,7 +80,7 @@ async function Book({
   }
   const t = await getTranslations({ locale, namespace: "Booking" });
   const supabase = await createClient();
-  const [profile, offers, categories, brands, me, again, saved] = await Promise.all([
+  const [profile, offers, categories, brands, me, again, saved, companies] = await Promise.all([
     getPartnerProfile(partnerId),
     getOffers([partnerId]),
     getCategories(locale),
@@ -101,6 +102,7 @@ async function Book({
       .eq("user_id", result.user.id)
       .order("is_default", { ascending: false })
       .order("created_at", { ascending: true }),
+    myCompanies(result.user.id),
   ]);
   if (saved.error) console.error("saved addresses load failed", saved.error.code);
   const savedAddresses = (saved.data ?? []).map((r) => toSavedAddress(r as Record<string, unknown>));
@@ -168,6 +170,7 @@ async function Book({
             minTime={copenhagenNow()}
             hours={profile.hours}
             savedAddresses={savedAddresses}
+            companies={(companies ?? []).map((c) => ({ id: c.id, name: c.name }))}
           />
         </>
       ) : (

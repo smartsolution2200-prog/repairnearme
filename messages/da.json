@@ -312,7 +312,7 @@
     "business": {
       "title": "Erhvervsreparationer",
       "intro": "Reparationer for virksomheder, skoler og organisationer i København.",
-      "notice": "Erhvervskonti åbner senere. Skriv til {email}, hvis du vil have besked, når de er klar.",
+      "notice": "Virksomhedskonti er åbne: registrér virksomheden, invitér medarbejdere og følg virksomhedens reparationer. Månedlige fakturaer kommer med online betaling.",
       "sections": [
         {
           "heading": "Det får du",
@@ -321,7 +321,7 @@
           ]
         }
       ],
-      "cta": "Kontakt os om erhvervsreparationer",
+      "cta": "Opret en virksomhedskonto",
       "ctaSubject": "Erhvervsreparationer",
       "back": "Tilbage til forsiden"
     },
@@ -1006,7 +1006,9 @@
     "bookAgain": "Book samme reparation igen",
     "bookAgainFor": "Book samme reparation som {ref} igen",
     "addressesLink": "Gemte adresser",
-    "liveUpdated": "Siden er opdateret med de seneste ændringer."
+    "liveUpdated": "Siden er opdateret med de seneste ændringer.",
+    "companyLink": "Virksomhedskonto",
+    "companyLinkFailed": "Reparationen er booket, men den kunne ikke føjes til din virksomhed. Den ligger under dine egne bookinger."
   },
   "Booking": {
     "title": "Book en reparation",
@@ -1070,7 +1072,10 @@
     "rebookNote": "Vi har udfyldt enhed, service og adresse fra din tidligere booking. Beskriv problemet, og tjek oplysningerne.",
     "savedAddress": "Brug en gemt adresse",
     "savedAddressChoose": "Vælg en gemt adresse",
-    "savedAddressHint": "Udfylder felterne nedenfor. Du kan stadig ændre dem."
+    "savedAddressHint": "Udfylder felterne nedenfor. Du kan stadig ændre dem.",
+    "bookFor": "Hvem er reparationen for?",
+    "bookForMyself": "Mig selv (privat)",
+    "bookForHint": "Vælg din virksomhed, så ejeren og administratorerne kan følge reparationen."
   },
   "AdminReviews": {
     "title": "Anmeldelser",
@@ -1245,5 +1250,99 @@
     "newest": "Nyeste poster",
     "older": "Ældre poster",
     "note": "Beskedtekster kopieres aldrig ind i loggen."
+  },
+  "Business": {
+    "title": "Virksomhedskonto",
+    "loading": "Henter virksomhedskonto…",
+    "backToAccount": "Tilbage til din konto",
+    "intro": "Registrér din virksomhed, så medarbejdere kan booke reparationer for den, og ejeren og virksomhedens administratorer kan følge alle virksomhedens reparationer ét sted.",
+    "noCompany": "Du er ikke med i en virksomhedskonto endnu. Registrér din virksomhed herunder, eller bed virksomhedens ejer eller administrator om at invitere dig.",
+    "laterNote": "Samlede fakturaer, tilbud som virksomheden godkender, afhentning af mange enheder på kontoret og reparationsrapporter kommer senere sammen med online betaling.",
+    "registerHeading": "Registrér din virksomhed",
+    "editHeading": "Virksomhedens oplysninger",
+    "fields": {
+      "name": "Virksomhedens navn",
+      "cvr": "CVR-nummer",
+      "street": "Gade og nummer",
+      "postcode": "Postnummer",
+      "city": "By",
+      "invoiceEmail": "E-mail til fakturaer"
+    },
+    "cvrHint": "8 cifre, som i CVR-registret.",
+    "invoiceEmailHint": "Hvor fakturaer sendes hen, når betaling er klar.",
+    "register": "Registrér virksomhed",
+    "save": "Gem oplysninger",
+    "saving": "Gemmer…",
+    "errors": {
+      "required": "Udfyld feltet.",
+      "tooLong": "Det er for langt.",
+      "tooShort": "Det er for kort.",
+      "cvrInvalid": "Skriv det 8-cifrede CVR-nummer.",
+      "postcodeInvalid": "Skriv et dansk postnummer med 4 cifre.",
+      "emailInvalid": "Skriv en gyldig e-mailadresse.",
+      "cvrTaken": "En virksomhed med dette CVR-nummer er allerede registreret. Bed ejeren om at invitere dig."
+    },
+    "formErrors": {
+      "fixFields": "Ret de markerede felter.",
+      "notAllowed": "Du må ikke ændre denne virksomhed.",
+      "generic": "Noget gik galt. Prøv igen."
+    },
+    "notices": {
+      "created": "Din virksomhed er registreret. Du er ejer.",
+      "saved": "Virksomhedens oplysninger er gemt.",
+      "invited": "Invitationen er klar. Bed personen logge ind (eller oprette en konto) med den e-mailadresse og åbne Virksomhedskonto.",
+      "revoked": "Invitationen er trukket tilbage.",
+      "joined": "Du er nu med i virksomheden.",
+      "memberSaved": "Ændringen er gemt."
+    },
+    "pageErrors": {
+      "notAllowed": "Det må du ikke.",
+      "inviteEmail": "Skriv en gyldig e-mailadresse for at invitere.",
+      "alreadyMember": "Personen er allerede med.",
+      "alreadyInvited": "Den e-mailadresse har allerede en åben invitation.",
+      "generic": "Noget gik galt. Prøv igen."
+    },
+    "myInvitesHeading": "Du er inviteret",
+    "invitedAs": "{company} inviterer dig som {role}.",
+    "accept": "Deltag",
+    "acceptFor": "Deltag i {company}",
+    "roles": {
+      "owner": "Ejer",
+      "admin": "Virksomhedsadministrator",
+      "employee": "Medarbejder"
+    },
+    "yourRole": "Din rolle: {role}",
+    "cvrLine": "CVR {cvr}",
+    "invoiceLine": "Fakturaer til {email}",
+    "bookForCompany": "Book en reparation for virksomheden",
+    "bookHint": "Vælg et værksted, og vælg så virksomheden under \"Hvem er reparationen for?\" i bookingformularen.",
+    "jobsHeading": "Virksomhedens reparationer",
+    "jobsEmpty": "Der er ikke booket reparationer for virksomheden endnu.",
+    "jobLine": "Booket af {who} hos {shop}, {date}",
+    "employeeNote": "Du kan booke reparationer for virksomheden. Dine egne bookinger findes under",
+    "myBookings": "Mine bookinger",
+    "teamHeading": "Personer",
+    "inactive": "adgang slået fra",
+    "roleLabel": "Rolle",
+    "accessLabel": "Adgang",
+    "accessOn": "Til",
+    "accessOff": "Fra",
+    "saveMember": "Gem",
+    "saveMemberFor": "Gem ændringer for {who}",
+    "inviteHeading": "Invitér en person",
+    "inviteHint": "Der sendes ikke e-mail endnu. Bed personen logge ind eller oprette en konto med denne e-mailadresse og åbne Virksomhedskonto for at deltage.",
+    "inviteEmail": "E-mailadresse",
+    "invite": "Invitér",
+    "openInvites": "Åbne invitationer",
+    "revoke": "Træk tilbage",
+    "revokeFor": "Træk invitationen til {email} tilbage",
+    "adminTitle": "Erhvervskonti",
+    "adminIntro": "Virksomheder registreret på RepairNearMe, nyeste først. Tjek CVR-nummeret i CVR-registret manuelt.",
+    "backToAdmin": "Tilbage til admin",
+    "adminSearch": "Søg på navn, CVR eller faktura-e-mail",
+    "search": "Søg",
+    "adminCounts": "{members, plural, one {# person} other {# personer}} · {jobs, plural, one {# reparation} other {# reparationer}} · registreret {date}",
+    "adminHistory": "Aktivitet for virksomheden",
+    "adminEmpty": "Ingen virksomheder fundet."
   }
 }
