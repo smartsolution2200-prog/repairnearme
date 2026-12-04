@@ -5,5 +5,5 @@ export function generateMetadata({ params }: PageProps<"/[locale]/become-partner
 }
 
 export default async function Page({ params }: PageProps<"/[locale]/become-partner">) {
-  return <InfoPage params={params} pageKey="becomePartner" />;
+  return <InfoPage params={params} pageKey="becomePartner" ctaHref="/partner/apply" />;
 }

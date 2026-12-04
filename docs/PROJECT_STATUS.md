@@ -1,8 +1,10 @@
 # RepairNearMe: Project Status
 
-_Last updated: 2026-12-04 (step 6)_
+_Last updated: 2026-12-04 (Phase 2 step 1)_
 
 ## Current phase
+**Phase 2 has started. Step 1 (partner registration with admin approval) is built and tested (PR 7).** Phase 1 is complete and live, except the map view (needs a map provider account).
+
 Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built and tested (PR 6).** Steps 1 to 5 are merged and live. After step 6, Phase 1 is complete except the map view (needs a map provider account). Step 3 (auth) is merged and live. Step 1 (project setup) is done. Step 2 (database schema) is **applied to the cloud Supabase project and tested** (see Tests, 2026-12-03). The site is hosted on Vercel and connected to Supabase. Step 3 (sign up, log in, log out, password reset) is **built and checked locally and on a Vercel preview, in PR 2. The full email flow against Supabase is not tested yet** (needs the Supabase URL settings below and a test by the owner).
 
 ## Completed work
@@ -79,7 +81,15 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
   - All query parameters are validated in `src/lib/search/params.ts` (length limits, Denmark-only coordinates, allowed radii and filters, slugs only).
   - Privacy policy updated to explain the address lookup and location use.
 
+- 2026-12-04: Phase 2 step 1, partner registration and admin approval (PR 7):
+  - `/partner/apply`: signed-in users apply with company name, shop name, CVR, website, description, contact person, email, phone, shop address and the services they offer. Visitors are sent to log in first. A user with an application waiting for review sees that instead of the form.
+  - The shop address is turned into a map position on the server (same Nominatim lookup as search). Partners never type coordinates, and customers only see the street after booking.
+  - The application is saved by one database function, `submit_partner_application()` (migration `20261204090000_partner_applications.sql`, applied to the cloud). It runs with the user's own rights, so RLS and the `partners_guard` trigger still apply: the application is always "pending", the applicant becomes owner, one open application per user, CVR unique.
+  - `/admin/partners` (admins only, linked from the admin area as "Partner shops"): applications by status with counts, all details, a link to check the CVR in the public CVR register, and Approve / Reject / Suspend / Reactivate with an optional reason. The database records who approved and writes the status change to the audit log. Approved partners appear in the public search.
+  - The partner area links to the application and confirms when it has been sent. The "Become a partner" page now links to the form instead of an email.
+
 ## Files changed
+- Phase 2 step 1 (2026-12-04): `supabase/migrations/20261204090000_partner_applications.sql` (new), `supabase/tests/database/06_partner_applications.test.sql` (new), `src/lib/partners/{validation,actions}.ts` (new), `src/components/partners/ApplicationForm.tsx` (new), `src/app/[locale]/partner/apply/page.tsx` (new), `src/app/[locale]/admin/partners/page.tsx` (new), `src/app/[locale]/partner/page.tsx`, `src/app/[locale]/admin/page.tsx`, `src/app/[locale]/become-partner/page.tsx`, `src/components/site/InfoPage.tsx`, `src/app/[locale]/layout.tsx`, `messages/da.json`, `messages/en.json`, `tests/unit/partner-application.test.mjs` (new), `README.md`, `docs/PROJECT_STATUS.md`
 - Step 6 (2026-12-04): `src/app/[locale]/find-repair/page.tsx`, `src/components/search/LocateButton.tsx` (new), `src/lib/search/params.ts` (new), `src/lib/search/geocode.ts` (new), `src/lib/catalogue.ts`, `src/lib/site.ts`, `src/components/site/InfoPage.tsx`, `src/app/[locale]/layout.tsx`, `messages/da.json`, `messages/en.json`, `tests/unit/search-params.test.mjs` (new), `docs/PROJECT_STATUS.md`
 - Step 5 (2026-12-04): `src/app/[locale]/layout.tsx`, `src/app/[locale]/page.tsx`, `src/app/[locale]/{find-repair,how-it-works,business,become-partner,track,privacy,cookies,terms}/page.tsx` (new), `src/components/site/{Icon,MainNav,nav,SiteFooter,ServiceOptions,HowItWorksSteps,InfoPage}.tsx|ts` (new), `src/lib/catalogue.ts` (new), `src/lib/site.ts` (new), `src/lib/supabase/public.ts` (new), `messages/da.json`, `messages/en.json`, `docs/PROJECT_STATUS.md`
 - Step 4 (2026-12-03): `src/lib/auth/roles.ts` (new), `src/lib/auth/access.ts` (new), `src/lib/auth/page.ts`, `src/components/auth/AreaLinks.tsx` (new), `src/app/[locale]/partner/page.tsx` (new), `src/app/[locale]/admin/page.tsx` (new), `src/app/[locale]/account/page.tsx`, `src/app/[locale]/layout.tsx`, `messages/da.json`, `messages/en.json`, `tests/unit/roles.test.mjs` (new), `supabase/tests/database/05_role_access.test.sql` (new), `package.json` (`test` script), `README.md`, `docs/PROJECT_STATUS.md`
@@ -132,7 +142,13 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
 - 2026-12-04 step 6: lint pass, typecheck pass, build pass, `npm test` 13/13 (7 new tests for search input validation and service filters).
 - 2026-12-04 step 6, Playwright on `next start` with local stand-ins for Supabase and the address service: empty page prompt; postcode search lists partners nearest first; pickup filter keeps only matching partners (Danish plural "1 reparationspartner"); unknown text and a London result both give "not found in Denmark"; a failing address service shows "not available" (and no longer sticks in the cache); category and brand show the honest "cannot filter yet" note; coordinates outside Denmark are ignored; homepage search lands on results; "Use my current location" with permission searches with rounded coordinates and keeps radius and filters; denied permission shows a clear message. No horizontal scroll at 360 px, no console errors. Step 5 pages re-checked.
 
+- 2026-12-04 Phase 2 step 1: lint pass, typecheck pass, build pass, `npm test` 20/20 (7 new tests for application validation and normalising).
+- 2026-12-04 Phase 2 step 1, `06_partner_applications.test.sql` on the cloud database together with the migration (one transaction, rolled back): 17/17 pass. Covers: visitors cannot apply; application saved as pending with the applicant as owner and the location; second open application refused; applicant cannot approve themselves; other users cannot see it or reuse the CVR; invalid CVR and missing coordinates refused; pending partner not in public search; admin sees and approves it, approval records the admin and is audited; approved partner is public without the street; the user may apply again after approval. The migration was then applied.
+- 2026-12-04 Phase 2 step 1, Playwright on `next start` with local stand-ins for Supabase and the address service: visitor sent to log in; "Become a partner" button goes to the form; owner with a pending application sees the waiting message; non-partner sees the apply link; empty send shows every field error and moves focus to the first field; unknown address shows "not found" and keeps the typed values; a taken CVR shows a clear message; a valid application lands on the partner area with a confirmation and the business as "Waiting for approval"; the data sent is normalised (CVR digits only, email lower case, https:// added); admin area links to Partner shops; the admin list shows counts and all details, and Approve updates the status and shows the result. No unlabeled inputs, no horizontal scroll at 320 px.
+
 ## Outstanding problems
+- Partner applications: no email is sent to the applicant or to admins yet (needs the email provider). Admins check `/admin/partners`. The CVR number is checked for format and uniqueness, and admins check it by hand in the CVR register (an automatic CVR lookup needs a CVR API account).
+- Spec registration items not in the application form yet: logo, service categories, brands, device models, repair services and prices, working hours, service radius and payment onboarding. They come with the partner dashboard steps (services, prices and hours) and with Stripe Connect (payment onboarding), where an approved partner fills them in.
 - No map yet on the search page (spec 3 asks for Google Maps or Mapbox, a movable pin and a map view). Needs a Mapbox or Google Maps account and key. The list works without it.
 - Address lookup uses the free OpenStreetMap Nominatim service, which allows only light use (about 1 request per second, no autocomplete). Before real launch traffic, switch to a paid geocoder (Mapbox or Google, same account as the map) by changing `src/lib/site.ts` and `src/lib/search/geocode.ts`.
 - Legal texts (privacy, cookies, terms) need review by a Danish lawyer before launch, plus the company's legal name, CVR and address as data controller. Booking, payment, cancellation, refund and warranty terms are still to be written (spec 14).
@@ -163,8 +179,6 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
 - The homepage is a placeholder. The full homepage sections and main navigation from spec section 10 come later in Phase 1 (customer website).
 
 ## Next recommended task
-Phase 2 step 1: partner registration (online application with company details and CVR, admin approval queue in the admin area). The map view waits for a map provider key. Still open: run `03_addresses.test.sql` in the cloud and generate the database types.
+Phase 2 step 2: partner dashboard (spec 2.B): business profile editing, opening hours, service area and team members for approved partners. Then repair services and prices, provider listings and job allocation. The map view waits for a map provider key. Still open: run `03_addresses.test.sql` in the cloud and generate the database types.
 
-_Previous (done):_ Phase 1 step 4, role permissions.
-
-_Previous next task (kept for reference):_ Run `03_addresses.test.sql` against the cloud database, generate the database types from the cloud project and wire them into the Supabase helpers. Then Phase 1 step 3: authentication (sign up, log in, password reset, session refresh in the proxy).
+_Previous (done):_ Phase 2 step 1, partner registration.

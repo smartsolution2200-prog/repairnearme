@@ -13,6 +13,9 @@ export type InfoKey =
   | "cookies"
   | "terms";
 
+const CTA_CLASS =
+  "inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-6 font-semibold text-primary-foreground hover:bg-primary-hover";
+
 type Section = { heading: string; body: string[] };
 
 export async function infoPageMetadata(
@@ -31,10 +34,13 @@ export async function infoPageMetadata(
 export async function InfoPage({
   params,
   pageKey,
+  ctaHref,
   children,
 }: {
   params: Promise<{ locale: string }>;
   pageKey: InfoKey;
+  /** A page on the site for the call to action; otherwise it opens an email. */
+  ctaHref?: "/partner/apply";
   children?: React.ReactNode;
 }) {
   const locale = toLocale((await params).locale);
@@ -67,12 +73,18 @@ export async function InfoPage({
       ))}
       {t.has("cta") ? (
         <p>
-          <a
-            href={`mailto:${email}?subject=${encodeURIComponent(t("ctaSubject"))}`}
-            className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-6 font-semibold text-primary-foreground hover:bg-primary-hover"
-          >
-            {t("cta")}
-          </a>
+          {ctaHref ? (
+            <Link href={ctaHref} className={CTA_CLASS}>
+              {t("cta")}
+            </Link>
+          ) : (
+            <a
+              href={`mailto:${email}?subject=${encodeURIComponent(t("ctaSubject"))}`}
+              className={CTA_CLASS}
+            >
+              {t("cta")}
+            </a>
+          )}
         </p>
       ) : null}
       <p className="text-sm text-muted">
