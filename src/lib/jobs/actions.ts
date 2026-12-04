@@ -202,6 +202,7 @@ export async function submitReview(formData: FormData): Promise<void> {
   if (error) console.error("review failed", error.code, error.hint);
   revalidatePath(`/${locale}/booking`);
   revalidatePath(`/${locale}/repair-shop`);
+  revalidatePath(`/${locale}/admin/reviews`);
   return redirect({ href: { ...back, query: { ...back.query, ...(error ? { error: "1" } : { done: "review" }) } }, locale });
 }
 
@@ -211,7 +212,11 @@ export async function setReviewHidden(formData: FormData): Promise<void> {
   const jobId = String(formData.get("jobId") ?? "");
   const reviewId = Number(formData.get("reviewId"));
   const hidden = formData.get("hidden") === "1";
-  const back = { pathname: "/booking" as const, query: { id: jobId } };
+  const show = String(formData.get("show") ?? "");
+  const back =
+    formData.get("back") === "admin"
+      ? { pathname: "/admin/reviews" as const, query: ["low", "hidden"].includes(show) ? { show } : {} }
+      : { pathname: "/booking" as const, query: { id: jobId } };
   if (!UUID.test(jobId) || !Number.isSafeInteger(reviewId) || reviewId <= 0) {
     return redirect({ href: "/admin/jobs", locale });
   }
@@ -220,5 +225,6 @@ export async function setReviewHidden(formData: FormData): Promise<void> {
   if (error) console.error("review hide failed", error.code, error.hint);
   revalidatePath(`/${locale}/booking`);
   revalidatePath(`/${locale}/repair-shop`);
+  revalidatePath(`/${locale}/admin/reviews`);
   return redirect({ href: { ...back, query: { ...back.query, ...(error ? { error: "1" } : { done: hidden ? "reviewHidden" : "reviewShown" }) } }, locale });
 }

@@ -1,6 +1,6 @@
 # RepairNearMe: Project Status
 
-_Last updated: 2026-12-04 (Phase 3 step 5, reviews and ratings)_
+_Last updated: 2026-12-04 (Phase 3 step 6, admin dashboard numbers and reviews overview)_
 
 ## Current phase
 **Phase 2 is in progress. Step 1 (partner registration with admin approval, PR 7) step 2 (partner business settings, PR 8) step 3 (repairs, prices and brands, with search filters, PR 8) step 4 (team members) step 5 (public repair shop page) and step 6 (job allocation) are built and tested, together with Phase 3 step 1 (booking system and customer tracking, without payment) Phase 3 step 2 (quote approval) and step 3 (booking messages). The step 4 database change was applied by the owner on 2026-12-04.** Phase 1 is complete and live, except the map view (needs a map provider account).
@@ -144,7 +144,13 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
   - Admins can hide a review (and show it again) from the booking page; hidden reviews leave the shop page and the average. Shops cannot hide reviews.
   - Database (migration `20261205120000_partner_reviews.sql`, applied to the cloud): table `partner_reviews` (readable by the customer, the shop's team and admins; no direct writes), `submit_partner_review()`, `set_partner_review_hidden()` (admin only), and the public `partner_reviews_public()` and `partner_rating_summary()` (approved shops only, hidden reviews left out). All audit-logged.
 
+- 2026-12-04: Phase 3 step 6, admin dashboard numbers and reviews overview:
+  - The admin page now opens with the dashboard numbers (spec section 16): accounts, customers with a booking, approved and waiting shops, shops with bookings in the last 30 days, bookings (total, open, awaiting a shop, completed, cancelled), average agreed price of completed repairs, average time from booking to completion, reviews, hidden reviews and average rating. Most numbers link to the matching admin list. Money totals (transaction value, commission, payouts, refunds) say "not available yet" until online payment is connected.
+  - New `/admin/reviews`: all reviews newest first with shop, stars, date, comment and booking link; filters All / 1 or 2 stars / Hidden; search by shop, comment or booking number; hide and show again. The "Reviews" tile on the admin page is now a link.
+  - Database (migration `20261205140000_admin_dashboard_stats.sql`, applied to the cloud): `admin_dashboard_stats()`, admins only.
+
 ## Files changed
+- Phase 3 step 6: `supabase/migrations/20261205140000_admin_dashboard_stats.sql` (new), `supabase/tests/database/16_admin_dashboard_stats.test.sql` (new), `src/app/[locale]/admin/page.tsx`, `src/app/[locale]/admin/reviews/page.tsx` (new), `src/lib/jobs/actions.ts`, `messages/da.json`, `messages/en.json`, `docs/PROJECT_STATUS.md`
 - Phase 3 step 5 (2026-12-04): `supabase/migrations/20261205120000_partner_reviews.sql` (new), `supabase/tests/database/15_partner_reviews.test.sql` (new), `src/components/reviews/Stars.tsx` (new), `src/lib/catalogue.ts`, `src/lib/jobs/{load,actions}.ts`, `src/app/[locale]/{booking,repair-shop,find-repair}/page.tsx`, `src/app/globals.css` (star colour), `messages/da.json`, `messages/en.json`, `docs/PROJECT_STATUS.md`
 - Phase 3 step 4 (2026-12-04): `src/lib/jobs/status.ts` (`openAt`), `src/components/jobs/BookingForm.tsx`, `src/app/[locale]/book/page.tsx`, `messages/da.json`, `messages/en.json`, `tests/unit/jobs.test.mjs`, `docs/PROJECT_STATUS.md`
 - Phase 3 step 3 (2026-12-04): `supabase/migrations/20261205100000_repair_job_messages.sql` (new), `supabase/tests/database/14_repair_job_messages.test.sql` (new), `src/lib/jobs/{load,actions}.ts`, `src/app/[locale]/{booking,partner/jobs,admin/jobs}/page.tsx`, `messages/da.json`, `messages/en.json`, `docs/PROJECT_STATUS.md`
@@ -245,6 +251,8 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
 
 - 2026-12-04 Phase 3 step 5: lint, typecheck, build pass; `npm test` 45/45. `15_partner_reviews.test.sql` on the cloud database with the migration (one transaction, rolled back): 18/18 (no review before completion; stars 1 to 5; one per booking; no edits; other users and shops cannot review or hide; visitors see reviews and summary without names but not the table; admin hides and the review leaves the page and summary; audit log; no reviews for a shop that is not approved). Migration then applied. Playwright with local stand-ins: no form before completion; owner completes the job; customer (Danish, 320 px) must pick stars, sends 4 stars with a comment, sees it on the booking and on the shop page with "4 ud af 5 (1 anmeldelse)"; the shop has no hide button; admin hides it and the shop page shows "No reviews yet"; booking and shop page tests still pass; no unlabeled inputs, no overflow, no console errors.
 
+- 2026-12-04 Phase 3 step 6: lint, typecheck, build pass; `npm test` 45/45. `16_admin_dashboard_stats.test.sql` on the cloud database with the migration (one transaction, rolled back): 6/6 (customers, shops and visitors refused; accounts, shops and bookings counted by outcome, compared before and after its own bookings; averages filled in). Migration then applied. Playwright with local stand-ins: after a completed and reviewed booking the admin page shows the numbers; admin reviews list shows the review; hide returns to the list with a notice and a "Hidden" badge; Hidden filter and search (miss and hit) work; show again works; a shop owner gets the 404 page; Danish at 320 px has no horizontal scroll (a 2-column grid overflowed at first and was fixed); no unlabeled inputs.
+
 ## Outstanding problems
 - Demo shop `e7e752fa-12be-4dd7-b218-f61e8585829b` is live and must be suspended before launch.
 - Bookings: no payment yet (Stripe Connect account needed), no email or SMS notices to shop or customer (email/SMS provider needed; shops check `/partner/jobs`), no parcel shipping or drivers, no device photos, no live updates (messages and status show on page load; Supabase Realtime later), no booking slots (the preferred time is a wish the shop confirms by phone).
@@ -283,6 +291,6 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
 - The homepage is a placeholder. The full homepage sections and main navigation from spec section 10 come later in Phase 1 (customer website).
 
 ## Next recommended task
-Phase 3 step 6: admin overview of reviews (list, search, hide) and a customer report button, then the admin dashboard numbers (spec "Total approved partners", jobs per status). Payments wait for a Stripe account, notifications for an email/SMS provider, the map for a map key.
+Phase 3 step 7: let customers and shops report a problem with a booking to RepairNearMe (spec "Request help or report an issue", admin "Customer Support"), with an admin list to follow up. Payments wait for a Stripe account, notifications for an email/SMS provider, the map for a map key.
 
-_Previous (done):_ Phase 3 step 5, reviews and ratings.
+_Previous (done):_ Phase 3 step 6, admin dashboard numbers and reviews overview. Phase 3 step 5, reviews and ratings.
