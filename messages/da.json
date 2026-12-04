@@ -725,5 +725,26 @@
     "closed": "Lukket",
     "bookHeading": "Book en reparation",
     "bookingNotYet": "Online booking er ikke tilgængelig endnu. Den kommer snart, med betaling gennem RepairNearMe."
+  },
+  "AdminUsers": {
+    "title": "Brugerkonti",
+    "loading": "Henter konti…",
+    "back": "Tilbage til adminområdet",
+    "intro": "Konti med en ikke-bekræftet e-mail kan ikke logge ind. Hvis en bekræftelsesmail ikke er kommet frem, kan du bekræfte e-mailen her.",
+    "searchLabel": "E-mail eller navn",
+    "showLabel": "Vis",
+    "showUnconfirmed": "Ikke bekræftet",
+    "showAll": "Alle konti",
+    "search": "Søg",
+    "empty": "Ingen konti fundet.",
+    "emptyUnconfirmed": "Alle konti har en bekræftet e-mail.",
+    "signedUp": "Oprettet {date}",
+    "confirmedOn": "E-mail bekræftet {date}",
+    "notConfirmed": "E-mail ikke bekræftet",
+    "confirm": "Bekræft e-mail",
+    "confirmFor": "Bekræft e-mailen {email}",
+    "confirmed": "E-mailen er bekræftet. Personen kan logge ind nu.",
+    "error": "Noget gik galt. Intet blev ændret. Prøv igen.",
+    "note": "Bekræft kun en e-mail, når du ved, at kontoen tilhører personen, for eksempel efter at de har kontaktet dig fra den adresse. Hver bekræftelse gemmes i revisionsloggen. Der vises op til 200 konti; søg for at finde andre."
   }
 }

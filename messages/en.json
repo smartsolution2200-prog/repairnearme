@@ -725,5 +725,26 @@
     "closed": "Closed",
     "bookHeading": "Book a repair",
     "bookingNotYet": "Online booking is not available yet. It is coming soon, with payment through RepairNearMe."
+  },
+  "AdminUsers": {
+    "title": "User accounts",
+    "loading": "Loading accounts…",
+    "back": "Back to the admin area",
+    "intro": "Accounts whose email is not confirmed cannot log in. If a confirmation email did not arrive, you can confirm the email here.",
+    "searchLabel": "Email or name",
+    "showLabel": "Show",
+    "showUnconfirmed": "Not confirmed",
+    "showAll": "All accounts",
+    "search": "Search",
+    "empty": "No accounts found.",
+    "emptyUnconfirmed": "All accounts have a confirmed email.",
+    "signedUp": "Signed up {date}",
+    "confirmedOn": "Email confirmed {date}",
+    "notConfirmed": "Email not confirmed",
+    "confirm": "Confirm email",
+    "confirmFor": "Confirm the email {email}",
+    "confirmed": "The email is confirmed. The person can log in now.",
+    "error": "Something went wrong. Nothing was changed. Please try again.",
+    "note": "Only confirm an email when you know the account belongs to that person, for example after they contacted you from that address. Each confirmation is saved in the audit log. Up to 200 accounts are shown; search to find others."
   }
 }
