@@ -102,14 +102,15 @@ export function isOpen(status: JobStatus): boolean {
 
 export type BookingField =
   | "category" | "brand" | "deviceModel" | "problem" | "serviceType" | "preferredTime"
-  | "contactName" | "contactPhone" | "street" | "postcode" | "city";
-export type BookingErrorKey = "required" | "tooLong" | "tooShort" | "phoneInvalid" | "postcodeInvalid" | "timeInvalid" | "timePast";
+  | "contactName" | "contactPhone" | "street" | "postcode" | "city" | "modelSlug" | "variant";
+export type BookingErrorKey =
+  | "required" | "tooLong" | "tooShort" | "phoneInvalid" | "postcodeInvalid" | "timeInvalid" | "timePast" | "noModelPrice";
 export type BookingErrors = Partial<Record<BookingField, BookingErrorKey>>;
 export type BookingValues = Record<BookingField, string>;
 
 const FIELDS: BookingField[] = [
   "category", "brand", "deviceModel", "problem", "serviceType", "preferredTime",
-  "contactName", "contactPhone", "street", "postcode", "city",
+  "contactName", "contactPhone", "street", "postcode", "city", "modelSlug", "variant",
 ];
 
 export function readBooking(get: (k: string) => unknown): BookingValues {
