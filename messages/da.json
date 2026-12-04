@@ -1214,5 +1214,34 @@
       "tooMany": "Du kan gemme op til 20 adresser. Slet en først.",
       "generic": "Adressen kunne ikke gemmes. Prøv igen."
     }
+  },
+  "AdminAudit": {
+    "title": "Aktivitetslog",
+    "loading": "Henter…",
+    "backToAdmin": "Tilbage til admin",
+    "intro": "Alle vigtige ændringer på platformen, nyeste først: hvem gjorde det, hvornår og ved hvad. Posterne kan ikke ændres eller slettes.",
+    "loadError": "Aktivitetsloggen kunne ikke hentes. Prøv igen om lidt.",
+    "areaLabel": "Område",
+    "areas": {
+      "all": "Alt",
+      "partner": "Butikker og anmeldelser",
+      "repair_job": "Bookinger",
+      "support": "Supportsager",
+      "role": "Roller",
+      "user": "Brugerkonti"
+    },
+    "entityLabel": "Id på booking, butik, sag eller bruger",
+    "entityHint": "Indsæt et id for kun at se dets poster.",
+    "filter": "Vis",
+    "empty": "Ingen poster passer.",
+    "listLabel": "Poster i loggen",
+    "by": "Af {who}",
+    "system": "systemet",
+    "deletedUser": "en slettet bruger",
+    "details": "Detaljer",
+    "pagesLabel": "Flere poster",
+    "newest": "Nyeste poster",
+    "older": "Ældre poster",
+    "note": "Beskedtekster kopieres aldrig ind i loggen."
   }
 }
