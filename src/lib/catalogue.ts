@@ -1,5 +1,5 @@
 import "server-only";
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 import type { Locale } from "@/i18n/routing";
 import { SITE } from "@/lib/site";
 import { createPublicClient } from "@/lib/supabase/public";
@@ -7,6 +7,8 @@ import type { Offer } from "@/lib/partners/services";
 import type { ModelItem, ModelPrice } from "@/lib/search/device";
 
 export type CatalogueItem = { slug: string; name: string };
+/** Cache tag for categories and brands; admin catalogue changes refresh it. */
+export const CATALOGUE_TAG = "catalogue";
 
 export type PublicPartner = {
   id: string;
@@ -47,6 +49,7 @@ async function readCatalogue(
 export async function getCategories(locale: Locale): Promise<CatalogueItem[] | null> {
   "use cache";
   cacheLife("hours");
+  cacheTag(CATALOGUE_TAG);
   return readCatalogue("service_categories", locale);
 }
 
@@ -57,6 +60,7 @@ export async function getCategories(locale: Locale): Promise<CatalogueItem[] | n
 export async function getBrands(locale: Locale): Promise<CatalogueItem[] | null> {
   "use cache";
   cacheLife("hours");
+  cacheTag(CATALOGUE_TAG);
   return readCatalogue("brands", locale);
 }
 

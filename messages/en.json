@@ -1062,7 +1062,9 @@
     "addressesLink": "Saved addresses",
     "liveUpdated": "Page updated with the latest changes.",
     "companyLink": "Company account",
-    "companyLinkFailed": "The repair is booked, but it could not be added to your company. It is in your own bookings."
+    "companyLinkFailed": "The repair is booked, but it could not be added to your company. It is in your own bookings.",
+    "backToCompany": "Back to the company account",
+    "companyReadOnly": "You are viewing this repair as the company. The employee who booked it writes to the shop."
   },
   "Booking": {
     "title": "Book a repair",
@@ -1131,6 +1133,10 @@
     "bookFor": "Who is the repair for?",
     "bookForMyself": "Myself (private)",
     "bookForHint": "Choose your company to let its owner and administrators follow the repair.",
+    "bookForLabel": "Book for",
+    "companyDevice": "Company device (optional)",
+    "companyDeviceNone": "Not a registered device",
+    "companyDeviceHint": "Fills in the brand and model. You can still change them.",
     "modelPriceHeading": "Price for your {model}",
     "modelPriceHint": "The shop's listed price. The final price is agreed before the repair.",
     "modelNoPrices": "This shop has not listed a price for this repair on your model. You can still book, and the shop will give you a price.",
@@ -1352,14 +1358,21 @@
       "invited": "The invite is ready. Ask the person to log in (or sign up) with that email address and open Company account.",
       "revoked": "The invite is withdrawn.",
       "joined": "You have joined the company.",
-      "memberSaved": "The change is saved."
+      "memberSaved": "The change is saved.",
+      "deviceAdded": "The device is added.",
+      "deviceSaved": "The device is saved.",
+      "deviceRetired": "The device is retired. Its repairs stay in the history.",
+      "deviceRestored": "The device is back in use."
     },
     "pageErrors": {
       "notAllowed": "You are not allowed to do that.",
       "inviteEmail": "Enter a valid email address to invite.",
       "alreadyMember": "That person is already a member.",
       "alreadyInvited": "That email address already has an open invite.",
-      "generic": "Something went wrong. Please try again."
+      "generic": "Something went wrong. Please try again.",
+      "deviceLabel": "Give the device a name (up to 100 characters).",
+      "deviceField": "One of the device fields is too long.",
+      "serialTaken": "A company device with this serial number or IMEI already exists."
     },
     "myInvitesHeading": "You have been invited",
     "invitedAs": "{company} invites you as {role}.",
@@ -1402,6 +1415,79 @@
     "search": "Search",
     "adminCounts": "{members, plural, one {# person} other {# people}} · {jobs, plural, one {# repair} other {# repairs}} · registered {date}",
     "adminHistory": "Activity for this company",
-    "adminEmpty": "No companies found."
+    "adminEmpty": "No companies found.",
+    "device": {
+      "heading": "Company devices",
+      "introManage": "Register the company's phones, tablets and computers. Employees pick a device when they book a repair, and each device keeps its repair history.",
+      "introEmployee": "The company's registered devices. Pick one when you book a repair for the company.",
+      "label": "Device name",
+      "brand": "Brand",
+      "noBrand": "Not chosen",
+      "model": "Model",
+      "serial": "Serial number or IMEI (optional)",
+      "assignedTo": "Used by (optional)",
+      "notes": "Notes (optional)",
+      "add": "Add device",
+      "save": "Save device",
+      "addHeading": "Add a device",
+      "edit": "Edit {device}",
+      "retire": "Retire",
+      "restore": "Use again",
+      "retireFor": "Retire {device}",
+      "restoreFor": "Use {device} again",
+      "retired": "Retired",
+      "serialLine": "Serial {serial}",
+      "usedBy": "Used by {who}",
+      "noDetails": "No details yet",
+      "repairsFor": "Repairs of {device}",
+      "noRepairs": "No repairs yet.",
+      "empty": "No devices registered yet."
+    }
+  },
+  "AdminCatalogue": {
+    "title": "Catalogue",
+    "loading": "Loading catalogue…",
+    "backToAdmin": "Back to admin",
+    "intro": "Repair categories and brands that shops choose from and customers search by. Hiding one removes it from search and new bookings; earlier bookings keep it.",
+    "kindsLabel": "Catalogue lists",
+    "kinds": {
+      "categories": "Repair categories",
+      "brands": "Brands"
+    },
+    "nameDa": "Name in Danish",
+    "nameEn": "Name in English",
+    "slug": "Web address name (optional)",
+    "slugHint": "Lowercase letters, numbers and hyphens. Made from the English name if left empty, and cannot be changed later.",
+    "sortOrder": "Order",
+    "sortHint": "Lower numbers are shown first.",
+    "save": "Save",
+    "add": "Add",
+    "addHeading": {
+      "categories": "Add a repair category",
+      "brands": "Add a brand"
+    },
+    "edit": "Edit {name}",
+    "hide": "Hide",
+    "show": "Show again",
+    "hideFor": "Hide {name}",
+    "showFor": "Show {name} again",
+    "hiddenBadge": "Hidden",
+    "rowLine": "Danish: {da} · English: {en} · {slug} · order {order}",
+    "empty": "Nothing here yet.",
+    "notices": {
+      "added": "Added.",
+      "saved": "Saved.",
+      "hidden": "Hidden from search and new bookings.",
+      "shown": "Shown again."
+    },
+    "errors": {
+      "nameDa": "Enter the Danish name (up to 120 characters).",
+      "nameEn": "Enter the English name (up to 120 characters).",
+      "slug": "The web address name can only use lowercase letters, numbers and hyphens.",
+      "sortOrder": "Order must be a whole number.",
+      "slugTaken": "That web address name is already used. Choose another.",
+      "generic": "Something went wrong. Please try again."
+    },
+    "note": "Device models and their prices are managed through the shops' price lists."
   }
 }
