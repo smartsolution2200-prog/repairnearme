@@ -185,3 +185,40 @@ export async function postJobMessage(formData: FormData): Promise<void> {
   revalidatePath(`/${locale}/booking`);
   return redirect({ href: { ...back, query: { ...back.query, ...(error ? { error: "1" } : { done: "message" }) } }, locale });
 }
+
+/** The customer rates a completed repair (once). */
+export async function submitReview(formData: FormData): Promise<void> {
+  const locale = toLocale(formData.get("locale"));
+  const jobId = String(formData.get("jobId") ?? "");
+  const rating = Number(formData.get("rating"));
+  const comment = String(formData.get("comment") ?? "").trim().slice(0, 1000) || null;
+  if (!UUID.test(jobId)) return redirect({ href: "/bookings", locale });
+  const back = { pathname: "/booking" as const, query: { id: jobId } };
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+    return redirect({ href: { ...back, query: { ...back.query, error: "rating" } }, locale });
+  }
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("submit_partner_review", { p_job_id: jobId, p_rating: rating, p_comment: comment });
+  if (error) console.error("review failed", error.code, error.hint);
+  revalidatePath(`/${locale}/booking`);
+  revalidatePath(`/${locale}/repair-shop`);
+  return redirect({ href: { ...back, query: { ...back.query, ...(error ? { error: "1" } : { done: "review" }) } }, locale });
+}
+
+/** An admin hides a review from the public pages, or shows it again. */
+export async function setReviewHidden(formData: FormData): Promise<void> {
+  const locale = toLocale(formData.get("locale"));
+  const jobId = String(formData.get("jobId") ?? "");
+  const reviewId = Number(formData.get("reviewId"));
+  const hidden = formData.get("hidden") === "1";
+  const back = { pathname: "/booking" as const, query: { id: jobId } };
+  if (!UUID.test(jobId) || !Number.isSafeInteger(reviewId) || reviewId <= 0) {
+    return redirect({ href: "/admin/jobs", locale });
+  }
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("set_partner_review_hidden", { p_review_id: reviewId, p_hidden: hidden });
+  if (error) console.error("review hide failed", error.code, error.hint);
+  revalidatePath(`/${locale}/booking`);
+  revalidatePath(`/${locale}/repair-shop`);
+  return redirect({ href: { ...back, query: { ...back.query, ...(error ? { error: "1" } : { done: hidden ? "reviewHidden" : "reviewShown" }) } }, locale });
+}

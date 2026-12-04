@@ -158,6 +158,57 @@ export async function getOffers(
   return null;
 }
 
+export type Rating = { average: number; count: number };
+
+/** Average stars and number of visible reviews, keyed by partner id. Null on error. */
+export async function getRatings(partnerIds: string[]): Promise<Map<string, Rating> | null> {
+  "use cache";
+  cacheLife("minutes");
+  if (!partnerIds.length) return new Map();
+  try {
+    const { data, error } = await createPublicClient().rpc("partner_rating_summary", {
+      p_partner_ids: partnerIds.slice(0, 100),
+    });
+    if (!error && Array.isArray(data)) {
+      return new Map(
+        (data as Record<string, unknown>[]).map((r) => [
+          r.partner_id as string,
+          { average: Number(r.average), count: Number(r.review_count) },
+        ]),
+      );
+    }
+  } catch {
+    // fall through
+  }
+  cacheLife("seconds");
+  return null;
+}
+
+export type PublicReview = { rating: number; comment: string | null; createdAt: string };
+
+/** A shop's visible reviews, newest first (no names). Null on error. */
+export async function getReviews(partnerId: string): Promise<PublicReview[] | null> {
+  "use cache";
+  cacheLife("minutes");
+  try {
+    const { data, error } = await createPublicClient().rpc("partner_reviews_public", {
+      p_partner_id: partnerId,
+      p_limit: 20,
+    });
+    if (!error && Array.isArray(data)) {
+      return (data as Record<string, unknown>[]).map((r) => ({
+        rating: Number(r.rating),
+        comment: (r.comment as string | null) ?? null,
+        createdAt: r.created_at as string,
+      }));
+    }
+  } catch {
+    // fall through
+  }
+  cacheLife("seconds");
+  return null;
+}
+
 export type PartnerProfile = {
   id: string;
   name: string;
