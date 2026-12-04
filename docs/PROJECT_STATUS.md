@@ -1,6 +1,6 @@
 # RepairNearMe: Project Status
 
-_Last updated: 2026-12-05 (admin catalogue; company devices built, held back)_
+_Last updated: 2026-12-05 (admin catalogue merged; company devices waiting on its database change)_
 
 ## Current phase
 **Phase 2 is in progress. Step 1 (partner registration with admin approval, PR 7) step 2 (partner business settings, PR 8) step 3 (repairs, prices and brands, with search filters, PR 8) step 4 (team members) step 5 (public repair shop page) and step 6 (job allocation) are built and tested, together with Phase 3 step 1 (booking system and customer tracking, without payment) Phase 3 step 2 (quote approval) and step 3 (booking messages). The step 4 database change was applied by the owner on 2026-12-04.** Phase 1 is complete and live, except the map view (needs a map provider account).
@@ -204,12 +204,12 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
   - On `/company`, owners and company administrators add devices (name, brand, model, serial number or IMEI, who uses it, notes), edit them and retire or restore them; each device lists its repairs. Employees see the devices read only.
   - Booking form: after choosing the company, an employee can pick a company device; it fills in the brand and model.
   - Owners and company administrators can open a company repair's page (status, details, quotes, messages) read only, with a link back to the company account. Writing and cancelling stay with the employee who booked it, the shop and admins.
-  - **Held back, not in this release.** The code is in commit `c245b13` on branch `claude/project-thread-98cgk6` and comes back in its own PR once its migration `20261206120000_business_devices.sql` runs (Supabase asks for confirmation because it replaces two functions; the SQL is in `/mnt/project-files/migrations/` for the owner to run in the SQL editor).
+  - **Not merged yet.** The code is on branch `claude/project-thread-98cgk6` and merges once its migration `20261206120000_business_devices.sql` runs (Supabase asks for confirmation because it replaces two functions; the SQL is in `/mnt/project-files/migrations/` for the owner to run in the SQL editor).
 - 2026-12-05: Admin catalogue (spec admin "Categories"):
   - New `/admin/catalogue` (the "Categories" tile): repair categories and brands, add (Danish and English name, optional web address name, order), rename, reorder, hide and show again. Search and booking pick changes up at once (the catalogue cache is refreshed). No database change: the admin write rules already existed.
 
 ## Files changed
-- Company devices (held back, commit `c245b13`): only its Danish and English texts are already in `messages/da.json` and `messages/en.json`.
+- Company devices: `supabase/migrations/20261206120000_business_devices.sql` (new), `supabase/tests/database/21_business_devices.test.sql` (new), `src/lib/business/{validation,load,actions}.ts`, `src/app/[locale]/{company,book,booking}/page.tsx`, `src/components/jobs/BookingForm.tsx`, `src/lib/jobs/actions.ts`, `tests/unit/business.test.mjs` (texts already in `messages/*.json` via PR 22)
 - Admin catalogue: `src/lib/admin/{catalogue,catalogue-actions}.ts` (new), `src/app/[locale]/admin/catalogue/page.tsx` (new), `src/app/[locale]/admin/page.tsx`, `src/lib/catalogue.ts` (cache tag), `tests/unit/admin-catalogue.test.mjs` (new), `messages/da.json`, `messages/en.json`, `docs/PROJECT_STATUS.md`
 - Business accounts step 1: `supabase/migrations/20261206090000_business_accounts.sql` (new), `supabase/tests/database/20_business_accounts.test.sql` (new), `src/lib/business/{validation,load,actions}.ts` (new), `src/components/business/CompanyForm.tsx` (new), `src/app/[locale]/company/page.tsx` (new), `src/app/[locale]/admin/business/page.tsx` (new), `src/app/[locale]/{admin,account,book,booking,business}/page.tsx`, `src/components/jobs/BookingForm.tsx`, `src/lib/jobs/actions.ts`, `src/components/site/InfoPage.tsx`, `src/app/[locale]/layout.tsx`, `tests/unit/business.test.mjs` (new), `messages/da.json`, `messages/en.json`, `docs/PROJECT_STATUS.md`
 - Live updates: `supabase/migrations/20261205220000_realtime_updates.sql` (new), `src/components/live/LiveRefresh.tsx` (new), `src/app/[locale]/{booking,bookings,partner/jobs,admin/jobs,admin/support,support}/page.tsx`, `messages/da.json`, `messages/en.json`, `docs/PROJECT_STATUS.md`
