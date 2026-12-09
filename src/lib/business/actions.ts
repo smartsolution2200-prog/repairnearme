@@ -5,7 +5,7 @@ import { redirect } from "@/i18n/navigation";
 import { toLocale } from "@/lib/auth/redirects";
 import { getUserAccess } from "@/lib/auth/access";
 import { createClient } from "@/lib/supabase/server";
-import { type CompanyError, type CompanyField, type CompanyInput, INVITE_ROLES, type InviteRole, isInviteEmail, readCompany, validateCompany } from "./validation";
+import { type CompanyError, type CompanyField, type CompanyInput, INVITE_ROLES, type InviteRole, deviceProblem, isInviteEmail, readCompany, readDevice, validateCompany } from "./validation";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
@@ -102,4 +102,39 @@ export async function updateCompanyMember(formData: FormData): Promise<void> {
   const { error } = await supabase.rpc("set_business_member", { p_member_id: memberId, p_role: role, p_active: active });
   if (error) console.error("company member change failed", error.code);
   return back(locale, error ? { error: error.code === "42501" ? "notAllowed" : "generic" } : { done: "memberSaved" });
+}
+
+/** Owners and company administrators add or edit a company device. */
+export async function saveCompanyDevice(formData: FormData): Promise<void> {
+  const locale = toLocale(formData.get("locale"));
+  const businessId = String(formData.get("businessId") ?? "");
+  const deviceId = String(formData.get("deviceId") ?? "");
+  if (!UUID.test(businessId) || (deviceId && !UUID.test(deviceId))) return back(locale, { error: "notAllowed" });
+  const d = readDevice((k) => formData.get(k));
+  const bad = deviceProblem(d);
+  if (bad) return back(locale, { error: bad === "label" ? "deviceLabel" : "deviceField" });
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("save_business_device", {
+    p_business_id: businessId, p_device_id: deviceId || null, p_label: d.label, p_brand_slug: d.brand || null,
+    p_device_model: d.deviceModel || null, p_serial_number: d.serialNumber || null, p_assigned_to: d.assignedTo || null, p_notes: d.notes || null,
+  });
+  if (error) {
+    if (error.hint === "serial_taken") return back(locale, { error: "serialTaken" });
+    if (error.code === "42501") return back(locale, { error: "notAllowed" });
+    console.error("company device save failed", error.code, error.hint);
+    return back(locale, { error: "generic" });
+  }
+  return back(locale, { done: deviceId ? "deviceSaved" : "deviceAdded" });
+}
+
+/** Retire a device (it keeps its repair history) or bring it back. */
+export async function setCompanyDeviceActive(formData: FormData): Promise<void> {
+  const locale = toLocale(formData.get("locale"));
+  const deviceId = String(formData.get("deviceId") ?? "");
+  if (!UUID.test(deviceId)) return back(locale, { error: "notAllowed" });
+  const active = formData.get("active") === "1";
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("set_business_device_active", { p_device_id: deviceId, p_active: active });
+  if (error) console.error("company device active failed", error.code);
+  return back(locale, error ? { error: error.code === "42501" ? "notAllowed" : "generic" } : { done: active ? "deviceRestored" : "deviceRetired" });
 }

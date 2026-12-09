@@ -70,3 +70,56 @@ export function toCompanies(rows: Record<string, unknown>[]): Company[] {
 }
 
 export const MEMBERSHIP_SELECT = "business_id, role, business:business_accounts(name, cvr, street, postcode, city, invoice_email)";
+
+/** A company device, as the device register shows it. */
+export type CompanyDevice = {
+  id: string;
+  businessId: string;
+  label: string;
+  brand: string | null;
+  deviceModel: string | null;
+  serialNumber: string | null;
+  assignedTo: string | null;
+  notes: string | null;
+  active: boolean;
+};
+export type DeviceInput = { label: string; brand: string; deviceModel: string; serialNumber: string; assignedTo: string; notes: string };
+export type DeviceField = keyof DeviceInput;
+
+export const DEVICE_SELECT = "id, business_id, label, device_model, serial_number, assigned_to, notes, active, brand:brands(slug)";
+
+export function readDevice(get: (k: string) => unknown): DeviceInput {
+  return {
+    label: text(get("label"), 100),
+    brand: text(get("brand"), 60),
+    deviceModel: text(get("deviceModel"), 100),
+    serialNumber: text(get("serialNumber"), 64).replace(/\s/g, ""),
+    assignedTo: text(get("assignedTo"), 200),
+    notes: String(get("notes") ?? "").trim().slice(0, 501),
+  };
+}
+
+/** Same limits as the database (save_business_device). Returns the first bad field, if any. */
+export function deviceProblem(d: DeviceInput): DeviceField | null {
+  if (!d.label || d.label.length > 100) return "label";
+  if (d.deviceModel.length > 100) return "deviceModel";
+  if (d.serialNumber.length > 64) return "serialNumber";
+  if (d.assignedTo.length > 200) return "assignedTo";
+  if (d.notes.length > 500) return "notes";
+  return null;
+}
+
+export function toDevice(r: Record<string, unknown>): CompanyDevice {
+  const b = (Array.isArray(r.brand) ? r.brand[0] : r.brand) as { slug?: string } | null;
+  return {
+    id: String(r.id),
+    businessId: String(r.business_id),
+    label: String(r.label ?? ""),
+    brand: b?.slug ?? null,
+    deviceModel: (r.device_model as string | null) ?? null,
+    serialNumber: (r.serial_number as string | null) ?? null,
+    assignedTo: (r.assigned_to as string | null) ?? null,
+    notes: (r.notes as string | null) ?? null,
+    active: r.active !== false,
+  };
+}
