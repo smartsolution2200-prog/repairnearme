@@ -1,0 +1,45 @@
+# RepairNearMe website + Cloudflare tunnel, running next to self-hosted Supabase.
+# Started by selfhost/scripts/install.sh. Values come from selfhost/.env (never committed).
+name: repairnearme
+
+services:
+  web:
+    container_name: repairnearme-web
+    build:
+      context: ..
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_SUPABASE_URL: ${SUPABASE_PUBLIC_URL}
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: ${ANON_KEY}
+        NEXT_PUBLIC_SITE_URL: ${SITE_URL}
+    image: repairnearme-web:latest
+    restart: unless-stopped
+    environment:
+      NEXT_PUBLIC_SUPABASE_URL: ${SUPABASE_PUBLIC_URL}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${ANON_KEY}
+      NEXT_PUBLIC_SITE_URL: ${SITE_URL}
+      SMS_PROVIDER: ${SMS_PROVIDER:-}
+      SMSGATE_USERNAME: ${SMSGATE_USERNAME:-}
+      SMSGATE_PASSWORD: ${SMSGATE_PASSWORD:-}
+      SMSGATE_API_URL: ${SMSGATE_API_URL:-}
+    ports:
+      - "127.0.0.1:3000:3000"
+    networks: [supabase]
+
+  # Publishes the site without opening router ports. Needs CLOUDFLARE_TUNNEL_TOKEN.
+  # In the Cloudflare tunnel, route:  repairnearme.dk and www.repairnearme.dk -> http://repairnearme-web:3000
+  #                                   api.repairnearme.dk                     -> http://supabase-envoy:8000
+  cloudflared:
+    container_name: repairnearme-tunnel
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:-}
+    profiles: ["tunnel"]
+    networks: [supabase]
+
+networks:
+  supabase:
+    name: supabase_default
+    external: true

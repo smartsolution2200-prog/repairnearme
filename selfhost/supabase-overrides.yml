@@ -1,0 +1,15 @@
+# Added on top of the official Supabase docker-compose.yml by selfhost/scripts/install.sh
+# (copied there as docker-compose.repairnearme.yml and listed in COMPOSE_FILE in the Supabase .env).
+# Keeps the API gateway reachable only from this computer, and leaves out unused services.
+# The public reaches the site through the Cloudflare tunnel.
+services:
+  api-gw:
+    ports: !override
+      - "127.0.0.1:8000:8000"
+  # The site talks to the database through the API, so the connection pooler is not needed.
+  # It is not started unless asked for with --profile pooler (it would publish port 5432).
+  supavisor:
+    profiles: ["pooler"]
+  # RepairNearMe has no edge functions. Not started unless asked for with --profile edge-functions.
+  functions:
+    profiles: ["edge-functions"]

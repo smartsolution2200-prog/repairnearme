@@ -1,0 +1,5 @@
+# Shell scripts must keep LF line endings, also on Windows checkouts (Git Bash and Docker need it).
+*.sh text eol=lf
+*.sql text eol=lf
+Dockerfile text eol=lf
+*.yml text eol=lf
