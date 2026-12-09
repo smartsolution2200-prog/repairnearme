@@ -392,3 +392,36 @@ export async function getPriceList(partnerId: string, locale: Locale): Promise<P
   cacheLife("seconds");
   return null;
 }
+
+/** Public web address of a picture in the "model-images" bucket. */
+export function modelImageUrl(path: string): string {
+  return `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/model-images/${path}`;
+}
+
+/**
+ * Pictures of device models, keyed "brand/model" (model slugs are unique per
+ * brand). Empty when none are set or they cannot be read: pictures are extra.
+ */
+export async function getModelImages(): Promise<Map<string, string>> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(CATALOGUE_TAG);
+  const out = new Map<string, string>();
+  try {
+    const { data, error } = await createPublicClient()
+      .from("device_models")
+      .select("slug, image_path, brand:brands(slug)")
+      .eq("active", true)
+      .not("image_path", "is", null)
+      .order("id")
+      .range(0, 999);
+    if (error || !data) return out;
+    for (const m of data) {
+      const b = (Array.isArray(m.brand) ? m.brand[0] : m.brand) as { slug: string } | null;
+      if (b && m.image_path) out.set(`${b.slug}/${m.slug}`, modelImageUrl(m.image_path as string));
+    }
+  } catch {
+    // pictures are optional
+  }
+  return out;
+}

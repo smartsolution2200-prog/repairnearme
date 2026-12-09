@@ -5,7 +5,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { toLocale } from "@/lib/auth/redirects";
-import { getBrands, getCategories, getOffers, getPartnerProfile, getPriceList, getRatings, getReviews, type PriceListRow } from "@/lib/catalogue";
+import { getBrands, getCategories, getModelImages, getOffers, getPartnerProfile, getPriceList, getRatings, getReviews, type PriceListRow } from "@/lib/catalogue";
+import Image from "next/image";
 import Stars from "@/components/reviews/Stars";
 import { formatKr } from "@/lib/partners/services";
 import { WEEKDAYS } from "@/lib/partners/settings";
@@ -50,7 +51,7 @@ async function Shop({
   const ts = await getTranslations({ locale, namespace: "Search" });
   const tw = await getTranslations({ locale, namespace: "Partners.settings.weekdays" });
 
-  const [profile, offers, categories, brands, ratings, reviews, priceList] = await Promise.all([
+  const [profile, offers, categories, brands, ratings, reviews, priceList, images] = await Promise.all([
     getPartnerProfile(id),
     getOffers([id]),
     getCategories(locale),
@@ -58,6 +59,7 @@ async function Shop({
     getRatings([id]),
     getReviews(id),
     getPriceList(id, locale),
+    getModelImages(),
   ]);
   if (profile === "missing") notFound();
   const back = (
@@ -157,6 +159,7 @@ async function Shop({
           openModel={openModel}
           pickedBrand={pickedBrand}
           categoryNames={categoryNames}
+          images={images}
           locale={locale}
           t={t}
           bookable={profile.offersDropoff || profile.offersPickup || profile.offersHomeVisit}
@@ -272,6 +275,7 @@ function PriceList({
   openModel,
   pickedBrand,
   categoryNames,
+  images,
   locale,
   t,
   bookable,
@@ -282,6 +286,8 @@ function PriceList({
   /** Only this brand's models are shown, so the page stays light; links switch brand. */
   pickedBrand: string | null;
   categoryNames: Map<string, string>;
+  /** Model pictures keyed "brand/model". */
+  images: Map<string, string>;
   locale: Locale;
   t: Awaited<ReturnType<typeof getTranslations<"Shop">>>;
   bookable: boolean;
@@ -323,6 +329,10 @@ function PriceList({
                 {s.models.map((m) => (
                   <details key={m.slug} id={`model-${m.slug}`} open={m.slug === openModel} className="border-t border-border">
                     <summary className="min-h-11 cursor-pointer content-center">
+                      {images.get(`${b.slug}/${m.slug}`) ? (
+                        <Image src={images.get(`${b.slug}/${m.slug}`)!} alt="" width={40} height={40} unoptimized loading="lazy"
+                          className="mr-2 inline-block size-10 rounded-md border border-border bg-card object-contain align-middle" />
+                      ) : null}
                       {m.name}{" "}
                       <span className="text-sm text-muted">
                         {t("fromPrice", { price: formatKr(Math.min(...m.rows.map((r) => r.priceOre)), locale) })}

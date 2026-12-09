@@ -1489,7 +1489,8 @@
       "slugTaken": "Det navn i webadressen er allerede brugt. Vælg et andet.",
       "generic": "Noget gik galt. Prøv igen."
     },
-    "note": "Enhedsmodeller og deres priser styres via værkstedernes prislister."
+    "note": "Enhedsmodeller og deres priser styres via værkstedernes prislister.",
+    "modelPicturesLink": "Billeder af enhedsmodeller"
   },
   "AdminServiceAreas": {
     "title": "Serviceområder",
@@ -1594,5 +1595,34 @@
     "ready_for_collection": "RepairNearMe: din enhed er klar til afhentning hos {shop} ({ref}).",
     "out_for_delivery": "RepairNearMe: din enhed er på vej til dig ({ref}).",
     "completed": "RepairNearMe: booking {ref} er afsluttet. Tak! Du kan anmelde {shop} på repairnearme.dk/bookings"
+  },
+  "AdminModels": {
+    "title": "Billeder af modeller",
+    "loading": "Henter modeller…",
+    "backToAdmin": "Tilbage til admin",
+    "intro": "Tilføj et billede til hver enhedsmodel. Det vises ved modellen på alle butikkers prislister og ved booking.",
+    "brandsLabel": "Mærker",
+    "count": "{total} modeller, {done} med billede.",
+    "otherModels": "Andre modeller",
+    "pictureOf": "Billede af {model}",
+    "noPicture": "Intet billede",
+    "addLabel": "Billede til {model}",
+    "replaceLabel": "Nyt billede til {model}",
+    "upload": "Upload",
+    "uploadFor": "Upload billede til {model}",
+    "remove": "Fjern billede",
+    "removeFor": "Fjern billedet af {model}",
+    "empty": "Ingen modeller for dette mærke endnu.",
+    "fileHint": "JPEG, PNG eller WebP, højst 2 MB. Brug billeder, du har ret til at bruge, fx dine egne fotos. Et kvadratisk billede på hvid eller gennemsigtig baggrund ser bedst ud.",
+    "notices": {
+      "saved": "Billedet er gemt.",
+      "removed": "Billedet er fjernet."
+    },
+    "errors": {
+      "imageMissing": "Vælg et billede først.",
+      "imageType": "Filen skal være et JPEG-, PNG- eller WebP-billede.",
+      "imageSize": "Billedet må højst være 2 MB.",
+      "generic": "Noget gik galt. Prøv igen."
+    }
   }
 }
