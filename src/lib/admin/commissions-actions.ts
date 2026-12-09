@@ -6,6 +6,7 @@ import { toLocale } from "@/lib/auth/redirects";
 import { getUserAccess } from "@/lib/auth/access";
 import { createClient } from "@/lib/supabase/server";
 import { commissionProblem, readCommission } from "./commissions";
+import { parseMonth } from "@/lib/commission-statement";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
@@ -57,4 +58,28 @@ export async function setCommissionRuleActive(formData: FormData): Promise<void>
     return back(locale, { error: error.code === "23505" ? "scopeTaken" : "generic" });
   }
   return back(locale, { done: active ? "on" : "off" });
+}
+
+/** Marks one shop's month as invoiced or paid, or undoes it. Recorded by hand: no money moves here. */
+export async function markCommissionMonth(formData: FormData): Promise<void> {
+  const locale = toLocale(formData.get("locale"));
+  if (!(await isAdmin())) return redirect({ href: "/", locale });
+  const partnerId = String(formData.get("partnerId") ?? "");
+  const month = parseMonth(formData.get("month"));
+  const step = String(formData.get("step") ?? "");
+  const done = formData.get("done") === "1";
+  const back2 = (query: Record<string, string>) => {
+    revalidatePath(`/${locale}/admin/commissions/statements`);
+    return redirect({ href: { pathname: "/admin/commissions/statements", query: { m: month ?? "", ...query } }, locale });
+  };
+  if (!UUID.test(partnerId) || !month || (step !== "invoiced" && step !== "paid")) return back2({ error: "generic" });
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("mark_commission_month", {
+    p_partner_id: partnerId, p_month: `${month}-01`, p_step: step, p_done: done,
+  });
+  if (error) {
+    console.error("commission month mark failed", error.code);
+    return back2({ error: "generic" });
+  }
+  return back2({ done: done ? step : "undone" });
 }

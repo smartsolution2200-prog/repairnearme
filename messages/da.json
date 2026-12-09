@@ -1524,7 +1524,7 @@
     "loading": "Henter kommission…",
     "backToAdmin": "Tilbage til admin",
     "intro": "Sæt platformens kommission på gennemførte reparationer: én sats for hele platformen og om nødvendigt en anden sats for en butik, en reparationskategori eller en butik og kategori. Regler med datoer er tidsbegrænsede, fx en kampagne.",
-    "noPayments": "Betaling er ikke slået til endnu, så der opkræves og udbetales ingen kommission ud fra disse regler. De er klar, når onlinebetaling starter.",
+    "noPayments": "Kunden betaler værkstedet direkte. Når en opgave er afsluttet, beregnes kommissionen ud fra den regel, der gælder den dag, og lægges på værkstedets månedsopgørelse. RepairNearMe fakturerer værkstedet for den. Intet trækkes automatisk.",
     "noGlobal": "Der er endnu ingen fast kommission for hele platformen. Tilføj en med \"Alle butikker\" og \"Alle reparationer\" og uden datoer.",
     "rulesHeading": "Regler",
     "empty": "Ingen kommissionsregler endnu.",
@@ -1578,7 +1578,8 @@
       "note": "Noten må højst være 300 tegn.",
       "scopeTaken": "Der findes allerede en fast regel for denne butik og kategori. Ret den regel i stedet, eller giv den nye datoer.",
       "generic": "Noget gik galt. Prøv igen."
-    }
+    },
+    "statementsLink": "Månedsopgørelser pr. værksted"
   },
   "Sms": {
     "new_job": "RepairNearMe: ny reparationsanmodning {ref}. Accepter eller afvis den på repairnearme.dk/partner/jobs",
@@ -1623,6 +1624,47 @@
       "imageType": "Filen skal være et JPEG-, PNG- eller WebP-billede.",
       "imageSize": "Billedet må højst være 2 MB.",
       "generic": "Noget gik galt. Prøv igen."
+    }
+  },
+  "CommissionStatements": {
+    "link": "Kommission",
+    "loading": "Henter kommission…",
+    "error": "Noget gik galt under indlæsningen. Prøv igen.",
+    "shopTitle": "Kommission",
+    "backToPartner": "Tilbage til dit værksted",
+    "shopIntro": "Det, {shop} skylder RepairNearMe for afsluttede reparationer. Kunderne betaler dig direkte; RepairNearMe sender dig en faktura på hver måneds kommission.",
+    "currentRate": "Din kommission nu: {rate} af reparationsprisen.",
+    "noRate": "Der er endnu ikke sat en kommission for dit værksted.",
+    "howToPay": "Kommissionen beregnes, når en opgave markeres som afsluttet, ud fra den godkendte pris (eller listeprisen, hvis der ikke blev sendt et tilbud). Betal månedsfakturaen som angivet på den.",
+    "ownersOnly": "Kun værkstedets ejer og ledere kan se kommissionen.",
+    "statementsHeading": "Månedsopgørelser",
+    "shopEmpty": "Ingen afsluttede reparationer endnu, så der er ingen kommission.",
+    "shopLine": "{jobs, plural, one {# afsluttet reparation} other {# afsluttede reparationer}} til {value}, kommission {commission}",
+    "missingPrice": "{count, plural, one {# reparation har} other {# reparationer har}} ingen pris, så der er ikke beregnet kommission for {count, plural, one {den} other {dem}}.",
+    "linesHeading": "Reparationer i {month}",
+    "noPrice": "Ingen pris",
+    "states": {
+      "open": "Ikke faktureret endnu",
+      "invoiced": "Faktureret",
+      "paid": "Betalt"
+    },
+    "adminTitle": "Kommissionsopgørelser",
+    "backToCommissions": "Tilbage til kommission",
+    "adminIntro": "Kommission pr. værksted for afsluttede reparationer i en måned. Send hvert værksted en faktura på beløbet, og markér det så her. Markeringen registrerer kun, hvad der er sket: der flyttes ingen penge.",
+    "monthNav": "Vælg måned",
+    "previous": "Forrige måned",
+    "next": "Næste måned",
+    "export": "Hent CSV",
+    "totalLine": "{jobs, plural, one {# afsluttet reparation} other {# afsluttede reparationer}} til {value}, kommission i alt {commission}",
+    "adminEmpty": "Ingen afsluttede reparationer i denne måned.",
+    "unknownShop": "Ukendt værksted",
+    "markInvoiced": "Markér som faktureret",
+    "markPaid": "Markér som betalt",
+    "undo": "Fortryd",
+    "notices": {
+      "invoiced": "Markeret som faktureret.",
+      "paid": "Markeret som betalt.",
+      "undone": "Markering fjernet."
     }
   }
 }
