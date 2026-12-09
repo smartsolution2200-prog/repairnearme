@@ -43,6 +43,7 @@ async function PartnerDetails({
   const tsv = await getTranslations({ locale, namespace: "Partners.services" });
   const tt = await getTranslations({ locale, namespace: "Partners.team" });
   const tj = await getTranslations({ locale, namespace: "Jobs" });
+  const tc = await getTranslations({ locale, namespace: "CommissionStatements" });
   const applied = (await searchParams).applied === "1";
   const hasPending = access.partners.some((p) => p.role === "owner" && p.status === "pending");
   const applyLink = (
@@ -113,6 +114,14 @@ async function PartnerDetails({
               >
                 {tj("partnerLink")}
               </Link>
+              {p.role === "technician" ? null : (
+                <Link
+                  href={{ pathname: "/partner/commission", query: { id: p.partnerId } }}
+                  className="ml-4 mt-2 inline-flex min-h-11 items-center font-semibold text-primary underline"
+                >
+                  {tc("link")}
+                </Link>
+              )}
               <Link
                 href={{ pathname: "/partner/team", query: { id: p.partnerId } }}
                 className="ml-4 mt-2 inline-flex min-h-11 items-center font-semibold text-primary underline"

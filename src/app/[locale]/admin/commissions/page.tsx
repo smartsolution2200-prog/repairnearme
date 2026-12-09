@@ -149,6 +149,7 @@ async function AdminCommissions({ locale, searchParams }: { locale: Locale; sear
       <h1 className="text-3xl font-bold tracking-tight">{t("title")}</h1>
       <p className="text-muted">{t("intro")}</p>
       <p className="rounded-card border border-border bg-card p-4 text-sm">{t("noPayments")}</p>
+      <p><Link href="/admin/commissions/statements" className="font-semibold text-primary underline">{t("statementsLink")}</Link></p>
       {notice ? <FormMessage tone="success">{t(`notices.${notice}`)}</FormMessage> : null}
       {problem ? <FormMessage tone="error">{t(`errors.${problem}`)}</FormMessage> : null}
       {rules && !hasGlobal ? <FormMessage tone="error">{t("noGlobal")}</FormMessage> : null}

@@ -3,6 +3,9 @@ begin;
 create extension if not exists pgtap with schema extensions;
 select * from no_plan();
 
+-- Start from no rules (a live project may already have some).
+update public.commission_rules set active = false where active;
+
 insert into auth.users (id, email) values
   ('f1000000-0000-0000-0000-000000000001', 'cm-admin@test.invalid'),
   ('f2000000-0000-0000-0000-000000000002', 'cm-shop-a@test.invalid'),

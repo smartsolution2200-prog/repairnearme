@@ -1524,7 +1524,7 @@
     "loading": "Loading commissions…",
     "backToAdmin": "Back to admin",
     "intro": "Set the platform's commission on completed repairs: one platform-wide rate, and if needed a different rate for a shop, a repair category, or a shop and category. Rules with dates are time-limited, for example a promotion.",
-    "noPayments": "Payments are not switched on yet, so no commission is charged or paid out from these rules. They are ready for when online payment starts.",
+    "noPayments": "Customers pay the shop directly. When a job is completed, the commission is worked out from the rule that applies that day and added to the shop's monthly statement. RepairNearMe invoices each shop for it. Nothing is charged automatically.",
     "noGlobal": "There is no standing platform-wide commission yet. Add one with \"All shops\" and \"All repairs\" and no dates.",
     "rulesHeading": "Rules",
     "empty": "No commission rules yet.",
@@ -1578,7 +1578,8 @@
       "note": "The note can be at most 300 characters.",
       "scopeTaken": "There is already a standing rule for this shop and category. Edit that rule instead, or give the new one dates.",
       "generic": "Something went wrong. Try again."
-    }
+    },
+    "statementsLink": "Monthly statements per shop"
   },
   "Sms": {
     "new_job": "RepairNearMe: new repair request {ref}. Please accept or decline it at repairnearme.dk/partner/jobs",
@@ -1623,6 +1624,47 @@
       "imageType": "The file must be a JPEG, PNG or WebP picture.",
       "imageSize": "The picture can be at most 2 MB.",
       "generic": "Something went wrong. Try again."
+    }
+  },
+  "CommissionStatements": {
+    "link": "Commission",
+    "loading": "Loading commission…",
+    "error": "Something went wrong while loading. Please try again.",
+    "shopTitle": "Commission",
+    "backToPartner": "Back to your shop",
+    "shopIntro": "What {shop} owes RepairNearMe for completed repairs. Customers pay you directly; RepairNearMe sends you an invoice for each month's commission.",
+    "currentRate": "Your commission now: {rate} of the repair price.",
+    "noRate": "No commission rate is set for your shop yet.",
+    "howToPay": "Commission is worked out when a job is marked completed, from the approved price (or the listed price if no quote was sent). Pay the monthly invoice as stated on it.",
+    "ownersOnly": "Only the shop's owner and managers can see its commission.",
+    "statementsHeading": "Monthly statements",
+    "shopEmpty": "No completed repairs yet, so there is no commission.",
+    "shopLine": "{jobs, plural, one {# completed repair} other {# completed repairs}} worth {value}, commission {commission}",
+    "missingPrice": "{count, plural, one {# repair has} other {# repairs have}} no price, so no commission was worked out for {count, plural, one {it} other {them}}.",
+    "linesHeading": "Repairs in {month}",
+    "noPrice": "No price",
+    "states": {
+      "open": "Not invoiced yet",
+      "invoiced": "Invoiced",
+      "paid": "Paid"
+    },
+    "adminTitle": "Commission statements",
+    "backToCommissions": "Back to commissions",
+    "adminIntro": "Commission per shop for completed repairs in a month. Send each shop an invoice for its amount, then mark it here. Marking only records what happened: no money is moved.",
+    "monthNav": "Choose month",
+    "previous": "Previous month",
+    "next": "Next month",
+    "export": "Download CSV",
+    "totalLine": "{jobs, plural, one {# completed repair} other {# completed repairs}} worth {value}, commission in total {commission}",
+    "adminEmpty": "No completed repairs this month.",
+    "unknownShop": "Unknown shop",
+    "markInvoiced": "Mark as invoiced",
+    "markPaid": "Mark as paid",
+    "undo": "Undo",
+    "notices": {
+      "invoiced": "Marked as invoiced.",
+      "paid": "Marked as paid.",
+      "undone": "Mark removed."
     }
   }
 }
