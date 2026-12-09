@@ -7,6 +7,8 @@ import { getUserAccess } from "@/lib/auth/access";
 import { createClient } from "@/lib/supabase/server";
 import { getModelOffers, getModels, getOffers, getPartnerProfile } from "@/lib/catalogue";
 import { parsePriceKr } from "@/lib/partners/services";
+import { notifyJob } from "@/lib/notify/sms";
+import { isSmsEvent } from "@/lib/notify/sms-text";
 import {
   type BookingErrors,
   type BookingValues,
@@ -104,6 +106,7 @@ export async function createBooking(_prev: BookingState, formData: FormData): Pr
       companyFailed = true;
     }
   }
+  await notifyJob(supabase, row.job_id, "new_job");
   revalidatePath(`/${locale}/bookings`);
   return redirect({ href: { pathname: "/booking", query: { id: row.job_id, booked: "1", ...(companyFailed ? { company: "failed" } : {}) } }, locale });
 }
@@ -132,6 +135,7 @@ export async function changeJobStatus(formData: FormData): Promise<void> {
   const supabase = await createClient();
   const { error } = await supabase.rpc("set_repair_job_status", { p_job_id: jobId, p_status: status, p_note: note });
   if (error) console.error("job status change failed", error.code, error.hint);
+  else if (isSmsEvent(status)) await notifyJob(supabase, jobId, status);
   revalidatePath(`/${locale}/booking`);
   revalidatePath(`/${locale}/bookings`);
   revalidatePath(`/${locale}/partner/jobs`);
@@ -174,6 +178,7 @@ export async function sendQuote(formData: FormData): Promise<void> {
   const supabase = await createClient();
   const { error } = await supabase.rpc("send_repair_quote", { p_job_id: jobId, p_amount_ore: price.ore, p_note: note });
   if (error) console.error("send quote failed", error.code, error.hint);
+  else await notifyJob(supabase, jobId, "quote_sent");
   revalidatePath(`/${locale}/partner/jobs`);
   revalidatePath(`/${locale}/booking`);
   return redirect({ href: { ...back, query: { ...back.query, ...(error ? { error: "1" } : { done: "quote" }) } }, locale });
@@ -192,6 +197,7 @@ export async function answerQuote(formData: FormData): Promise<void> {
   const supabase = await createClient();
   const { error } = await supabase.rpc("answer_repair_quote", { p_quote_id: quoteId, p_approve: approve });
   if (error) console.error("answer quote failed", error.code, error.hint);
+  else await notifyJob(supabase, jobId, approve ? "quote_approved" : "quote_declined");
   revalidatePath(`/${locale}/booking`);
   revalidatePath(`/${locale}/partner/jobs`);
   return redirect({
