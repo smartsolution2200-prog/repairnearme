@@ -1,6 +1,6 @@
 # RepairNearMe: Project Status
 
-_Last updated: 2026-12-09 (company devices merged)_
+_Last updated: 2026-12-09 (admin commissions)_
 
 ## Current phase
 **Phase 2 is in progress. Step 1 (partner registration with admin approval, PR 7) step 2 (partner business settings, PR 8) step 3 (repairs, prices and brands, with search filters, PR 8) step 4 (team members) step 5 (public repair shop page) and step 6 (job allocation) are built and tested, together with Phase 3 step 1 (booking system and customer tracking, without payment) Phase 3 step 2 (quote approval) and step 3 (booking messages). The step 4 database change was applied by the owner on 2026-12-04.** Phase 1 is complete and live, except the map view (needs a map provider account).
@@ -209,8 +209,14 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
   - New `/admin/catalogue` (the "Categories" tile): repair categories and brands, add (Danish and English name, optional web address name, order), rename, reorder, hide and show again. Search and booking pick changes up at once (the catalogue cache is refreshed). No database change: the admin write rules already existed.
 - 2026-12-05: Admin service areas (spec admin "Service Areas"):
   - New `/admin/service-areas` (the "Service areas" tile): every shop's pickup and home visit area with the shop, its approval status and city. Admins change the distance (only the platform's distances, `SITE.partnerServiceRadiiKm`) or switch an area off or on. Reads page through all rows (1,000 per request). No database change: the admin rules already existed.
+- 2026-12-09: Admin commissions (spec admin "Commissions", section 8 "configurable commission calculations"):
+  - New `/admin/commissions` (the "Commissions" tile): percentage or fixed commission rules for the whole platform, one shop, one repair category, or a shop and category; optional start and end dates for time-limited (promotional) rules; edit, switch off and on; a warning while no standing platform-wide rule exists; a "try a calculation" box (shop, category, price incl. VAT → commission and shop share).
+  - Which rule applies: shop + category, then shop, then category, then platform-wide; at the same level a dated rule beats an undated one, then the newest. A fixed commission is never more than the price.
+  - Database: migration `20261209090000_commission_rules.sql` (applied): `commission_rules` table, `save_commission_rule()`, `set_commission_rule_active()` (admins only, audit logged as `commission.*`, new filter on `/admin/audit`), `commission_preview()` (admins, or the shop's owners and managers for their own shop). Shops can read only platform-wide, category and their own rules; technicians, customers and visitors none.
+  - No payments yet: the page says plainly that nothing is charged or paid out from these rules. No default rate is seeded (the owner sets it).
 
 ## Files changed
+- Admin commissions: `supabase/migrations/20261209090000_commission_rules.sql` (new), `supabase/tests/database/22_commission_rules.test.sql` (new), `src/lib/admin/{commissions,commissions-actions}.ts` (new), `src/app/[locale]/admin/commissions/page.tsx` (new), `src/app/[locale]/admin/{page,audit/page}.tsx`, `tests/unit/admin-commissions.test.mjs` (new), `messages/da.json`, `messages/en.json`, `docs/PROJECT_STATUS.md`
 - Company devices: `supabase/migrations/20261206120000_business_devices.sql` (new), `supabase/tests/database/21_business_devices.test.sql` (new), `src/lib/business/{validation,load,actions}.ts`, `src/app/[locale]/{company,book,booking}/page.tsx`, `src/components/jobs/BookingForm.tsx`, `src/lib/jobs/actions.ts`, `tests/unit/business.test.mjs`, `docs/PROJECT_STATUS.md` (texts already in `messages/*.json` via PR 22)
 - Admin service areas: `src/app/[locale]/admin/service-areas/page.tsx` (new), `src/lib/admin/service-areas-actions.ts` (new), `src/app/[locale]/admin/page.tsx`, `messages/da.json`, `messages/en.json`, `docs/PROJECT_STATUS.md`
 - Admin catalogue: `src/lib/admin/{catalogue,catalogue-actions}.ts` (new), `src/app/[locale]/admin/catalogue/page.tsx` (new), `src/app/[locale]/admin/page.tsx`, `src/lib/catalogue.ts` (cache tag), `tests/unit/admin-catalogue.test.mjs` (new), `messages/da.json`, `messages/en.json`, `docs/PROJECT_STATUS.md`
@@ -245,6 +251,7 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
 - Step 2 (2026-12-02): `supabase/config.toml`, `supabase/migrations/20261203090000_core_schema.sql`, `supabase/seed.sql`, `supabase/tests/database/01_profiles_roles.test.sql`, `02_partners.test.sql`, `03_addresses.test.sql`, `04_catalogue_search.test.sql`, `package.json` (db scripts), `README.md` (Database section), `docs/PROJECT_STATUS.md`
 
 ## Tests
+- 2026-12-09 Admin commissions: `22_commission_rules.test.sql` 25/25 on the cloud database with the migration (one transaction, rolled back), then the migration was applied. Typecheck, eslint, build, `npm test` 74/74. Playwright with local stand-ins (Danish, 320 px): tile link, empty warning and no-payments notice, bad value refused, platform rule added, duplicate standing rule refused, fixed shop rule, calculation 15 % of 1.000 kr. and fixed amount capped at the price, switch off, edit to 12,5 %, English page, customer 404; no unlabeled inputs, no horizontal scroll, no console errors.
 - 2026-12-02 `npm run lint`: pass, 0 problems.
 - 2026-12-02 `npm run typecheck`: pass, 0 errors.
 - 2026-12-02 `npm run build`: pass. `/da` and `/en` are prerendered and the proxy is active.
@@ -371,6 +378,6 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
 - The homepage is a placeholder. The full homepage sections and main navigation from spec section 10 come later in Phase 1 (customer website).
 
 ## Next recommended task
-Platform settings screen (admin), or notifications once an email provider is chosen. Payments wait for a Stripe account, notifications for an email/SMS provider, the map for a map key.
+Shop-side commission view (partner earnings page showing the rule that applies), then other admin settings (minimum booking value with enforcement in booking), or notifications once an email provider is chosen. Payments wait for a Stripe account, notifications for an email/SMS provider, the map for a map key.
 
-_Previous (done):_ company devices, admin service areas, admin catalogue. Business accounts step 1. Live updates. Admin audit log viewer. Phase 3 step 9, saved addresses. Phase 3 step 8, book again and printable booking summary. Phase 3 step 7, help and problem reports. Phase 3 step 6, admin dashboard numbers and reviews overview. Phase 3 step 5, reviews and ratings.
+_Previous (done):_ admin commissions, company devices, admin service areas, admin catalogue. Business accounts step 1. Live updates. Admin audit log viewer. Phase 3 step 9, saved addresses. Phase 3 step 8, book again and printable booking summary. Phase 3 step 7, help and problem reports. Phase 3 step 6, admin dashboard numbers and reviews overview. Phase 3 step 5, reviews and ratings.

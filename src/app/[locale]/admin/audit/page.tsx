@@ -10,7 +10,7 @@ import { dateTimeFormat } from "@/lib/jobs/load";
 import { FormMessage } from "@/components/auth/FormParts";
 
 // Action prefixes written by the database functions (private.write_audit_log).
-const AREAS = ["partner.", "repair_job.", "support.", "role.", "user."] as const;
+const AREAS = ["partner.", "repair_job.", "support.", "role.", "user.", "commission."] as const;
 const PAGE = 50;
 const INPUT = "min-h-11 rounded-lg border border-muted bg-background px-3 text-base text-foreground";
 
