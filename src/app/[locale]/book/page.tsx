@@ -12,7 +12,7 @@ import type { ServiceType } from "@/lib/jobs/status";
 import { createClient } from "@/lib/supabase/server";
 import BookingForm from "@/components/jobs/BookingForm";
 import { toSavedAddress } from "@/lib/addresses/validation";
-import { myCompanies } from "@/lib/business/load";
+import { companyDevices, myCompanies } from "@/lib/business/load";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
@@ -113,6 +113,7 @@ async function Book({
     myCompanies(result.user.id),
   ]);
   if (saved.error) console.error("saved addresses load failed", saved.error.code);
+  const devices = companies?.length ? await companyDevices(companies.map((c) => c.id), true) : [];
   const savedAddresses = (saved.data ?? []).map((r) => toSavedAddress(r as Record<string, unknown>));
   const home = savedAddresses.find((a) => a.isDefault);
   if (again.error) console.error("rebook load failed", again.error.code);
@@ -190,6 +191,7 @@ async function Book({
             hours={profile.hours}
             savedAddresses={savedAddresses}
             companies={(companies ?? []).map((c) => ({ id: c.id, name: c.name }))}
+            devices={(devices ?? []).map((d) => ({ id: d.id, businessId: d.businessId, label: d.label, brand: d.brand, deviceModel: d.deviceModel }))}
           />
         </>
       ) : (

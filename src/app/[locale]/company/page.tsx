@@ -8,9 +8,10 @@ import { getUserAccess } from "@/lib/auth/access";
 import { createClient } from "@/lib/supabase/server";
 import { dateTimeFormat } from "@/lib/jobs/load";
 import type { JobStatus } from "@/lib/jobs/status";
-import { myCompanies } from "@/lib/business/load";
-import type { BusinessRole, Company } from "@/lib/business/validation";
-import { acceptCompanyInvite, inviteCompanyMember, revokeCompanyInvite, updateCompanyMember } from "@/lib/business/actions";
+import { companyDevices, myCompanies } from "@/lib/business/load";
+import { getBrands } from "@/lib/catalogue";
+import type { BusinessRole, Company, CompanyDevice } from "@/lib/business/validation";
+import { acceptCompanyInvite, inviteCompanyMember, revokeCompanyInvite, saveCompanyDevice, setCompanyDeviceActive, updateCompanyMember } from "@/lib/business/actions";
 import { FormMessage } from "@/components/auth/FormParts";
 import { StatusBadge } from "@/components/jobs/JobParts";
 import CompanyForm from "@/components/business/CompanyForm";
@@ -18,15 +19,15 @@ import CompanyForm from "@/components/business/CompanyForm";
 const INPUT = "min-h-11 rounded-lg border border-muted bg-background px-3 text-base text-foreground";
 const BUTTON = "inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 font-semibold text-primary-foreground hover:bg-primary-hover";
 const OUTLINE = "inline-flex min-h-11 items-center justify-center rounded-full border border-border px-4 font-semibold hover:bg-card";
-const NOTICES = ["created", "saved", "invited", "revoked", "joined", "memberSaved"] as const;
-const ERRORS = ["notAllowed", "inviteEmail", "alreadyMember", "alreadyInvited", "generic"] as const;
+const NOTICES = ["created", "saved", "invited", "revoked", "joined", "memberSaved", "deviceAdded", "deviceSaved", "deviceRetired", "deviceRestored"] as const;
+const ERRORS = ["notAllowed", "inviteEmail", "alreadyMember", "alreadyInvited", "deviceLabel", "deviceField", "serialTaken", "generic"] as const;
 
 type Member = { member_id: string; full_name: string | null; email: string; role: BusinessRole; active: boolean };
 type Invite = { id: string; email: string; role: BusinessRole; created_at: string };
 type MyInvite = { invite_id: string; business_name: string; role: BusinessRole };
 type CompanyJob = {
   job_id: string; reference: string; status: JobStatus; created_at: string; booked_by: string; shop: string;
-  category_id: string; brand_id: string | null; device_model: string | null;
+  category_id: string; brand_id: string | null; device_model: string | null; device_id: string | null; device_label: string | null;
 };
 type Named = { id: string; name_da: string; name_en: string };
 
@@ -107,7 +108,7 @@ async function CompanySection({ company: c, locale }: { company: Company; locale
   const tj = await getTranslations({ locale, namespace: "Jobs" });
   const manage = c.role === "owner" || c.role === "admin";
   const supabase = await createClient();
-  const [team, invites, jobs, cats, brands] = await Promise.all([
+  const [team, invites, jobs, cats, brands, devices, brandList] = await Promise.all([
     supabase.rpc("business_team", { p_business_id: c.id }),
     manage
       ? supabase.from("business_invites").select("id, email, role, created_at").eq("business_id", c.id)
@@ -116,8 +117,10 @@ async function CompanySection({ company: c, locale }: { company: Company; locale
     manage ? supabase.rpc("business_jobs", { p_business_id: c.id }) : Promise.resolve({ data: [], error: null }),
     manage ? supabase.from("service_categories").select("id, name_da, name_en") : Promise.resolve({ data: [], error: null }),
     manage ? supabase.from("brands").select("id, name_da, name_en") : Promise.resolve({ data: [], error: null }),
+    companyDevices([c.id]),
+    getBrands(locale),
   ]);
-  const failed = team.error || invites.error || jobs.error;
+  const failed = team.error || invites.error || jobs.error || !devices;
   if (failed) console.error("company load failed", team.error?.code, invites.error?.code, jobs.error?.code);
   const members = (team.data ?? []) as Member[];
   const open = (invites.data ?? []) as Invite[];
@@ -152,11 +155,11 @@ async function CompanySection({ company: c, locale }: { company: Company; locale
               {list.map((j) => (
                 <li key={j.job_id} className="flex min-w-0 flex-col gap-1 rounded-card border border-border p-4">
                   <p className="flex flex-wrap items-center gap-3">
-                    <span className="font-semibold">{j.reference}</span>
+                    <Link href={{ pathname: "/booking", query: { id: j.job_id } }} className="font-semibold text-primary underline">{j.reference}</Link>
                     <StatusBadge status={j.status} label={tj(`status.${j.status}`)} />
                   </p>
                   <p className="break-words text-sm">
-                    {[nameOf(cats.data as Named[] | null, j.category_id), nameOf(brands.data as Named[] | null, j.brand_id), j.device_model].filter(Boolean).join(" · ")}
+                    {[j.device_label, nameOf(cats.data as Named[] | null, j.category_id), nameOf(brands.data as Named[] | null, j.brand_id), j.device_model].filter(Boolean).join(" · ")}
                   </p>
                   <p className="break-words text-sm text-muted">
                     {t("jobLine", { who: j.booked_by, shop: j.shop, date: date.format(new Date(j.created_at)) })}
@@ -174,6 +177,8 @@ async function CompanySection({ company: c, locale }: { company: Company; locale
           <Link href="/bookings" className="font-semibold text-primary underline">{t("myBookings")}</Link>
         </p>
       )}
+
+      <Devices company={c} devices={devices ?? []} jobs={list} brands={brandList ?? []} manage={manage} locale={locale} />
 
       <section aria-labelledby={`${headingId}-team`} className="flex flex-col gap-3">
         <h3 id={`${headingId}-team`} className="text-xl font-semibold">{t("teamHeading")}</h3>
@@ -258,6 +263,117 @@ async function CompanySection({ company: c, locale }: { company: Company; locale
       ) : null}
 
       {manage ? <CompanyForm company={c} /> : null}
+    </section>
+  );
+}
+
+async function Devices({ company: c, devices, jobs, brands, manage, locale }: {
+  company: Company; devices: CompanyDevice[]; jobs: CompanyJob[]; brands: { slug: string; name: string }[]; manage: boolean; locale: Locale;
+}) {
+  const t = await getTranslations({ locale, namespace: "Business" });
+  const tj = await getTranslations({ locale, namespace: "Jobs" });
+  const brandName = (slug: string | null) => brands.find((b) => b.slug === slug)?.name ?? "";
+  const id = `devices-${c.id}`;
+  const form = (d?: CompanyDevice) => {
+    const p = d ? `dev-${d.id}` : `dev-new-${c.id}`;
+    const f = (name: string, label: string, value: string | null, props: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
+      <div className="flex flex-col gap-1.5">
+        <label htmlFor={`${p}-${name}`} className="text-sm font-semibold">{label}</label>
+        <input id={`${p}-${name}`} name={name} defaultValue={value ?? ""} className={`${INPUT} w-full`} {...props} />
+      </div>
+    );
+    return (
+      <form action={saveCompanyDevice} className="flex flex-col gap-3">
+        <input type="hidden" name="locale" value={locale} />
+        <input type="hidden" name="businessId" value={c.id} />
+        {d ? <input type="hidden" name="deviceId" value={d.id} /> : null}
+        {f("label", t("device.label"), d?.label ?? null, { required: true, maxLength: 100 })}
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor={`${p}-brand`} className="text-sm font-semibold">{t("device.brand")}</label>
+            <select id={`${p}-brand`} name="brand" defaultValue={d?.brand ?? ""} className={`${INPUT} w-full`}>
+              <option value="">{t("device.noBrand")}</option>
+              {brands.map((b) => <option key={b.slug} value={b.slug}>{b.name}</option>)}
+            </select>
+          </div>
+          {f("deviceModel", t("device.model"), d?.deviceModel ?? null, { maxLength: 100 })}
+          {f("serialNumber", t("device.serial"), d?.serialNumber ?? null, { maxLength: 64, autoComplete: "off" })}
+          {f("assignedTo", t("device.assignedTo"), d?.assignedTo ?? null, { maxLength: 200 })}
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor={`${p}-notes`} className="text-sm font-semibold">{t("device.notes")}</label>
+          <textarea id={`${p}-notes`} name="notes" rows={2} maxLength={500} defaultValue={d?.notes ?? ""}
+            className="rounded-lg border border-muted bg-background px-3 py-2 text-base text-foreground" />
+        </div>
+        <div>
+          <button type="submit" className={BUTTON}>{t(d ? "device.save" : "device.add")}</button>
+        </div>
+      </form>
+    );
+  };
+
+  return (
+    <section aria-labelledby={id} className="flex flex-col gap-3">
+      <h3 id={id} className="text-xl font-semibold">{t("device.heading")}</h3>
+      <p className="text-sm text-muted">{t(manage ? "device.introManage" : "device.introEmployee")}</p>
+      {devices.length ? (
+        <ul className="flex flex-col gap-2">
+          {devices.map((d) => {
+            const repairs = jobs.filter((j) => j.device_id === d.id);
+            return (
+              <li key={d.id} className="flex min-w-0 flex-col gap-2 rounded-card border border-border p-4">
+                <p className="flex flex-wrap items-center gap-2">
+                  <span className="break-words font-semibold">{d.label}</span>
+                  {d.active ? null : <span className="rounded-full border border-border px-2 text-sm">{t("device.retired")}</span>}
+                </p>
+                <p className="break-words text-sm">
+                  {[brandName(d.brand), d.deviceModel, d.serialNumber ? t("device.serialLine", { serial: d.serialNumber }) : null,
+                    d.assignedTo ? t("device.usedBy", { who: d.assignedTo }) : null].filter(Boolean).join(" · ") || t("device.noDetails")}
+                </p>
+                {d.notes ? <p className="whitespace-pre-line break-words text-sm text-muted">{d.notes}</p> : null}
+                {manage ? (
+                  repairs.length ? (
+                    <ul className="flex flex-col gap-1 text-sm" aria-label={t("device.repairsFor", { device: d.label })}>
+                      {repairs.map((j) => (
+                        <li key={j.job_id}>
+                          <Link href={{ pathname: "/booking", query: { id: j.job_id } }} className="text-primary underline">{j.reference}</Link>
+                          {" · "}{tj(`status.${j.status}`)}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="text-sm text-muted">{t("device.noRepairs")}</p>
+                  )
+                ) : null}
+                {manage ? (
+                  <div className="flex flex-col gap-2">
+                    <details>
+                      <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold text-primary">{t("device.edit", { device: d.label })}</summary>
+                      <div className="pt-2">{form(d)}</div>
+                    </details>
+                    <form action={setCompanyDeviceActive}>
+                      <input type="hidden" name="locale" value={locale} />
+                      <input type="hidden" name="deviceId" value={d.id} />
+                      <input type="hidden" name="active" value={d.active ? "0" : "1"} />
+                      <button type="submit" className={OUTLINE} aria-label={t(d.active ? "device.retireFor" : "device.restoreFor", { device: d.label })}>
+                        {t(d.active ? "device.retire" : "device.restore")}
+                      </button>
+                    </form>
+                  </div>
+                ) : null}
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <p className="rounded-card border border-border p-4 text-muted">{t("device.empty")}</p>
+      )}
+      {manage ? (
+        <div className="flex flex-col gap-3 rounded-card border border-border bg-card p-5">
+          <h4 className="text-lg font-semibold">{t("device.addHeading")}</h4>
+          {form()}
+        </div>
+      ) : null}
     </section>
   );
 }
