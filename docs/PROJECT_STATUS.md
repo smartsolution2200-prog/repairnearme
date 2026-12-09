@@ -1,6 +1,6 @@
 # RepairNearMe: Project Status
 
-_Last updated: 2026-12-09 (admin commissions)_
+_Last updated: 2026-12-09 (SMS notices for bookings)_
 
 ## Current phase
 **Phase 2 is in progress. Step 1 (partner registration with admin approval, PR 7) step 2 (partner business settings, PR 8) step 3 (repairs, prices and brands, with search filters, PR 8) step 4 (team members) step 5 (public repair shop page) and step 6 (job allocation) are built and tested, together with Phase 3 step 1 (booking system and customer tracking, without payment) Phase 3 step 2 (quote approval) and step 3 (booking messages). The step 4 database change was applied by the owner on 2026-12-04.** Phase 1 is complete and live, except the map view (needs a map provider account).
@@ -214,8 +214,15 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
   - Which rule applies: shop + category, then shop, then category, then platform-wide; at the same level a dated rule beats an undated one, then the newest. A fixed commission is never more than the price.
   - Database: migration `20261209090000_commission_rules.sql` (applied): `commission_rules` table, `save_commission_rule()`, `set_commission_rule_active()` (admins only, audit logged as `commission.*`, new filter on `/admin/audit`), `commission_preview()` (admins, or the shop's owners and managers for their own shop). Shops can read only platform-wide, category and their own rules; technicians, customers and visitors none.
   - No payments yet: the page says plainly that nothing is charged or paid out from these rules. No default rate is seeded (the owner sets it).
+- 2026-12-09: SMS notices for bookings (spec section 12, "SMS notifications through a configurable provider"):
+  - Texts in Danish and English (`Sms` in `messages/*.json`). The shop gets a text for a new booking, an approved or declined price and a customer cancellation; the customer gets one for every step the shop takes (accepted, declined, technician on the way, device received, in repair, price sent, repair done, ready for collection, out for delivery, completed) and when a shop or admin cancels, in their own language.
+  - Provider: SMSGate (Android phone with the SMSGate app, number chosen by the owner). Set in Vercel: `SMS_PROVIDER=smsgate`, `SMSGATE_USERNAME`, `SMSGATE_PASSWORD` (optional `SMSGATE_API_URL`). **Until these are set nothing is sent** and the log says "sms not configured". The phone must stay on and online.
+  - Database: migration `20261209120000_sms_notifications.sql` (applied): `claim_job_notification()` (only the customer, the shop's members or admins; picks phone and language; no repeat within 2 minutes), `finish_job_notification()`, `notification_log` (admins only, numbers masked to the last 4 digits).
+  - Sending happens after the page answers (`after()`), so a slow provider never blocks a booking.
+- 2026-12-09: Payments decision: the owner chose MobilePay. Vipps MobilePay cannot split payments or pay out to shops, so the money flow is a decision for the owner (recommended: each shop is its own MobilePay merchant, the platform invoices commission). Not built yet.
 
 ## Files changed
+- SMS notices: `supabase/migrations/20261209120000_sms_notifications.sql` (new), `supabase/tests/database/23_sms_notifications.test.sql` (new), `src/lib/notify/{sms,sms-text}.ts` (new), `src/lib/jobs/actions.ts`, `tests/unit/sms.test.mjs` (new), `messages/da.json`, `messages/en.json`, `docs/PROJECT_STATUS.md`
 - Admin commissions: `supabase/migrations/20261209090000_commission_rules.sql` (new), `supabase/tests/database/22_commission_rules.test.sql` (new), `src/lib/admin/{commissions,commissions-actions}.ts` (new), `src/app/[locale]/admin/commissions/page.tsx` (new), `src/app/[locale]/admin/{page,audit/page}.tsx`, `tests/unit/admin-commissions.test.mjs` (new), `messages/da.json`, `messages/en.json`, `docs/PROJECT_STATUS.md`
 - Company devices: `supabase/migrations/20261206120000_business_devices.sql` (new), `supabase/tests/database/21_business_devices.test.sql` (new), `src/lib/business/{validation,load,actions}.ts`, `src/app/[locale]/{company,book,booking}/page.tsx`, `src/components/jobs/BookingForm.tsx`, `src/lib/jobs/actions.ts`, `tests/unit/business.test.mjs`, `docs/PROJECT_STATUS.md` (texts already in `messages/*.json` via PR 22)
 - Admin service areas: `src/app/[locale]/admin/service-areas/page.tsx` (new), `src/lib/admin/service-areas-actions.ts` (new), `src/app/[locale]/admin/page.tsx`, `messages/da.json`, `messages/en.json`, `docs/PROJECT_STATUS.md`
@@ -251,6 +258,7 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
 - Step 2 (2026-12-02): `supabase/config.toml`, `supabase/migrations/20261203090000_core_schema.sql`, `supabase/seed.sql`, `supabase/tests/database/01_profiles_roles.test.sql`, `02_partners.test.sql`, `03_addresses.test.sql`, `04_catalogue_search.test.sql`, `package.json` (db scripts), `README.md` (Database section), `docs/PROJECT_STATUS.md`
 
 ## Tests
+- 2026-12-09 SMS notices: `23_sms_notifications.test.sql` 12/12 on the cloud database with the migration (rolled back; one test-script mistake fixed), then applied. Typecheck, eslint, build, `npm test` 77/77. Playwright booking and price flow with a stand-in SMS server: 13 texts sent to the right side in the right language (shop in Danish, customer in English), numbers normalised to +45, each result recorded.
 - 2026-12-09 Admin commissions: `22_commission_rules.test.sql` 25/25 on the cloud database with the migration (one transaction, rolled back), then the migration was applied. Typecheck, eslint, build, `npm test` 74/74. Playwright with local stand-ins (Danish, 320 px): tile link, empty warning and no-payments notice, bad value refused, platform rule added, duplicate standing rule refused, fixed shop rule, calculation 15 % of 1.000 kr. and fixed amount capped at the price, switch off, edit to 12,5 %, English page, customer 404; no unlabeled inputs, no horizontal scroll, no console errors.
 - 2026-12-02 `npm run lint`: pass, 0 problems.
 - 2026-12-02 `npm run typecheck`: pass, 0 errors.
@@ -380,4 +388,4 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
 ## Next recommended task
 Shop-side commission view (partner earnings page showing the rule that applies), then other admin settings (minimum booking value with enforcement in booking), or notifications once an email provider is chosen. Payments wait for a Stripe account, notifications for an email/SMS provider, the map for a map key.
 
-_Previous (done):_ admin commissions, company devices, admin service areas, admin catalogue. Business accounts step 1. Live updates. Admin audit log viewer. Phase 3 step 9, saved addresses. Phase 3 step 8, book again and printable booking summary. Phase 3 step 7, help and problem reports. Phase 3 step 6, admin dashboard numbers and reviews overview. Phase 3 step 5, reviews and ratings.
+_Previous (done):_ SMS notices, admin commissions, company devices, admin service areas, admin catalogue. Business accounts step 1. Live updates. Admin audit log viewer. Phase 3 step 9, saved addresses. Phase 3 step 8, book again and printable booking summary. Phase 3 step 7, help and problem reports. Phase 3 step 6, admin dashboard numbers and reviews overview. Phase 3 step 5, reviews and ratings.

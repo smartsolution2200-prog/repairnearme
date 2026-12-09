@@ -1578,5 +1578,21 @@
       "scopeTaken": "Der findes allerede en fast regel for denne butik og kategori. Ret den regel i stedet, eller giv den nye datoer.",
       "generic": "Noget gik galt. Prøv igen."
     }
+  },
+  "Sms": {
+    "new_job": "RepairNearMe: ny reparationsanmodning {ref}. Accepter eller afvis den på repairnearme.dk/partner/jobs",
+    "quote_approved": "RepairNearMe: kunden har godkendt jeres pris for {ref}. I kan gå i gang med reparationen.",
+    "quote_declined": "RepairNearMe: kunden har afvist jeres pris for {ref}. Se repairnearme.dk/partner/jobs",
+    "cancelled": "RepairNearMe: booking {ref} er annulleret.",
+    "accepted": "RepairNearMe: {shop} har accepteret din booking {ref}. Følg den på repairnearme.dk/bookings",
+    "rejected": "RepairNearMe: {shop} kunne ikke tage booking {ref}. Du kan booke en anden butik på repairnearme.dk",
+    "technician_on_the_way": "RepairNearMe: teknikeren fra {shop} er på vej ({ref}).",
+    "device_received": "RepairNearMe: {shop} har modtaget din enhed ({ref}).",
+    "in_repair": "RepairNearMe: din enhed bliver nu repareret hos {shop} ({ref}).",
+    "quote_sent": "RepairNearMe: {shop} har sendt en pris for {ref}. Godkend eller afvis den på repairnearme.dk/bookings",
+    "repair_completed": "RepairNearMe: reparationen er færdig ({ref}). {shop} fortæller, hvordan du får din enhed tilbage.",
+    "ready_for_collection": "RepairNearMe: din enhed er klar til afhentning hos {shop} ({ref}).",
+    "out_for_delivery": "RepairNearMe: din enhed er på vej til dig ({ref}).",
+    "completed": "RepairNearMe: booking {ref} er afsluttet. Tak! Du kan anmelde {shop} på repairnearme.dk/bookings"
   }
 }

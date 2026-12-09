@@ -1578,5 +1578,21 @@
       "scopeTaken": "There is already a standing rule for this shop and category. Edit that rule instead, or give the new one dates.",
       "generic": "Something went wrong. Try again."
     }
+  },
+  "Sms": {
+    "new_job": "RepairNearMe: new repair request {ref}. Please accept or decline it at repairnearme.dk/partner/jobs",
+    "quote_approved": "RepairNearMe: the customer approved your price for {ref}. You can start the repair.",
+    "quote_declined": "RepairNearMe: the customer declined your price for {ref}. See repairnearme.dk/partner/jobs",
+    "cancelled": "RepairNearMe: booking {ref} has been cancelled.",
+    "accepted": "RepairNearMe: {shop} has accepted your booking {ref}. Follow it at repairnearme.dk/bookings",
+    "rejected": "RepairNearMe: {shop} could not take booking {ref}. You can book another shop at repairnearme.dk",
+    "technician_on_the_way": "RepairNearMe: the technician from {shop} is on the way ({ref}).",
+    "device_received": "RepairNearMe: {shop} has received your device ({ref}).",
+    "in_repair": "RepairNearMe: your device is being repaired by {shop} ({ref}).",
+    "quote_sent": "RepairNearMe: {shop} has sent a price for {ref}. Please approve or decline it at repairnearme.dk/bookings",
+    "repair_completed": "RepairNearMe: the repair is done ({ref}). {shop} will tell you how to get your device back.",
+    "ready_for_collection": "RepairNearMe: your device is ready for collection at {shop} ({ref}).",
+    "out_for_delivery": "RepairNearMe: your device is on its way to you ({ref}).",
+    "completed": "RepairNearMe: booking {ref} is completed. Thank you! You can review {shop} at repairnearme.dk/bookings"
   }
 }
