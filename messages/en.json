@@ -1489,7 +1489,8 @@
       "slugTaken": "That web address name is already used. Choose another.",
       "generic": "Something went wrong. Please try again."
     },
-    "note": "Device models and their prices are managed through the shops' price lists."
+    "note": "Device models and their prices are managed through the shops' price lists.",
+    "modelPicturesLink": "Pictures of device models"
   },
   "AdminServiceAreas": {
     "title": "Service areas",
@@ -1594,5 +1595,34 @@
     "ready_for_collection": "RepairNearMe: your device is ready for collection at {shop} ({ref}).",
     "out_for_delivery": "RepairNearMe: your device is on its way to you ({ref}).",
     "completed": "RepairNearMe: booking {ref} is completed. Thank you! You can review {shop} at repairnearme.dk/bookings"
+  },
+  "AdminModels": {
+    "title": "Model pictures",
+    "loading": "Loading models…",
+    "backToAdmin": "Back to admin",
+    "intro": "Add a picture to each device model. It is shown next to the model on every shop's price list and on booking.",
+    "brandsLabel": "Brands",
+    "count": "{total} models, {done} with a picture.",
+    "otherModels": "Other models",
+    "pictureOf": "Picture of {model}",
+    "noPicture": "No picture",
+    "addLabel": "Picture for {model}",
+    "replaceLabel": "New picture for {model}",
+    "upload": "Upload",
+    "uploadFor": "Upload picture for {model}",
+    "remove": "Remove picture",
+    "removeFor": "Remove the picture of {model}",
+    "empty": "No models for this brand yet.",
+    "fileHint": "JPEG, PNG or WebP, at most 2 MB. Use pictures you have the right to use, for example your own photos. A square picture on a white or transparent background looks best.",
+    "notices": {
+      "saved": "Picture saved.",
+      "removed": "Picture removed."
+    },
+    "errors": {
+      "imageMissing": "Choose a picture first.",
+      "imageType": "The file must be a JPEG, PNG or WebP picture.",
+      "imageSize": "The picture can be at most 2 MB.",
+      "generic": "Something went wrong. Try again."
+    }
   }
 }
