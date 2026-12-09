@@ -1300,7 +1300,8 @@
       "repair_job": "Bookinger",
       "support": "Supportsager",
       "role": "Roller",
-      "user": "Brugerkonti"
+      "user": "Brugerkonti",
+      "commission": "Kommission"
     },
     "entityLabel": "Id på booking, butik, sag eller bruger",
     "entityHint": "Indsæt et id for kun at se dets poster.",
@@ -1515,6 +1516,67 @@
       "approved": "Godkendt",
       "rejected": "Afvist",
       "suspended": "Suspenderet"
+    }
+  },
+  "AdminCommissions": {
+    "title": "Kommission",
+    "loading": "Henter kommission…",
+    "backToAdmin": "Tilbage til admin",
+    "intro": "Sæt platformens kommission på gennemførte reparationer: én sats for hele platformen og om nødvendigt en anden sats for en butik, en reparationskategori eller en butik og kategori. Regler med datoer er tidsbegrænsede, fx en kampagne.",
+    "noPayments": "Betaling er ikke slået til endnu, så der opkræves og udbetales ingen kommission ud fra disse regler. De er klar, når onlinebetaling starter.",
+    "noGlobal": "Der er endnu ingen fast kommission for hele platformen. Tilføj en med \"Alle butikker\" og \"Alle reparationer\" og uden datoer.",
+    "rulesHeading": "Regler",
+    "empty": "Ingen kommissionsregler endnu.",
+    "order": "Hvilken regel gælder: butik og kategori først, så butik, så kategori, så hele platformen. På samme niveau slår en regel med datoer en uden, og den nyeste vinder. Regler, der er slået fra, gælder aldrig.",
+    "scope": "{shop} · {category}",
+    "allShops": "Alle butikker",
+    "allRepairs": "Alle reparationer",
+    "unknownShop": "Ukendt butik",
+    "unknownCategory": "Ukendt kategori",
+    "offBadge": "Slået fra",
+    "datedBadge": "Tidsbegrænset",
+    "period": "Fra {from} til {to}",
+    "edit": "Ret {scope}",
+    "switchOff": "Slå fra",
+    "switchOn": "Slå til",
+    "switchOffFor": "Slå reglen for {scope} fra",
+    "switchOnFor": "Slå reglen for {scope} til",
+    "addHeading": "Tilføj en regel",
+    "shop": "Butik",
+    "category": "Reparationskategori",
+    "kind": "Type",
+    "kinds": {
+      "percent": "Procent af reparationsprisen",
+      "fixed": "Fast beløb pr. reparation"
+    },
+    "value": "Kommission",
+    "valueHint": "En procent som 15 eller 12,5, eller et beløb i kroner som 150.",
+    "startsOn": "Starter (valgfrit)",
+    "endsOn": "Slutter (valgfrit)",
+    "datesHint": "Lad begge være tomme for en fast regel.",
+    "note": "Note (valgfrit)",
+    "save": "Gem",
+    "add": "Tilføj regel",
+    "previewHeading": "Prøv en beregning",
+    "chooseShop": "Vælg en butik",
+    "anyRepair": "Ingen bestemt kategori",
+    "amount": "Reparationspris inkl. moms (kr.)",
+    "calculate": "Beregn",
+    "previewBad": "Skriv en pris i kroner, fx 1000 eller 499,50.",
+    "previewNone": "Ingen regel gælder for denne butik og kategori, så der ville ikke blive taget kommission.",
+    "previewResult": "Regel {rule}: af {amount} er platformens kommission {commission}, og butikken får {partner}.",
+    "notices": {
+      "added": "Reglen er tilføjet.",
+      "saved": "Reglen er gemt.",
+      "on": "Reglen er slået til.",
+      "off": "Reglen er slået fra."
+    },
+    "errors": {
+      "value": "Skriv en procent fra 0 til 100 (højst to decimaler) eller et beløb i kroner.",
+      "dates": "Tjek datoerne: slutningen kan ikke ligge før starten.",
+      "note": "Noten må højst være 300 tegn.",
+      "scopeTaken": "Der findes allerede en fast regel for denne butik og kategori. Ret den regel i stedet, eller giv den nye datoer.",
+      "generic": "Noget gik galt. Prøv igen."
     }
   }
 }

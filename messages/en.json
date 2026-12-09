@@ -1300,7 +1300,8 @@
       "repair_job": "Bookings",
       "support": "Support cases",
       "role": "Roles",
-      "user": "User accounts"
+      "user": "User accounts",
+      "commission": "Commissions"
     },
     "entityLabel": "Booking, shop, case or user id",
     "entityHint": "Paste an id to see only its entries.",
@@ -1515,6 +1516,67 @@
       "approved": "Approved",
       "rejected": "Rejected",
       "suspended": "Suspended"
+    }
+  },
+  "AdminCommissions": {
+    "title": "Commissions",
+    "loading": "Loading commissions…",
+    "backToAdmin": "Back to admin",
+    "intro": "Set the platform's commission on completed repairs: one platform-wide rate, and if needed a different rate for a shop, a repair category, or a shop and category. Rules with dates are time-limited, for example a promotion.",
+    "noPayments": "Payments are not switched on yet, so no commission is charged or paid out from these rules. They are ready for when online payment starts.",
+    "noGlobal": "There is no standing platform-wide commission yet. Add one with \"All shops\" and \"All repairs\" and no dates.",
+    "rulesHeading": "Rules",
+    "empty": "No commission rules yet.",
+    "order": "Which rule applies: shop and category first, then shop, then category, then platform-wide. At the same level a rule with dates beats one without, and the newest wins. Switched-off rules never apply.",
+    "scope": "{shop} · {category}",
+    "allShops": "All shops",
+    "allRepairs": "All repairs",
+    "unknownShop": "Unknown shop",
+    "unknownCategory": "Unknown category",
+    "offBadge": "Switched off",
+    "datedBadge": "Time-limited",
+    "period": "From {from} to {to}",
+    "edit": "Edit {scope}",
+    "switchOff": "Switch off",
+    "switchOn": "Switch on",
+    "switchOffFor": "Switch off the rule for {scope}",
+    "switchOnFor": "Switch on the rule for {scope}",
+    "addHeading": "Add a rule",
+    "shop": "Shop",
+    "category": "Repair category",
+    "kind": "Type",
+    "kinds": {
+      "percent": "Percentage of the repair price",
+      "fixed": "Fixed amount per repair"
+    },
+    "value": "Commission",
+    "valueHint": "A percentage such as 15 or 12,5, or an amount in kroner such as 150.",
+    "startsOn": "Starts on (optional)",
+    "endsOn": "Ends on (optional)",
+    "datesHint": "Leave both empty for a standing rule.",
+    "note": "Note (optional)",
+    "save": "Save",
+    "add": "Add rule",
+    "previewHeading": "Try a calculation",
+    "chooseShop": "Choose a shop",
+    "anyRepair": "No particular category",
+    "amount": "Repair price incl. VAT (kr.)",
+    "calculate": "Calculate",
+    "previewBad": "Enter a price in kroner, such as 1000 or 499,50.",
+    "previewNone": "No rule applies to this shop and category, so no commission would be taken.",
+    "previewResult": "Rule {rule}: of {amount} the platform's commission is {commission} and the shop receives {partner}.",
+    "notices": {
+      "added": "Rule added.",
+      "saved": "Rule saved.",
+      "on": "Rule switched on.",
+      "off": "Rule switched off."
+    },
+    "errors": {
+      "value": "Enter a percentage from 0 to 100 (at most two decimals) or an amount in kroner.",
+      "dates": "Check the dates: the end cannot be before the start.",
+      "note": "The note can be at most 300 characters.",
+      "scopeTaken": "There is already a standing rule for this shop and category. Edit that rule instead, or give the new one dates.",
+      "generic": "Something went wrong. Try again."
     }
   }
 }

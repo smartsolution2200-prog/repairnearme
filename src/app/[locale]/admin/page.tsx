@@ -31,6 +31,7 @@ const LIVE_SECTIONS = {
   businessAccounts: "/admin/business",
   categories: "/admin/catalogue",
   serviceAreas: "/admin/service-areas",
+  commissions: "/admin/commissions",
 } as const;
 
 type Stats = {
