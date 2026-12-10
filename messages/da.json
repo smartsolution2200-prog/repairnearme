@@ -227,7 +227,7 @@
       "emptyCta": "Har du et værksted?"
     },
     "how": {
-      "heading": "Sådan virker det",
+      "heading": "Din reparation i syv trin",
       "more": "Læs mere om, hvordan det virker"
     },
     "pickup": {
@@ -370,24 +370,47 @@
     }
   },
   "HowItWorks": {
-    "steps": {
-      "find": {
+    "heading": "Din reparation i syv trin",
+    "journey": [
+      {
         "title": "Find en reparation",
-        "body": "Indtast din adresse, vælg enhed og problem, og se reparationspartnere i nærheden."
+        "body": "Søg på enhed eller på adresse og postnummer, og se godkendte værksteder i nærheden.",
+        "href": "/find-repair",
+        "link": "Find en reparation"
       },
-      "choose": {
-        "title": "Vælg og book",
-        "body": "Sammenlign priser inkl. moms, reservedele og servicemåder, og send en bookingforespørgsel. Du betaler værkstedet direkte."
+      {
+        "title": "Sammenlign rigtige priser og reservedele",
+        "body": "Hvert værksted viser sine egne priser inkl. moms, med hver kvalitet af reservedel (fx Incell, OLED eller Original) vist for sig.",
+        "href": "/find-repair",
+        "link": "Sammenlign priser"
       },
-      "repair": {
+      {
+        "title": "Vælg et værksted, du kan stole på",
+        "body": "Alle værksteder gennemgås af RepairNearMe, før de vises. Anmeldelser kommer kun fra kunder med afsluttede reparationer."
+      },
+      {
+        "title": "Book med klare vilkår og betaling",
+        "body": "Se prisen, før du booker, og godkend enhver ændring, før arbejdet fortsætter. Du betaler værkstedet direkte.",
+        "later": "Online betaling med MobilePay: kommer senere",
+        "href": "/terms",
+        "link": "Læs vilkårene"
+      },
+      {
         "title": "Følg reparationen",
-        "body": "Følg hvert trin online: forespørgsel accepteret, enhed modtaget, reparation i gang, repareret, klar."
+        "body": "Følg hver statusopdatering fra værkstedet med dato og klokkeslæt, og skriv med værkstedet i din booking.",
+        "href": "/track",
+        "link": "Følg min reparation"
       },
-      "back": {
-        "title": "Få den tilbage",
-        "body": "Hent din enhed, betal værkstedet, og skriv en anmeldelse af reparationen."
+      {
+        "title": "Få din enhed og reparationsoversigt",
+        "body": "Hent din enhed, og behold en reparationsoversigt, du kan udskrive: enhed, værksted, reparation, reservedel, pris, betaling og dato. En eventuel garanti gives af værkstedet."
+      },
+      {
+        "title": "Kom nemt tilbage",
+        "body": "Book den samme reparation igen med ét klik fra dine bookinger.",
+        "later": "RepairNearMe Rewards: kommer senere, der optjenes ingen point endnu"
       }
-    }
+    ]
   },
   "Pages": {
     "howItWorks": {
