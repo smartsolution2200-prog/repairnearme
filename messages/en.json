@@ -227,7 +227,7 @@
       "emptyCta": "Are you a repair shop?"
     },
     "how": {
-      "heading": "How it works",
+      "heading": "Your repair in seven steps",
       "more": "Read more about how it works"
     },
     "pickup": {
@@ -370,24 +370,47 @@
     }
   },
   "HowItWorks": {
-    "steps": {
-      "find": {
+    "heading": "Your repair in seven steps",
+    "journey": [
+      {
         "title": "Find a repair",
-        "body": "Enter your address, choose your device and the problem, and see repair partners near you."
+        "body": "Search by device or by address and postcode, and see approved repair shops near you.",
+        "href": "/find-repair",
+        "link": "Find a repair"
       },
-      "choose": {
-        "title": "Choose and book",
-        "body": "Compare prices incl. VAT, part options and service methods, then send a booking request. You pay the shop directly."
+      {
+        "title": "Compare real prices and part quality",
+        "body": "Each shop shows its own prices incl. VAT, with every part quality (for example Incell, OLED or Original) listed separately.",
+        "href": "/find-repair",
+        "link": "Compare prices"
       },
-      "repair": {
-        "title": "Follow the repair",
-        "body": "Follow each step online: request accepted, device received, repair in progress, repaired, ready."
+      {
+        "title": "Choose a trusted repair shop",
+        "body": "Every shop is reviewed by RepairNearMe before it is shown. Reviews come only from customers with completed repairs."
       },
-      "back": {
-        "title": "Get it back",
-        "body": "Collect your device, pay the shop and leave a review of the repair."
+      {
+        "title": "Book with clear terms and payment",
+        "body": "See the price before you book and approve any change before the work continues. You pay the shop directly.",
+        "later": "Online payment with MobilePay: coming later",
+        "href": "/terms",
+        "link": "Read the terms"
+      },
+      {
+        "title": "Track the repair",
+        "body": "Follow every status update from the shop with date and time, and message the shop in your booking.",
+        "href": "/track",
+        "link": "Track my repair"
+      },
+      {
+        "title": "Get your device and repair record",
+        "body": "Collect your device and keep a printable repair record: device, shop, repair, part, price, payment and completion date. Any warranty is given by the shop."
+      },
+      {
+        "title": "Come back easily",
+        "body": "Book the same repair again in one click from your bookings.",
+        "later": "RepairNearMe Rewards: coming later, no points collected yet"
       }
-    }
+    ]
   },
   "Pages": {
     "howItWorks": {
