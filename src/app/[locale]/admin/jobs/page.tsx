@@ -117,7 +117,9 @@ async function AdminJobs({
               <JobDetails job={job} locale={locale} showContact />
               <QuoteList job={job} locale={locale} />
               <div className="flex flex-col gap-4 border-t border-border pt-4 sm:flex-row sm:items-end sm:justify-between">
-                {attention(job.status) ? (
+                {attention(job.status) && !shops.some((s) => s.id !== job.partnerId) ? (
+                  <p className="text-sm text-muted">{t("noOtherShop")}</p>
+                ) : attention(job.status) ? (
                   <form action={reassignJob} className="flex flex-col gap-2 sm:flex-row sm:items-end">
                     <input type="hidden" name="locale" value={locale} />
                     <input type="hidden" name="jobId" value={job.id} />
