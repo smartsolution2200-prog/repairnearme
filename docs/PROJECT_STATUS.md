@@ -19,7 +19,7 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
   - How it works, Terms and Privacy rewritten to match the real flow (pay at shop, price approval, cancellation until the shop has the device, self-hosted server in Denmark, Cloudflare, Simply SMTP, OpenStreetMap). Terms and Privacy are marked as not yet reviewed by a lawyer.
   - SEO: title template, metadataBase, hreflang alternates, Open Graph, `sitemap.xml`, `robots.txt`.
   - No migrations, no new dependencies.
-  - Tests: `npm test` 90/90 (new part-grade tests), typecheck and lint clean, production build ok. Playwright against a local fake Supabase: home, track (logged in/out, reference lookup), bookings, booking, how it works and terms at 1280px and 390px, all 200 with no horizontal overflow.
+  - Tests: `npm test` 87/87 (new part-grade tests), typecheck and lint clean, production build ok. Playwright against a local fake Supabase: home, track (logged in/out, reference lookup), bookings, booking, how it works and terms at 1280px and 390px, all 200 with no horizontal overflow.
   - Needs owner/business decisions: loyalty programme rules and funding, warranty terms per shop, lawyer review of Terms/Privacy, MobilePay, courier service, parts grades stored as structured data (today only the shop's free-text part name).
 
 - 2026-12-10: Tracker board restyled after the owner's Print Tracker design (dark top bar with search, live clock, DA/EN; icon count chips; wide columns; rich cards with payment chip, gradient next-step button, message/photo/open icon buttons). Big "Tracker board" button on the shop page and admin page.
