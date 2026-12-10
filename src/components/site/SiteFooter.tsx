@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { getSiteSettings } from "@/lib/site-settings";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { SITE } from "@/lib/site";
@@ -15,6 +16,8 @@ const linkClass = "inline-flex min-h-11 items-center text-sm text-muted hover:te
 export default async function SiteFooter({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: "Footer" });
   const nav = await getTranslations({ locale, namespace: "Nav" });
+  const settings = await getSiteSettings();
+  const email = settings.support_email || SITE.contactEmail;
   return (
     <footer className="border-t border-border bg-card print:hidden">
       <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
@@ -48,9 +51,14 @@ export default async function SiteFooter({ locale }: { locale: Locale }) {
         <div>
           <h2 className="text-sm font-semibold">{t("contactHeading")}</h2>
           <p className="mt-2 text-sm text-muted">{t("city")}</p>
-          <a href={`mailto:${SITE.contactEmail}`} className={linkClass}>
-            {SITE.contactEmail}
+          <a href={`mailto:${email}`} className={linkClass}>
+            {email}
           </a>
+          {settings.support_phone ? (
+            <a href={`tel:${settings.support_phone.replace(/[^+\d]/g, "")}`} className={`${linkClass} block`}>
+              {settings.support_phone}
+            </a>
+          ) : null}
         </div>
       </div>
       <p className="mx-auto w-full max-w-6xl px-4 pb-8 text-xs text-muted sm:px-6">

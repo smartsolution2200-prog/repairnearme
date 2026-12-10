@@ -52,5 +52,10 @@ export async function setJobPaid(formData: FormData): Promise<void> {
   const supabase = await createClient();
   const { error } = await supabase.rpc("set_job_paid", { p_job_id: jobId, p_paid: formData.get("paid") === "1" });
   if (error) console.error("job paid failed", error.code);
+  const partnerId = String(formData.get("partnerId") ?? "");
+  if (formData.get("back") === "board" && UUID.test(partnerId)) {
+    revalidatePath(`/${locale}/partner/board`);
+    return redirect({ href: { pathname: "/partner/board", query: { id: partnerId } }, locale });
+  }
   return back(locale, jobId, error ? "failed" : undefined);
 }

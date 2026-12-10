@@ -178,7 +178,8 @@
     "howItWorks": "Sådan virker det",
     "business": "Erhvervsreparationer",
     "becomePartner": "Bliv partner",
-    "track": "Følg min reparation"
+    "track": "Følg min reparation",
+    "cart": "Kurv"
   },
   "Footer": {
     "tagline": "Find det. Fiks det. Få det tilbage.",
@@ -1074,7 +1075,8 @@
     "companyLinkFailed": "Reparationen er booket, men den kunne ikke føjes til din virksomhed. Den ligger under dine egne bookinger.",
     "backToCompany": "Tilbage til virksomhedskontoen",
     "companyReadOnly": "Du ser reparationen som virksomheden. Medarbejderen, der bookede den, skriver med værkstedet.",
-    "noOtherShop": "Der er ikke andre godkendte værksteder at flytte opgaven til."
+    "noOtherShop": "Der er ikke andre godkendte værksteder at flytte opgaven til.",
+    "priceOnQuoteShort": "Pris efter tilbud"
   },
   "Booking": {
     "title": "Book en reparation",
@@ -1132,7 +1134,9 @@
       "fixFields": "Ret felterne markeret nedenfor.",
       "notAvailable": "Butikken kan ikke tage denne booking lige nu. Vælg en anden reparation eller butik.",
       "signIn": "Log ind igen for at booke.",
-      "generic": "Noget gik galt. Intet blev booket. Prøv igen."
+      "generic": "Noget gik galt. Intet blev booket. Prøv igen.",
+      "paused": "Bookinger er sat på pause lige nu. Prøv igen senere.",
+      "cartFull": "Din kurv er fuld. Afgiv ordren først."
     },
     "shopClosedThen": "Butikken har lukket den dag. Vælg en anden dag, eller butikken foreslår et tidspunkt.",
     "outsideHours": "Det er uden for butikkens åbningstid ({from}–{to} den dag). Butikken kan foreslå et andet tidspunkt.",
@@ -1150,7 +1154,8 @@
     "modelPriceHeading": "Pris for din {model}",
     "modelPriceHint": "Værkstedets listepris. Den endelige pris aftales før reparationen.",
     "modelNoPrices": "Værkstedet har ikke angivet en pris for denne reparation på din model. Du kan stadig booke, og værkstedet giver dig en pris.",
-    "standardOption": "Standard"
+    "standardOption": "Standard",
+    "addToCart": "Læg i kurv"
   },
   "AdminReviews": {
     "title": "Anmeldelser",
@@ -1759,5 +1764,161 @@
       "size": "Filen er større end 20 MB.",
       "failed": "Upload mislykkedes. Prøv igen."
     }
+  },
+  "Board": {
+    "title": "Reparationstracker",
+    "updated": "Opdateret",
+    "search": "Søg reference, navn, telefon eller model",
+    "live": "Live",
+    "filter": "Service",
+    "all": "Alle",
+    "col": {
+      "new": "Nye",
+      "diagnosing": "Fejlsøgning",
+      "approval": "Afventer godkendelse",
+      "repairing": "Repareres",
+      "ready": "Klar",
+      "collected": "Afhentet"
+    },
+    "hint": {
+      "new": "Nye forespørgsler, der skal accepteres",
+      "diagnosing": "Modtaget, undersøges",
+      "approval": "Venter på kundens godkendelse af pris",
+      "repairing": "Reparation i gang",
+      "ready": "Klar til afhentning eller levering",
+      "collected": "Udleveret (seneste 3 dage)"
+    },
+    "paymentDue": "{count} afventer betaling",
+    "today": "{count} i dag",
+    "ageMin": "{n} min siden",
+    "ageHours": "{n} t siden",
+    "ageDays": "{n} d siden",
+    "preferred": "Ønsket: {when}",
+    "overdue": "Venter {days} dage",
+    "paid": "Betalt",
+    "undo": "Fortryd",
+    "due": "Mangler betaling",
+    "registerPayment": "Registrér betaling",
+    "open": "Åbn",
+    "openFor": "Åbn sag {ref}",
+    "empty": "Ingen sager",
+    "listView": "Listevisning",
+    "board": "Trackertavle",
+    "allShops": "Alle butikker",
+    "order": "Ordre {number}",
+    "discount": "kode {code} −{pct}%"
+  },
+  "Cart": {
+    "title": "Din kurv",
+    "remove": "Fjern",
+    "total": "I alt",
+    "plusQuotes": "Nogle reparationer prissættes, når butikken har set enheden.",
+    "discountCode": "Rabatkode (valgfri)",
+    "payment": "Betaling",
+    "payAtShop": "Betal i butikken, når du henter din enhed",
+    "mobilePaySoon": "Onlinebetaling med MobilePay er ikke tilgængelig endnu.",
+    "checkout": "Afgiv ordre",
+    "empty": "Din kurv er tom.",
+    "findRepair": "Find en reparation",
+    "orderTitle": "Ordre",
+    "orderNumber": "Ordrenummer",
+    "thanks": "Tak. Butikkerne har modtaget dine reparationer. Du betaler i butikken.",
+    "track": "Følg",
+    "allBookings": "Alle mine bookinger",
+    "discountApplied": "Rabatkode {code}: {pct}% rabat, som butikken trækker fra, når du betaler.",
+    "payAtShopNote": "Betal i butikken. Priser efter tilbud bekræftes af butikken før reparationen.",
+    "partial": "Nogle reparationer kunne ikke bookes og ligger stadig i kurven.",
+    "errors": {
+      "badCode": "Rabatkoden er ikke gyldig.",
+      "fixFields": "En reparation i kurven skal rettes. Fjern den og tilføj den igen.",
+      "notAvailable": "En butik i kurven kan ikke tage imod bookinger lige nu. Fjern den reparation.",
+      "paused": "Bookinger er sat på pause lige nu. Prøv igen senere.",
+      "generic": "Noget gik galt. Intet blev booket."
+    }
+  },
+  "AdminDiscounts": {
+    "backToAdmin": "Tilbage til admin",
+    "saved": "Gemt.",
+    "failed": "Kunne ikke gemme. Tjek felterne og prøv igen.",
+    "save": "Gem",
+    "title": "Rabatter",
+    "intro": "Rabatkoder, som kunder kan bruge ved bestilling.",
+    "how": "Koden tjekkes ved bestilling og gemmes på ordren. Butikken ser den på trackeren og trækker den fra, når kunden betaler i butikken.",
+    "code": "Kode",
+    "percent": "Rabat %",
+    "validUntil": "Gyldig til",
+    "maxUses": "Maks. antal",
+    "note": "Note",
+    "status": "Status",
+    "active": "Aktiv",
+    "inactive": "Inaktiv",
+    "create": "Opret kode",
+    "new": "Ny kode",
+    "used": "brugt {n} gange",
+    "empty": "Ingen rabatkoder endnu."
+  },
+  "AdminSettings": {
+    "backToAdmin": "Tilbage til admin",
+    "saved": "Gemt.",
+    "failed": "Kunne ikke gemme. Tjek felterne og prøv igen.",
+    "save": "Gem",
+    "title": "Indstillinger",
+    "intro": "Platformens indstillinger.",
+    "keys": {
+      "bookings_paused": "Sæt nye bookinger på pause (kunder kan ikke booke, mens den er slået til)",
+      "support_email": "Support-e-mail i bunden af siden",
+      "support_phone": "Support-telefon i bunden af siden",
+      "announcement_da": "Meddelelsesbanner (dansk)",
+      "announcement_en": "Meddelelsesbanner (engelsk)",
+      "hero_title_da": "Forsidens overskrift (dansk)",
+      "hero_title_en": "Forsidens overskrift (engelsk)",
+      "hero_subtitle_da": "Forsidens introtekst (dansk)",
+      "hero_subtitle_en": "Forsidens introtekst (engelsk)"
+    },
+    "emptyKeepsDefault": "Et tomt felt bruger standardværdien."
+  },
+  "AdminContent": {
+    "backToAdmin": "Tilbage til admin",
+    "saved": "Gemt.",
+    "failed": "Kunne ikke gemme. Tjek felterne og prøv igen.",
+    "save": "Gem",
+    "title": "Hjemmesidens indhold",
+    "intro": "Tekster på den offentlige hjemmeside.",
+    "keys": {
+      "bookings_paused": "Sæt nye bookinger på pause (kunder kan ikke booke, mens den er slået til)",
+      "support_email": "Support-e-mail i bunden af siden",
+      "support_phone": "Support-telefon i bunden af siden",
+      "announcement_da": "Meddelelsesbanner (dansk)",
+      "announcement_en": "Meddelelsesbanner (engelsk)",
+      "hero_title_da": "Forsidens overskrift (dansk)",
+      "hero_title_en": "Forsidens overskrift (engelsk)",
+      "hero_subtitle_da": "Forsidens introtekst (dansk)",
+      "hero_subtitle_en": "Forsidens introtekst (engelsk)"
+    },
+    "emptyKeepsDefault": "Et tomt felt bruger standardteksten. Et tomt banner skjules."
+  },
+  "AdminDelivery": {
+    "backToAdmin": "Tilbage til admin",
+    "title": "Afhentning og levering",
+    "intro": "Åbne sager, hvor en enhed hentes, leveres eller repareres hos kunden, tidligste først.",
+    "map": "Kort",
+    "preferred": "Ønsket: {when}",
+    "open": "Åbn sag",
+    "empty": "Ingen åbne afhentnings- eller hjemmebesøgssager."
+  },
+  "AdminReports": {
+    "backToAdmin": "Tilbage til admin",
+    "title": "Rapporter",
+    "intro": "De seneste seks måneder.",
+    "byMonth": "Pr. måned",
+    "byShop": "Pr. butik (seneste seks måneder)",
+    "month": "Måned",
+    "requests": "Forespørgsler",
+    "cancelled": "Annulleret eller afvist",
+    "completed": "Afsluttet",
+    "revenue": "Reparationsværdi",
+    "commission": "Provision",
+    "shop": "Butik",
+    "note": "Reparationsværdi og provision kommer fra afsluttede sager med en pris."
   }
 }

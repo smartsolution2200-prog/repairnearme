@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getSiteSettings } from "@/lib/site-settings";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { toLocale } from "@/lib/auth/redirects";
@@ -22,6 +23,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const locale = toLocale((await params).locale);
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "Home" });
+  const settings = await getSiteSettings();
 
   return (
     <div className="flex flex-col gap-16 pb-16 sm:gap-24">
@@ -35,9 +37,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             id="hero-heading"
             className="max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-6xl"
           >
-            {t("hero.title")}
+            {settings[`hero_title_${locale}`] || t("hero.title")}
           </h1>
-          <p className="max-w-2xl text-lg leading-8 text-muted">{t("hero.intro")}</p>
+          <p className="max-w-2xl text-lg leading-8 text-muted">{settings[`hero_subtitle_${locale}`] || t("hero.intro")}</p>
           <form
             action={`/${locale}/find-repair`}
             method="get"

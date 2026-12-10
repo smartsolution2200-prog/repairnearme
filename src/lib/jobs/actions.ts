@@ -19,13 +19,14 @@ import {
   readBooking,
   validateBooking,
 } from "./status";
+import { CART_MAX, readCart, writeCart } from "./cart";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
 export type BookingState = {
   status: "idle" | "error";
   /** A key into Booking.errors. */
-  error?: "fixFields" | "notAvailable" | "signIn" | "generic";
+  error?: "fixFields" | "notAvailable" | "signIn" | "generic" | "paused" | "cartFull";
   fieldErrors?: BookingErrors;
   values?: BookingValues;
   /** The company the booking is for, kept when the form comes back with errors. */
@@ -33,21 +34,27 @@ export type BookingState = {
   businessDeviceId?: string;
 };
 
-/** A signed-in customer books a repair with an approved shop. */
-export async function createBooking(_prev: BookingState, formData: FormData): Promise<BookingState> {
-  const locale = toLocale(formData.get("locale"));
-  const partnerId = String(formData.get("partnerId") ?? "");
-  const values = readBooking((k) => formData.get(k));
-  const rawBusiness = String(formData.get("businessId") ?? "");
-  const businessId = UUID.test(rawBusiness) ? rawBusiness : "";
-  const rawDevice = String(formData.get("businessDeviceId") ?? "");
-  const businessDeviceId = businessId && UUID.test(rawDevice) ? rawDevice : "";
-  if (!(await getUserAccess())) return { status: "error", error: "signIn", values };
-  if (!UUID.test(partnerId)) return { status: "error", error: "notAvailable", values };
+type BookInput = { partnerId: string; values: BookingValues; businessId: string; businessDeviceId: string };
+type BookResult =
+  | { ok: true; jobId: string; companyFailed: boolean }
+  | { ok: false; state: BookingState };
+
+/** True when an admin has paused new bookings in Settings. */
+async function bookingsPaused(): Promise<boolean> {
+  const supabase = await createClient();
+  const { data } = await supabase.from("site_settings").select("value").eq("key", "bookings_paused").maybeSingle();
+  return data?.value === "true";
+}
+
+/** Checks one booking against the shop's offer; with `create`, also stores it. */
+async function bookOne({ partnerId, values, businessId, businessDeviceId }: BookInput, create: boolean): Promise<BookResult> {
+  const fail = (state: BookingState): BookResult => ({ ok: false, state });
+  if (!UUID.test(partnerId)) return fail({ status: "error", error: "notAvailable", values });
+  if (await bookingsPaused()) return fail({ status: "error", error: "paused", values });
 
   const [profile, offers] = await Promise.all([getPartnerProfile(partnerId), getOffers([partnerId])]);
-  if (profile === "missing") return { status: "error", error: "notAvailable", values };
-  if (!profile || !offers) return { status: "error", error: "generic", values };
+  if (profile === "missing") return fail({ status: "error", error: "notAvailable", values });
+  if (!profile || !offers) return fail({ status: "error", error: "generic", values });
   const offer = offers.get(partnerId);
   const serviceTypes: ServiceType[] = [
     ...(profile.offersDropoff ? (["dropoff"] as const) : []),
@@ -68,7 +75,8 @@ export async function createBooking(_prev: BookingState, formData: FormData): Pr
       fieldErrors.deviceModel = "noModelPrice";
     }
   }
-  if (Object.keys(fieldErrors).length) return { status: "error", error: "fixFields", fieldErrors, values, businessId, businessDeviceId };
+  if (Object.keys(fieldErrors).length) return fail({ status: "error", error: "fixFields", fieldErrors, values, businessId, businessDeviceId });
+  if (!create) return { ok: true, jobId: "", companyFailed: false };
 
   const needsAddress = values.serviceType !== "dropoff";
   const common = {
@@ -94,8 +102,8 @@ export async function createBooking(_prev: BookingState, formData: FormData): Pr
   const row = Array.isArray(data) ? (data[0] as { job_id?: string } | undefined) : undefined;
   if (error || !row?.job_id) {
     console.error("create booking failed", error?.code, error?.hint);
-    if (error?.code === "P0002" || error?.code === "22023") return { status: "error", error: "notAvailable", values };
-    return { status: "error", error: "generic", values, businessId, businessDeviceId };
+    if (error?.code === "P0002" || error?.code === "22023") return fail({ status: "error", error: "notAvailable", values });
+    return fail({ status: "error", error: "generic", values, businessId, businessDeviceId });
   }
   // A booking for the customer's company. The database checks they are an active member.
   let companyFailed = false;
@@ -107,8 +115,80 @@ export async function createBooking(_prev: BookingState, formData: FormData): Pr
     }
   }
   await notifyJob(supabase, row.job_id, "new_job");
+  return { ok: true, jobId: row.job_id, companyFailed };
+}
+
+/**
+ * A signed-in customer books a repair with an approved shop. With
+ * intent=cart the checked booking goes into the cart instead, so several
+ * repairs can be checked out together as one order.
+ */
+export async function createBooking(_prev: BookingState, formData: FormData): Promise<BookingState> {
+  const locale = toLocale(formData.get("locale"));
+  const values = readBooking((k) => formData.get(k));
+  const rawBusiness = String(formData.get("businessId") ?? "");
+  const businessId = UUID.test(rawBusiness) ? rawBusiness : "";
+  const rawDevice = String(formData.get("businessDeviceId") ?? "");
+  const input: BookInput = {
+    partnerId: String(formData.get("partnerId") ?? ""),
+    values,
+    businessId,
+    businessDeviceId: businessId && UUID.test(rawDevice) ? rawDevice : "",
+  };
+  if (!(await getUserAccess())) return { status: "error", error: "signIn", values };
+  const toCart = formData.get("intent") === "cart";
+  const result = await bookOne(input, !toCart);
+  if (!result.ok) return result.state;
+  if (toCart) {
+    const cart = await readCart();
+    if (cart.length >= CART_MAX || !(await writeCart([...cart, input]))) return { status: "error", error: "cartFull", values };
+    return redirect({ href: "/cart", locale });
+  }
   revalidatePath(`/${locale}/bookings`);
-  return redirect({ href: { pathname: "/booking", query: { id: row.job_id, booked: "1", ...(companyFailed ? { company: "failed" } : {}) } }, locale });
+  return redirect({ href: { pathname: "/booking", query: { id: result.jobId, booked: "1", ...(result.companyFailed ? { company: "failed" } : {}) } }, locale });
+}
+
+/** Removes one repair from the cart. */
+export async function removeCartItem(formData: FormData): Promise<void> {
+  const locale = toLocale(formData.get("locale"));
+  const index = Number(formData.get("index"));
+  const cart = await readCart();
+  if (Number.isInteger(index) && index >= 0 && index < cart.length) await writeCart(cart.filter((_, i) => i !== index));
+  return redirect({ href: "/cart", locale });
+}
+
+/**
+ * Checks out the cart: one order with an order number, one job per repair,
+ * paid at the shop. Repairs that fail stay in the cart.
+ */
+export async function checkoutCart(formData: FormData): Promise<void> {
+  const locale = toLocale(formData.get("locale"));
+  const code = String(formData.get("discountCode") ?? "").trim().toUpperCase().slice(0, 30);
+  if (!(await getUserAccess())) return redirect({ href: { pathname: "/login", query: { next: `/${locale}/cart` } }, locale });
+  const cart = await readCart();
+  if (!cart.length) return redirect({ href: "/cart", locale });
+  // Check everything first so a bad repair does not leave half an order.
+  for (const item of cart) {
+    const check = await bookOne(item, false);
+    if (!check.ok) return redirect({ href: { pathname: "/cart", query: { error: check.state.error ?? "generic" } }, locale });
+  }
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("create_repair_order", { p_discount_code: code || null });
+  const order = Array.isArray(data) ? (data[0] as { order_id?: string } | undefined) : undefined;
+  if (error || !order?.order_id) {
+    if (error?.code !== "22023") console.error("create order failed", error?.code);
+    return redirect({ href: { pathname: "/cart", query: { error: error?.code === "22023" ? "badCode" : "generic" } }, locale });
+  }
+  const left: BookInput[] = [];
+  for (const item of cart) {
+    const r = await bookOne(item, true);
+    if (!r.ok) { left.push(item); continue; }
+    const attached = await supabase.rpc("attach_job_to_order", { p_job_id: r.jobId, p_order_id: order.order_id });
+    if (attached.error) console.error("attach job to order failed", attached.error.code);
+  }
+  await writeCart(left);
+  revalidatePath(`/${locale}/bookings`);
+  return redirect({ href: { pathname: "/order", query: { id: order.order_id, ...(left.length ? { partial: "1" } : {}) } }, locale });
 }
 
 /**
@@ -124,7 +204,9 @@ export async function changeJobStatus(formData: FormData): Promise<void> {
   const back = String(formData.get("back") ?? "");
   const partnerId = String(formData.get("partnerId") ?? "");
   const target =
-    back === "partner" && UUID.test(partnerId)
+    back === "board" && UUID.test(partnerId)
+      ? { pathname: "/partner/board" as const, query: { id: partnerId } }
+      : back === "partner" && UUID.test(partnerId)
       ? { pathname: "/partner/jobs" as const, query: { id: partnerId } }
       : back === "admin"
         ? { pathname: "/admin/jobs" as const, query: {} as Record<string, string> }
