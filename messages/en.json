@@ -1696,5 +1696,35 @@
     "notice": "New booking request",
     "open": "See requests",
     "enable": "Turn on alerts"
+  },
+  "AdminMap": {
+    "title": "Live map",
+    "backToAdmin": "Back to admin",
+    "intro": "Every approved shop on the map, with its number of open repairs.",
+    "mapLabel": "Map of all approved shops",
+    "centre": "Copenhagen centre",
+    "google": "Open in Google Maps",
+    "openJobs": "{count, plural, one {# open repair} other {# open repairs}}",
+    "noGps": "Shows shop addresses only. Live technician positions need GPS tracking, which is not built."
+  },
+  "AdminTechnicians": {
+    "title": "Technicians",
+    "backToAdmin": "Back to admin",
+    "intro": "Every shop's team: owners, managers and technicians.",
+    "empty": "No shops yet.",
+    "inactive": "switched off",
+    "roles": {
+      "owner": "Owner",
+      "manager": "Manager",
+      "technician": "Technician"
+    }
+  },
+  "AdminNotifications": {
+    "title": "Notifications",
+    "backToAdmin": "Back to admin",
+    "intro": "Every SMS the platform tried to send, newest first.",
+    "setup": "SMS is sent through SMSGate when SMS_PROVIDER, SMSGATE_USERNAME and SMSGATE_PASSWORD are set on the server. Until then texts show as skipped. Shops also see a banner and sound in the browser for new bookings.",
+    "empty": "No notifications yet.",
+    "job": "Repair"
   }
 }

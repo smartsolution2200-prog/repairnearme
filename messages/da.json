@@ -1696,5 +1696,35 @@
     "notice": "Ny bookingforespørgsel",
     "open": "Se forespørgsler",
     "enable": "Slå notifikationer til"
+  },
+  "AdminMap": {
+    "title": "Live-kort",
+    "backToAdmin": "Tilbage til admin",
+    "intro": "Alle godkendte værksteder på kortet med antal åbne reparationer.",
+    "mapLabel": "Kort over alle godkendte værksteder",
+    "centre": "København centrum",
+    "google": "Åbn i Google Maps",
+    "openJobs": "{count, plural, one {# åben reparation} other {# åbne reparationer}}",
+    "noGps": "Viser kun værkstedernes adresser. Teknikeres live-position kræver GPS-sporing, som ikke er bygget."
+  },
+  "AdminTechnicians": {
+    "title": "Teknikere",
+    "backToAdmin": "Tilbage til admin",
+    "intro": "Hvert værksteds team: ejere, ledere og teknikere.",
+    "empty": "Ingen værksteder endnu.",
+    "inactive": "slået fra",
+    "roles": {
+      "owner": "Ejer",
+      "manager": "Leder",
+      "technician": "Tekniker"
+    }
+  },
+  "AdminNotifications": {
+    "title": "Notifikationer",
+    "backToAdmin": "Tilbage til admin",
+    "intro": "Alle sms'er platformen har forsøgt at sende, nyeste først.",
+    "setup": "Sms sendes via SMSGate, når SMS_PROVIDER, SMSGATE_USERNAME og SMSGATE_PASSWORD er sat på serveren. Indtil da vises de som sprunget over. Værksteder ser også et banner og en lyd i browseren ved nye bookinger.",
+    "empty": "Ingen notifikationer endnu.",
+    "job": "Reparation"
   }
 }
