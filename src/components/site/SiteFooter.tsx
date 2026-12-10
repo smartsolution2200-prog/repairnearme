@@ -23,7 +23,7 @@ export default async function SiteFooter({ locale }: { locale: Locale }) {
       <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
         <div>
           <p className="text-lg font-bold">
-            Repair<span className="text-primary">NearMe</span>
+            Repair<span className="text-secondary">NearMe</span>
           </p>
           <p className="mt-2 text-sm text-muted">{t("tagline")}</p>
           <p className="mt-2 text-sm text-muted">{t("role")}</p>

@@ -23,3 +23,9 @@ export const SITE = {
     countryCode: "dk",
   },
 } as const;
+
+/** Public base URL for metadata, the sitemap and robots.txt. */
+export function siteBaseUrl(): string {
+  const configured = process.env.NEXT_PUBLIC_SITE_URL;
+  return configured && /^https?:\/\//.test(configured) ? configured.replace(/\/+$/, "") : "https://repairnearme.dk";
+}

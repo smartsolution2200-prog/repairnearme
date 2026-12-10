@@ -198,14 +198,14 @@
     "hero": {
       "eyebrow": "Elektronikreparation i København",
       "title": "Find det. Fiks det. Få det tilbage.",
-      "intro": "Sammenlign lokale værksteder og mobile teknikere, vælg indlevering, hjemmebesøg, afhentning eller forsendelse, og følg din reparation, til du har din enhed tilbage.",
+      "intro": "Sammenlign godkendte lokale værksteder, se deres priser inkl. moms, før du booker, og følg din reparation trin for trin, til du har din enhed tilbage.",
       "searchLabel": "Find en reparation i nærheden",
       "inputLabel": "Hvor er du?",
       "inputPlaceholder": "f.eks. 2200 København N",
       "submit": "Find reparation",
       "deviceLabel": "Din enhed eller reparation",
       "devicePlaceholder": "fx iPhone 13 skærm",
-      "hint": "Udfyld det ene eller begge. Sammenlign priser, book en reparation og skriv med værkstedet: RepairNearMe holder øje med alle henvendelser."
+      "hint": "Udfyld det ene eller begge. Du ser værkstedets pris, før du booker, og værkstedet beder om din godkendelse før ekstra arbejde."
     },
     "categories": {
       "heading": "Hvad skal repareres?"
@@ -232,12 +232,12 @@
     },
     "pickup": {
       "heading": "Afhentning og levering",
-      "body": "Kan du ikke nå hen til et værksted? En chauffør henter din enhed, kører den til reparationspartneren og bringer den tilbage, når den er repareret. Du kan følge hvert trin.",
-      "note": "Afhentning og levering åbner senere. Vi viser det her, når det er klar."
+      "body": "I dag afleverer du din enhed på værkstedet, eller du booker hjemmebesøg eller afhentning, hvor værkstedet selv tilbyder det. En RepairNearMe-budservice med sporbar afhentning og levering er planlagt.",
+      "note": "RepairNearMe-budafhentning og -levering er ikke tilgængelig endnu."
     },
     "business": {
       "heading": "Reparationer for virksomheder",
-      "body": "Hold virksomhedens telefoner, tablets og computere kørende. Én konto til alle enheder og medarbejdere, med fakturaer til bogføringen.",
+      "body": "Hold virksomhedens telefoner, tablets og computere kørende. Én virksomhedskonto til medarbejdere, enhedsliste og virksomhedens reparationshistorik.",
       "cta": "Erhvervsreparationer"
     },
     "reviews": {
@@ -246,12 +246,104 @@
     },
     "partner": {
       "heading": "Bliv reparationspartner",
-      "body": "Har du et reparationsværksted, eller arbejder du som mobil tekniker i København? Få nye kunder, styr dine opgaver og få betaling gennem én platform.",
+      "body": "Har du et reparationsværksted, eller arbejder du som mobil tekniker i København? Bliv fundet af nye kunder, og styr bookinger, priser, beskeder og statusopdateringer ét sted.",
       "cta": "Bliv partner"
     },
     "models": {
       "heading": "Populære modeller",
       "intro": "Vælg din enhed for at se værksteder, der reparerer den, og deres priser."
+    },
+    "protection": {
+      "heading": "RepairNearMe-løftet",
+      "intro": "Det kan du regne med, når du booker gennem RepairNearMe i dag.",
+      "items": [
+        {
+          "title": "Godkendte værksteder",
+          "body": "Alle værksteder gennemgås af RepairNearMe, før de vises for kunder."
+        },
+        {
+          "title": "Gennemsigtige priser",
+          "body": "Værkstederne viser deres priser i kroner inkl. moms. Du ser prisen, før du booker."
+        },
+        {
+          "title": "Din godkendelse først",
+          "body": "Ændrer prisen sig, efter at værkstedet har set din enhed, fortsætter reparationen først, når du har godkendt den nye pris."
+        },
+        {
+          "title": "Tydeligt navngivne reservedele",
+          "body": "Tilbyder et værksted flere kvaliteter af reservedele, vises hver for sig med værkstedets eget navn for delen og sin egen pris."
+        },
+        {
+          "title": "Reparationsoversigt",
+          "body": "Din booking gemmer statushistorik, priser, beskeder og billeder fra værkstedet. Du kan altid udskrive den."
+        },
+        {
+          "title": "Hjælp, hvis noget går galt",
+          "body": "Meld et problem fra din booking. RepairNearMe følger op med værkstedet."
+        }
+      ],
+      "payment": "Der tages ingen betaling online i dag. Du betaler værkstedet direkte, og værkstedet registrerer betalingen i din booking.",
+      "warranty": "En eventuel garanti på reparationen gives af værkstedet. Dine lovbestemte rettigheder som forbruger efter dansk ret gælder altid, ud over en eventuel garanti fra værkstedet."
+    },
+    "parts": {
+      "heading": "Vælg kvaliteten af reservedelen",
+      "intro": "Mange værksteder tilbyder mere end én reservedel til samme reparation. Sammenlign dem side om side på værkstedets prisliste.",
+      "tiers": [
+        {
+          "name": "Essential",
+          "parts": "Kompatible dele, fx Incell eller LCD",
+          "body": "Den billigste mulighed: en kompatibel del monteret af værkstedet."
+        },
+        {
+          "name": "Smart",
+          "parts": "Dele i højere kvalitet, fx OLED eller Premium",
+          "body": "Bedre skærmkvalitet, tættere på originalens udseende og fornemmelse."
+        },
+        {
+          "name": "Premium",
+          "parts": "Originale eller original-tilsvarende dele",
+          "body": "Hvor værkstedet kan skaffe dem. Værkstedet navngiver delen præcist."
+        }
+      ],
+      "note": "Hvilke muligheder der findes, og deres præcise priser, afhænger af værkstedet og enheden. Værkstedets eget navn for delen vises altid. Kompatible dele præsenteres aldrig som originale."
+    },
+    "rewards": {
+      "heading": "RepairNearMe Rewards",
+      "badge": "Kommer senere",
+      "body": "Vi forbereder et loyalitetsprogram for tilbagevendende kunder med tre niveauer: Silver, Gold og Platinum. Det er ikke åbnet endnu. Der optjenes ingen point i dag, og reglerne offentliggøres, før det starter.",
+      "tiers": [
+        {
+          "name": "Silver",
+          "body": "Velkomsttilbud og medlemsrabatter på udvalgte reparationer."
+        },
+        {
+          "name": "Gold",
+          "body": "Flere fordele, eksklusive kampagner og et fødselsdagstilbud."
+        },
+        {
+          "name": "Platinum",
+          "body": "Premium-medlemstilbud og prioriteret booking, hvor værkstederne tilbyder det."
+        }
+      ]
+    },
+    "availability": {
+      "heading": "Det kan du i dag",
+      "now": "Tilgængeligt nu",
+      "later": "Kommer senere",
+      "nowItems": [
+        "Søg godkendte værksteder, og sammenlign priser inkl. moms",
+        "Book en reparation med prisgodkendelse og statusopfølgning",
+        "Beskeder og billeder fra værkstedet i din booking",
+        "Betal værkstedet direkte, når du henter",
+        "Virksomhedskonti med medarbejdere og enhedsliste"
+      ],
+      "laterItems": [
+        "Online betaling med MobilePay",
+        "RepairNearMe-budafhentning og -levering",
+        "Send din enhed som pakke",
+        "RepairNearMe Rewards",
+        "Månedlige fakturaer til virksomheder"
+      ]
     }
   },
   "Services": {
@@ -261,15 +353,20 @@
     },
     "mobile": {
       "title": "Mobil tekniker",
-      "body": "En tekniker kommer hjem til dig eller på din arbejdsplads på et tidspunkt, du vælger."
+      "body": "En tekniker kommer hjem til dig eller på din arbejdsplads. Tilbydes af nogle værksteder: vises på værkstedets side."
     },
     "pickup": {
-      "title": "Afhentning og retur",
-      "body": "En chauffør henter din enhed, kører den til værkstedet og bringer den tilbage efter reparationen."
+      "title": "Afhentning ved værkstedet",
+      "body": "Nogle værksteder henter din enhed og bringer den tilbage efter reparationen. Vises på værkstedets side, når det tilbydes."
     },
     "parcel": {
       "title": "Send som pakke",
       "body": "Send din enhed til værkstedet, og få den retur med sporbar levering."
+    },
+    "status": {
+      "available": "Tilgængelig",
+      "someShops": "Hvor værkstedet tilbyder det",
+      "later": "Kommer senere"
     }
   },
   "HowItWorks": {
@@ -280,15 +377,15 @@
       },
       "choose": {
         "title": "Vælg og book",
-        "body": "Sammenlign priser, anmeldelser og servicemuligheder, og book og betal sikkert gennem platformen."
+        "body": "Sammenlign priser inkl. moms, reservedele og servicemåder, og send en bookingforespørgsel. Du betaler værkstedet direkte."
       },
       "repair": {
         "title": "Følg reparationen",
-        "body": "Se hvert trin i et klart sprog: modtaget, undersøgt, repareret, testet."
+        "body": "Følg hvert trin online: forespørgsel accepteret, enhed modtaget, reparation i gang, repareret, klar."
       },
       "back": {
         "title": "Få den tilbage",
-        "body": "Hent din enhed, eller få den leveret, og skriv en anmeldelse."
+        "body": "Hent din enhed, betal værkstedet, og skriv en anmeldelse af reparationen."
       }
     }
   },
@@ -300,19 +397,67 @@
         {
           "heading": "Hvem reparerer min enhed?",
           "body": [
-            "Reparationerne udføres af selvstændige reparationspartnere, som RepairNearMe har tjekket og godkendt. RepairNearMe driver markedspladsen: søgning, booking, betaling og sporing."
+            "Reparationerne udføres af selvstændige værksteder, som RepairNearMe har gennemgået og godkendt, før de vises. RepairNearMe driver markedspladsen: søgning, booking, beskeder og opfølgning."
           ]
         },
         {
-          "heading": "Hvad koster det?",
+          "heading": "1. Find og sammenlign",
           "body": [
-            "Hver partner sætter selv sine priser. Du ser prisen, før du booker. Finder partneren noget andet under fejlfindingen, godkender du en eventuel ny pris, før de fortsætter."
+            "Søg på enhed eller på adresse og postnummer. Hvert værksted viser sine priser i kroner inkl. moms, de reservedele det tilbyder, åbningstider, og hvordan du kan aflevere din enhed."
+          ]
+        },
+        {
+          "heading": "2. Book",
+          "body": [
+            "Vælg en reparation og send en bookingforespørgsel, eller læg flere reparationer i kurven og afgiv én ordre. Værkstedet accepterer eller afviser forespørgslen, og du får et bookingnummer."
+          ]
+        },
+        {
+          "heading": "3. Godkendelse af pris",
+          "body": [
+            "Har reparationen en fast pris, gælder den. Afhænger prisen af, hvad værkstedet finder, eller finder værkstedet noget andet, der skal laves, sender det dig en pris i din booking. Reparationen fortsætter først, når du har godkendt den. Afviser du, giver værkstedet dig enheden tilbage uden at reparere den."
+          ]
+        },
+        {
+          "heading": "4. Reservedele",
+          "body": [
+            "Mange værksteder tilbyder flere kvaliteter af reservedele til samme reparation, fx en kompatibel del (Incell eller LCD), en OLED- eller Premium-del eller en original del. Hver vises for sig med værkstedets eget navn for delen og sin egen pris."
+          ]
+        },
+        {
+          "heading": "5. Betaling",
+          "body": [
+            "Du betaler værkstedet direkte, normalt når du henter din enhed. RepairNearMe tager ingen betaling online i dag. Online betaling med MobilePay er planlagt og vil blive vist tydeligt, når den åbner."
+          ]
+        },
+        {
+          "heading": "6. Opfølgning",
+          "body": [
+            "Hver statusændring, værkstedet laver, vises i din booking med dato og klokkeslæt: forespørgsel accepteret, enhed modtaget, reparation i gang, repareret, klar til afhentning og afsluttet. Du får også en e-mail, når status ændres."
+          ]
+        },
+        {
+          "heading": "7. Aflevering og levering",
+          "body": [
+            "I dag afleverer og henter du din enhed på værkstedet, eller du booker hjemmebesøg eller afhentning, hvor værkstedet selv tilbyder det. En RepairNearMe-budservice er planlagt, men ikke tilgængelig endnu."
+          ]
+        },
+        {
+          "heading": "Det er værkstedet ansvarlig for",
+          "body": [
+            "Værkstedet fastsætter sine priser, udfører reparationen, navngiver de reservedele, det bruger, holder din booking opdateret, beder om din godkendelse før ekstra arbejde og håndterer en eventuel garanti, det giver."
+          ]
+        },
+        {
+          "heading": "Kundebeskyttelse",
+          "body": [
+            "Går noget galt, kan du melde et problem fra din booking, og RepairNearMe følger op med værkstedet. Dine lovbestemte rettigheder som forbruger efter dansk ret gælder altid."
           ]
         },
         {
           "heading": "Skal jeg oplyse min kode?",
           "body": [
-            "Nej. Vi beder aldrig om din enheds adgangskode eller pinkode i bookingformularen."
+            "Nej. Vi beder aldrig om adgangskode eller pinkode til din enhed i bookingformularen. Tag en sikkerhedskopi af dine data, før du afleverer din enhed."
           ]
         }
       ],
@@ -321,12 +466,24 @@
     "business": {
       "title": "Erhvervsreparationer",
       "intro": "Reparationer for virksomheder, skoler og organisationer i København.",
-      "notice": "Virksomhedskonti er åbne: registrér virksomheden, invitér medarbejdere og følg virksomhedens reparationer. Månedlige fakturaer kommer med online betaling.",
+      "notice": "Virksomhedskonti er åbne: registrér virksomheden, invitér medarbejdere, før en liste over virksomhedens enheder, og følg virksomhedens reparationer. Godkendelsesforløb, flere adresser og månedlige fakturaer er ikke tilgængelige endnu.",
       "sections": [
         {
-          "heading": "Det får du",
+          "heading": "Tilgængeligt i dag",
           "body": [
-            "Én virksomhedskonto med flere medarbejdere og adresser, booking af mange enheder på én gang, godkendelsesregler, månedlige fakturaer og reparationshistorik for hver enhed."
+            "Én virksomhedskonto med flere medarbejdere, en liste over virksomhedens enheder og reparationshistorik for virksomhedens bookinger. Medarbejdere booker hos det værksted, de vælger, og betaler værkstedet direkte."
+          ]
+        },
+        {
+          "heading": "Kommer senere",
+          "body": [
+            "Godkendelsesregler for reparationer, flere adresser, booking af mange enheder på én gang og månedlige fakturaer. Vi viser dem her, når de er klar."
+          ]
+        },
+        {
+          "heading": "Support",
+          "body": [
+            "Spørgsmål om en virksomhedskonto? Skriv til {email}."
           ]
         }
       ],
@@ -342,13 +499,25 @@
         {
           "heading": "Derfor skal du være med",
           "body": [
-            "Bliv fundet af kunder i nærheden, modtag bookinger, hvor enhed og problem er beskrevet på forhånd, og følg alle opgaver ét sted."
+            "Bliv fundet af kunder i nærheden, få bookinger med enhed og problem beskrevet på forhånd, og styr opgaver, priser, beskeder og statusopdateringer ét sted."
+          ]
+        },
+        {
+          "heading": "Det skal du bruge",
+          "body": [
+            "Firmanavn og CVR-nummer, værkstedets adresse, kontaktoplysninger og åbningstider, de reparationer du tilbyder, og dine priser inkl. moms. Tilbyder du flere kvaliteter af reservedele, angiver du hver med sit eget navn og sin egen pris."
           ]
         },
         {
           "heading": "Sådan foregår det",
           "body": [
-            "Du ansøger med virksomhedens oplysninger og CVR-nummer. Vi gennemgår alle ansøgninger, før dit værksted bliver vist for kunderne."
+            "Opret en konto, og ansøg. RepairNearMe gennemgår alle ansøgninger, før værkstedet vises for kunder. Når du er godkendt, opsætter du priser, servicemuligheder og serviceområde og begynder at modtage bookinger."
+          ]
+        },
+        {
+          "heading": "Betaling og gebyrer",
+          "body": [
+            "Kunderne betaler dig direkte. RepairNearMe tager en provision af afsluttede reparationer og fakturerer den månedligt. Vi oplyser den aktuelle sats, før dit værksted går live, og din opgørelse kan altid ses på dit dashboard."
           ]
         }
       ],
@@ -358,15 +527,25 @@
     },
     "track": {
       "title": "Følg min reparation",
-      "intro": "Følg din reparation trin for trin.",
-      "notice": "Log ind for at følge dine reparationer trin for trin under Mine bookinger.",
+      "intro": "Følg din reparation trin for trin med dato og klokkeslæt for hver opdatering fra værkstedet.",
       "back": "Tilbage til forsiden",
-      "cta": "Mine bookinger"
+      "cta": "Mine bookinger",
+      "loggedOut": "Log ind for at se dine reparationer. Af hensyn til dit privatliv kan reparationer kun følges fra den konto, der bookede dem.",
+      "login": "Log ind",
+      "signup": "Opret en konto",
+      "lookupLabel": "Bookingnummer",
+      "lookupHint": "Du finder det i din bookingmail, fx RNM-2026-000123.",
+      "lookupSubmit": "Find",
+      "notFound": "Der blev ikke fundet en booking med det nummer på din konto.",
+      "activeHeading": "Reparationer i gang",
+      "noActive": "Du har ingen reparationer i gang.",
+      "finishedHeading": "Seneste afsluttede reparationer",
+      "loadError": "Dine reparationer kunne ikke hentes. Prøv igen."
     },
     "privacy": {
       "title": "Privatlivspolitik",
       "intro": "Sådan behandler RepairNearMe dine personoplysninger.",
-      "notice": "Politikken beskriver, hvad hjemmesiden gør i dag. Den bliver gennemgået og udvidet, før der åbnes for booking. Spørgsmål: {email}.",
+      "notice": "Denne politik beskriver, hvad hjemmesiden gør i dag. Den er endnu ikke gennemgået af en advokat og bliver gennemgået før den fulde kommercielle lancering. Spørgsmål: {email}.",
       "sections": [
         {
           "heading": "Hvem er ansvarlig",
@@ -377,40 +556,49 @@
         {
           "heading": "Hvad vi indsamler",
           "body": [
-            "Når du opretter en konto: din e-mailadresse, din adgangskode (gemmes kun i krypteret form hos vores login-leverandør), dit navn, hvis du vælger at oplyse det, og dit foretrukne sprog.",
-            "Når du bruger siden: de tekniske oplysninger, der skal til for at holde dig logget ind og drive siden sikkert, f.eks. din IP-adresse i serverlogs."
+            "Når du opretter en konto: din e-mailadresse, din adgangskode (gemt kun i krypteret form), dit navn, hvis du oplyser det, og dit foretrukne sprog.",
+            "Når du booker en reparation: dit navn, telefonnummer, enheden og problemet, din adresse, hvis du vælger hjemmebesøg eller afhentning, dine beskeder med værkstedet, billeder eller video, som værkstedet tilføjer, priser du godkender, betalingsstatus registreret af værkstedet og eventuelle anmeldelser eller supportsager, du skriver.",
+            "For virksomhedskonti: virksomhedens oplysninger, medarbejdernes e-mailadresser og enhedslisten.",
+            "Når du bruger siden: de tekniske data, der skal til for at holde dig logget ind og drive siden sikkert, fx din IP-adresse i serverlogs."
           ]
         },
         {
           "heading": "Hvorfor vi bruger dem",
           "body": [
-            "For at oprette og drive din konto og holde den sikker (opfyldelse af en aftale, GDPR artikel 6, stk. 1, litra b) og for at beskytte tjenesten mod misbrug (legitim interesse, artikel 6, stk. 1, litra f)."
+            "For at drive din konto og dine bookinger (opfyldelse af en aftale, GDPR artikel 6, stk. 1, litra b), sende dig e-mails om dine bookinger og beskytte tjenesten mod misbrug (legitim interesse, artikel 6, stk. 1, litra f). Vi opbevarer regnskabsoplysninger, når loven kræver det (artikel 6, stk. 1, litra c)."
           ]
         },
         {
-          "heading": "Hvem behandler dem for os",
+          "heading": "Hvem ser din booking",
           "body": [
-            "Supabase (database og login) med servere i Frankfurt, Tyskland. Vercel (hosting af hjemmesiden), som kan behandle forespørgsler i USA under EU-US Data Privacy Framework.",
-            "Vi sælger ikke dine oplysninger og bruger dem ikke til reklamer."
+            "Det værksted, du booker, ser de oplysninger, det skal bruge for at udføre reparationen: dit navn, telefonnummer, enhed, problem og om nødvendigt din adresse. RepairNearMes administratorer kan se bookinger for at yde support."
           ]
         },
         {
-          "heading": "Søgning efter adresse eller placering",
+          "heading": "Hvor dine data behandles",
           "body": [
-            "Når du søger efter en adresse eller et postnummer, sender vores server den tekst, du har skrevet, til OpenStreetMaps adressetjeneste (Nominatim) for at finde stedet på kortet. Den kobles ikke til din konto.",
-            "\"Brug min nuværende placering\" beder kun din browser om din position, når du trykker på knappen. Positionen bruges til den ene søgning og gemmes ikke."
+            "Hjemmesiden og dens database kører på RepairNearMes egen server i Danmark. Trafikken til siden går gennem Cloudflare, som beskytter siden og kan behandle forespørgsler uden for EU under EU-US Data Privacy Framework. Bookingmails sendes gennem Simply.com i Danmark.",
+            "Før siden flyttede til egen server, kørte den hos Supabase (Frankfurt, Tyskland) og Vercel. Kopien der slettes, når flytningen er afsluttet.",
+            "Vi sælger ikke dine data og bruger dem ikke til annoncering."
+          ]
+        },
+        {
+          "heading": "Kort og adressesøgning",
+          "body": [
+            "Når du søger på adresse eller postnummer, sender vores server den tekst, du skrev, til OpenStreetMaps adressetjeneste (Nominatim) for at finde stedet på kortet. Kortbilleder hentes fra OpenStreetMap, som ser din IP-adresse.",
+            "\"Brug min nuværende placering\" spørger kun din browser om din position, når du trykker på knappen. Positionen bruges til den ene søgning og gemmes ikke."
           ]
         },
         {
           "heading": "Hvor længe vi gemmer dem",
           "body": [
-            "Så længe du har en konto. Når du beder os slette din konto, sletter vi dine personoplysninger, medmindre loven kræver, at vi gemmer dem."
+            "Så længe du har en konto. Når du beder os slette din konto, sletter vi dine personoplysninger, medmindre loven kræver, at vi gemmer dem, fx regnskabsbilag."
           ]
         },
         {
           "heading": "Dine rettigheder",
           "body": [
-            "Du kan bede om indsigt i dine oplysninger, berigtigelse, sletning og en kopi i et maskinlæsbart format, og du kan gøre indsigelse mod eller begrænse behandlingen. Skriv til {email}.",
+            "Du kan bede om indsigt i dine data, berigtigelse, sletning, en kopi i et maskinlæsbart format, og du kan gøre indsigelse mod eller begrænse behandlingen. Skriv til {email}.",
             "Du kan klage til Datatilsynet, www.datatilsynet.dk."
           ]
         }
@@ -441,12 +629,48 @@
     "terms": {
       "title": "Vilkår og betingelser",
       "intro": "Vilkårene for at bruge RepairNearMe.",
-      "notice": "Der kan ikke bookes på RepairNearMe endnu. De fulde vilkår for booking, betaling, afbestilling, refusion og reparationsgaranti bliver offentliggjort her, før der åbnes for booking.",
+      "notice": "Disse vilkår beskriver, hvordan RepairNearMe fungerer i dag. De er endnu ikke gennemgået af en advokat og bliver gennemgået før den fulde kommercielle lancering. Spørgsmål: {email}.",
       "sections": [
         {
           "heading": "Vores rolle",
           "body": [
-            "RepairNearMe er en markedsplads. Vi forbinder kunder med selvstændige reparationspartnere. Selve reparationen udføres af den partner, du vælger."
+            "RepairNearMe er en markedsplads. Vi forbinder kunder med selvstændige værksteder. Reparationsaftalen indgås mellem dig og det værksted, du vælger, og værkstedet udfører reparationen."
+          ]
+        },
+        {
+          "heading": "Bookinger",
+          "body": [
+            "En booking er en forespørgsel til værkstedet. Den er bekræftet, når værkstedet accepterer den. Værkstedet kan afvise en forespørgsel, fx hvis det ikke kan udføre reparationen."
+          ]
+        },
+        {
+          "heading": "Priser og godkendelse",
+          "body": [
+            "Priserne fastsættes af værkstedet og vises i kroner inkl. moms. Skal prisen ændres, sender værkstedet dig den nye pris i din booking, og reparationen fortsætter først, når du har godkendt den."
+          ]
+        },
+        {
+          "heading": "Betaling",
+          "body": [
+            "Du betaler værkstedet direkte. RepairNearMe tager ikke imod betaling fra kunder i dag. Rabatkoder fratrækkes af værkstedet, når du betaler."
+          ]
+        },
+        {
+          "heading": "Afbestilling",
+          "body": [
+            "Du kan afbestille en booking fra din bookingside, indtil værkstedet har din enhed. Kontakt værkstedet, hvis du vil ændre en booking."
+          ]
+        },
+        {
+          "heading": "Garanti og reklamation",
+          "body": [
+            "En eventuel garanti på reparationen gives af værkstedet. Dine lovbestemte rettigheder som forbruger efter dansk ret gælder altid og begrænses ikke af disse vilkår. Er noget galt, så kontakt værkstedet eller meld et problem fra din booking, så følger RepairNearMe op."
+          ]
+        },
+        {
+          "heading": "Dine data og din enhed",
+          "body": [
+            "Tag en sikkerhedskopi af din enhed før reparationen. Vi beder aldrig om din kode i bookingformularen. Se privatlivspolitikken for, hvordan vi behandler personoplysninger."
           ]
         },
         {
@@ -823,7 +1047,14 @@
     "colPrice": "Pris",
     "bookShort": "Book",
     "bookThis": "Book {repair} til {model}",
-    "priceListBrands": "Mærker med priser"
+    "priceListBrands": "Mærker med priser",
+    "partsLegend": "Reservedelskvalitet: værkstedets eget navn for hver del vises. Essential = kompatibel (fx Incell/LCD), Smart = højere kvalitet (fx OLED/Premium), Premium = original eller original-tilsvarende, som oplyst af værkstedet.",
+    "grade": {
+      "essential": "Essential",
+      "smart": "Smart",
+      "premium": "Premium"
+    },
+    "warrantyNote": "En eventuel garanti gives af værkstedet. Spørg værkstedet om dets garantivilkår før reparationen. Dine lovbestemte forbrugerrettigheder gælder altid."
   },
   "AdminUsers": {
     "title": "Brugerkonti",
@@ -1077,7 +1308,31 @@
     "backToCompany": "Tilbage til virksomhedskontoen",
     "companyReadOnly": "Du ser reparationen som virksomheden. Medarbejderen, der bookede den, skriver med værkstedet.",
     "noOtherShop": "Der er ikke andre godkendte værksteder at flytte opgaven til.",
-    "priceOnQuoteShort": "Pris efter tilbud"
+    "priceOnQuoteShort": "Pris efter tilbud",
+    "progress": "Trin {n} af {total}",
+    "lastUpdate": "Senest opdateret {date}",
+    "shopName": "Værksted: {name}",
+    "paidAtShop": "Betalt på værkstedet {date}",
+    "notPaidYet": "Ikke betalt endnu. Du betaler værkstedet direkte.",
+    "openTracker": "Åbn opfølgning og beskeder",
+    "record": {
+      "heading": "Reparationsoversigt",
+      "intro": "Et overblik over reparationen ud fra oplysningerne i din booking. Du kan udskrive den.",
+      "reference": "Bookingnummer",
+      "device": "Enhed",
+      "shop": "Værksted",
+      "work": "Reparation",
+      "parts": "Reservedel (som værkstedet kalder den)",
+      "partsNone": "Ikke oplyst af værkstedet",
+      "price": "Godkendt pris",
+      "payment": "Betaling",
+      "completed": "Afsluttet",
+      "notCompleted": "Ikke afsluttet endnu",
+      "warranty": "Garanti",
+      "warrantyText": "En eventuel garanti på reparationen gives af værkstedet. Spørg værkstedet om dets garantivilkår. Dine lovbestemte rettigheder som forbruger efter dansk ret gælder altid.",
+      "complaints": "Reklamation",
+      "complaintsText": "Kontakt først værkstedet, eller meld et problem fra denne booking. Du kan også skrive til {email}."
+    }
   },
   "Booking": {
     "title": "Book en reparation",

@@ -198,14 +198,14 @@
     "hero": {
       "eyebrow": "Electronics repair in Copenhagen",
       "title": "Find it. Fix it. Get it back.",
-      "intro": "Compare local repair shops and mobile technicians, choose drop-off, a home visit, pickup or parcel, and follow your repair until you have your device back.",
+      "intro": "Compare approved local repair shops, see their prices incl. VAT before you book, and follow your repair step by step until your device is back.",
       "searchLabel": "Find a repair near you",
       "inputLabel": "Where are you?",
       "inputPlaceholder": "e.g. 2200 København N",
       "submit": "Find repair",
       "deviceLabel": "Your device or repair",
       "devicePlaceholder": "e.g. iPhone 13 screen",
-      "hint": "Fill in one or both. Compare prices, book a repair and chat with the shop: RepairNearMe keeps an eye on every request."
+      "hint": "Fill in one or both. You see the shop's price before you book, and the shop asks for your approval before any extra work."
     },
     "categories": {
       "heading": "What needs fixing?"
@@ -231,13 +231,13 @@
       "more": "Read more about how it works"
     },
     "pickup": {
-      "heading": "Home pickup and delivery",
-      "body": "Can't get to a shop? A driver collects your device, takes it to the repair partner and brings it back when it's fixed. You can follow each step.",
-      "note": "Pickup and delivery opens later. We will show it here when it is available."
+      "heading": "Pickup and delivery",
+      "body": "Today you hand in your device at the shop, or book a home visit or collection where the shop itself offers it. A RepairNearMe courier service with tracked pickup and delivery is planned.",
+      "note": "RepairNearMe courier pickup and delivery is not available yet."
     },
     "business": {
       "heading": "Repairs for businesses",
-      "body": "Keep your company's phones, tablets and laptops working. One account for all your devices and employees, with invoices for your bookkeeping.",
+      "body": "Keep your company's phones, tablets and laptops working. One company account for your employees, your device list and the company's repair history.",
       "cta": "Business repairs"
     },
     "reviews": {
@@ -246,12 +246,104 @@
     },
     "partner": {
       "heading": "Become a repair partner",
-      "body": "Run a repair shop or work as a mobile technician in Copenhagen? Get new customers, manage your jobs and get paid through one platform.",
+      "body": "Run a repair shop or work as a mobile technician in Copenhagen? Get found by new customers and manage bookings, prices, messages and status updates in one dashboard.",
       "cta": "Become a partner"
     },
     "models": {
       "heading": "Popular models",
       "intro": "Pick your device to see shops that repair it and their prices."
+    },
+    "protection": {
+      "heading": "The RepairNearMe promise",
+      "intro": "What you can count on when you book through RepairNearMe today.",
+      "items": [
+        {
+          "title": "Approved shops",
+          "body": "Every repair shop is reviewed by RepairNearMe before it is shown to customers."
+        },
+        {
+          "title": "Transparent prices",
+          "body": "Shops publish their prices in Danish kroner incl. VAT. You see the price before you book."
+        },
+        {
+          "title": "Your approval first",
+          "body": "If the price changes after the shop has looked at your device, the repair only continues after you approve the new price."
+        },
+        {
+          "title": "Clearly named parts",
+          "body": "Where a shop offers several part qualities, each is listed separately with the shop's own name for the part and its own price."
+        },
+        {
+          "title": "Repair record",
+          "body": "Your booking keeps the status history, prices, messages and photos from the shop. You can print it at any time."
+        },
+        {
+          "title": "Help if something goes wrong",
+          "body": "Report a problem from your booking. RepairNearMe follows up with the shop."
+        }
+      ],
+      "payment": "No payment is taken online today. You pay the shop directly, and the shop records the payment in your booking.",
+      "warranty": "Any warranty on the repair is given by the shop. Your statutory rights as a consumer under Danish law always apply, in addition to any shop warranty."
+    },
+    "parts": {
+      "heading": "Choose the part quality",
+      "intro": "Many shops offer more than one part for the same repair. Compare them side by side on the shop's price list.",
+      "tiers": [
+        {
+          "name": "Essential",
+          "parts": "Compatible parts, for example Incell or LCD",
+          "body": "The most affordable option: a compatible part fitted by the shop."
+        },
+        {
+          "name": "Smart",
+          "parts": "Higher-grade parts, for example OLED or Premium",
+          "body": "Better display quality, closer to the original look and feel."
+        },
+        {
+          "name": "Premium",
+          "parts": "Original or original-equivalent parts",
+          "body": "Where the shop can supply them. The shop names the part exactly."
+        }
+      ],
+      "note": "Which options exist, and their exact prices, depend on the shop and the device. The shop's own name for the part is always shown. Compatible parts are never presented as original."
+    },
+    "rewards": {
+      "heading": "RepairNearMe Rewards",
+      "badge": "Coming later",
+      "body": "We are preparing a loyalty programme for returning customers with three levels: Silver, Gold and Platinum. It is not open yet. No points are collected today, and the rules will be published before it starts.",
+      "tiers": [
+        {
+          "name": "Silver",
+          "body": "Welcome offers and member discounts on eligible repairs."
+        },
+        {
+          "name": "Gold",
+          "body": "More rewards, exclusive promotions and a birthday offer."
+        },
+        {
+          "name": "Platinum",
+          "body": "Premium member offers and priority booking where shops offer it."
+        }
+      ]
+    },
+    "availability": {
+      "heading": "What is available today",
+      "now": "Available now",
+      "later": "Coming later",
+      "nowItems": [
+        "Search approved shops and compare prices incl. VAT",
+        "Book a repair, with price approval and status tracking",
+        "Messages and photos from the shop in your booking",
+        "Pay the shop directly when you collect",
+        "Company accounts with employees and a device list"
+      ],
+      "laterItems": [
+        "Online payment with MobilePay",
+        "RepairNearMe courier pickup and delivery",
+        "Send your device by parcel",
+        "RepairNearMe Rewards",
+        "Monthly invoices for companies"
+      ]
     }
   },
   "Services": {
@@ -261,15 +353,20 @@
     },
     "mobile": {
       "title": "Mobile technician",
-      "body": "A technician comes to your home or workplace at a time you choose."
+      "body": "A technician comes to your home or workplace. Offered by some shops: shown on the shop's page."
     },
     "pickup": {
-      "title": "Pickup and return",
-      "body": "A driver collects your device, takes it to the shop and returns it after the repair."
+      "title": "Collection by the shop",
+      "body": "Some shops collect your device and return it after the repair. Shown on the shop's page when offered."
     },
     "parcel": {
       "title": "Send by parcel",
-      "body": "Post your device to the repair shop and get it back by tracked delivery."
+      "body": "Send your device to the shop and get it back by tracked delivery."
+    },
+    "status": {
+      "available": "Available",
+      "someShops": "Where the shop offers it",
+      "later": "Coming later"
     }
   },
   "HowItWorks": {
@@ -280,15 +377,15 @@
       },
       "choose": {
         "title": "Choose and book",
-        "body": "Compare prices, reviews and service options, then book and pay securely through the platform."
+        "body": "Compare prices incl. VAT, part options and service methods, then send a booking request. You pay the shop directly."
       },
       "repair": {
         "title": "Follow the repair",
-        "body": "See each step in plain language: received, diagnosed, repaired, tested."
+        "body": "Follow each step online: request accepted, device received, repair in progress, repaired, ready."
       },
       "back": {
         "title": "Get it back",
-        "body": "Collect your device, or get it delivered, and leave a review."
+        "body": "Collect your device, pay the shop and leave a review of the repair."
       }
     }
   },
@@ -300,19 +397,67 @@
         {
           "heading": "Who repairs my device?",
           "body": [
-            "Repairs are carried out by independent repair partners that RepairNearMe has checked and approved. RepairNearMe runs the marketplace: search, booking, payment and tracking."
+            "Repairs are carried out by independent repair shops that RepairNearMe has reviewed and approved before they are shown. RepairNearMe runs the marketplace: search, booking, messages and tracking."
           ]
         },
         {
-          "heading": "What does it cost?",
+          "heading": "1. Find and compare",
           "body": [
-            "Each partner sets their own prices. You see the price before you book. If the partner finds something else during diagnosis, you approve any new price before they continue."
+            "Search by device or by address and postcode. Each shop shows its prices in Danish kroner incl. VAT, the part options it offers, its opening hours and how you can hand in your device."
+          ]
+        },
+        {
+          "heading": "2. Book",
+          "body": [
+            "Choose a repair and send a booking request, or add several repairs to your cart and place one order. The shop accepts or declines the request, and you get a booking reference."
+          ]
+        },
+        {
+          "heading": "3. Price approval",
+          "body": [
+            "If a repair has a fixed price, that price applies. If the price depends on what the shop finds, or the shop finds something else to fix, it sends you a price in your booking. The repair only continues after you approve it. If you decline, the shop hands the device back without repairing it."
+          ]
+        },
+        {
+          "heading": "4. Parts",
+          "body": [
+            "Many shops offer more than one part quality for the same repair, for example a compatible (Incell or LCD) part, an OLED or Premium part, or an original part. Each is listed separately with the shop's own name for the part and its own price."
+          ]
+        },
+        {
+          "heading": "5. Payment",
+          "body": [
+            "You pay the shop directly, normally when you collect your device. RepairNearMe does not take any payment online today. Online payment with MobilePay is planned and will be clearly shown when it opens."
+          ]
+        },
+        {
+          "heading": "6. Tracking",
+          "body": [
+            "Every status change the shop makes is shown in your booking with its date and time: request accepted, device received, repair in progress, repaired, ready for collection and completed. You also get an email when the status changes."
+          ]
+        },
+        {
+          "heading": "7. Collection and delivery",
+          "body": [
+            "Today you hand in and collect your device at the shop, or book a home visit or collection where the shop itself offers it. A RepairNearMe courier service is planned but not available yet."
+          ]
+        },
+        {
+          "heading": "What the repair shop is responsible for",
+          "body": [
+            "The shop sets its prices, carries out the repair, names the parts it uses, keeps your booking up to date, asks for your approval before extra work and handles any warranty it gives."
+          ]
+        },
+        {
+          "heading": "Customer protection",
+          "body": [
+            "If something goes wrong, report a problem from your booking and RepairNearMe will follow up with the shop. Your statutory rights as a consumer under Danish law always apply."
           ]
         },
         {
           "heading": "Do I need to give my passcode?",
           "body": [
-            "No. We never ask for your device password or passcode in the booking form."
+            "No. We never ask for your device password or passcode in the booking form. Back up your data before you hand in your device."
           ]
         }
       ],
@@ -321,12 +466,24 @@
     "business": {
       "title": "Business repairs",
       "intro": "Repairs for companies, schools and organisations in Copenhagen.",
-      "notice": "Company accounts are open: register your company, invite employees and follow the company's repairs. Monthly invoices come with online payment.",
+      "notice": "Company accounts are open: register your company, invite employees, keep a list of company devices and follow the company's repairs. Approval workflows, several locations and monthly invoices are not available yet.",
       "sections": [
         {
-          "heading": "What you will get",
+          "heading": "Available today",
           "body": [
-            "One company account with several employees and locations, booking for many devices at once, approval rules, monthly invoices and repair history for every device."
+            "One company account with several employees, a list of the company's devices, and the repair history for the company's bookings. Employees book with the shop of their choice and pay the shop directly."
+          ]
+        },
+        {
+          "heading": "Coming later",
+          "body": [
+            "Approval rules for repairs, several company locations, booking many devices at once and monthly invoices. We will show them here when they are available."
+          ]
+        },
+        {
+          "heading": "Support",
+          "body": [
+            "Questions about a company account? Write to {email}."
           ]
         }
       ],
@@ -342,13 +499,25 @@
         {
           "heading": "Why join",
           "body": [
-            "Get found by customers near you, receive bookings with the device and problem described up front, and follow every job in one dashboard."
+            "Get found by customers near you, receive bookings with the device and problem described up front, and manage jobs, prices, messages and status updates in one dashboard."
+          ]
+        },
+        {
+          "heading": "What you need",
+          "body": [
+            "Your company name and CVR number, your shop address, contact details and opening hours, the repairs you offer and your prices incl. VAT. If you offer several part qualities, you list each one with its own name and price."
           ]
         },
         {
           "heading": "How it works",
           "body": [
-            "You apply with your company details and CVR number. We review every application before your shop is shown to customers."
+            "Create an account and apply. RepairNearMe reviews every application before your shop is shown to customers. When you are approved, you set up your prices, service options and service area, and start receiving bookings."
+          ]
+        },
+        {
+          "heading": "Payment and fees",
+          "body": [
+            "Customers pay you directly. RepairNearMe charges a commission on completed repairs and invoices it monthly. We tell you the current rate before your shop goes live, and your statement is always visible in your dashboard."
           ]
         }
       ],
@@ -358,15 +527,25 @@
     },
     "track": {
       "title": "Track my repair",
-      "intro": "Follow your repair step by step.",
-      "notice": "Log in to follow your repairs step by step under My bookings.",
+      "intro": "Follow your repair step by step, with the date and time of every update from the shop.",
       "back": "Back to the homepage",
-      "cta": "My bookings"
+      "cta": "My bookings",
+      "loggedOut": "Log in to see your repairs. For your privacy, repairs can only be tracked from the account that booked them.",
+      "login": "Log in",
+      "signup": "Create an account",
+      "lookupLabel": "Booking reference",
+      "lookupHint": "You find it in your booking email, e.g. RNM-2026-000123.",
+      "lookupSubmit": "Find",
+      "notFound": "No booking with that reference was found in your account.",
+      "activeHeading": "Repairs in progress",
+      "noActive": "You have no repairs in progress.",
+      "finishedHeading": "Recent finished repairs",
+      "loadError": "Your repairs could not be loaded. Please try again."
     },
     "privacy": {
       "title": "Privacy policy",
       "intro": "How RepairNearMe processes your personal data.",
-      "notice": "This policy describes what the website does today. It will be reviewed and expanded before bookings open. Questions: {email}.",
+      "notice": "This policy describes what the website does today. It has not yet been reviewed by a lawyer and will be reviewed before the full commercial launch. Questions: {email}.",
       "sections": [
         {
           "heading": "Who is responsible",
@@ -377,34 +556,43 @@
         {
           "heading": "What we collect",
           "body": [
-            "When you create an account: your email address, your password (stored only in scrambled form by our login provider), your name if you choose to give it, and your preferred language.",
+            "When you create an account: your email address, your password (stored only in scrambled form), your name if you give it, and your preferred language.",
+            "When you book a repair: your name, phone number, the device and problem, your address if you choose a home visit or collection, your messages with the shop, photos or videos the shop adds, prices you approve, payment status recorded by the shop, and any review or support case you write.",
+            "For company accounts: the company's details, its employees' email addresses and its device list.",
             "When you use the site: the technical data needed to keep you logged in and to run the site securely, such as your IP address in server logs."
           ]
         },
         {
           "heading": "Why we use it",
           "body": [
-            "To create and run your account and keep it secure (performance of a contract, GDPR article 6(1)(b)), and to protect the service against misuse (legitimate interest, article 6(1)(f))."
+            "To run your account and your bookings (performance of a contract, GDPR article 6(1)(b)), to send you emails about your bookings, and to protect the service against misuse (legitimate interest, article 6(1)(f)). We keep accounting records when the law requires it (article 6(1)(c))."
           ]
         },
         {
-          "heading": "Who processes it for us",
+          "heading": "Who sees your booking",
           "body": [
-            "Supabase (database and login), with servers in Frankfurt, Germany. Vercel (website hosting), which may process requests in the United States under the EU-US Data Privacy Framework.",
+            "The shop you book sees the booking details it needs to carry out the repair: your name, phone number, device, problem and, if needed, your address. RepairNearMe administrators can see bookings to provide support."
+          ]
+        },
+        {
+          "heading": "Where your data is processed",
+          "body": [
+            "The website and its database run on RepairNearMe's own server in Denmark. Traffic to the site passes through Cloudflare, which protects the site and may process requests outside the EU under the EU-US Data Privacy Framework. Booking emails are sent through Simply.com in Denmark.",
+            "Before the site moved to its own server, it ran on Supabase (Frankfurt, Germany) and Vercel. The copy held there will be deleted when the move is complete.",
             "We do not sell your data and do not use it for advertising."
           ]
         },
         {
-          "heading": "Searching by address or location",
+          "heading": "Maps and address search",
           "body": [
-            "When you search by address or postcode, our server sends the text you typed to OpenStreetMap's address service (Nominatim) to find the place on the map. It is not linked to your account.",
+            "When you search by address or postcode, our server sends the text you typed to OpenStreetMap's address service (Nominatim) to find the place on the map. Map images are loaded from OpenStreetMap, which sees your IP address.",
             "\"Use my current location\" only asks your browser for your position when you press the button. The position is used for that one search and is not stored."
           ]
         },
         {
           "heading": "How long we keep it",
           "body": [
-            "As long as you have an account. When you ask us to delete your account, we delete your personal data unless the law requires us to keep it."
+            "As long as you have an account. When you ask us to delete your account, we delete your personal data unless the law requires us to keep it, for example bookkeeping records."
           ]
         },
         {
@@ -441,12 +629,48 @@
     "terms": {
       "title": "Terms and conditions",
       "intro": "The terms for using RepairNearMe.",
-      "notice": "RepairNearMe is not open for bookings yet. Full terms for bookings, payment, cancellation, refunds and repair warranty will be published here before bookings open.",
+      "notice": "These terms describe how RepairNearMe works today. They have not yet been reviewed by a lawyer and will be reviewed before the full commercial launch. Questions: {email}.",
       "sections": [
         {
           "heading": "Our role",
           "body": [
-            "RepairNearMe is a marketplace. We connect customers with independent repair partners. The repair itself is carried out by the partner you choose."
+            "RepairNearMe is a marketplace. We connect customers with independent repair shops. The repair contract is between you and the shop you choose, and the shop carries out the repair."
+          ]
+        },
+        {
+          "heading": "Bookings",
+          "body": [
+            "A booking is a request to the shop. It is confirmed when the shop accepts it. The shop may decline a request, for example if it cannot do the repair."
+          ]
+        },
+        {
+          "heading": "Prices and approval",
+          "body": [
+            "Prices are set by the shop and shown in Danish kroner incl. VAT. If the shop needs to change the price, it sends you the new price in your booking, and the repair only continues after you approve it."
+          ]
+        },
+        {
+          "heading": "Payment",
+          "body": [
+            "You pay the shop directly. RepairNearMe does not take payment from customers today. Discount codes are deducted by the shop when you pay."
+          ]
+        },
+        {
+          "heading": "Cancellation",
+          "body": [
+            "You can cancel a booking from your booking page until the shop has your device. Contact the shop if you need to change a booking."
+          ]
+        },
+        {
+          "heading": "Warranty and complaints",
+          "body": [
+            "Any warranty on the repair is given by the shop. Your statutory rights as a consumer under Danish law always apply and are not limited by these terms. If something is wrong, contact the shop or report a problem from your booking, and RepairNearMe will follow up."
+          ]
+        },
+        {
+          "heading": "Your data and your device",
+          "body": [
+            "Back up your device before the repair. We never ask for your passcode in the booking form. See the privacy policy for how we process personal data."
           ]
         },
         {
@@ -823,7 +1047,14 @@
     "colPrice": "Price",
     "bookShort": "Book",
     "bookThis": "Book {repair} for {model}",
-    "priceListBrands": "Brands with prices"
+    "priceListBrands": "Brands with prices",
+    "partsLegend": "Part quality: the shop's own name for each part is shown. Essential = compatible (e.g. Incell/LCD), Smart = higher grade (e.g. OLED/Premium), Premium = original or original-equivalent, as stated by the shop.",
+    "grade": {
+      "essential": "Essential",
+      "smart": "Smart",
+      "premium": "Premium"
+    },
+    "warrantyNote": "Any warranty is given by the shop. Ask the shop for its warranty terms before the repair. Your statutory consumer rights always apply."
   },
   "AdminUsers": {
     "title": "User accounts",
@@ -1077,7 +1308,31 @@
     "backToCompany": "Back to the company account",
     "companyReadOnly": "You are viewing this repair as the company. The employee who booked it writes to the shop.",
     "noOtherShop": "There is no other approved shop to move this job to.",
-    "priceOnQuoteShort": "Price on quote"
+    "priceOnQuoteShort": "Price on quote",
+    "progress": "Step {n} of {total}",
+    "lastUpdate": "Last update {date}",
+    "shopName": "Repair shop: {name}",
+    "paidAtShop": "Paid at the shop {date}",
+    "notPaidYet": "Not paid yet. You pay the shop directly.",
+    "openTracker": "Open tracker and messages",
+    "record": {
+      "heading": "Repair record",
+      "intro": "A summary of this repair from the records in your booking. You can print it.",
+      "reference": "Reference",
+      "device": "Device",
+      "shop": "Repair shop",
+      "work": "Repair",
+      "parts": "Part (as named by the shop)",
+      "partsNone": "Not stated by the shop",
+      "price": "Approved price",
+      "payment": "Payment",
+      "completed": "Completed",
+      "notCompleted": "Not completed yet",
+      "warranty": "Warranty",
+      "warrantyText": "Any warranty on the repair is given by the shop. Ask the shop for its warranty terms. Your statutory rights as a consumer under Danish law always apply.",
+      "complaints": "Complaints",
+      "complaintsText": "Contact the shop first, or report a problem from this booking. You can also write to {email}."
+    }
   },
   "Booking": {
     "title": "Book a repair",

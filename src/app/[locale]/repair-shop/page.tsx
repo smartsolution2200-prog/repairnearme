@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { partGrade, type PartGrade } from "@/lib/partners/part-grade";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -304,6 +305,8 @@ function PriceList({
         {t("priceListHeading")}
       </h2>
       <p className="text-sm text-muted">{t("priceListIntro")}</p>
+      <p className="text-sm text-muted">{t("partsLegend")}</p>
+      <p className="alert-info">{t("warrantyNote")}</p>
       {groups.length > 1 ? (
         <nav aria-label={t("priceListBrands")}>
           <ul className="flex flex-wrap gap-2">
@@ -355,7 +358,7 @@ function PriceList({
                           <tr key={`${r.category}-${r.variant}`} className="border-t border-border/60">
                             <th scope="row" className="py-1.5 pr-3 font-normal">
                               {categoryNames.get(r.category) ?? r.category}
-                              {r.variant ? <span className="text-muted"> · {r.variant}</span> : null}
+                              {r.variant ? <PartLabel variant={r.variant} grade={partGrade(r.variant)} gradeLabel={(g) => t(`grade.${g}`)} /> : null}
                             </th>
                             <td className="py-1.5 text-right font-semibold whitespace-nowrap">{formatKr(r.priceOre, locale)}</td>
                             {bookable ? (
@@ -383,5 +386,16 @@ function PriceList({
           </div>
       </div>
     </section>
+  );
+}
+
+/** The shop's own part name, with a quality tier badge only when the name is clear. */
+function PartLabel({ variant, grade, gradeLabel }: { variant: string; grade: PartGrade | null; gradeLabel: (g: PartGrade) => string }) {
+  const tone = grade === "premium" ? "badge-accent" : grade === "smart" ? "badge-info" : "badge-neutral";
+  return (
+    <span className="text-muted">
+      {" · "}{variant}
+      {grade ? <span className={`${tone} ml-2 align-middle`}>{gradeLabel(grade)}</span> : null}
+    </span>
   );
 }

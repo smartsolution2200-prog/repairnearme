@@ -17,7 +17,7 @@ import { formatKr } from "@/lib/partners/services";
 import LiveRefresh from "@/components/live/LiveRefresh";
 import PrintButton from "@/components/jobs/PrintButton";
 import { FormMessage } from "@/components/auth/FormParts";
-import { JobDetails, QuoteList, StatusBadge, Tracker } from "@/components/jobs/JobParts";
+import { JobDetails, QuoteList, RepairRecord, StatusBadge, Tracker } from "@/components/jobs/JobParts";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const CARD = "flex flex-col gap-4 rounded-card border border-border bg-card p-5";
@@ -180,6 +180,8 @@ async function Booking({
         <h2 id="details-heading" className="text-lg font-semibold">{t("detailsHeading")}</h2>
         <JobDetails job={job} locale={locale} showContact />
       </section>
+
+      <RepairRecord job={job} history={history} shopName={shopName} locale={locale} />
 
       {job.quotes.length ? (
         <section aria-labelledby="quotes-heading" className={CARD}>

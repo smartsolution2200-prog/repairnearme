@@ -6,9 +6,9 @@ import type { Locale } from "@/i18n/routing";
 import { toLocale } from "@/lib/auth/redirects";
 import { getUserAccess } from "@/lib/auth/access";
 import { createClient } from "@/lib/supabase/server";
-import { dateTimeFormat, JOB_SELECT, toJob } from "@/lib/jobs/load";
+import { JOB_SELECT, toJob } from "@/lib/jobs/load";
 import LiveRefresh from "@/components/live/LiveRefresh";
-import { StatusBadge } from "@/components/jobs/JobParts";
+import { BookingCard, shopNames } from "@/components/jobs/JobParts";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/bookings">): Promise<Metadata> {
   const locale = toLocale((await params).locale);
@@ -37,49 +37,33 @@ async function Bookings({ locale }: { locale: Locale }) {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("repair_jobs")
-    .select(JOB_SELECT)
+    .select(`${JOB_SELECT}, paid_at`)
     .eq("customer_id", result.user.id)
     .order("created_at", { ascending: false })
     .limit(100);
   if (error) {
     console.error("bookings load failed", error.code);
-    return <p role="alert" className="rounded-card border border-danger bg-danger-soft p-4 text-danger">{t("loadError")}</p>;
+    return <p role="alert" className="alert-danger">{t("loadError")}</p>;
   }
   const jobs = (data ?? []).map((r) => toJob(r as Record<string, unknown>, locale));
-  const date = dateTimeFormat(locale);
   if (!jobs.length) {
     return (
-      <div className="flex flex-col gap-4 rounded-card border border-border p-6">
+      <div className="surface-muted flex flex-col gap-4">
         <p>{t("noBookings")}</p>
-        <Link href="/find-repair" className="inline-flex min-h-11 items-center justify-center self-start rounded-full bg-primary px-6 font-semibold text-primary-foreground hover:bg-primary-hover">
+        <Link href="/find-repair" className="btn-primary self-start">
           {t("findRepair")}
         </Link>
       </div>
     );
   }
+  const names = await shopNames(jobs.map((j) => j.partnerId));
   return (
     <>
     <LiveRefresh label={t("liveUpdated")} sources={[{ table: "repair_jobs", filter: `customer_id=eq.${result.user.id}` }]} />
     <ul className="flex flex-col gap-4">
-      {jobs.map((j) => (
-        <li key={j.id} className="flex flex-col gap-2 rounded-card border border-border p-5">
-          <p className="flex flex-wrap items-center gap-3">
-            <Link href={{ pathname: "/booking", query: { id: j.id } }} className="text-lg font-semibold text-primary underline">
-              {j.reference}
-            </Link>
-            <StatusBadge status={j.status} label={t(`status.${j.status}`)} />
-          </p>
-          <p>{[j.category, [j.brand, j.deviceModel].filter(Boolean).join(" ")].filter(Boolean).join(" · ")}</p>
-          <p className="text-sm text-muted">{t("bookedOn", { date: date.format(new Date(j.createdAt)) })}</p>
-          {j.status === "completed" || j.status === "cancelled" ? (
-            <p>
-              <Link href={{ pathname: "/book", query: { partner: j.partnerId, again: j.id } }} className="text-sm font-semibold text-primary underline"
-                aria-label={t("bookAgainFor", { ref: j.reference })}>
-                {t("bookAgain")}
-              </Link>
-            </p>
-          ) : null}
-        </li>
+      {jobs.map((j, i) => (
+        <BookingCard key={j.id} job={j} shopName={names.get(j.partnerId) ?? null}
+          paidAt={((data ?? [])[i] as Record<string, unknown>).paid_at as string | null} locale={locale} />
       ))}
     </ul>
     </>
