@@ -3,6 +3,10 @@ import type { Locale } from "@/i18n/routing";
 import { formatKr } from "@/lib/partners/services";
 import { dateTimeFormat, type JobRow } from "@/lib/jobs/load";
 import { type JobStatus, canSendQuote, latestQuote, trackerSteps } from "@/lib/jobs/status";
+import { Link } from "@/i18n/navigation";
+import { getPartnerProfile } from "@/lib/catalogue";
+import { createClient } from "@/lib/supabase/server";
+import { SITE } from "@/lib/site";
 
 type History = { status: JobStatus; note: string | null; created_at: string }[];
 
@@ -158,5 +162,148 @@ export async function JobDetails({
       <dt className="text-muted">{t("booked")}</dt>
       <dd>{date.format(new Date(job.createdAt))}</dd>
     </dl>
+  );
+}
+
+/** Where a job is on its tracker: step n of total, or null once it has ended. */
+export function jobProgress(job: Pick<JobRow, "status" | "serviceType">): { n: number; total: number } | null {
+  if (job.status === "rejected" || job.status === "cancelled") return null;
+  const steps = trackerSteps(job.serviceType);
+  const i = steps.indexOf(job.status);
+  return i < 0 ? null : { n: i + 1, total: steps.length };
+}
+
+/** The part name the customer booked, stored after " · " in device_model. */
+export function bookedPart(deviceModel: string | null): string | null {
+  const i = deviceModel?.lastIndexOf(" · ") ?? -1;
+  return deviceModel && i > 0 ? deviceModel.slice(i + 3) : null;
+}
+
+export async function shopNames(ids: string[]): Promise<Map<string, string>> {
+  const unique = [...new Set(ids)];
+  const profiles = await Promise.all(unique.map((id) => getPartnerProfile(id)));
+  const names = new Map<string, string>();
+  profiles.forEach((p, i) => {
+    if (p && p !== "missing") names.set(unique[i], p.name);
+  });
+  return names;
+}
+
+/** One booking in a customer's list: status, progress, shop, payment and actions. */
+export async function BookingCard({
+  job,
+  shopName,
+  paidAt,
+  locale,
+}: {
+  job: JobRow;
+  shopName: string | null;
+  paidAt: string | null;
+  locale: Locale;
+}) {
+  const t = await getTranslations({ locale, namespace: "Jobs" });
+  const date = dateTimeFormat(locale);
+  const progress = jobProgress(job);
+  const ended = job.status === "rejected" || job.status === "cancelled";
+  return (
+    <li className="surface flex flex-col gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Link href={{ pathname: "/booking", query: { id: job.id } }} className="link text-lg">
+          {job.reference}
+        </Link>
+        <StatusBadge status={job.status} label={t(`status.${job.status}`)} />
+      </div>
+      <p className="font-medium">{[job.category, [job.brand, job.deviceModel].filter(Boolean).join(" ")].filter(Boolean).join(" · ")}</p>
+      {shopName ? <p className="text-sm text-muted">{t("shopName", { name: shopName })}</p> : null}
+      {progress ? (
+        <div>
+          <p className="text-sm font-semibold">{t("progress", progress)}</p>
+          <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-card" role="progressbar" aria-valuemin={0}
+            aria-valuemax={progress.total} aria-valuenow={progress.n} aria-label={t("progress", progress)}>
+            <div className={`h-full rounded-full ${job.status === "completed" ? "bg-success" : "bg-secondary"}`}
+              style={{ width: `${Math.round((progress.n / progress.total) * 100)}%` }} />
+          </div>
+        </div>
+      ) : null}
+      <p className="text-sm text-muted">
+        {t("lastUpdate", { date: date.format(new Date(job.statusChangedAt)) })} · {t("bookedOn", { date: date.format(new Date(job.createdAt)) })}
+      </p>
+      {!ended ? (
+        <p className={paidAt ? "badge-success self-start" : "badge-neutral self-start"}>
+          {paidAt ? t("paidAtShop", { date: date.format(new Date(paidAt)) }) : t("notPaidYet")}
+        </p>
+      ) : null}
+      <p className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+        <Link href={{ pathname: "/booking", query: { id: job.id } }} className="link">
+          {t("openTracker")}
+        </Link>
+        {job.status === "completed" || job.status === "cancelled" ? (
+          <Link href={{ pathname: "/book", query: { partner: job.partnerId, again: job.id } }} className="link"
+            aria-label={t("bookAgainFor", { ref: job.reference })}>
+            {t("bookAgain")}
+          </Link>
+        ) : null}
+      </p>
+    </li>
+  );
+}
+
+/**
+ * Repair record ("repair passport"): a summary built only from what the
+ * booking records hold. Nothing is filled in that the shop did not record.
+ */
+export async function RepairRecord({
+  job,
+  history,
+  shopName,
+  locale,
+}: {
+  job: JobRow;
+  history: History;
+  shopName: string | null;
+  locale: Locale;
+}) {
+  const t = await getTranslations({ locale, namespace: "Jobs" });
+  const date = dateTimeFormat(locale);
+  const supabase = await createClient();
+  const { data } = await supabase.from("repair_jobs").select("paid_at").eq("id", job.id).maybeSingle();
+  const paidAt = (data?.paid_at as string | null | undefined) ?? null;
+  const completedAt = history.find((h) => h.status === "completed")?.created_at ?? null;
+  const part = bookedPart(job.deviceModel);
+  const device = [job.brand, part ? job.deviceModel!.slice(0, job.deviceModel!.lastIndexOf(" · ")) : job.deviceModel].filter(Boolean).join(" ");
+  const price = job.approvedPriceOre ?? job.quotedPriceOre;
+  const rows: [string, string][] = [
+    [t("record.reference"), job.reference],
+    [t("record.device"), device || "–"],
+    [t("record.shop"), shopName ?? t("shopUnavailable")],
+    [t("record.work"), job.category],
+    [t("record.parts"), part ?? t("record.partsNone")],
+    [t("record.price"), price != null ? formatKr(price, locale) : "–"],
+    [t("record.payment"), paidAt ? t("paidAtShop", { date: date.format(new Date(paidAt)) }) : t("notPaidYet")],
+    [t("record.completed"), completedAt ? date.format(new Date(completedAt)) : t("record.notCompleted")],
+  ];
+  return (
+    <section aria-labelledby="record-heading" className="flex flex-col gap-4 rounded-card border border-border bg-background p-5">
+      <h2 id="record-heading" className="text-lg font-semibold">{t("record.heading")}</h2>
+      <p className="text-sm text-muted">{t("record.intro")}</p>
+      <dl className="grid gap-x-6 gap-y-2 sm:grid-cols-[max-content_1fr]">
+        {rows.map(([k, v]) => (
+          <div key={k} className="contents">
+            <dt className="text-sm font-semibold">{k}</dt>
+            <dd className="break-words text-sm">{v}</dd>
+          </div>
+        ))}
+      </dl>
+      <div className="grid gap-3 md:grid-cols-2">
+        <div className="alert-info">
+          <p className="font-semibold">{t("record.warranty")}</p>
+          <p>{t("record.warrantyText")}</p>
+        </div>
+        <div className="alert-info">
+          <p className="font-semibold">{t("record.complaints")}</p>
+          <p>{t("record.complaintsText", { email: SITE.contactEmail })}</p>
+        </div>
+      </div>
+    </section>
   );
 }

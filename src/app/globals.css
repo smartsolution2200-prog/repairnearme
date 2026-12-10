@@ -1,28 +1,37 @@
 @import "tailwindcss";
 
 /*
- * RepairNearMe brand tokens (spec section 10).
- * White background, deep navy text, electric blue primary,
- * soft grey cards, rounded cards.
- * Contrast (WCAG): navy on white 16.9:1, white on primary 6.0:1,
- * muted on white 7.7:1, muted on card 7.0:1. All pass AA.
+ * RepairNearMe design tokens (one system for every page, Danish and English).
+ * Deep navy primary, medium blue secondary, restrained teal accent,
+ * white background, light neutral surfaces, charcoal text, subtle borders.
+ * Contrast (WCAG 2.2): charcoal on white 14.9:1, white on primary 14.2:1,
+ * white on secondary 6.2:1, accent on white 5.5:1, muted on white 7.6:1,
+ * muted on card 7.1:1; semantic text colours are >= 4.5:1 on their soft
+ * backgrounds. All pass AA.
  */
 :root {
   --background: #ffffff;
-  --foreground: #0b1b3f; /* deep navy */
-  --muted: #475467; /* secondary text */
-  --primary: #1652f0; /* electric blue */
-  --primary-hover: #0f3fc2;
+  --foreground: #1f2933; /* charcoal */
+  --muted: #4b5563; /* secondary text */
+  --primary: #13294b; /* deep navy */
+  --primary-hover: #0b1a33;
   --primary-foreground: #ffffff;
-  --card: #f3f5f9; /* soft grey */
-  --border: #e2e6ee;
-  --focus-ring: #1652f0;
-  --danger: #b42318; /* error text: 6.0:1 on danger-soft */
+  --secondary: #1d5fbf; /* medium blue: links, highlights */
+  --secondary-hover: #174c99;
+  --secondary-soft: #eef4fc;
+  --accent: #0f766e; /* restrained teal */
+  --accent-soft: #edf7f6;
+  --card: #f5f7fa; /* light neutral surface */
+  --border: #dde3ea;
+  --focus-ring: #1d5fbf;
+  --danger: #b42318; /* 6.0:1 on danger-soft */
   --danger-soft: #fef3f2;
-  --success: #067647; /* success text: 5.3:1 on success-soft */
+  --success: #067647; /* 5.3:1 on success-soft */
   --success-soft: #ecfdf3;
+  --warning: #93370d; /* 6.6:1 on warning-soft */
+  --warning-soft: #fffaeb;
   --star: #b54708; /* amber stars: 5:1 on white */
-  --radius-card: 1rem;
+  --radius-card: 0.875rem;
 }
 
 @theme inline {
@@ -32,6 +41,11 @@
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-secondary-soft: var(--secondary-soft);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
   --color-card: var(--card);
   --color-border: var(--border);
   --color-focus-ring: var(--focus-ring);
@@ -39,10 +53,79 @@
   --color-danger-soft: var(--danger-soft);
   --color-success: var(--success);
   --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
   --color-star: var(--star);
   --radius-card: var(--radius-card);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+/*
+ * Shared components. Use these classes for new and updated screens so that
+ * buttons, cards, badges, alerts, fields and tables look the same everywhere.
+ */
+@utility btn {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding-inline: 1.5rem;
+  font-weight: 600;
+  text-align: center;
+}
+@utility btn-primary {
+  @apply btn bg-primary text-primary-foreground hover:bg-primary-hover;
+}
+@utility btn-secondary {
+  @apply btn bg-secondary text-white hover:bg-secondary-hover;
+}
+@utility btn-outline {
+  @apply btn border-2 border-primary text-primary hover:bg-card;
+}
+@utility surface {
+  @apply rounded-card border border-border bg-background p-5 sm:p-6;
+}
+@utility surface-muted {
+  @apply rounded-card border border-border bg-card p-5 sm:p-6;
+}
+@utility badge {
+  @apply inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold;
+}
+@utility badge-neutral {
+  @apply badge border-border bg-card text-foreground;
+}
+@utility badge-info {
+  @apply badge border-secondary/30 bg-secondary-soft text-secondary-hover;
+}
+@utility badge-accent {
+  @apply badge border-accent/30 bg-accent-soft text-accent;
+}
+@utility badge-success {
+  @apply badge border-success/30 bg-success-soft text-success;
+}
+@utility badge-warning {
+  @apply badge border-warning/30 bg-warning-soft text-warning;
+}
+@utility alert-info {
+  @apply rounded-card border border-secondary/30 bg-secondary-soft p-4 text-sm text-foreground;
+}
+@utility alert-warning {
+  @apply rounded-card border border-warning/30 bg-warning-soft p-4 text-sm text-warning;
+}
+@utility alert-success {
+  @apply rounded-card border border-success/30 bg-success-soft p-4 text-sm text-success;
+}
+@utility alert-danger {
+  @apply rounded-card border border-danger/40 bg-danger-soft p-4 text-sm text-danger;
+}
+@utility field {
+  @apply min-h-11 w-full rounded-lg border border-border bg-background px-3 text-foreground;
+}
+@utility link {
+  @apply font-semibold text-secondary underline underline-offset-2 hover:text-secondary-hover;
 }
 
 body {

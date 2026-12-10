@@ -122,6 +122,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </Link>
       </section>
 
+      <ProtectionPromise locale={locale} />
+      <PartQuality locale={locale} />
+      <Availability locale={locale} />
+
       {/* 7 + 8. Pickup and delivery, business repairs */}
       <div className={`${section} grid gap-6 md:grid-cols-2`}>
         <FeatureCard
@@ -151,9 +155,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
+      <Rewards locale={locale} />
+
       {/* 10. Become a repair partner */}
       <section aria-labelledby="partner-heading" className={section}>
-        <div className="flex flex-col gap-4 rounded-card bg-foreground p-8 text-background sm:p-12">
+        <div className="flex flex-col gap-4 rounded-card bg-primary p-8 text-primary-foreground sm:p-12">
           <h2 id="partner-heading" className="text-3xl font-bold tracking-tight">
             {t("partner.heading")}
           </h2>
@@ -348,4 +354,105 @@ async function FeaturedPartners({ locale }: { locale: Locale }) {
 
 function Badge({ children }: { children: React.ReactNode }) {
   return <li className="rounded-full bg-card px-3 py-1">{children}</li>;
+}
+
+type Item = { title: string; body: string };
+
+// Trust: only promises the platform keeps today (approval gate, price list,
+// status history, support cases). Payment and warranty are stated as they are.
+async function ProtectionPromise({ locale }: { locale: Locale }) {
+  const t = await getTranslations({ locale, namespace: "Home.protection" });
+  const items = t.raw("items") as Item[];
+  return (
+    <section aria-labelledby="protection-heading" className={section}>
+      <h2 id="protection-heading" className="text-3xl font-bold tracking-tight">{t("heading")}</h2>
+      <p className="mt-2 max-w-2xl text-muted">{t("intro")}</p>
+      <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map((i) => (
+          <li key={i.title} className="surface flex gap-3">
+            <Icon name="check" className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
+            <div>
+              <h3 className="font-semibold">{i.title}</h3>
+              <p className="mt-1 text-sm leading-6 text-muted">{i.body}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-4 grid gap-3 md:grid-cols-2">
+        <p className="alert-info">{t("payment")}</p>
+        <p className="alert-info">{t("warranty")}</p>
+      </div>
+    </section>
+  );
+}
+
+async function PartQuality({ locale }: { locale: Locale }) {
+  const t = await getTranslations({ locale, namespace: "Home.parts" });
+  const tiers = t.raw("tiers") as { name: string; parts: string; body: string }[];
+  return (
+    <section aria-labelledby="parts-heading" className={section}>
+      <h2 id="parts-heading" className="text-3xl font-bold tracking-tight">{t("heading")}</h2>
+      <p className="mt-2 max-w-2xl text-muted">{t("intro")}</p>
+      <ul className="mt-6 grid gap-4 md:grid-cols-3">
+        {tiers.map((tier) => (
+          <li key={tier.name} className="surface-muted flex flex-col gap-2">
+            <h3 className="text-xl font-bold">{tier.name}</h3>
+            <p className="text-sm font-semibold text-accent">{tier.parts}</p>
+            <p className="text-sm leading-6 text-muted">{tier.body}</p>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-4 max-w-3xl text-sm text-muted">{t("note")}</p>
+    </section>
+  );
+}
+
+async function Availability({ locale }: { locale: Locale }) {
+  const t = await getTranslations({ locale, namespace: "Home.availability" });
+  const now = t.raw("nowItems") as string[];
+  const later = t.raw("laterItems") as string[];
+  return (
+    <section aria-labelledby="availability-heading" className={section}>
+      <h2 id="availability-heading" className="text-3xl font-bold tracking-tight">{t("heading")}</h2>
+      <div className="mt-6 grid gap-4 md:grid-cols-2">
+        <div className="surface">
+          <h3 className="flex items-center gap-2 font-semibold"><span className="badge-success">{t("now")}</span></h3>
+          <ul className="mt-3 flex list-disc flex-col gap-1 pl-5 text-sm leading-6">
+            {now.map((x) => <li key={x}>{x}</li>)}
+          </ul>
+        </div>
+        <div className="surface">
+          <h3 className="flex items-center gap-2 font-semibold"><span className="badge-warning">{t("later")}</span></h3>
+          <ul className="mt-3 flex list-disc flex-col gap-1 pl-5 text-sm leading-6 text-muted">
+            {later.map((x) => <li key={x}>{x}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// Loyalty programme: introduced as "coming later". No points or balances are
+// shown, because none are collected yet.
+async function Rewards({ locale }: { locale: Locale }) {
+  const t = await getTranslations({ locale, namespace: "Home.rewards" });
+  const tiers = t.raw("tiers") as { name: string; body: string }[];
+  return (
+    <section aria-labelledby="rewards-heading" className={section}>
+      <div className="surface-muted flex flex-col gap-4">
+        <h2 id="rewards-heading" className="flex flex-wrap items-center gap-3 text-3xl font-bold tracking-tight">
+          {t("heading")} <span className="badge-warning text-sm">{t("badge")}</span>
+        </h2>
+        <p className="max-w-3xl text-muted">{t("body")}</p>
+        <ul className="grid gap-3 sm:grid-cols-3">
+          {tiers.map((tier) => (
+            <li key={tier.name} className="rounded-card border border-border bg-background p-4">
+              <h3 className="font-semibold">{tier.name}</h3>
+              <p className="mt-1 text-sm text-muted">{tier.body}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
 }

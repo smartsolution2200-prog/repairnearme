@@ -1,6 +1,6 @@
 # RepairNearMe: Project Status
 
-_Last updated: 2026-12-09 (self-hosting on the owner's own computer)_
+_Last updated: 2026-12-10 (website audit and polish)_
 
 ## Current phase
 **Phase 2 is in progress. Step 1 (partner registration with admin approval, PR 7) step 2 (partner business settings, PR 8) step 3 (repairs, prices and brands, with search filters, PR 8) step 4 (team members) step 5 (public repair shop page) and step 6 (job allocation) are built and tested, together with Phase 3 step 1 (booking system and customer tracking, without payment) Phase 3 step 2 (quote approval) and step 3 (booking messages). The step 4 database change was applied by the owner on 2026-12-04.** Phase 1 is complete and live, except the map view (needs a map provider account).
@@ -8,6 +8,19 @@ _Last updated: 2026-12-09 (self-hosting on the owner's own computer)_
 Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built and tested (PR 6).** Steps 1 to 5 are merged and live. After step 6, Phase 1 is complete except the map view (needs a map provider account). Step 3 (auth) is merged and live. Step 1 (project setup) is done. Step 2 (database schema) is **applied to the cloud Supabase project and tested** (see Tests, 2026-12-03). The site is hosted on Vercel and connected to Supabase. Step 3 (sign up, log in, log out, password reset) is **built and checked locally and on a Vercel preview, in PR 2. The full email flow against Supabase is not tested yet** (needs the Supabase URL settings below and a test by the owner).
 
 ## Completed work
+
+- 2026-12-10: Website audit and polish (one PR):
+  - Design system: new tokens in `globals.css` (deep navy primary, medium blue secondary, teal accent, charcoal text, light grey surfaces, warning colours) and shared classes `btn-primary/secondary/outline`, `surface`, `surface-muted`, `badge-*`, `alert-*`, `field`, `link`. Every page picks up the palette through the tokens.
+  - Honest messaging (da + en): removed "pay securely through the platform" and "get paid through one platform"; service options show availability (drop-off available, home visit / shop collection where the shop offers it, parcel coming later); courier pickup marked not available; business page lists what exists today vs later.
+  - Home: RepairNearMe promise (only what the system does today), part-quality explainer (Essential/Smart/Premium), "available today vs coming later", Rewards introduced as "coming later" (no points, no balances).
+  - Track page is now real: logged-in customers see their own repairs in progress and recent finished ones with step progress, last update, shop and payment status, plus lookup by booking reference (own bookings only). Logged out: login/signup prompt.
+  - My bookings uses the same booking card. Booking page has a printable "Repair record" built only from booking records (reference, device, shop, repair, part as named by the shop, approved price, payment, completion date, warranty/complaints text).
+  - Shop price list: part-quality badge from the shop's own part name (`src/lib/partners/part-grade.ts`; "original" only when the name says so and not "non-original"), legend and warranty note.
+  - How it works, Terms and Privacy rewritten to match the real flow (pay at shop, price approval, cancellation until the shop has the device, self-hosted server in Denmark, Cloudflare, Simply SMTP, OpenStreetMap). Terms and Privacy are marked as not yet reviewed by a lawyer.
+  - SEO: title template, metadataBase, hreflang alternates, Open Graph, `sitemap.xml`, `robots.txt`.
+  - No migrations, no new dependencies.
+  - Tests: `npm test` 87/87 (new part-grade tests), typecheck and lint clean, production build ok. Playwright against a local fake Supabase: home, track (logged in/out, reference lookup), bookings, booking, how it works and terms at 1280px and 390px, all 200 with no horizontal overflow.
+  - Needs owner/business decisions: loyalty programme rules and funding, warranty terms per shop, lawyer review of Terms/Privacy, MobilePay, courier service, parts grades stored as structured data (today only the shop's free-text part name).
 
 - 2026-12-10: Tracker board restyled after the owner's Print Tracker design (dark top bar with search, live clock, DA/EN; icon count chips; wide columns; rich cards with payment chip, gradient next-step button, message/photo/open icon buttons). Big "Tracker board" button on the shop page and admin page.
 
