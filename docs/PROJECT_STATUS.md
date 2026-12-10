@@ -8,6 +8,8 @@ _Last updated: 2026-12-09 (self-hosting on the owner's own computer)_
 Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built and tested (PR 6).** Steps 1 to 5 are merged and live. After step 6, Phase 1 is complete except the map view (needs a map provider account). Step 3 (auth) is merged and live. Step 1 (project setup) is done. Step 2 (database schema) is **applied to the cloud Supabase project and tested** (see Tests, 2026-12-03). The site is hosted on Vercel and connected to Supabase. Step 3 (sign up, log in, log out, password reset) is **built and checked locally and on a Vercel preview, in PR 2. The full email flow against Supabase is not tested yet** (needs the Supabase URL settings below and a test by the owner).
 
 ## Completed work
+
+- 2026-12-10: Booking emails. Every SMS notice event is also emailed (shop: partners.email; customer: login email) over SMTP from the web server (nodemailer; env SMTP_HOST/PORT/USER/PASS/FROM in selfhost/.env), logged in notification_log with channel email. Migration `20261210240000_email_notifications`.
 - 2026-11-29: Added `CLAUDE.md` (Claude Code rules) to the repo root.
 - 2026-11-29: Added the master spec at `docs/REPAIRNEARME_MASTER_SPEC.md`.
 - 2026-11-29: Started this status file.

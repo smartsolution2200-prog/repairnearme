@@ -1920,5 +1920,9 @@
     "commission": "Commission",
     "shop": "Shop",
     "note": "Repair value and commission come from completed jobs with a price."
+  },
+  "Email": {
+    "subject": "RepairNearMe: update on {ref}",
+    "footer": "See all details at https://repairnearme.dk\n\nThis email was sent automatically by RepairNearMe."
   }
 }

@@ -3,6 +3,7 @@ import { after } from "next/server";
 import { getTranslations } from "next-intl/server";
 import { createClient } from "@/lib/supabase/server";
 import { type SmsEvent, toE164 } from "./sms-text";
+import { sendEmail } from "./email";
 
 type Supabase = Awaited<ReturnType<typeof createClient>>;
 type SendResult = { status: "sent" | "failed" | "skipped"; providerId?: string; error?: string };
@@ -44,6 +45,7 @@ export async function sendSms(phone: string, text: string): Promise<SendResult> 
  */
 export async function notifyJob(supabase: Supabase, jobId: string, event: SmsEvent): Promise<void> {
   const { data, error } = await supabase.rpc("claim_job_notification", { p_job_id: jobId, p_event: event });
+  await emailJob(supabase, jobId, event);
   if (error) {
     console.error("sms claim failed", error.code);
     return;
@@ -60,5 +62,28 @@ export async function notifyJob(supabase: Supabase, jobId: string, event: SmsEve
       p_notification_id: row.notification_id, p_status: result.status, p_provider_id: result.providerId ?? null, p_error: result.error ?? null,
     });
     if (done.error) console.error("sms finish failed", done.error.code);
+  });
+}
+
+/** The same notice by email: shop address for shop events, login email for the customer. */
+async function emailJob(supabase: Supabase, jobId: string, event: SmsEvent): Promise<void> {
+  const { data, error } = await supabase.rpc("claim_job_email", { p_job_id: jobId, p_event: event });
+  if (error) {
+    console.error("email claim failed", error.code);
+    return;
+  }
+  const row = (data as { notification_id: number; email: string; locale: string; reference: string; shop_name: string | null }[] | null)?.[0];
+  if (!row) return;
+  const locale = row.locale === "en" ? "en" : "da";
+  const t = await getTranslations({ locale, namespace: "Sms" });
+  const te = await getTranslations({ locale, namespace: "Email" });
+  const text = `${t(event, { ref: row.reference, shop: row.shop_name ?? "" })}\n\n${te("footer")}`;
+  after(async () => {
+    const result = await sendEmail(row.email, te("subject", { ref: row.reference }), text);
+    if (result.status !== "sent") console.error("email not sent", event, result.status, result.error);
+    const done = await supabase.rpc("finish_job_notification", {
+      p_notification_id: row.notification_id, p_status: result.status, p_provider_id: result.providerId ?? null, p_error: result.error ?? null,
+    });
+    if (done.error) console.error("email finish failed", done.error.code);
   });
 }
