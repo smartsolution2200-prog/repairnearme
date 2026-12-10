@@ -1726,5 +1726,38 @@
     "setup": "SMS is sent through SMSGate when SMS_PROVIDER, SMSGATE_USERNAME and SMSGATE_PASSWORD are set on the server. Until then texts show as skipped. Shops also see a banner and sound in the browser for new bookings.",
     "empty": "No notifications yet.",
     "job": "Repair"
+  },
+  "JobMedia": {
+    "paymentHeading": "Payment",
+    "paid": "Paid at the shop ({when})",
+    "notPaid": "Not paid yet",
+    "paymentNote": "The customer pays the shop directly. The shop marks it here when payment is received; no money is taken online yet.",
+    "markPaid": "Mark as paid",
+    "markUnpaid": "Undo paid",
+    "heading": "Photos and videos",
+    "intro": "The shop adds photos or short videos when the device is received and before and after the repair. They show the device's condition to everyone on this repair.",
+    "empty": "No photos or videos yet.",
+    "stage": "Stage",
+    "file": "Photo or video",
+    "hint": "JPEG, PNG, WebP, MP4 or WebM, up to 20 MB.",
+    "note": "Note (optional)",
+    "upload": "Upload",
+    "alt": "Photo: {stage}",
+    "stages": {
+      "intake": "When received",
+      "before": "Before repair",
+      "after": "After repair",
+      "other": "Other"
+    },
+    "by": {
+      "partner": "by the shop",
+      "admin": "by RepairNearMe"
+    },
+    "notices": {
+      "added": "Uploaded.",
+      "type": "Choose a JPEG, PNG, WebP, MP4 or WebM file.",
+      "size": "The file is larger than 20 MB.",
+      "failed": "The upload failed. Please try again."
+    }
   }
 }

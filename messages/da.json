@@ -1726,5 +1726,38 @@
     "setup": "Sms sendes via SMSGate, når SMS_PROVIDER, SMSGATE_USERNAME og SMSGATE_PASSWORD er sat på serveren. Indtil da vises de som sprunget over. Værksteder ser også et banner og en lyd i browseren ved nye bookinger.",
     "empty": "Ingen notifikationer endnu.",
     "job": "Reparation"
+  },
+  "JobMedia": {
+    "paymentHeading": "Betaling",
+    "paid": "Betalt i butikken ({when})",
+    "notPaid": "Ikke betalt endnu",
+    "paymentNote": "Kunden betaler værkstedet direkte. Værkstedet markerer det her, når betalingen er modtaget; der tages ingen penge online endnu.",
+    "markPaid": "Markér som betalt",
+    "markUnpaid": "Fortryd betalt",
+    "heading": "Billeder og videoer",
+    "intro": "Værkstedet tilføjer billeder eller korte videoer, når enheden modtages, og før og efter reparationen. De viser enhedens stand for alle på denne reparation.",
+    "empty": "Ingen billeder eller videoer endnu.",
+    "stage": "Trin",
+    "file": "Billede eller video",
+    "hint": "JPEG, PNG, WebP, MP4 eller WebM, op til 20 MB.",
+    "note": "Note (valgfrit)",
+    "upload": "Upload",
+    "alt": "Billede: {stage}",
+    "stages": {
+      "intake": "Ved modtagelse",
+      "before": "Før reparation",
+      "after": "Efter reparation",
+      "other": "Andet"
+    },
+    "by": {
+      "partner": "af værkstedet",
+      "admin": "af RepairNearMe"
+    },
+    "notices": {
+      "added": "Uploadet.",
+      "type": "Vælg en JPEG-, PNG-, WebP-, MP4- eller WebM-fil.",
+      "size": "Filen er større end 20 MB.",
+      "failed": "Upload mislykkedes. Prøv igen."
+    }
   }
 }

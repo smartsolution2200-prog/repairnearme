@@ -8,6 +8,7 @@ import { toLocale } from "@/lib/auth/redirects";
 import { getUserAccess } from "@/lib/auth/access";
 import { getPartnerProfile } from "@/lib/catalogue";
 import { answerQuote, changeJobStatus, postJobMessage, setReviewHidden, submitReview } from "@/lib/jobs/actions";
+import JobMedia from "@/components/jobs/JobMedia";
 import Stars from "@/components/reviews/Stars";
 import { dateTimeFormat } from "@/lib/jobs/load";
 import { loadJob } from "@/lib/jobs/load";
@@ -172,6 +173,8 @@ async function Booking({
         <h2 id="tracker-heading" className="text-lg font-semibold">{t("trackerHeading")}</h2>
         <Tracker job={job} history={history} locale={locale} />
       </section>
+
+      <JobMedia jobId={job.id} locale={locale} canAdd={isMember || isAdmin} notice={typeof sp.media === "string" ? sp.media : undefined} />
 
       <section aria-labelledby="details-heading" className={CARD}>
         <h2 id="details-heading" className="text-lg font-semibold">{t("detailsHeading")}</h2>
