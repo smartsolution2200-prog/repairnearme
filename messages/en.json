@@ -143,7 +143,8 @@
         "pricingRules": "Pricing Rules",
         "serviceAreas": "Service Areas",
         "settings": "Settings",
-        "auditLogs": "Audit Logs"
+        "auditLogs": "Audit Logs",
+        "messages": "Messages"
       },
       "stats": {
         "accounts": "Accounts",
@@ -197,10 +198,12 @@
       "title": "Find it. Fix it. Get it back.",
       "intro": "Compare local repair shops and mobile technicians, choose drop-off, a home visit, pickup or parcel, and follow your repair until you have your device back.",
       "searchLabel": "Find a repair near you",
-      "inputLabel": "Your address or postcode",
+      "inputLabel": "Where are you?",
       "inputPlaceholder": "e.g. 2200 København N",
       "submit": "Find repair",
-      "notOpen": "RepairNearMe is opening soon. Bookings are not open yet."
+      "deviceLabel": "Your device or repair",
+      "devicePlaceholder": "e.g. iPhone 13 screen",
+      "hint": "Fill in one or both. Compare prices, book a repair and chat with the shop: RepairNearMe keeps an eye on every request."
     },
     "categories": {
       "heading": "What needs fixing?"
@@ -243,6 +246,10 @@
       "heading": "Become a repair partner",
       "body": "Run a repair shop or work as a mobile technician in Copenhagen? Get new customers, manage your jobs and get paid through one platform.",
       "cta": "Become a partner"
+    },
+    "models": {
+      "heading": "Popular models",
+      "intro": "Pick your device to see shops that repair it and their prices."
     }
   },
   "Services": {
@@ -1667,6 +1674,20 @@
       "invoiced": "Marked as invoiced.",
       "paid": "Marked as paid.",
       "undone": "Mark removed."
+    }
+  },
+  "AdminMessages": {
+    "title": "Messages",
+    "loading": "Loading messages…",
+    "backToAdmin": "Back to admin",
+    "intro": "The latest messages between customers, shops and RepairNearMe on all repairs. Open a repair to read the whole conversation, reply, or cancel it.",
+    "empty": "No messages yet.",
+    "error": "The messages could not be loaded. Please try again.",
+    "open": "Open repair {reference}",
+    "from": {
+      "customer": "Customer",
+      "partner": "Shop",
+      "admin": "RepairNearMe"
     }
   }
 }

@@ -143,7 +143,8 @@
         "pricingRules": "Prisregler",
         "serviceAreas": "Serviceområder",
         "settings": "Indstillinger",
-        "auditLogs": "Revisionslog"
+        "auditLogs": "Revisionslog",
+        "messages": "Beskeder"
       },
       "stats": {
         "accounts": "Konti",
@@ -197,10 +198,12 @@
       "title": "Find det. Fiks det. Få det tilbage.",
       "intro": "Sammenlign lokale værksteder og mobile teknikere, vælg indlevering, hjemmebesøg, afhentning eller forsendelse, og følg din reparation, til du har din enhed tilbage.",
       "searchLabel": "Find en reparation i nærheden",
-      "inputLabel": "Din adresse eller dit postnummer",
+      "inputLabel": "Hvor er du?",
       "inputPlaceholder": "f.eks. 2200 København N",
       "submit": "Find reparation",
-      "notOpen": "RepairNearMe åbner snart. Der kan ikke bookes endnu."
+      "deviceLabel": "Din enhed eller reparation",
+      "devicePlaceholder": "fx iPhone 13 skærm",
+      "hint": "Udfyld det ene eller begge. Sammenlign priser, book en reparation og skriv med værkstedet: RepairNearMe holder øje med alle henvendelser."
     },
     "categories": {
       "heading": "Hvad skal repareres?"
@@ -243,6 +246,10 @@
       "heading": "Bliv reparationspartner",
       "body": "Har du et reparationsværksted, eller arbejder du som mobil tekniker i København? Få nye kunder, styr dine opgaver og få betaling gennem én platform.",
       "cta": "Bliv partner"
+    },
+    "models": {
+      "heading": "Populære modeller",
+      "intro": "Vælg din enhed for at se værksteder, der reparerer den, og deres priser."
     }
   },
   "Services": {
@@ -1667,6 +1674,20 @@
       "invoiced": "Markeret som faktureret.",
       "paid": "Markeret som betalt.",
       "undone": "Markering fjernet."
+    }
+  },
+  "AdminMessages": {
+    "title": "Beskeder",
+    "loading": "Henter beskeder…",
+    "backToAdmin": "Tilbage til admin",
+    "intro": "De seneste beskeder mellem kunder, værksteder og RepairNearMe på alle reparationer. Åbn en reparation for at læse hele samtalen, svare eller annullere den.",
+    "empty": "Ingen beskeder endnu.",
+    "error": "Beskederne kunne ikke hentes. Prøv igen.",
+    "open": "Åbn reparation {reference}",
+    "from": {
+      "customer": "Kunde",
+      "partner": "Værksted",
+      "admin": "RepairNearMe"
     }
   }
 }
