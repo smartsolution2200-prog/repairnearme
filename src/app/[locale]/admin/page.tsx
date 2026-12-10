@@ -39,6 +39,13 @@ const LIVE_SECTIONS = {
   categories: "/admin/catalogue",
   serviceAreas: "/admin/service-areas",
   commissions: "/admin/commissions",
+  pricingRules: "/admin/commissions",
+  partnerPayouts: "/admin/commissions/statements",
+  discounts: "/admin/discounts",
+  settings: "/admin/settings",
+  websiteContent: "/admin/content",
+  pickupDelivery: "/admin/delivery",
+  reports: "/admin/reports",
 } as const;
 
 type Stats = {

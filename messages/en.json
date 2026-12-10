@@ -178,7 +178,8 @@
     "howItWorks": "How it works",
     "business": "Business repairs",
     "becomePartner": "Become a partner",
-    "track": "Track my repair"
+    "track": "Track my repair",
+    "cart": "Cart"
   },
   "Footer": {
     "tagline": "Find it. Fix it. Get it back.",
@@ -1133,7 +1134,9 @@
       "fixFields": "Please correct the fields marked below.",
       "notAvailable": "This shop cannot take this booking right now. Choose another repair or shop.",
       "signIn": "Please log in again to book.",
-      "generic": "Something went wrong. Nothing was booked. Please try again."
+      "generic": "Something went wrong. Nothing was booked. Please try again.",
+      "paused": "Bookings are paused right now. Please try again later.",
+      "cartFull": "Your cart is full. Check out first."
     },
     "shopClosedThen": "The shop is closed on that day. Pick another day, or the shop will suggest a time.",
     "outsideHours": "That is outside the shop's opening hours ({from}–{to} that day). The shop may suggest another time.",
@@ -1151,7 +1154,8 @@
     "modelPriceHeading": "Price for your {model}",
     "modelPriceHint": "The shop's listed price. The final price is agreed before the repair.",
     "modelNoPrices": "This shop has not listed a price for this repair on your model. You can still book, and the shop will give you a price.",
-    "standardOption": "Standard"
+    "standardOption": "Standard",
+    "addToCart": "Add to cart"
   },
   "AdminReviews": {
     "title": "Reviews",
@@ -1800,6 +1804,121 @@
     "empty": "No jobs",
     "listView": "List view",
     "board": "Tracker board",
-    "allShops": "All shops"
+    "allShops": "All shops",
+    "order": "Order {number}",
+    "discount": "code {code} −{pct}%"
+  },
+  "Cart": {
+    "title": "Your cart",
+    "remove": "Remove",
+    "total": "Total",
+    "plusQuotes": "Some repairs are priced after the shop has looked at the device.",
+    "discountCode": "Discount code (optional)",
+    "payment": "Payment",
+    "payAtShop": "Pay at the shop when you collect your device",
+    "mobilePaySoon": "Online payment with MobilePay is not available yet.",
+    "checkout": "Place order",
+    "empty": "Your cart is empty.",
+    "findRepair": "Find a repair",
+    "orderTitle": "Order",
+    "orderNumber": "Order number",
+    "thanks": "Thank you. The shops have received your repairs. You pay at the shop.",
+    "track": "Track",
+    "allBookings": "All my bookings",
+    "discountApplied": "Discount code {code}: {pct}% off, deducted by the shop when you pay.",
+    "payAtShopNote": "Pay at the shop. Prices on quote are confirmed by the shop before the repair.",
+    "partial": "Some repairs could not be booked and are still in your cart.",
+    "errors": {
+      "badCode": "The discount code is not valid.",
+      "fixFields": "A repair in your cart needs changes. Remove it and add it again.",
+      "notAvailable": "A shop in your cart cannot take bookings right now. Remove that repair.",
+      "paused": "Bookings are paused right now. Please try again later.",
+      "generic": "Something went wrong. Nothing was booked."
+    }
+  },
+  "AdminDiscounts": {
+    "backToAdmin": "Back to admin",
+    "saved": "Saved.",
+    "failed": "Could not save. Check the fields and try again.",
+    "save": "Save",
+    "title": "Discounts",
+    "intro": "Discount codes customers can enter at checkout.",
+    "how": "The code is checked at checkout and saved on the order. The shop sees it on the tracker and deducts it when the customer pays at the shop.",
+    "code": "Code",
+    "percent": "Discount %",
+    "validUntil": "Valid until",
+    "maxUses": "Max uses",
+    "note": "Note",
+    "status": "Status",
+    "active": "Active",
+    "inactive": "Inactive",
+    "create": "Create code",
+    "new": "New code",
+    "used": "used {n} times",
+    "empty": "No discount codes yet."
+  },
+  "AdminSettings": {
+    "backToAdmin": "Back to admin",
+    "saved": "Saved.",
+    "failed": "Could not save. Check the fields and try again.",
+    "save": "Save",
+    "title": "Settings",
+    "intro": "Platform settings.",
+    "keys": {
+      "bookings_paused": "Pause new bookings (customers cannot book while this is on)",
+      "support_email": "Support email shown in the footer",
+      "support_phone": "Support phone shown in the footer",
+      "announcement_da": "Announcement banner (Danish)",
+      "announcement_en": "Announcement banner (English)",
+      "hero_title_da": "Home page headline (Danish)",
+      "hero_title_en": "Home page headline (English)",
+      "hero_subtitle_da": "Home page intro text (Danish)",
+      "hero_subtitle_en": "Home page intro text (English)"
+    },
+    "emptyKeepsDefault": "An empty field uses the default."
+  },
+  "AdminContent": {
+    "backToAdmin": "Back to admin",
+    "saved": "Saved.",
+    "failed": "Could not save. Check the fields and try again.",
+    "save": "Save",
+    "title": "Website content",
+    "intro": "Texts on the public website.",
+    "keys": {
+      "bookings_paused": "Pause new bookings (customers cannot book while this is on)",
+      "support_email": "Support email shown in the footer",
+      "support_phone": "Support phone shown in the footer",
+      "announcement_da": "Announcement banner (Danish)",
+      "announcement_en": "Announcement banner (English)",
+      "hero_title_da": "Home page headline (Danish)",
+      "hero_title_en": "Home page headline (English)",
+      "hero_subtitle_da": "Home page intro text (Danish)",
+      "hero_subtitle_en": "Home page intro text (English)"
+    },
+    "emptyKeepsDefault": "An empty field uses the default text. An empty banner is hidden."
+  },
+  "AdminDelivery": {
+    "backToAdmin": "Back to admin",
+    "title": "Pickup and delivery",
+    "intro": "Open jobs where a device is picked up, delivered or repaired at the customer, soonest first.",
+    "map": "Map",
+    "preferred": "Preferred: {when}",
+    "open": "Open job",
+    "empty": "No open pickup or home-visit jobs."
+  },
+  "AdminReports": {
+    "backToAdmin": "Back to admin",
+    "title": "Reports",
+    "intro": "The last six months.",
+    "byMonth": "By month",
+    "byShop": "By shop (last six months)",
+    "month": "Month",
+    "requests": "Requests",
+    "cancelled": "Cancelled or rejected",
+    "completed": "Completed",
+    "revenue": "Repair value",
+    "commission": "Commission",
+    "shop": "Shop",
+    "note": "Repair value and commission come from completed jobs with a price."
   }
 }

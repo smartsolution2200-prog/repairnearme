@@ -6,4 +6,5 @@ export const NAV_ITEMS = [
   { href: "/business", key: "business" },
   { href: "/become-partner", key: "becomePartner" },
   { href: "/track", key: "track" },
+  { href: "/cart", key: "cart" },
 ] as const;

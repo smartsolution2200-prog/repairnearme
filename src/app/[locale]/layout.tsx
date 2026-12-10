@@ -1,7 +1,9 @@
+import type { Locale } from "@/i18n/routing";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { getSiteSettings } from "@/lib/site-settings";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
@@ -110,6 +112,9 @@ export default async function LocaleLayout({
               </div>
             </div>
           </header>
+          <Suspense fallback={null}>
+            <Announcement locale={locale} />
+          </Suspense>
           <ShopAlert />
           <main id="main" tabIndex={-1} className="flex flex-1 flex-col">
             {children}
@@ -119,4 +124,12 @@ export default async function LocaleLayout({
       </body>
     </html>
   );
+}
+
+/** The admin's announcement banner (Admin > Website content). */
+async function Announcement({ locale }: { locale: Locale }) {
+  const text = (await getSiteSettings())[`announcement_${locale}`];
+  return text ? (
+    <p role="status" className="bg-primary px-4 py-2 text-center text-sm font-semibold text-primary-foreground print:hidden">{text}</p>
+  ) : null;
 }

@@ -286,8 +286,12 @@ export default function BookingForm({ partnerId, categories, brands, models, ser
       </fieldset>
 
       <p className="rounded-card border border-border p-4 text-sm">{t("paymentNote")}</p>
-      <div>
+      <div className="flex flex-wrap items-center gap-3">
         <SubmitButton pendingLabel={t("sending")}>{t("submit")}</SubmitButton>
+        <button type="submit" name="intent" value="cart"
+          className="inline-flex min-h-11 items-center justify-center rounded-full border border-primary px-6 font-semibold text-primary hover:bg-card">
+          {t("addToCart")}
+        </button>
       </div>
     </form>
   );

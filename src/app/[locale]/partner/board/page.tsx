@@ -17,7 +17,7 @@ import LiveRefresh from "@/components/live/LiveRefresh";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const COLUMNS = ["new", "diagnosing", "approval", "repairing", "ready", "collected"] as const;
 type Column = (typeof COLUMNS)[number];
-type Card = JobRow & { paidAt: string | null; shop: string };
+type Card = JobRow & { paidAt: string | null; shop: string; order: { order_number: string; discount_code: string | null; discount_percent_bp: number | null } | null };
 const OVERDUE_DAYS = 3;
 const COLOR: Record<Column, string> = {
   new: "border-l-sky-500", diagnosing: "border-l-amber-500", approval: "border-l-orange-500",
@@ -73,14 +73,14 @@ async function Board({ locale, searchParams }: { locale: Locale; searchParams: P
   const svc = ["dropoff", "pickup", "home_visit"].find((s) => s === sp.svc) ?? "";
 
   const supabase = await createClient();
-  let query = supabase.from("repair_jobs").select(`${JOB_SELECT}, paid_at, shop:partners(display_name)`)
+  let query = supabase.from("repair_jobs").select(`${JOB_SELECT}, paid_at, shop:partners(display_name), ord:repair_orders(order_number, discount_code, discount_percent_bp)`)
     .not("status", "in", "(rejected,cancelled)");
   if (!adminView) query = query.eq("partner_id", partnerId);
   const { data } = await query.order("created_at", { ascending: true }).limit(1000);
   const shopOf = (v: unknown) => ((Array.isArray(v) ? v[0] : v) as { display_name?: string } | null)?.display_name ?? "";
   let cards: Card[] = (data ?? []).map((r) => {
     const row = r as Record<string, unknown>;
-    return { ...toJob(row, locale), paidAt: (row.paid_at as string | null) ?? null, shop: shopOf(row.shop) };
+    return { ...toJob(row, locale), paidAt: (row.paid_at as string | null) ?? null, shop: shopOf(row.shop), order: ((Array.isArray(row.ord) ? row.ord[0] : row.ord) as Card["order"]) ?? null };
   });
   if (svc) cards = cards.filter((c) => c.serviceType === svc);
   if (q) cards = cards.filter((c) => [c.reference, c.contactName, c.contactPhone, c.deviceModel ?? ""].some((v) => v.toLowerCase().includes(q)));
@@ -151,6 +151,12 @@ async function Board({ locale, searchParams }: { locale: Locale; searchParams: P
                     <span className={`text-xs ${overdue ? "font-semibold text-danger" : "text-muted"}`}>{overdue ? "⚠ " : ""}{age(c.statusChangedAt)}</span>
                   </p>
                   {adminView ? <p className="text-xs font-semibold text-primary">{c.shop}</p> : null}
+                  {c.order ? (
+                    <p className="text-xs font-semibold">
+                      {t("order", { number: c.order.order_number })}
+                      {c.order.discount_percent_bp ? ` · ${t("discount", { code: c.order.discount_code ?? "", pct: c.order.discount_percent_bp / 100 })}` : ""}
+                    </p>
+                  ) : null}
                   <p className="break-words"><strong>{c.contactName}</strong>{" "}
                     <a href={`tel:${c.contactPhone.replace(/[^+\d]/g, "")}`} className="text-primary underline">{c.contactPhone}</a></p>
                   <div className="rounded-lg bg-card p-2 text-sm">
