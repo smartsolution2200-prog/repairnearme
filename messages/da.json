@@ -497,7 +497,9 @@
     "cityCentre": "det centrale København",
     "deviceUnknown": "Vi kender ikke modellen \"{device}\" endnu, så værkstederne er ikke filtreret efter model.",
     "modelPrices": "Priser for {model}",
-    "seeAllPrices": "Se alle priser"
+    "seeAllPrices": "Se alle priser",
+    "mapLabel": "Kort over de fundne værksteder",
+    "openInGoogleMaps": "Åbn i Google Maps"
   },
   "Partners": {
     "apply": {

@@ -497,7 +497,9 @@
     "cityCentre": "central Copenhagen",
     "deviceUnknown": "We don't know the model \"{device}\" yet, so these shops are not filtered by model.",
     "modelPrices": "Prices for {model}",
-    "seeAllPrices": "See all prices"
+    "seeAllPrices": "See all prices",
+    "mapLabel": "Map of the repair shops found",
+    "openInGoogleMaps": "Open in Google Maps"
   },
   "Partners": {
     "apply": {

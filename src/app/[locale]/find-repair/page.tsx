@@ -30,6 +30,7 @@ import {
 import { SITE } from "@/lib/site";
 import Icon from "@/components/site/Icon";
 import LocateButton from "@/components/search/LocateButton";
+import ShopMap from "@/components/search/ShopMap";
 
 type Raw = Record<string, string | string[] | undefined>;
 
@@ -262,6 +263,19 @@ async function Results({
       ) : null}
       {unknownDevice ? <p className="text-sm text-muted">{t("deviceUnknown", { device: unknownDevice })}</p> : null}
       {partners.length ? (
+        <ShopMap
+          origin={origin}
+          label={t("mapLabel")}
+          originLabel={origin.label}
+          googleLabel={t("openInGoogleMaps")}
+          shops={partners.flatMap((p) =>
+            p.lat !== null && p.lng !== null
+              ? [{ id: p.id, name: p.name, lat: p.lat, lng: p.lng, href: `/${locale}/repair-shop?id=${p.id}`, googleHref: googleMapsUrl(p) }]
+              : [],
+          )}
+        />
+      ) : null}
+      {partners.length ? (
         <ul className="grid gap-4 sm:grid-cols-2">
           {partners.map((p) => (
             <PartnerCard
@@ -289,6 +303,11 @@ async function Results({
       )}
     </section>
   );
+}
+
+/** Google Maps at the shop's map position; needs no API key. */
+function googleMapsUrl(p: PublicPartner) {
+  return `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
 }
 
 function PartnerCard({
@@ -338,6 +357,11 @@ function PartnerCard({
       <p className="text-sm text-muted">
         {[p.city, t("distance", { km: km.format(p.distanceKm) })].filter(Boolean).join(" · ")}
       </p>
+      {p.lat !== null && p.lng !== null ? (
+        <a href={googleMapsUrl(p)} target="_blank" rel="noopener noreferrer" className="self-start text-sm font-semibold text-primary underline">
+          {t("openInGoogleMaps")}
+        </a>
+      ) : null}
       <ul className="flex flex-wrap gap-2 text-xs font-semibold" aria-label={t("servicesLegend")}>
         {p.offersDropoff ? <li className="rounded-full bg-card px-3 py-1">{t("services.dropoff")}</li> : null}
         {p.offersPickup ? <li className="rounded-full bg-card px-3 py-1">{t("services.pickup")}</li> : null}

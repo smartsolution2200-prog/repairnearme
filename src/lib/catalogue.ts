@@ -18,6 +18,9 @@ export type PublicPartner = {
   offersDropoff: boolean;
   offersPickup: boolean;
   offersHomeVisit: boolean;
+  /** Map position (approximate when the shop hides its exact address). */
+  lat: number | null;
+  lng: number | null;
 };
 
 type CatalogueTable = "brands" | "service_categories" | "device_types";
@@ -75,6 +78,8 @@ function toPartner(p: PartnerRow): PublicPartner {
     offersDropoff: Boolean(p.offers_dropoff),
     offersPickup: Boolean(p.offers_pickup),
     offersHomeVisit: Boolean(p.offers_home_visit),
+    lat: typeof p.latitude === "number" ? p.latitude : null,
+    lng: typeof p.longitude === "number" ? p.longitude : null,
   };
 }
 
