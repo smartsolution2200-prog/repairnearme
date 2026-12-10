@@ -9,6 +9,7 @@ import LanguageSwitcher from "@/components/LanguageSwitcher";
 import AuthNav from "@/components/auth/AuthNav";
 import MainNav from "@/components/site/MainNav";
 import SiteFooter from "@/components/site/SiteFooter";
+import ShopAlert from "@/components/live/ShopAlert";
 import { Suspense } from "react";
 import "../globals.css";
 
@@ -66,6 +67,7 @@ export default async function LocaleLayout({
     Booking: allMessages.Booking,
     Addresses: allMessages.Addresses,
     Business: allMessages.Business,
+    ShopAlert: allMessages.ShopAlert,
   };
 
   return (
@@ -108,6 +110,7 @@ export default async function LocaleLayout({
               </div>
             </div>
           </header>
+          <ShopAlert />
           <main id="main" tabIndex={-1} className="flex flex-1 flex-col">
             {children}
           </main>

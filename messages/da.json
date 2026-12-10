@@ -1073,7 +1073,8 @@
     "companyLink": "Virksomhedskonto",
     "companyLinkFailed": "Reparationen er booket, men den kunne ikke føjes til din virksomhed. Den ligger under dine egne bookinger.",
     "backToCompany": "Tilbage til virksomhedskontoen",
-    "companyReadOnly": "Du ser reparationen som virksomheden. Medarbejderen, der bookede den, skriver med værkstedet."
+    "companyReadOnly": "Du ser reparationen som virksomheden. Medarbejderen, der bookede den, skriver med værkstedet.",
+    "noOtherShop": "Der er ikke andre godkendte værksteder at flytte opgaven til."
   },
   "Booking": {
     "title": "Book en reparation",
@@ -1689,5 +1690,11 @@
       "partner": "Værksted",
       "admin": "RepairNearMe"
     }
+  },
+  "ShopAlert": {
+    "banner": "{count, plural, one {Du har # ny bookingforespørgsel} other {Du har # nye bookingforespørgsler}}, der venter på svar.",
+    "notice": "Ny bookingforespørgsel",
+    "open": "Se forespørgsler",
+    "enable": "Slå notifikationer til"
   }
 }
