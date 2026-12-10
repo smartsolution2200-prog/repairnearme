@@ -128,29 +128,32 @@ async function Shop({
         ) : null}
       </section>
 
-      <section aria-labelledby="shop-repairs-heading" className={CARD}>
-        <h2 id="shop-repairs-heading" className="text-lg font-semibold">
-          {t("repairsHeading")}
-        </h2>
-        {repairs.length ? (
-          <ul className="flex flex-col divide-y divide-border">
-            {repairs.map((slug) => {
-              const ore = offer?.prices[slug];
-              return (
-                <li key={slug} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2">
-                  <span>{categoryNames.get(slug)}</span>
-                  <span className={ore == null ? "text-sm text-muted" : "font-semibold"}>
-                    {ore == null ? ts("priceOnQuote") : ts("priceFrom", { price: formatKr(ore, locale) })}
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-        ) : (
-          <p className="text-muted">{t("noRepairs")}</p>
-        )}
-        {repairs.length ? <p className="text-sm text-muted">{t("priceNote")}</p> : null}
-      </section>
+      {/* The generic "from" prices only when the shop has no per-model price list. */}
+      {priceList?.length ? null : (
+        <section aria-labelledby="shop-repairs-heading" className={CARD}>
+          <h2 id="shop-repairs-heading" className="text-lg font-semibold">
+            {t("repairsHeading")}
+          </h2>
+          {repairs.length ? (
+            <ul className="flex flex-col divide-y divide-border">
+              {repairs.map((slug) => {
+                const ore = offer?.prices[slug];
+                return (
+                  <li key={slug} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2">
+                    <span>{categoryNames.get(slug)}</span>
+                    <span className={ore == null ? "text-sm text-muted" : "font-semibold"}>
+                      {ore == null ? ts("priceOnQuote") : ts("priceFrom", { price: formatKr(ore, locale) })}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <p className="text-muted">{t("noRepairs")}</p>
+          )}
+          {repairs.length ? <p className="text-sm text-muted">{t("priceNote")}</p> : null}
+        </section>
+      )}
 
       {priceList?.length ? (
         <PriceList
