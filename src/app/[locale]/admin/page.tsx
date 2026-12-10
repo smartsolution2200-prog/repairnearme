@@ -16,7 +16,7 @@ const SECTIONS = [
   "dashboard", "liveMarketplace", "customers", "partnerShops", "technicians",
   "businessAccounts", "allJobs", "jobAllocation", "pickupDelivery", "liveMap",
   "payments", "commissions", "partnerPayouts", "discounts", "reviews",
-  "support", "disputes", "reports", "notifications", "websiteContent",
+  "support", "messages", "disputes", "reports", "notifications", "websiteContent",
   "categories", "pricingRules", "serviceAreas", "settings", "auditLogs",
 ] as const;
 
@@ -27,6 +27,7 @@ const LIVE_SECTIONS = {
   jobAllocation: "/admin/jobs",
   reviews: "/admin/reviews",
   support: "/admin/support",
+  messages: "/admin/messages",
   auditLogs: "/admin/audit",
   businessAccounts: "/admin/business",
   categories: "/admin/catalogue",

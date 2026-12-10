@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { toLocale } from "@/lib/auth/redirects";
-import { getBrands, getCategories, getFeaturedPartners } from "@/lib/catalogue";
+import { getBrands, getCategories, getFeaturedPartners, getModelImages, getModels } from "@/lib/catalogue";
 import Icon, { type IconName } from "@/components/site/Icon";
 import { ServiceOptions } from "@/components/site/ServiceOptions";
 import { HowItWorksSteps } from "@/components/site/HowItWorksSteps";
@@ -46,6 +46,23 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             className="flex w-full max-w-2xl flex-col gap-3 rounded-card border border-border bg-background p-3 shadow-sm sm:flex-row sm:items-end"
           >
             <div className="flex flex-1 flex-col gap-1">
+              <label htmlFor="hero-device" className="px-1 text-sm font-semibold">
+                {t("hero.deviceLabel")}
+              </label>
+              <input
+                id="hero-device"
+                name="device"
+                type="text"
+                list="hero-models"
+                autoComplete="off"
+                placeholder={t("hero.devicePlaceholder")}
+                className="min-h-11 rounded-xl border border-border px-3 text-base"
+              />
+              <Suspense fallback={null}>
+                <ModelOptions />
+              </Suspense>
+            </div>
+            <div className="flex flex-1 flex-col gap-1">
               <label htmlFor="hero-q" className="px-1 text-sm font-semibold">
                 {t("hero.inputLabel")}
               </label>
@@ -63,7 +80,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               {t("hero.submit")}
             </button>
           </form>
-          <p className="text-sm text-muted">{t("hero.notOpen")}</p>
+          <p className="text-sm text-muted">{t("hero.hint")}</p>
         </div>
       </section>
 
@@ -82,6 +99,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
       <Suspense fallback={null}>
         <Brands locale={locale} />
+      </Suspense>
+
+      <Suspense fallback={null}>
+        <PopularModels locale={locale} />
       </Suspense>
 
       <Suspense fallback={null}>
@@ -200,6 +221,47 @@ async function Categories({ locale }: { locale: Locale }) {
               className="inline-flex min-h-11 items-center rounded-full border border-border px-4 text-sm font-medium hover:border-primary hover:text-primary"
             >
               {c.name}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** Model names for the hero's device field (browser suggestions). */
+async function ModelOptions() {
+  const models = await getModels();
+  if (!models?.length) return null;
+  return (
+    <datalist id="hero-models">
+      {models.map((m) => <option key={m.id} value={m.name} />)}
+    </datalist>
+  );
+}
+
+/** Models with a picture, newest first per brand: one tap searches shops that repair it. */
+async function PopularModels({ locale }: { locale: Locale }) {
+  const [models, images] = await Promise.all([getModels(), getModelImages()]);
+  const shown = (models ?? []).filter((m) => images.has(`${m.brand}/${m.slug}`)).slice(0, 12);
+  if (!shown.length) return null;
+  const t = await getTranslations({ locale, namespace: "Home" });
+  return (
+    <section aria-labelledby="models-heading" className={section}>
+      <h2 id="models-heading" className="text-3xl font-bold tracking-tight">
+        {t("models.heading")}
+      </h2>
+      <p className="mt-2 max-w-2xl text-muted">{t("models.intro")}</p>
+      <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">
+        {shown.map((m) => (
+          <li key={m.id}>
+            <Link
+              href={{ pathname: "/find-repair", query: { device: m.name } }}
+              className="flex h-full flex-col items-center gap-2 rounded-card border border-border bg-card p-3 text-center text-sm font-semibold hover:border-primary hover:text-primary"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={images.get(`${m.brand}/${m.slug}`)} alt="" width={96} height={96} loading="lazy" className="h-24 w-24 object-contain" />
+              {m.name}
             </Link>
           </li>
         ))}
