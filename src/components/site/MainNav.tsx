@@ -13,14 +13,14 @@ function NavLinks({ onDark = false }: { onDark?: boolean }) {
   return (
     <ul className={onDark ? "flex flex-col gap-1" : "flex flex-wrap items-center gap-1"}>
       {NAV_ITEMS.map(({ href, key }) => {
-        const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
+        const active = pathname.startsWith(href);
         return (
           <li key={key}>
             <Link
               href={href}
               aria-current={active ? "page" : undefined}
-              className={`inline-flex min-h-11 w-full items-center rounded-full px-3 text-sm font-medium hover:bg-card ${
-                active ? "text-primary underline decoration-2 underline-offset-8" : "text-foreground"
+              className={`inline-flex min-h-11 w-full items-center rounded-lg px-3 text-sm font-semibold hover:bg-card ${
+                active ? "bg-secondary-soft text-secondary-hover" : "text-foreground"
               }`}
             >
               {t(key)}
@@ -47,11 +47,11 @@ export default function MainNav() {
   }, [pathname]);
 
   return (
-    <nav aria-label={t("label")} className="order-last w-full lg:order-none lg:w-auto">
-      <div className="hidden lg:block">
+    <nav aria-label={t("label")} className="order-last w-full xl:order-none xl:w-auto">
+      <div className="hidden xl:block">
         <NavLinks />
       </div>
-      <details ref={details} className="group lg:hidden">
+      <details ref={details} className="group xl:hidden">
         <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-full border border-border px-4 text-sm font-semibold [&::-webkit-details-marker]:hidden">
           <Icon name="menu" className="h-5 w-5" />
           {t("menu")}

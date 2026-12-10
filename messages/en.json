@@ -205,10 +205,17 @@
       "submit": "Find repair",
       "deviceLabel": "Your device or repair",
       "devicePlaceholder": "e.g. iPhone 13 screen",
-      "hint": "Fill in one or both. You see the shop's price before you book, and the shop asks for your approval before any extra work."
+      "hint": "Fill in one or both. You see the shop's price before you book, and the shop asks for your approval before any extra work.",
+      "mapHeading": "{count, plural, =0 {Repair shops on the map} one {# approved repair shop on the map} other {# approved repair shops on the map}}",
+      "mapCta": "Search near you",
+      "mapLabel": "Map of approved repair shops in Copenhagen",
+      "mapCentre": "Copenhagen city centre",
+      "mapNote": "Live from our list of approved shops. Tap a pin to open the shop and its prices.",
+      "mapEmpty": "Approved shops appear here as soon as they are approved."
     },
     "categories": {
-      "heading": "What needs fixing?"
+      "heading": "What needs fixing?",
+      "intro": "Pick the problem to see approved shops that fix it and their prices."
     },
     "services": {
       "heading": "Four ways to get it repaired",
@@ -344,6 +351,25 @@
         "RepairNearMe Rewards",
         "Monthly invoices for companies"
       ]
+    },
+    "trust": {
+      "label": "Why RepairNearMe",
+      "approved": {
+        "title": "Approved shops",
+        "body": "Every shop is reviewed before it is shown."
+      },
+      "prices": {
+        "title": "Prices incl. VAT",
+        "body": "See the shop's price before you book."
+      },
+      "approval": {
+        "title": "Your approval first",
+        "body": "No extra work without your OK."
+      },
+      "tracking": {
+        "title": "Follow every step",
+        "body": "Status updates with date and time."
+      }
     }
   },
   "Services": {

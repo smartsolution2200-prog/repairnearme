@@ -10,6 +10,7 @@ import { Link } from "@/i18n/navigation";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import AuthNav from "@/components/auth/AuthNav";
 import MainNav from "@/components/site/MainNav";
+import Icon from "@/components/site/Icon";
 import SiteFooter from "@/components/site/SiteFooter";
 import ShopAlert from "@/components/live/ShopAlert";
 import { Suspense } from "react";
@@ -91,18 +92,23 @@ export default async function LocaleLayout({
           >
             {t("skipToContent")}
           </a>
-          <header className="border-b border-border print:hidden">
-            <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-6">
+          <header className="sticky top-0 z-40 border-b border-border bg-background/95 shadow-sm backdrop-blur print:static print:hidden">
+            <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2 sm:px-6">
               <Link
                 href="/"
                 aria-label={t("homeLink")}
-                className="text-lg font-bold tracking-tight text-foreground"
+                className="flex min-h-11 items-center gap-2 text-xl font-bold tracking-tight text-primary"
               >
-                {t.rich("brandMark", {
-                  accent: (chunks) => (
-                    <span className="text-primary">{chunks}</span>
-                  ),
-                })}
+                <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-white">
+                  <Icon name="wrench" className="h-5 w-5" />
+                </span>
+                <span>
+                  {t.rich("brandMark", {
+                    accent: (chunks) => (
+                      <span className="text-accent">{chunks}</span>
+                    ),
+                  })}
+                </span>
               </Link>
               <MainNav />
               <div className="flex flex-wrap items-center gap-1">
