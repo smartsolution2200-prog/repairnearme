@@ -1074,7 +1074,8 @@
     "companyLinkFailed": "The repair is booked, but it could not be added to your company. It is in your own bookings.",
     "backToCompany": "Back to the company account",
     "companyReadOnly": "You are viewing this repair as the company. The employee who booked it writes to the shop.",
-    "noOtherShop": "There is no other approved shop to move this job to."
+    "noOtherShop": "There is no other approved shop to move this job to.",
+    "priceOnQuoteShort": "Price on quote"
   },
   "Booking": {
     "title": "Book a repair",
@@ -1759,5 +1760,46 @@
       "size": "The file is larger than 20 MB.",
       "failed": "The upload failed. Please try again."
     }
+  },
+  "Board": {
+    "title": "Repair tracker",
+    "updated": "Updated",
+    "search": "Search reference, name, phone or model",
+    "live": "Live",
+    "filter": "Service",
+    "all": "All",
+    "col": {
+      "new": "New",
+      "diagnosing": "Diagnosing",
+      "approval": "Awaiting approval",
+      "repairing": "Repairing",
+      "ready": "Ready",
+      "collected": "Collected"
+    },
+    "hint": {
+      "new": "New requests to accept",
+      "diagnosing": "Received, being checked",
+      "approval": "Waiting for the customer to approve a price",
+      "repairing": "Repair in progress",
+      "ready": "Ready for pickup or delivery",
+      "collected": "Handed back (last 3 days)"
+    },
+    "paymentDue": "{count} awaiting payment",
+    "today": "{count} today",
+    "ageMin": "{n} min ago",
+    "ageHours": "{n} h ago",
+    "ageDays": "{n} d ago",
+    "preferred": "Preferred: {when}",
+    "overdue": "Waiting {days} days",
+    "paid": "Paid",
+    "undo": "Undo",
+    "due": "Payment due",
+    "registerPayment": "Register payment",
+    "open": "Open",
+    "openFor": "Open job {ref}",
+    "empty": "No jobs",
+    "listView": "List view",
+    "board": "Tracker board",
+    "allShops": "All shops"
   }
 }

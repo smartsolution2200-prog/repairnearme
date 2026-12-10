@@ -28,7 +28,7 @@ const LIVE_SECTIONS = {
   reviews: "/admin/reviews",
   support: "/admin/support",
   messages: "/admin/messages",
-  liveMarketplace: "/admin/jobs",
+  liveMarketplace: "/partner/board",
   liveMap: "/admin/map",
   technicians: "/admin/technicians",
   notifications: "/admin/notifications",

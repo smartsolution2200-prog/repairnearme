@@ -124,7 +124,9 @@ export async function changeJobStatus(formData: FormData): Promise<void> {
   const back = String(formData.get("back") ?? "");
   const partnerId = String(formData.get("partnerId") ?? "");
   const target =
-    back === "partner" && UUID.test(partnerId)
+    back === "board" && UUID.test(partnerId)
+      ? { pathname: "/partner/board" as const, query: { id: partnerId } }
+      : back === "partner" && UUID.test(partnerId)
       ? { pathname: "/partner/jobs" as const, query: { id: partnerId } }
       : back === "admin"
         ? { pathname: "/admin/jobs" as const, query: {} as Record<string, string> }

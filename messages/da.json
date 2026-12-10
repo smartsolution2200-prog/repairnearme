@@ -1074,7 +1074,8 @@
     "companyLinkFailed": "Reparationen er booket, men den kunne ikke føjes til din virksomhed. Den ligger under dine egne bookinger.",
     "backToCompany": "Tilbage til virksomhedskontoen",
     "companyReadOnly": "Du ser reparationen som virksomheden. Medarbejderen, der bookede den, skriver med værkstedet.",
-    "noOtherShop": "Der er ikke andre godkendte værksteder at flytte opgaven til."
+    "noOtherShop": "Der er ikke andre godkendte værksteder at flytte opgaven til.",
+    "priceOnQuoteShort": "Pris efter tilbud"
   },
   "Booking": {
     "title": "Book en reparation",
@@ -1759,5 +1760,46 @@
       "size": "Filen er større end 20 MB.",
       "failed": "Upload mislykkedes. Prøv igen."
     }
+  },
+  "Board": {
+    "title": "Reparationstracker",
+    "updated": "Opdateret",
+    "search": "Søg reference, navn, telefon eller model",
+    "live": "Live",
+    "filter": "Service",
+    "all": "Alle",
+    "col": {
+      "new": "Nye",
+      "diagnosing": "Fejlsøgning",
+      "approval": "Afventer godkendelse",
+      "repairing": "Repareres",
+      "ready": "Klar",
+      "collected": "Afhentet"
+    },
+    "hint": {
+      "new": "Nye forespørgsler, der skal accepteres",
+      "diagnosing": "Modtaget, undersøges",
+      "approval": "Venter på kundens godkendelse af pris",
+      "repairing": "Reparation i gang",
+      "ready": "Klar til afhentning eller levering",
+      "collected": "Udleveret (seneste 3 dage)"
+    },
+    "paymentDue": "{count} afventer betaling",
+    "today": "{count} i dag",
+    "ageMin": "{n} min siden",
+    "ageHours": "{n} t siden",
+    "ageDays": "{n} d siden",
+    "preferred": "Ønsket: {when}",
+    "overdue": "Venter {days} dage",
+    "paid": "Betalt",
+    "undo": "Fortryd",
+    "due": "Mangler betaling",
+    "registerPayment": "Registrér betaling",
+    "open": "Åbn",
+    "openFor": "Åbn sag {ref}",
+    "empty": "Ingen sager",
+    "listView": "Listevisning",
+    "board": "Trackertavle",
+    "allShops": "Alle butikker"
   }
 }
