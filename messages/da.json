@@ -1920,5 +1920,9 @@
     "commission": "Provision",
     "shop": "Butik",
     "note": "Reparationsværdi og provision kommer fra afsluttede sager med en pris."
+  },
+  "Email": {
+    "subject": "RepairNearMe: opdatering på {ref}",
+    "footer": "Se alle detaljer på https://repairnearme.dk\n\nDenne e-mail er sendt automatisk af RepairNearMe."
   }
 }
