@@ -167,7 +167,8 @@
         "rating": "{n} af 5",
         "error": "Tallene kunne ikke hentes. Prøv igen om lidt.",
         "moneyNote": "Transaktionsværdi, kommission, udbetalinger og refusioner vises her, når onlinebetaling er koblet på. De er ikke tilgængelige endnu."
-      }
+      },
+      "trackerBoard": "Reparationstracker (alle butikker)"
     }
   },
   "Nav": {
@@ -1795,7 +1796,7 @@
     "ageDays": "{n} d siden",
     "preferred": "Ønsket: {when}",
     "overdue": "Venter {days} dage",
-    "paid": "Betalt",
+    "paid": "Betalt i butikken",
     "undo": "Fortryd",
     "due": "Mangler betaling",
     "registerPayment": "Registrér betaling",
@@ -1806,7 +1807,11 @@
     "board": "Trackertavle",
     "allShops": "Alle butikker",
     "order": "Ordre {number}",
-    "discount": "kode {code} −{pct}%"
+    "discount": "kode {code} −{pct}%",
+    "refresh": "Opdatér",
+    "settings": "Butiksindstillinger",
+    "messages": "Beskeder",
+    "photos": "Billeder og video"
   },
   "Cart": {
     "title": "Din kurv",

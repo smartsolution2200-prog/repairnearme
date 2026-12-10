@@ -167,7 +167,8 @@
         "rating": "{n} of 5",
         "error": "The numbers could not be loaded. Try again in a moment.",
         "moneyNote": "Transaction value, commission, payouts and refunds will appear here once online payment is connected. They are not available yet."
-      }
+      },
+      "trackerBoard": "Repair tracker (all shops)"
     }
   },
   "Nav": {
@@ -1795,7 +1796,7 @@
     "ageDays": "{n} d ago",
     "preferred": "Preferred: {when}",
     "overdue": "Waiting {days} days",
-    "paid": "Paid",
+    "paid": "Paid in shop",
     "undo": "Undo",
     "due": "Payment due",
     "registerPayment": "Register payment",
@@ -1806,7 +1807,11 @@
     "board": "Tracker board",
     "allShops": "All shops",
     "order": "Order {number}",
-    "discount": "code {code} −{pct}%"
+    "discount": "code {code} −{pct}%",
+    "refresh": "Refresh",
+    "settings": "Shop settings",
+    "messages": "Messages",
+    "photos": "Photos and videos"
   },
   "Cart": {
     "title": "Your cart",
