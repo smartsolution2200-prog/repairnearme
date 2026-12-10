@@ -9,6 +9,7 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
 
 ## Completed work
 
+- 2026-12-10: Repair theme pass: sticky header with wrench logo mark (nav inline from xl, Home link dropped), navy hero with search card beside a live OpenStreetMap of approved shops (getFeaturedPartners), trust strip, icon tiles per repair category (new icons in Icon.tsx), dark navy footer. Tests: npm test 87/87, typecheck, lint, build; Playwright at 1440/820/390px on /en, /da/find-repair, /en/how-it-works: 200, no horizontal overflow (map tiles blocked in the container, load on the live site).
 - 2026-12-10: Seven-step customer journey (owner's list) on the home page and How it works, da+en (`HowItWorksSteps` now reads `HowItWorks.journey`). Online payment and Rewards are labelled "coming later". Tests: npm test 87/87, typecheck, lint, build; both pages checked in both languages.
 - 2026-12-10: Website audit and polish (one PR):
   - Design system: new tokens in `globals.css` (deep navy primary, medium blue secondary, teal accent, charcoal text, light grey surfaces, warning colours) and shared classes `btn-primary/secondary/outline`, `surface`, `surface-muted`, `badge-*`, `alert-*`, `field`, `link`. Every page picks up the palette through the tokens.

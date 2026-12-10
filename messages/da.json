@@ -205,10 +205,17 @@
       "submit": "Find reparation",
       "deviceLabel": "Din enhed eller reparation",
       "devicePlaceholder": "fx iPhone 13 skærm",
-      "hint": "Udfyld det ene eller begge. Du ser værkstedets pris, før du booker, og værkstedet beder om din godkendelse før ekstra arbejde."
+      "hint": "Udfyld det ene eller begge. Du ser værkstedets pris, før du booker, og værkstedet beder om din godkendelse før ekstra arbejde.",
+      "mapHeading": "{count, plural, =0 {Værksteder på kortet} one {# godkendt værksted på kortet} other {# godkendte værksteder på kortet}}",
+      "mapCta": "Søg nær dig",
+      "mapLabel": "Kort over godkendte værksteder i København",
+      "mapCentre": "Københavns centrum",
+      "mapNote": "Direkte fra vores liste over godkendte værksteder. Tryk på en nål for at åbne værkstedet og dets priser.",
+      "mapEmpty": "Godkendte værksteder vises her, så snart de er godkendt."
     },
     "categories": {
-      "heading": "Hvad skal repareres?"
+      "heading": "Hvad skal repareres?",
+      "intro": "Vælg problemet, og se godkendte værksteder, der fikser det, og deres priser."
     },
     "services": {
       "heading": "Fire måder at få det repareret på",
@@ -344,6 +351,25 @@
         "RepairNearMe Rewards",
         "Månedlige fakturaer til virksomheder"
       ]
+    },
+    "trust": {
+      "label": "Derfor RepairNearMe",
+      "approved": {
+        "title": "Godkendte værksteder",
+        "body": "Alle værksteder gennemgås, før de vises."
+      },
+      "prices": {
+        "title": "Priser inkl. moms",
+        "body": "Se værkstedets pris, før du booker."
+      },
+      "approval": {
+        "title": "Din godkendelse først",
+        "body": "Intet ekstra arbejde uden dit OK."
+      },
+      "tracking": {
+        "title": "Følg hvert trin",
+        "body": "Statusopdateringer med dato og tid."
+      }
     }
   },
   "Services": {

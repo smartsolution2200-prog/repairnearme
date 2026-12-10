@@ -15,12 +15,15 @@ export default function ShopMap({
   label,
   originLabel,
   googleLabel,
+  className = "h-72 sm:h-96",
 }: {
   origin: { lat: number; lng: number };
   shops: MapShop[];
   label: string;
   originLabel: string;
   googleLabel: string;
+  /** Height classes for the map box. */
+  className?: string;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const key = JSON.stringify([origin, shops.map((s) => s.id)]);
@@ -37,12 +40,12 @@ export default function ShopMap({
       }).addTo(map);
       const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
       const points: [number, number][] = [[origin.lat, origin.lng]];
-      L.circleMarker([origin.lat, origin.lng], { radius: 7, color: "#0f172a", fillColor: "#0f172a", fillOpacity: 0.9 })
+      L.circleMarker([origin.lat, origin.lng], { radius: 7, color: "#13294b", fillColor: "#13294b", fillOpacity: 0.9 })
         .bindTooltip(esc(originLabel))
         .addTo(map);
       for (const s of shops) {
         points.push([s.lat, s.lng]);
-        L.circleMarker([s.lat, s.lng], { radius: 10, color: "#ffffff", weight: 2, fillColor: "#1d4ed8", fillOpacity: 1 })
+        L.circleMarker([s.lat, s.lng], { radius: 10, color: "#ffffff", weight: 2, fillColor: "#0f766e", fillOpacity: 1 })
           .bindPopup(
             `<strong><a href="${esc(s.href)}">${esc(s.name)}</a></strong><br>` +
               `<a href="${esc(s.googleHref)}" target="_blank" rel="noopener noreferrer">${esc(googleLabel)}</a>`,
@@ -64,7 +67,7 @@ export default function ShopMap({
       ref={box}
       role="region"
       aria-label={label}
-      className="z-0 h-72 w-full overflow-hidden rounded-card border border-border sm:h-96"
+      className={`z-0 w-full overflow-hidden rounded-card border border-border ${className}`}
     />
   );
 }

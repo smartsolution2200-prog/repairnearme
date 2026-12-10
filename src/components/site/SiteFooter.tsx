@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { SITE } from "@/lib/site";
 import { NAV_ITEMS } from "./nav";
+import Icon from "./Icon";
 
 const LEGAL = [
   { href: "/privacy", key: "privacy" },
@@ -11,7 +12,7 @@ const LEGAL = [
   { href: "/terms", key: "terms" },
 ] as const;
 
-const linkClass = "inline-flex min-h-11 items-center text-sm text-muted hover:text-foreground hover:underline";
+const linkClass = "inline-flex min-h-11 items-center text-sm text-white/80 hover:text-white hover:underline";
 
 export default async function SiteFooter({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: "Footer" });
@@ -19,19 +20,22 @@ export default async function SiteFooter({ locale }: { locale: Locale }) {
   const settings = await getSiteSettings();
   const email = settings.support_email || SITE.contactEmail;
   return (
-    <footer className="border-t border-border bg-card print:hidden">
+    <footer className="bg-primary text-white print:hidden">
       <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
         <div>
-          <p className="text-lg font-bold">
-            Repair<span className="text-secondary">NearMe</span>
+          <p className="flex items-center gap-2 text-lg font-bold">
+            <span aria-hidden="true" className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-white">
+              <Icon name="wrench" className="h-5 w-5" />
+            </span>
+            Repair<span className="text-[#7dd3c8]">NearMe</span>
           </p>
-          <p className="mt-2 text-sm text-muted">{t("tagline")}</p>
-          <p className="mt-2 text-sm text-muted">{t("role")}</p>
+          <p className="mt-2 text-sm text-white/80">{t("tagline")}</p>
+          <p className="mt-2 text-sm text-white/80">{t("role")}</p>
         </div>
         <nav aria-labelledby="footer-site-heading">
           <h2 id="footer-site-heading" className="text-sm font-semibold">{t("siteHeading")}</h2>
           <ul className="mt-2">
-            {NAV_ITEMS.filter((i) => i.href !== "/").map(({ href, key }) => (
+            {NAV_ITEMS.map(({ href, key }) => (
               <li key={key}>
                 <Link href={href} className={linkClass}>{nav(key)}</Link>
               </li>
@@ -50,7 +54,7 @@ export default async function SiteFooter({ locale }: { locale: Locale }) {
         </nav>
         <div>
           <h2 className="text-sm font-semibold">{t("contactHeading")}</h2>
-          <p className="mt-2 text-sm text-muted">{t("city")}</p>
+          <p className="mt-2 text-sm text-white/80">{t("city")}</p>
           <a href={`mailto:${email}`} className={linkClass}>
             {email}
           </a>

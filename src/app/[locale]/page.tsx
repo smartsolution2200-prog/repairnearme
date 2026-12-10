@@ -8,14 +8,14 @@ import { getBrands, getCategories, getFeaturedPartners, getModelImages, getModel
 import Icon, { type IconName } from "@/components/site/Icon";
 import { ServiceOptions } from "@/components/site/ServiceOptions";
 import { HowItWorksSteps } from "@/components/site/HowItWorksSteps";
+import ShopMap from "@/components/search/ShopMap";
+import { SITE } from "@/lib/site";
 
 // Homepage (spec section 10). Only real data is shown: brands, categories
 // and partners come from the database. No invented providers, prices,
 // ratings or reviews (CLAUDE.md honesty rules).
 
-const section = "mx-auto w-full max-w-6xl px-4 sm:px-6";
-const ctaPrimary =
-  "inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-6 font-semibold text-primary-foreground hover:bg-primary-hover";
+const section = "mx-auto w-full max-w-7xl px-4 sm:px-6";
 const ctaSecondary =
   "inline-flex min-h-11 items-center justify-center rounded-full border border-foreground px-6 font-semibold hover:bg-card";
 
@@ -26,65 +26,55 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const settings = await getSiteSettings();
 
   return (
-    <div className="flex flex-col gap-16 pb-16 sm:gap-24">
-      {/* 1 + 2. Hero with location search / find repair near me */}
-      <section aria-labelledby="hero-heading" className="bg-card">
-        <div className={`${section} flex flex-col gap-6 py-12 sm:py-20`}>
-          <p className="text-sm font-semibold uppercase tracking-widest text-primary">
-            {t("hero.eyebrow")}
-          </p>
-          <h1
-            id="hero-heading"
-            className="max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-6xl"
-          >
-            {settings[`hero_title_${locale}`] || t("hero.title")}
-          </h1>
-          <p className="max-w-2xl text-lg leading-8 text-muted">{settings[`hero_subtitle_${locale}`] || t("hero.intro")}</p>
-          <form
-            action={`/${locale}/find-repair`}
-            method="get"
-            role="search"
-            aria-label={t("hero.searchLabel")}
-            className="flex w-full max-w-2xl flex-col gap-3 rounded-card border border-border bg-background p-3 shadow-sm sm:flex-row sm:items-end"
-          >
-            <div className="flex flex-1 flex-col gap-1">
-              <label htmlFor="hero-device" className="px-1 text-sm font-semibold">
-                {t("hero.deviceLabel")}
-              </label>
-              <input
-                id="hero-device"
-                name="device"
-                type="text"
-                list="hero-models"
-                autoComplete="off"
-                placeholder={t("hero.devicePlaceholder")}
-                className="min-h-11 rounded-xl border border-border px-3 text-base"
-              />
-              <Suspense fallback={null}>
-                <ModelOptions />
-              </Suspense>
-            </div>
-            <div className="flex flex-1 flex-col gap-1">
-              <label htmlFor="hero-q" className="px-1 text-sm font-semibold">
-                {t("hero.inputLabel")}
-              </label>
-              <input
-                id="hero-q"
-                name="q"
-                type="text"
-                autoComplete="street-address"
-                placeholder={t("hero.inputPlaceholder")}
-                className="min-h-11 rounded-xl border border-border px-3 text-base"
-              />
-            </div>
-            <button type="submit" className={`${ctaPrimary} gap-2`}>
-              <Icon name="search" className="h-5 w-5" />
-              {t("hero.submit")}
-            </button>
-          </form>
-          <p className="text-sm text-muted">{t("hero.hint")}</p>
+    <div className="flex flex-col gap-16 pb-16 sm:gap-20">
+      {/* 1 + 2. Hero: repair search beside a live map of approved shops */}
+      <section aria-labelledby="hero-heading" className="bg-primary text-white">
+        <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:py-16">
+          <div className="flex flex-col gap-6">
+            <p className="inline-flex items-center gap-2 self-start rounded-full bg-white/10 px-3 py-1 text-sm font-semibold text-[#9fe3da]">
+              <Icon name="pin" className="h-4 w-4" />
+              {t("hero.eyebrow")}
+            </p>
+            <h1 id="hero-heading" className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
+              {settings[`hero_title_${locale}`] || t("hero.title")}
+            </h1>
+            <p className="max-w-xl text-lg leading-8 text-white/85">{settings[`hero_subtitle_${locale}`] || t("hero.intro")}</p>
+            <form
+              action={`/${locale}/find-repair`}
+              method="get"
+              role="search"
+              aria-label={t("hero.searchLabel")}
+              className="flex w-full flex-col gap-3 rounded-card bg-background p-4 text-foreground shadow-xl sm:p-5"
+            >
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div className="flex flex-col gap-1">
+                  <label htmlFor="hero-device" className="text-sm font-semibold">{t("hero.deviceLabel")}</label>
+                  <input id="hero-device" name="device" type="text" list="hero-models" autoComplete="off"
+                    placeholder={t("hero.devicePlaceholder")} className="field" />
+                  <Suspense fallback={null}>
+                    <ModelOptions />
+                  </Suspense>
+                </div>
+                <div className="flex flex-col gap-1">
+                  <label htmlFor="hero-q" className="text-sm font-semibold">{t("hero.inputLabel")}</label>
+                  <input id="hero-q" name="q" type="text" autoComplete="postal-code"
+                    placeholder={t("hero.inputPlaceholder")} className="field" />
+                </div>
+              </div>
+              <button type="submit" className="btn bg-accent text-white hover:bg-[#0b5e58]">
+                <Icon name="search" className="h-5 w-5" />
+                {t("hero.submit")}
+              </button>
+              <p className="text-sm text-muted">{t("hero.hint")}</p>
+            </form>
+          </div>
+          <Suspense fallback={<div className="h-80 rounded-card bg-white/10 lg:h-[26rem]" />}>
+            <HeroMap locale={locale} />
+          </Suspense>
         </div>
       </section>
+
+      <TrustBar locale={locale} />
 
       <Suspense fallback={null}>
         <Categories locale={locale} />
@@ -221,14 +211,18 @@ async function Categories({ locale }: { locale: Locale }) {
       <h2 id="categories-heading" className="text-3xl font-bold tracking-tight">
         {t("categories.heading")}
       </h2>
-      <ul className="mt-6 flex flex-wrap gap-2">
+      <p className="mt-2 max-w-2xl text-muted">{t("categories.intro")}</p>
+      <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         {categories.map((c) => (
           <li key={c.slug}>
             <Link
               href={{ pathname: "/find-repair", query: { category: c.slug } }}
-              className="inline-flex min-h-11 items-center rounded-full border border-border px-4 text-sm font-medium hover:border-primary hover:text-primary"
+              className="group flex h-full min-h-20 items-center gap-3 rounded-card border border-border bg-background p-4 font-semibold shadow-sm transition-colors hover:border-accent hover:bg-accent-soft"
             >
-              {c.name}
+              <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent group-hover:bg-accent group-hover:text-white">
+                <Icon name={CATEGORY_ICON[c.slug] ?? "wrench"} className="h-6 w-6" />
+              </span>
+              <span className="text-sm leading-5">{c.name}</span>
             </Link>
           </li>
         ))}
@@ -453,6 +447,81 @@ async function Rewards({ locale }: { locale: Locale }) {
           ))}
         </ul>
       </div>
+    </section>
+  );
+}
+
+const CATEGORY_ICON: Record<string, IconName> = {
+  "screen-replacement": "screen",
+  "battery-replacement": "battery",
+  "charging-port": "plug",
+  camera: "camera",
+  speaker: "speaker",
+  microphone: "mic",
+  "back-glass": "backglass",
+  "water-damage-inspection": "water",
+  "software-troubleshooting": "software",
+  "data-recovery-enquiry": "data",
+  "other-hardware-repair": "wrench",
+};
+
+/** Live map of approved shops near the city centre (OpenStreetMap, no key). */
+async function HeroMap({ locale }: { locale: Locale }) {
+  const [partners, t, ts] = await Promise.all([
+    getFeaturedPartners(),
+    getTranslations({ locale, namespace: "Home.hero" }),
+    getTranslations({ locale, namespace: "Search" }),
+  ]);
+  const shops = (partners ?? []).flatMap((p) =>
+    p.lat !== null && p.lng !== null
+      ? [{ id: p.id, name: p.name, lat: p.lat, lng: p.lng, href: `/${locale}/repair-shop?id=${p.id}`,
+          googleHref: `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}` }]
+      : [],
+  );
+  return (
+    <div className="flex flex-col gap-3 rounded-card bg-white/10 p-3 ring-1 ring-white/15">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+        <p className="flex items-center gap-2 font-semibold">
+          <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#5eead4]" />
+          {t("mapHeading", { count: shops.length })}
+        </p>
+        <Link href="/find-repair" className="text-sm font-semibold text-white underline underline-offset-2">
+          {t("mapCta")}
+        </Link>
+      </div>
+      <div className="bg-background text-foreground rounded-card">
+        <ShopMap origin={SITE.launchCity} shops={shops} label={t("mapLabel")} originLabel={t("mapCentre")}
+          googleLabel={ts("openInGoogleMaps")} className="h-80 lg:h-[24rem]" />
+      </div>
+      <p className="px-1 text-xs text-white/75">{shops.length ? t("mapNote") : t("mapEmpty")}</p>
+    </div>
+  );
+}
+
+/** Short trust strip under the hero: only things the platform does today. */
+async function TrustBar({ locale }: { locale: Locale }) {
+  const t = await getTranslations({ locale, namespace: "Home.trust" });
+  const items: { icon: IconName; key: "approved" | "prices" | "approval" | "tracking" }[] = [
+    { icon: "shield", key: "approved" },
+    { icon: "tag", key: "prices" },
+    { icon: "check", key: "approval" },
+    { icon: "track", key: "tracking" },
+  ];
+  return (
+    <section aria-label={t("label")} className="-mt-16 sm:-mt-20">
+      <ul className={`${section} grid gap-3 sm:grid-cols-2 lg:grid-cols-4`}>
+        {items.map((i) => (
+          <li key={i.key} className="flex items-start gap-3 rounded-card border border-border bg-background p-4 shadow-md">
+            <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary text-white">
+              <Icon name={i.icon} className="h-5 w-5" />
+            </span>
+            <span>
+              <span className="block font-semibold">{t(`${i.key}.title`)}</span>
+              <span className="block text-sm text-muted">{t(`${i.key}.body`)}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
