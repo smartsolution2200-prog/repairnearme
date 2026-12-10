@@ -9,6 +9,8 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
 
 ## Completed work
 
+- 2026-12-10: Tracker board restyled after the owner's Print Tracker design (dark top bar with search, live clock, DA/EN; icon count chips; wide columns; rich cards with payment chip, gradient next-step button, message/photo/open icon buttons). Big "Tracker board" button on the shop page and admin page.
+
 - 2026-12-10: Booking emails. Every SMS notice event is also emailed (shop: partners.email; customer: login email) over SMTP from the web server (nodemailer; env SMTP_HOST/PORT/USER/PASS/FROM in selfhost/.env), logged in notification_log with channel email. Migration `20261210240000_email_notifications`.
 - 2026-11-29: Added `CLAUDE.md` (Claude Code rules) to the repo root.
 - 2026-11-29: Added the master spec at `docs/REPAIRNEARME_MASTER_SPEC.md`.

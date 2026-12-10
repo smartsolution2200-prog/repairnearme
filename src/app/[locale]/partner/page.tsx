@@ -98,6 +98,12 @@ async function PartnerDetails({
                 <dd>{t(`partner.statuses.${p.status}`)}</dd>
               </dl>
               <Link
+                href={{ pathname: "/partner/board", query: { id: p.partnerId } }}
+                className="mb-2 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-teal-600 to-slate-800 px-5 font-bold text-white shadow sm:w-auto sm:inline-flex"
+              >
+                🛠️ {tb("board")}
+              </Link>
+              <Link
                 href={{ pathname: "/partner/settings", query: { id: p.partnerId } }}
                 className="mt-2 inline-flex min-h-11 items-center font-semibold text-primary underline"
               >
@@ -114,12 +120,6 @@ async function PartnerDetails({
                 className="ml-4 mt-2 inline-flex min-h-11 items-center font-semibold text-primary underline"
               >
                 {tj("partnerLink")}
-              </Link>
-              <Link
-                href={{ pathname: "/partner/board", query: { id: p.partnerId } }}
-                className="ml-4 mt-2 inline-flex min-h-11 items-center font-semibold text-primary underline"
-              >
-                {tb("board")}
               </Link>
               {p.role === "technician" ? null : (
                 <Link
