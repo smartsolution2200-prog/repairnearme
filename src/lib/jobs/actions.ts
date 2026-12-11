@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect as nextRedirect } from "next/navigation";
 import { redirect } from "@/i18n/navigation";
 import { toLocale } from "@/lib/auth/redirects";
 import { getUserAccess } from "@/lib/auth/access";
@@ -9,6 +10,8 @@ import { getModelOffers, getModels, getOffers, getPartnerProfile } from "@/lib/c
 import { parsePriceKr } from "@/lib/partners/services";
 import { notifyJob } from "@/lib/notify/sms";
 import { isSmsEvent } from "@/lib/notify/sms-text";
+import { beginJobPayment, captureJobIfDue, releaseIfPriceChanged, releaseJobReservation } from "@/lib/payments/flow";
+import { CAPTURE_STATUSES } from "@/lib/payments/mobilepay-core";
 import {
   type BookingErrors,
   type BookingValues,
@@ -19,19 +22,20 @@ import {
   readBooking,
   validateBooking,
 } from "./status";
-import { CART_MAX, readCart, writeCart } from "./cart";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
 export type BookingState = {
   status: "idle" | "error";
   /** A key into Booking.errors. */
-  error?: "fixFields" | "notAvailable" | "signIn" | "generic" | "paused" | "cartFull";
+  error?: "fixFields" | "notAvailable" | "signIn" | "generic" | "paused" | "badCode";
   fieldErrors?: BookingErrors;
   values?: BookingValues;
   /** The company the booking is for, kept when the form comes back with errors. */
   businessId?: string;
   businessDeviceId?: string;
+  discountCode?: string;
+  payment?: string;
 };
 
 type BookInput = { partnerId: string; values: BookingValues; businessId: string; businessDeviceId: string };
@@ -118,10 +122,14 @@ async function bookOne({ partnerId, values, businessId, businessDeviceId }: Book
   return { ok: true, jobId: row.job_id, companyFailed };
 }
 
+/** Pay now only when the visit is soon: a MobilePay reservation can lapse after about 7 days. */
+const PAY_NOW_MAX_DAYS = 6;
+
 /**
- * A signed-in customer books a repair with an approved shop. With
- * intent=cart the checked booking goes into the cart instead, so several
- * repairs can be checked out together as one order.
+ * Checkout: a signed-in customer books a repair with an approved shop. With
+ * payment=mobilepay (and a fixed price) the customer goes straight on to
+ * MobilePay, which reserves the money; the shop confirms afterwards. A
+ * discount code is checked first, so a wrong code books nothing.
  */
 export async function createBooking(_prev: BookingState, formData: FormData): Promise<BookingState> {
   const locale = toLocale(formData.get("locale"));
@@ -129,66 +137,49 @@ export async function createBooking(_prev: BookingState, formData: FormData): Pr
   const rawBusiness = String(formData.get("businessId") ?? "");
   const businessId = UUID.test(rawBusiness) ? rawBusiness : "";
   const rawDevice = String(formData.get("businessDeviceId") ?? "");
+  const code = String(formData.get("discountCode") ?? "").trim().toUpperCase().slice(0, 30);
+  const payNow = formData.get("payment") === "mobilepay";
   const input: BookInput = {
     partnerId: String(formData.get("partnerId") ?? ""),
     values,
     businessId,
     businessDeviceId: businessId && UUID.test(rawDevice) ? rawDevice : "",
   };
-  if (!(await getUserAccess())) return { status: "error", error: "signIn", values };
-  const toCart = formData.get("intent") === "cart";
-  const result = await bookOne(input, !toCart);
-  if (!result.ok) return result.state;
-  if (toCart) {
-    const cart = await readCart();
-    if (cart.length >= CART_MAX || !(await writeCart([...cart, input]))) return { status: "error", error: "cartFull", values };
-    return redirect({ href: "/cart", locale });
-  }
-  revalidatePath(`/${locale}/bookings`);
-  return redirect({ href: { pathname: "/booking", query: { id: result.jobId, booked: "1", ...(result.companyFailed ? { company: "failed" } : {}) } }, locale });
-}
-
-/** Removes one repair from the cart. */
-export async function removeCartItem(formData: FormData): Promise<void> {
-  const locale = toLocale(formData.get("locale"));
-  const index = Number(formData.get("index"));
-  const cart = await readCart();
-  if (Number.isInteger(index) && index >= 0 && index < cart.length) await writeCart(cart.filter((_, i) => i !== index));
-  return redirect({ href: "/cart", locale });
-}
-
-/**
- * Checks out the cart: one order with an order number, one job per repair,
- * paid at the shop. Repairs that fail stay in the cart.
- */
-export async function checkoutCart(formData: FormData): Promise<void> {
-  const locale = toLocale(formData.get("locale"));
-  const code = String(formData.get("discountCode") ?? "").trim().toUpperCase().slice(0, 30);
-  if (!(await getUserAccess())) return redirect({ href: { pathname: "/login", query: { next: `/${locale}/cart` } }, locale });
-  const cart = await readCart();
-  if (!cart.length) return redirect({ href: "/cart", locale });
-  // Check everything first so a bad repair does not leave half an order.
-  for (const item of cart) {
-    const check = await bookOne(item, false);
-    if (!check.ok) return redirect({ href: { pathname: "/cart", query: { error: check.state.error ?? "generic" } }, locale });
-  }
+  const keep = { values, businessId, businessDeviceId: input.businessDeviceId, discountCode: code, payment: payNow ? "mobilepay" : "later" };
+  if (!(await getUserAccess())) return { status: "error", error: "signIn", ...keep };
   const supabase = await createClient();
-  const { data, error } = await supabase.rpc("create_repair_order", { p_discount_code: code || null });
-  const order = Array.isArray(data) ? (data[0] as { order_id?: string } | undefined) : undefined;
-  if (error || !order?.order_id) {
-    if (error?.code !== "22023") console.error("create order failed", error?.code);
-    return redirect({ href: { pathname: "/cart", query: { error: error?.code === "22023" ? "badCode" : "generic" } }, locale });
+  let orderId: string | null = null;
+  if (code) {
+    // Check the booking before the code is used up.
+    const check = await bookOne(input, false);
+    if (!check.ok) return { ...check.state, ...keep };
+    const { data, error } = await supabase.rpc("create_repair_order", { p_discount_code: code });
+    const order = Array.isArray(data) ? (data[0] as { order_id?: string } | undefined) : undefined;
+    if (error || !order?.order_id) {
+      if (error?.code !== "22023") console.error("create order failed", error?.code);
+      return { status: "error", error: error?.code === "22023" ? "badCode" : "generic", ...keep };
+    }
+    orderId = order.order_id;
   }
-  const left: BookInput[] = [];
-  for (const item of cart) {
-    const r = await bookOne(item, true);
-    if (!r.ok) { left.push(item); continue; }
-    const attached = await supabase.rpc("attach_job_to_order", { p_job_id: r.jobId, p_order_id: order.order_id });
+  const result = await bookOne(input, true);
+  if (!result.ok) return { ...result.state, ...keep };
+  if (orderId) {
+    const attached = await supabase.rpc("attach_job_to_order", { p_job_id: result.jobId, p_order_id: orderId });
     if (attached.error) console.error("attach job to order failed", attached.error.code);
   }
-  await writeCart(left);
   revalidatePath(`/${locale}/bookings`);
-  return redirect({ href: { pathname: "/order", query: { id: order.order_id, ...(left.length ? { partial: "1" } : {}) } }, locale });
+  const query: Record<string, string> = { id: result.jobId, booked: "1", ...(result.companyFailed ? { company: "failed" } : {}) };
+  if (payNow) {
+    const when = values.preferredTime ? copenhagenToDate(values.preferredTime) : null;
+    if (when && when.getTime() - Date.now() > PAY_NOW_MAX_DAYS * 86_400_000) {
+      query.pay = "pay_later";
+    } else {
+      const pay = await beginJobPayment(result.jobId, locale);
+      if ("url" in pay) nextRedirect(pay.url);
+      query.pay = pay.reason;
+    }
+  }
+  return redirect({ href: { pathname: "/booking", query }, locale });
 }
 
 /**
@@ -216,14 +207,26 @@ export async function changeJobStatus(formData: FormData): Promise<void> {
   }
   const supabase = await createClient();
   const { error } = await supabase.rpc("set_repair_job_status", { p_job_id: jobId, p_status: status, p_note: note });
+  let pay: string | undefined;
   if (error) console.error("job status change failed", error.code, error.hint);
-  else if (isSmsEvent(status)) await notifyJob(supabase, jobId, status);
+  else {
+    if (isSmsEvent(status)) await notifyJob(supabase, jobId, status);
+    // The database has allowed the step; now settle the MobilePay reservation to match it.
+    if (status === "rejected" || status === "cancelled") {
+      if (!(await releaseJobReservation(jobId))) pay = "cancel_failed";
+    } else if ((CAPTURE_STATUSES as readonly string[]).includes(status)) {
+      const r = await captureJobIfDue(jobId);
+      if (r === "captured") pay = "state_captured";
+      else if (r === "released") pay = "price_changed";
+      else if (r === "failed") pay = "capture_failed";
+    }
+  }
   revalidatePath(`/${locale}/booking`);
   revalidatePath(`/${locale}/bookings`);
   revalidatePath(`/${locale}/partner/jobs`);
   revalidatePath(`/${locale}/admin/jobs`);
   return redirect({
-    href: { ...target, query: { ...target.query, ...(error ? { error: "1" } : { done: status }) } },
+    href: { ...target, query: { ...target.query, ...(error ? { error: "1" } : { done: status, ...(pay ? { pay } : {}) }) } },
     locale,
   });
 }
@@ -242,6 +245,8 @@ export async function reassignJob(formData: FormData): Promise<void> {
   const supabase = await createClient();
   const { error } = await supabase.rpc("reassign_repair_job", { p_job_id: jobId, p_partner_id: partnerId, p_note: note });
   if (error) console.error("job reassign failed", error.code, error.hint);
+  // The money was reserved with the first shop's MobilePay: release it; the customer pays the new shop.
+  else await releaseJobReservation(jobId);
   revalidatePath(`/${locale}/admin/jobs`);
   return redirect({ href: { pathname: "/admin/jobs", query: error ? { error: "1" } : { done: "reassigned" } }, locale });
 }
@@ -279,7 +284,12 @@ export async function answerQuote(formData: FormData): Promise<void> {
   const supabase = await createClient();
   const { error } = await supabase.rpc("answer_repair_quote", { p_quote_id: quoteId, p_approve: approve });
   if (error) console.error("answer quote failed", error.code, error.hint);
-  else await notifyJob(supabase, jobId, approve ? "quote_approved" : "quote_declined");
+  else {
+    await notifyJob(supabase, jobId, approve ? "quote_approved" : "quote_declined");
+    // A declined price means no repair; a new price needs a new payment of the right amount.
+    if (approve) await releaseIfPriceChanged(jobId);
+    else await releaseJobReservation(jobId);
+  }
   revalidatePath(`/${locale}/booking`);
   revalidatePath(`/${locale}/partner/jobs`);
   return redirect({

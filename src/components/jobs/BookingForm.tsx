@@ -40,13 +40,15 @@ type Props = {
   companies?: { id: string; name: string }[];
   /** Active devices of those companies, to pick the one being repaired. */
   devices?: { id: string; businessId: string; label: string; brand: string | null; deviceModel: string | null }[];
+  /** The shop takes MobilePay, so a fixed-price repair can be paid at checkout. */
+  payOnline?: boolean;
 };
 
 const INPUT =
   "min-h-11 w-full rounded-lg border border-muted bg-background px-3 text-base text-foreground aria-invalid:border-danger";
 const CARD = "flex flex-col gap-4 rounded-card border border-border bg-card p-5";
 
-export default function BookingForm({ partnerId, categories, brands, models, serviceTypes, initial, minTime, hours, savedAddresses = [], companies = [], devices = [] }: Props) {
+export default function BookingForm({ partnerId, categories, brands, models, serviceTypes, initial, minTime, hours, savedAddresses = [], companies = [], devices = [], payOnline = false }: Props) {
   const t = useTranslations("Booking");
   const locale = useLocale();
   const [state, action] = useActionState(createBooking, { status: "idle" } as BookingState);
@@ -66,6 +68,10 @@ export default function BookingForm({ partnerId, categories, brands, models, ser
   const model = models.find((m) => norm(m.name) === norm(modelText));
   const options = model ? model.prices.filter((p) => p.category === category) : [];
   const chosen = options.find((o) => o.variant === variant) ?? (options.length === 1 ? options[0] : undefined);
+  // A fixed price comes from the shop's model price list; anything else is priced after a check.
+  const fixed = !!(model && chosen);
+  const [payment, setPayment] = useState<string>(state.payment ?? (payOnline ? "mobilepay" : "later"));
+  const payNow = fixed && payOnline && payment === "mobilepay";
 
   useEffect(() => {
     if (state.status === "idle") return;
@@ -285,14 +291,51 @@ export default function BookingForm({ partnerId, categories, brands, models, ser
         </div>
       </fieldset>
 
-      <p className="rounded-card border border-border p-4 text-sm">{t("paymentNote")}</p>
-      <div className="flex flex-wrap items-center gap-3">
-        <SubmitButton pendingLabel={t("sending")}>{t("submit")}</SubmitButton>
-        <button type="submit" name="intent" value="cart"
-          className="inline-flex min-h-11 items-center justify-center rounded-full border border-primary px-6 font-semibold text-primary hover:bg-card">
-          {t("addToCart")}
-        </button>
-      </div>
+      <fieldset className={CARD}>
+        <legend className="px-1 text-lg font-semibold">{t("checkoutHeading")}</legend>
+        <dl className="flex flex-col gap-1 text-sm">
+          <div className="flex justify-between gap-3">
+            <dt>{categories.find((c) => c.slug === category)?.name ?? ""}{model ? ` · ${model.name}` : ""}{chosen?.variant ? ` · ${chosen.variant}` : ""}</dt>
+            <dd className="font-semibold">{chosen ? chosen.price : t("priceAfterCheck")}</dd>
+          </div>
+          <div className="flex justify-between gap-3 border-t border-border pt-2 text-base font-bold">
+            <dt>{t("total")}</dt>
+            <dd>{chosen ? chosen.price : t("priceAfterCheck")}</dd>
+          </div>
+        </dl>
+        <details className="text-sm" open={!!state.discountCode}>
+          <summary className="min-h-11 cursor-pointer py-2 font-semibold text-primary">{t("discountQuestion")}</summary>
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="discountCode" className="font-semibold">{t("discountCode")}</label>
+            <input id="discountCode" name="discountCode" maxLength={30} autoComplete="off" defaultValue={state.discountCode ?? ""}
+              aria-invalid={state.error === "badCode" ? true : undefined} className={`${INPUT} uppercase`} />
+            <p className="text-muted">{t("discountHint")}</p>
+          </div>
+        </details>
+        {fixed && payOnline ? (
+          <div className="flex flex-col gap-2" role="radiogroup" aria-labelledby="payment-heading">
+            <p id="payment-heading" className="text-sm font-semibold">{t("paymentHeading")}</p>
+            {(["mobilepay", "later"] as const).map((m) => (
+              <label key={m} className="inline-flex min-h-11 items-center gap-3">
+                <input type="radio" name="payment" value={m} checked={payment === m} onChange={() => setPayment(m)}
+                  className="h-5 w-5 accent-[var(--primary)]" />
+                <span>
+                  <span className="font-semibold">{t(`paymentOptions.${m}`)}</span>
+                  <span className="block text-sm text-muted">{t(`paymentHints.${m}`)}</span>
+                </span>
+              </label>
+            ))}
+          </div>
+        ) : (
+          <p className="text-sm text-muted">{t(fixed ? "payAtShopOnly" : "quoteFlowNote")}</p>
+        )}
+        <div className="flex flex-col gap-2">
+          <SubmitButton pendingLabel={t("sending")}>
+            {!fixed ? t("submit") : payNow ? t("payNowSubmit", { price: chosen!.price }) : t("bookSubmit")}
+          </SubmitButton>
+          <p className="text-sm text-muted">{t(!fixed ? "afterRequest" : payNow ? "afterPayNow" : "afterBook")}</p>
+        </div>
+      </fieldset>
     </form>
   );
 }

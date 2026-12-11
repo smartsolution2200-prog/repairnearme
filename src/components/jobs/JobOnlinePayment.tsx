@@ -13,6 +13,7 @@ const DANGER = "inline-flex min-h-11 items-center justify-center rounded-full bo
 const NOTICES = [
   "error", "live", "not_configured", "status", "quote_open", "no_price", "already_paid", "not_enabled",
   "not_capture", "not_cancel", "not_refund", "capture_failed", "cancel_failed", "refund_failed",
+  "pay_later", "price_changed",
 ] as const;
 const STATES = ["created", "authorized", "captured", "refunded", "cancelled", "aborted", "expired", "terminated", "failed"] as const;
 
@@ -45,7 +46,9 @@ export default async function JobOnlinePayment({
       {noticeState && (STATES as readonly string[]).includes(noticeState) ? (
         <p role="status" className="rounded-lg border border-border p-3 text-sm font-semibold">{t(`stateNotice.${noticeState as PaymentState}`)}</p>
       ) : null}
-      {known ? <p role="alert" className="rounded-lg border border-danger bg-danger-soft p-3 text-sm text-danger">{t(`notice.${known}`)}</p> : null}
+      {known === "pay_later" || known === "price_changed" ? (
+        <p role="status" className="rounded-lg border border-border p-3 text-sm font-semibold">{t(`notice.${known}`)}</p>
+      ) : known ? <p role="alert" className="rounded-lg border border-danger bg-danger-soft p-3 text-sm text-danger">{t(`notice.${known}`)}</p> : null}
 
       {latest && state ? (
         <div className="flex flex-col gap-1">
@@ -71,7 +74,9 @@ export default async function JobOnlinePayment({
       ) : null}
 
       {canManage && !latest ? <p className="text-sm text-muted">{t("shopWaiting")}</p> : null}
-      {canManage && state === "authorized" && !done ? <p className="text-sm text-muted">{t("captureLater")}</p> : null}
+      {canManage && state === "authorized" && !done ? (
+        <p className="text-sm text-muted">{t(jobStatus === "requested" ? "prepaidConfirm" : "captureLater")}</p>
+      ) : null}
       {latest ? (
         <div className="flex flex-wrap gap-3">
           {can?.capture ? (

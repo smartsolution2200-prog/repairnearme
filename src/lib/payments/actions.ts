@@ -5,14 +5,12 @@ import { redirect as nextRedirect } from "next/navigation";
 import { redirect } from "@/i18n/navigation";
 import { getUserAccess } from "@/lib/auth/access";
 import { toLocale } from "@/lib/auth/redirects";
-import { toE164 } from "@/lib/notify/sms-text";
 import { createClient } from "@/lib/supabase/server";
 import { createServiceClient } from "@/lib/supabase/service";
-import {
-  cancelPayment, capturePayment, createPayment, credentials, keySecret, refundPayment, registerWebhook,
-} from "./mobilepay";
+import { cancelPayment, capturePayment, credentials, keySecret, refundPayment, registerWebhook } from "./mobilepay";
+import { beginJobPayment } from "./flow";
 import { cleanKey, sealKeys } from "./key-box";
-import { CAPTURE_STATUSES, paymentActions, paymentReference, toMobilePayPhone, type PaymentState } from "./mobilepay-core";
+import { CAPTURE_STATUSES, paymentActions, type PaymentState } from "./mobilepay-core";
 import { PAYMENT_COLUMNS, type PaymentRow, syncPayment } from "./sync";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -26,72 +24,18 @@ function back(locale: ReturnType<typeof toLocale>, jobId: string, pay: string) {
   return redirect({ href: { pathname: "/booking", query: { id: jobId, pay } }, locale });
 }
 
-type Quote = { payable: boolean; reason: string | null; amount_ore: number | null; msn: string | null; credential_set: string | null; partner_id: string; job_reference: string; live_payment_id: string | null };
-
 /**
  * Customer: pay for a repair with MobilePay. The database decides whether the
  * caller may pay and how much; the server creates the payment at MobilePay and
- * sends the customer there. Money is only reserved until the shop captures it.
+ * sends the customer there. Money is only reserved until the repair is done.
  */
 export async function startJobPayment(formData: FormData): Promise<void> {
   const locale = toLocale(formData.get("locale"));
   const jobId = String(formData.get("jobId") ?? "");
   if (!UUID.test(jobId)) return redirect({ href: "/", locale });
-  const supabase = await createClient();
-  const db = createServiceClient();
-  const { data, error } = await supabase.rpc("job_payment_quote", { p_job_id: jobId });
-  const q = (data as Quote[] | null)?.[0];
-  if (error || !q) return back(locale, jobId, "error");
-
-  // An unfinished attempt: check it at MobilePay, and send the customer back to it if it is still open.
-  if (!q.payable && q.reason === "live_payment" && q.live_payment_id && db) {
-    const { data: live } = await db.from("repair_job_payments").select(PAYMENT_COLUMNS).eq("id", q.live_payment_id).maybeSingle();
-    const row = live as PaymentRow | null;
-    if (row?.state === "created") {
-      const synced = await syncPayment(row.reference);
-      if (synced?.state === "created" && row.redirect_url) nextRedirect(row.redirect_url);
-      if (synced && synced.state !== "created") return startJobPayment(formData);
-    }
-    return back(locale, jobId, "live");
-  }
-  if (!q.payable || !q.amount_ore || !q.msn || !q.credential_set) return back(locale, jobId, q.reason ?? "error");
-  const creds = await credentials(q.credential_set, q.msn);
-  if (!creds || !db) return back(locale, jobId, "not_configured");
-
-  const { data: job } = await supabase.from("repair_jobs").select("contact_phone").eq("id", jobId).maybeSingle();
-  const { data: user } = await supabase.auth.getUser();
-  const reference = paymentReference(q.job_reference);
-  const ins = await db.from("repair_job_payments").insert({
-    job_id: jobId, partner_id: q.partner_id, reference, msn: q.msn, credential_set: q.credential_set,
-    environment: creds.env, amount_ore: q.amount_ore, created_by: user.user?.id ?? null,
-  });
-  if (ins.error) {
-    console.error("payment insert failed", ins.error.code);
-    return back(locale, jobId, ins.error.code === "23505" ? "live" : "error");
-  }
-  let redirectUrl: string | undefined;
-  try {
-    const shop = await supabase.from("partners").select("display_name").eq("id", q.partner_id).maybeSingle();
-    const name = (shop.data?.display_name as string | undefined) ?? "RepairNearMe";
-    const res = await createPayment(creds, {
-      reference,
-      amountOre: q.amount_ore,
-      returnUrl: `${siteUrl()}/api/payments/mobilepay/return?ref=${reference}&locale=${locale}`,
-      description: `${locale === "da" ? "Reparation" : "Repair"} ${q.job_reference} – ${name}`,
-      phone: toMobilePayPhone(toE164(String(job?.contact_phone ?? ""))),
-    });
-    redirectUrl = res.redirectUrl;
-  } catch (e) {
-    console.error("mobilepay create failed", e instanceof Error ? e.message : "error");
-  }
-  if (!redirectUrl) {
-    await db.rpc("record_job_payment_state", {
-      p_reference: reference, p_state: "failed", p_authorized: 0, p_captured: 0, p_refunded: 0, p_cancelled: 0, p_error: "create failed",
-    });
-    return back(locale, jobId, "error");
-  }
-  await db.from("repair_job_payments").update({ redirect_url: redirectUrl }).eq("reference", reference);
-  nextRedirect(redirectUrl);
+  const r = await beginJobPayment(jobId, locale);
+  if ("url" in r) nextRedirect(r.url);
+  return back(locale, jobId, r.reason);
 }
 
 /** Anyone who can see the booking: read the payment's latest state from MobilePay. */

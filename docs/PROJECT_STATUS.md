@@ -1,6 +1,6 @@
 # RepairNearMe: Project Status
 
-_Last updated: 2026-12-11 (MobilePay online payment)_
+_Last updated: 2026-12-11 (one checkout, pay first)_
 
 ## Current phase
 **Phase 2 is in progress. Step 1 (partner registration with admin approval, PR 7) step 2 (partner business settings, PR 8) step 3 (repairs, prices and brands, with search filters, PR 8) step 4 (team members) step 5 (public repair shop page) and step 6 (job allocation) are built and tested, together with Phase 3 step 1 (booking system and customer tracking, without payment) Phase 3 step 2 (quote approval) and step 3 (booking messages). The step 4 database change was applied by the owner on 2026-12-04.** Phase 1 is complete and live, except the map view (needs a map provider account).
@@ -9,6 +9,13 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
 
 ## Completed work
 
+- 2026-12-11: One checkout, pay first (owner: "booking free and add to cart is not making sense; payment should go through, approval later"):
+  - The separate cart is gone. One path: pick device and repair, see the fixed price, checkout on the same page (summary, optional discount code, payment choice) and pay straight away with MobilePay. The shop confirms afterwards. Old /cart links go to My bookings; the Cart menu item is removed. Old orders still show on /order.
+  - Fixed price = the shop's model price list (or a price the customer approved). Such bookings can now be paid while still "requested" (`job_payment_quote`). Repairs with only a "from" price stay a free request: the shop sends a price first, then the customer pays online or at the shop. "Pay at the shop" is still offered.
+  - MobilePay only reserves the money. The server now settles it automatically after each allowed step (`src/lib/payments/flow.ts`): captured when the shop marks the repair completed (Danish rule: not before the service is delivered) and only if the reserved amount still equals the price due; released when the shop declines, the customer or admin cancels, an admin moves the booking, the customer declines a new price, or an approved new price differs. Manual Take payment / Release stay as fallbacks.
+  - A reservation lasts about a week, so for an appointment more than 6 days away the booking is placed and the customer pays from the booking page nearer the date (or at the shop).
+  - Migration `20261213090000_checkout_pay_first` (job_payment_quote, private/public `job_amount_due` (service role only), `shop_takes_online_payment`). Texts updated da+en (home, how it works, terms, shop page) to match.
+  - Tests: npm test 94/94; typecheck, lint, build; pgTAP 27_checkout_pay_first 15/15, 26_mobilepay_payments 38/38, 25_commission_entries 16/16 on local Postgres 16 with all migrations; Playwright e2e against local PostgREST + fake MobilePay 24/24 (checkout, pay, reserve, shop accept, auto capture on completed, decline/cancel auto release, discount code, wrong code books nothing, pay at shop, aborted payment, far appointment, free request, 390px, old cart link). Not yet tested against the real MobilePay API.
 - 2026-12-11: Online payment with MobilePay (Vipps MobilePay ePayment API), owner's own agreement first, per-shop settings for more shops later:
   - Money model: the customer pays the shop's own MobilePay; RepairNearMe never holds money (commission is still invoiced separately).
   - Customer: "Pay X kr. with MobilePay" on the booking once the shop has accepted and the price is known (approved price, else listed price, minus order discount). MobilePay reserves the money; the shop takes it ("Take payment") only when the repair is completed/ready, or releases it; refunds after capture. A full capture marks the repair paid.
