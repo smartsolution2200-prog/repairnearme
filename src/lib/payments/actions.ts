@@ -33,7 +33,7 @@ export async function startJobPayment(formData: FormData): Promise<void> {
   const locale = toLocale(formData.get("locale"));
   const jobId = String(formData.get("jobId") ?? "");
   if (!UUID.test(jobId)) return redirect({ href: "/", locale });
-  const r = await beginJobPayment(jobId, locale);
+  const r = await beginJobPayment(jobId, locale, formData.get("method") === "card" ? "card" : "wallet");
   if ("url" in r) nextRedirect(r.url);
   return back(locale, jobId, r.reason);
 }

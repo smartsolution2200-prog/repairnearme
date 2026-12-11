@@ -53,6 +53,7 @@ export default async function JobOnlinePayment({
       {latest && state ? (
         <div className="flex flex-col gap-1">
           <p className="font-semibold">{t(`state.${state}`, { amount: formatKr(latest.amount_ore, locale) })}</p>
+          <p className="text-sm">{t(latest.method === "card" ? "methodCard" : "methodWallet")}</p>
           {latest.refunded_ore > 0 ? <p className="text-sm">{t("refunded", { amount: formatKr(latest.refunded_ore, locale) })}</p> : null}
           <p className="text-sm text-muted">{t("reference", { ref: latest.reference })}</p>
           {latest.environment === "test" ? <p className="badge-warning self-start">{t("testMode")}</p> : null}
@@ -64,8 +65,9 @@ export default async function JobOnlinePayment({
           <form action={startJobPayment} className="flex flex-col gap-2">
             {hidden()}
             <p className="text-sm text-muted">{t("payHelp")}</p>
-            <div>
-              <button type="submit" className={BTN}>{t("pay", { amount: formatKr(data.quote.amountOre, locale) })}</button>
+            <div className="flex flex-wrap gap-3">
+              <button type="submit" name="method" value="wallet" className={BTN}>{t("pay", { amount: formatKr(data.quote.amountOre, locale) })}</button>
+              <button type="submit" name="method" value="card" className={OUTLINE}>{t("payCard", { amount: formatKr(data.quote.amountOre, locale) })}</button>
             </div>
           </form>
         ) : data.quote.reason && ["status", "quote_open", "no_price"].includes(data.quote.reason) ? (

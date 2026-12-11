@@ -1,6 +1,6 @@
 # RepairNearMe: Project Status
 
-_Last updated: 2026-12-11 (one checkout, pay first)_
+_Last updated: 2026-12-11 (card payments)_
 
 ## Current phase
 **Phase 2 is in progress. Step 1 (partner registration with admin approval, PR 7) step 2 (partner business settings, PR 8) step 3 (repairs, prices and brands, with search filters, PR 8) step 4 (team members) step 5 (public repair shop page) and step 6 (job allocation) are built and tested, together with Phase 3 step 1 (booking system and customer tracking, without payment) Phase 3 step 2 (quote approval) and step 3 (booking messages). The step 4 database change was applied by the owner on 2026-12-04.** Phase 1 is complete and live, except the map view (needs a map provider account).
@@ -9,6 +9,7 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
 
 ## Completed work
 
+- 2026-12-11: Card payments next to MobilePay (owner: the agreement already accepts cards). Checkout offers "Pay now with MobilePay", "Pay now by card" and "Pay at the shop"; the booking page has both pay buttons. Same Vipps MobilePay ePayment API with paymentMethod CARD (no phone sent), same reserve -> auto capture/release. `repair_job_payments.method` (wallet|card), migration `20261213100000_card_payments`; switching method drops an unfinished attempt. Tests: npm test 94/94, typecheck, lint, build; e2e with fake MobilePay 28/28 (4 new card checks). MobilePay's card page does not exist in their test environment, so the first real card payment is the live test.
 - 2026-12-11: One checkout, pay first (owner: "booking free and add to cart is not making sense; payment should go through, approval later"):
   - The separate cart is gone. One path: pick device and repair, see the fixed price, checkout on the same page (summary, optional discount code, payment choice) and pay straight away with MobilePay. The shop confirms afterwards. Old /cart links go to My bookings; the Cart menu item is removed. Old orders still show on /order.
   - Fixed price = the shop's model price list (or a price the customer approved). Such bookings can now be paid while still "requested" (`job_payment_quote`). Repairs with only a "from" price stay a free request: the shop sends a price first, then the customer pays online or at the shop. "Pay at the shop" is still offered.

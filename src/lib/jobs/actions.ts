@@ -138,14 +138,15 @@ export async function createBooking(_prev: BookingState, formData: FormData): Pr
   const businessId = UUID.test(rawBusiness) ? rawBusiness : "";
   const rawDevice = String(formData.get("businessDeviceId") ?? "");
   const code = String(formData.get("discountCode") ?? "").trim().toUpperCase().slice(0, 30);
-  const payNow = formData.get("payment") === "mobilepay";
+  const payment = formData.get("payment");
+  const payNow = payment === "mobilepay" || payment === "card";
   const input: BookInput = {
     partnerId: String(formData.get("partnerId") ?? ""),
     values,
     businessId,
     businessDeviceId: businessId && UUID.test(rawDevice) ? rawDevice : "",
   };
-  const keep = { values, businessId, businessDeviceId: input.businessDeviceId, discountCode: code, payment: payNow ? "mobilepay" : "later" };
+  const keep = { values, businessId, businessDeviceId: input.businessDeviceId, discountCode: code, payment: payNow ? String(payment) : "later" };
   if (!(await getUserAccess())) return { status: "error", error: "signIn", ...keep };
   const supabase = await createClient();
   let orderId: string | null = null;
@@ -174,7 +175,7 @@ export async function createBooking(_prev: BookingState, formData: FormData): Pr
     if (when && when.getTime() - Date.now() > PAY_NOW_MAX_DAYS * 86_400_000) {
       query.pay = "pay_later";
     } else {
-      const pay = await beginJobPayment(result.jobId, locale);
+      const pay = await beginJobPayment(result.jobId, locale, payment === "card" ? "card" : "wallet");
       if ("url" in pay) nextRedirect(pay.url);
       query.pay = pay.reason;
     }
