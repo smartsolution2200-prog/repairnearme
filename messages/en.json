@@ -1381,7 +1381,8 @@
       "warrantyText": "Any warranty on the repair is given by the shop. Ask the shop for its warranty terms. Your statutory rights as a consumer under Danish law always apply.",
       "complaints": "Complaints",
       "complaintsText": "Contact the shop first, or report a problem from this booking. You can also write to {email}."
-    }
+    },
+    "paymentNoteOnline": "You can pay online with MobilePay above, or pay at the shop. The shop confirms the final price with you before it repairs anything."
   },
   "Booking": {
     "title": "Book a repair",
@@ -2068,7 +2069,8 @@
       "type": "Choose a JPEG, PNG, WebP, MP4 or WebM file.",
       "size": "The file is larger than 20 MB.",
       "failed": "The upload failed. Please try again."
-    }
+    },
+    "paymentNoteOnline": "The customer pays online with MobilePay (see above) or directly at the shop. Mark it here when the customer paid at the shop; a full MobilePay capture marks it automatically."
   },
   "Board": {
     "title": "Repair tracker",
@@ -2233,5 +2235,103 @@
   "Email": {
     "subject": "RepairNearMe: update on {ref}",
     "footer": "See all details at https://repairnearme.dk\n\nThis email was sent automatically by RepairNearMe."
+  },
+  "OnlinePayment": {
+    "heading": "Pay online with MobilePay",
+    "payHelp": "MobilePay reserves the amount now. The shop takes the money only when your repair is done; if the repair is cancelled, the reservation is released.",
+    "pay": "Pay {amount} with MobilePay",
+    "how": "You pay the shop directly through its own MobilePay. RepairNearMe never holds your money.",
+    "reference": "Payment reference: {ref}",
+    "testMode": "Test mode: no real money moves",
+    "refunded": "Refunded: {amount}",
+    "shopWaiting": "The customer has not paid online yet. They can also pay at the shop.",
+    "captureLater": "The money is reserved. You can take it once the repair is completed.",
+    "capture": "Take payment ({amount})",
+    "cancel": "Release reservation",
+    "refund": "Refund {amount}",
+    "check": "Check payment status",
+    "why": {
+      "status": "You can pay online once the shop has accepted your booking.",
+      "quote_open": "Answer the shop's price first, then you can pay online.",
+      "no_price": "You can pay online once the shop has set a price."
+    },
+    "state": {
+      "created": "Payment of {amount} started but not finished in MobilePay.",
+      "authorized": "{amount} reserved in MobilePay. Not taken yet.",
+      "captured": "Paid with MobilePay: {amount}.",
+      "refunded": "Payment of {amount} refunded.",
+      "cancelled": "Reservation of {amount} released. Nothing was paid.",
+      "aborted": "Payment of {amount} was cancelled in MobilePay. Nothing was paid.",
+      "expired": "Payment of {amount} expired. Nothing was paid.",
+      "terminated": "Payment of {amount} was stopped. Nothing was paid.",
+      "failed": "Payment of {amount} could not be started. Nothing was paid."
+    },
+    "stateNotice": {
+      "created": "MobilePay has not confirmed the payment yet. Check again in a moment.",
+      "authorized": "Thank you. The amount is reserved in MobilePay.",
+      "captured": "The payment has been taken.",
+      "refunded": "The payment has been refunded.",
+      "cancelled": "The reservation has been released.",
+      "aborted": "The payment was cancelled. Nothing was paid.",
+      "expired": "The payment expired. Nothing was paid.",
+      "terminated": "The payment was stopped. Nothing was paid.",
+      "failed": "The payment could not be started. Nothing was paid."
+    },
+    "notice": {
+      "error": "Something went wrong with MobilePay. Nothing was charged. Please try again.",
+      "live": "A payment for this repair is already in progress or done.",
+      "not_configured": "Online payment is not set up for this shop yet. You can pay at the shop.",
+      "status": "You can pay online once the shop has accepted your booking.",
+      "quote_open": "Answer the shop's price first.",
+      "no_price": "The shop has not set a price yet.",
+      "already_paid": "This repair is already marked as paid.",
+      "not_enabled": "This shop does not take online payment.",
+      "not_capture": "The payment can be taken only when it is reserved and the repair is completed.",
+      "not_cancel": "This payment can no longer be released.",
+      "not_refund": "This payment can't be refunded.",
+      "capture_failed": "MobilePay did not take the payment. Try again or check the MobilePay portal.",
+      "cancel_failed": "MobilePay did not release the reservation. Try again or check the MobilePay portal.",
+      "refund_failed": "MobilePay did not make the refund. Try again or check the MobilePay portal."
+    }
+  },
+  "AdminPayments": {
+    "backToAdmin": "Back to admin",
+    "title": "Online payments (MobilePay)",
+    "intro": "Each shop is paid through its own MobilePay agreement. Switch MobilePay on per shop and enter its merchant serial number (MSN).",
+    "envTest": "Mode: TEST (apitest.vipps.no). No real money moves.",
+    "envProduction": "Mode: LIVE (api.vipps.no). Real payments.",
+    "serverReady": "The server can store payment states.",
+    "serverMissing": "SUPABASE_SERVICE_ROLE_KEY is missing on the server, so online payment stays off.",
+    "how": "API keys can be saved below (encrypted, never shown again) or set in the server settings, which take precedence.",
+    "on": "MobilePay on",
+    "off": "MobilePay off",
+    "keysFound": "keys for set \"{set}\" found on the server",
+    "keysMissing": "no keys for set \"{set}\" yet",
+    "msn": "Merchant serial number (MSN)",
+    "credentialSet": "Key set",
+    "status": "Status",
+    "save": "Save",
+    "saved": "Saved.",
+    "failed": "Could not save. MobilePay on needs an MSN of 4 to 10 digits.",
+    "registerWebhook": "Register payment updates (webhook)",
+    "webhookOk": "MobilePay will now tell the site when payments change.",
+    "webhookFailed": "Could not register the webhook. Check the keys and the MSN.",
+    "recent": "Latest payments",
+    "none": "No online payments yet.",
+    "keys": {
+      "heading": "MobilePay API keys",
+      "help": "Find them at portal.vippsmobilepay.com > For developers > API keys > your sales unit > Show keys. They are encrypted on the server as soon as you save, and can never be shown again. To change them, save new ones.",
+      "fromServer": "keys set in the server settings",
+      "fromSite": "keys saved on the site (client id …{hint}, {when})",
+      "unreadable": "keys saved but can't be opened: save them again",
+      "none": "no keys yet",
+      "delete": "Remove",
+      "save": "Save keys (encrypted)",
+      "saved": "Keys saved and encrypted. They will not be shown again.",
+      "deleted": "Keys removed.",
+      "invalid": "Check the three keys: each must be pasted in full, without spaces.",
+      "failed": "Could not save the keys.",
+      "no_secret": "The server has no secret to encrypt keys with yet, so nothing was saved."
+    }
   }
 }

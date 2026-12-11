@@ -1381,7 +1381,8 @@
       "warrantyText": "En eventuel garanti på reparationen gives af værkstedet. Spørg værkstedet om dets garantivilkår. Dine lovbestemte rettigheder som forbruger efter dansk ret gælder altid.",
       "complaints": "Reklamation",
       "complaintsText": "Kontakt først værkstedet, eller meld et problem fra denne booking. Du kan også skrive til {email}."
-    }
+    },
+    "paymentNoteOnline": "Du kan betale online med MobilePay ovenfor eller betale i butikken. Butikken bekræfter den endelige pris med dig, før den reparerer noget."
   },
   "Booking": {
     "title": "Book en reparation",
@@ -2068,7 +2069,8 @@
       "type": "Vælg en JPEG-, PNG-, WebP-, MP4- eller WebM-fil.",
       "size": "Filen er større end 20 MB.",
       "failed": "Upload mislykkedes. Prøv igen."
-    }
+    },
+    "paymentNoteOnline": "Kunden betaler online med MobilePay (se ovenfor) eller direkte i butikken. Markér det her, når kunden har betalt i butikken; en fuld MobilePay-betaling markeres automatisk."
   },
   "Board": {
     "title": "Reparationstracker",
@@ -2233,5 +2235,103 @@
   "Email": {
     "subject": "RepairNearMe: opdatering på {ref}",
     "footer": "Se alle detaljer på https://repairnearme.dk\n\nDenne e-mail er sendt automatisk af RepairNearMe."
+  },
+  "OnlinePayment": {
+    "heading": "Betal online med MobilePay",
+    "payHelp": "MobilePay reserverer beløbet nu. Butikken trækker først pengene, når reparationen er færdig. Bliver reparationen annulleret, frigives reservationen.",
+    "pay": "Betal {amount} med MobilePay",
+    "how": "Du betaler butikken direkte via butikkens egen MobilePay. RepairNearMe har aldrig dine penge.",
+    "reference": "Betalingsreference: {ref}",
+    "testMode": "Testtilstand: ingen rigtige penge flyttes",
+    "refunded": "Refunderet: {amount}",
+    "shopWaiting": "Kunden har ikke betalt online endnu. Kunden kan også betale i butikken.",
+    "captureLater": "Beløbet er reserveret. Du kan trække det, når reparationen er færdig.",
+    "capture": "Træk betaling ({amount})",
+    "cancel": "Frigiv reservation",
+    "refund": "Refundér {amount}",
+    "check": "Tjek betalingsstatus",
+    "why": {
+      "status": "Du kan betale online, når butikken har accepteret din booking.",
+      "quote_open": "Svar på butikkens pris først, så kan du betale online.",
+      "no_price": "Du kan betale online, når butikken har sat en pris."
+    },
+    "state": {
+      "created": "Betaling af {amount} er startet, men ikke gennemført i MobilePay.",
+      "authorized": "{amount} er reserveret i MobilePay. Ikke trukket endnu.",
+      "captured": "Betalt med MobilePay: {amount}.",
+      "refunded": "Betaling af {amount} er refunderet.",
+      "cancelled": "Reservation af {amount} er frigivet. Intet er betalt.",
+      "aborted": "Betaling af {amount} blev afbrudt i MobilePay. Intet er betalt.",
+      "expired": "Betaling af {amount} udløb. Intet er betalt.",
+      "terminated": "Betaling af {amount} blev stoppet. Intet er betalt.",
+      "failed": "Betaling af {amount} kunne ikke startes. Intet er betalt."
+    },
+    "stateNotice": {
+      "created": "MobilePay har ikke bekræftet betalingen endnu. Tjek igen om lidt.",
+      "authorized": "Tak. Beløbet er reserveret i MobilePay.",
+      "captured": "Betalingen er trukket.",
+      "refunded": "Betalingen er refunderet.",
+      "cancelled": "Reservationen er frigivet.",
+      "aborted": "Betalingen blev afbrudt. Intet er betalt.",
+      "expired": "Betalingen udløb. Intet er betalt.",
+      "terminated": "Betalingen blev stoppet. Intet er betalt.",
+      "failed": "Betalingen kunne ikke startes. Intet er betalt."
+    },
+    "notice": {
+      "error": "Noget gik galt med MobilePay. Intet er trukket. Prøv igen.",
+      "live": "Der er allerede en betaling i gang eller gennemført for denne reparation.",
+      "not_configured": "Onlinebetaling er ikke sat op for denne butik endnu. Du kan betale i butikken.",
+      "status": "Du kan betale online, når butikken har accepteret din booking.",
+      "quote_open": "Svar på butikkens pris først.",
+      "no_price": "Butikken har ikke sat en pris endnu.",
+      "already_paid": "Reparationen er allerede markeret som betalt.",
+      "not_enabled": "Denne butik tager ikke imod onlinebetaling.",
+      "not_capture": "Betalingen kan kun trækkes, når den er reserveret, og reparationen er færdig.",
+      "not_cancel": "Denne betaling kan ikke længere frigives.",
+      "not_refund": "Denne betaling kan ikke refunderes.",
+      "capture_failed": "MobilePay trak ikke betalingen. Prøv igen eller tjek MobilePay-portalen.",
+      "cancel_failed": "MobilePay frigav ikke reservationen. Prøv igen eller tjek MobilePay-portalen.",
+      "refund_failed": "MobilePay lavede ikke refunderingen. Prøv igen eller tjek MobilePay-portalen."
+    }
+  },
+  "AdminPayments": {
+    "backToAdmin": "Tilbage til admin",
+    "title": "Onlinebetaling (MobilePay)",
+    "intro": "Hver butik får betaling via sin egen MobilePay-aftale. Slå MobilePay til for butikken, og indtast dens Merchant Serial Number (MSN).",
+    "envTest": "Tilstand: TEST (apitest.vipps.no). Ingen rigtige penge flyttes.",
+    "envProduction": "Tilstand: LIVE (api.vipps.no). Rigtige betalinger.",
+    "serverReady": "Serveren kan gemme betalingsstatus.",
+    "serverMissing": "SUPABASE_SERVICE_ROLE_KEY mangler på serveren, så onlinebetaling er slået fra.",
+    "how": "API-nøgler kan gemmes nedenfor (krypteret, vises aldrig igen) eller sættes i serverens indstillinger, som så bruges først.",
+    "on": "MobilePay til",
+    "off": "MobilePay fra",
+    "keysFound": "nøgler for sættet \"{set}\" findes på serveren",
+    "keysMissing": "ingen nøgler for sættet \"{set}\" endnu",
+    "msn": "Merchant Serial Number (MSN)",
+    "credentialSet": "Nøglesæt",
+    "status": "Status",
+    "save": "Gem",
+    "saved": "Gemt.",
+    "failed": "Kunne ikke gemme. MobilePay til kræver et MSN på 4 til 10 cifre.",
+    "registerWebhook": "Tilmeld betalingsopdateringer (webhook)",
+    "webhookOk": "MobilePay giver nu siden besked, når betalinger ændrer sig.",
+    "webhookFailed": "Kunne ikke tilmelde webhook. Tjek nøglerne og MSN.",
+    "recent": "Seneste betalinger",
+    "none": "Ingen onlinebetalinger endnu.",
+    "keys": {
+      "heading": "MobilePay API-nøgler",
+      "help": "Find dem på portal.vippsmobilepay.com > For udviklere > API-nøgler > dit salgssted > Vis nøgler. De krypteres på serveren, så snart du gemmer, og kan aldrig vises igen. Vil du skifte dem, så gem nye.",
+      "fromServer": "nøgler sat i serverens indstillinger",
+      "fromSite": "nøgler gemt på siden (client id …{hint}, {when})",
+      "unreadable": "nøgler gemt, men kan ikke åbnes: gem dem igen",
+      "none": "ingen nøgler endnu",
+      "delete": "Fjern",
+      "save": "Gem nøgler (krypteret)",
+      "saved": "Nøglerne er gemt og krypteret. De vises ikke igen.",
+      "deleted": "Nøglerne er fjernet.",
+      "invalid": "Tjek de tre nøgler: hver skal indsættes helt og uden mellemrum.",
+      "failed": "Kunne ikke gemme nøglerne.",
+      "no_secret": "Serveren har endnu ingen hemmelighed at kryptere nøgler med, så intet blev gemt."
+    }
   }
 }

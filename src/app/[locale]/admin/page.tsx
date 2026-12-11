@@ -32,7 +32,7 @@ const LIVE_SECTIONS = {
   liveMap: "/admin/map",
   technicians: "/admin/technicians",
   notifications: "/admin/notifications",
-  payments: "/admin/commissions/statements",
+  payments: "/admin/payments",
   disputes: "/admin/support",
   auditLogs: "/admin/audit",
   businessAccounts: "/admin/business",

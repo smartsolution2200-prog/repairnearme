@@ -12,7 +12,7 @@ const OUTLINE = "inline-flex min-h-11 items-center justify-center rounded-full b
 type Media = { id: number; stage: string; kind: "photo" | "video"; path: string; note: string | null; uploader_kind: string; created_at: string };
 
 /** Photos/videos per stage and the "paid at the shop" mark. Row and storage rules decide who sees and adds. */
-export default async function JobMedia({ jobId, locale, canAdd, notice }: { jobId: string; locale: Locale; canAdd: boolean; notice?: string }) {
+export default async function JobMedia({ jobId, locale, canAdd, notice, online = false }: { jobId: string; locale: Locale; canAdd: boolean; notice?: string; online?: boolean }) {
   const t = await getTranslations({ locale, namespace: "JobMedia" });
   const supabase = await createClient();
   const [media, job] = await Promise.all([
@@ -33,7 +33,7 @@ export default async function JobMedia({ jobId, locale, canAdd, notice }: { jobI
       <section aria-labelledby="payment-heading" className={CARD}>
         <h2 id="payment-heading" className="text-lg font-semibold">{t("paymentHeading")}</h2>
         <p className="font-semibold">{paidAt ? t("paid", { when: when.format(new Date(paidAt)) }) : t("notPaid")}</p>
-        <p className="text-sm text-muted">{t("paymentNote")}</p>
+        <p className="text-sm text-muted">{t(online ? "paymentNoteOnline" : "paymentNote")}</p>
         {canAdd ? (
           <form action={setJobPaid}>
             <input type="hidden" name="locale" value={locale} />

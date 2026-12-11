@@ -1,6 +1,6 @@
 # RepairNearMe: Project Status
 
-_Last updated: 2026-12-10 (website audit and polish)_
+_Last updated: 2026-12-11 (MobilePay online payment)_
 
 ## Current phase
 **Phase 2 is in progress. Step 1 (partner registration with admin approval, PR 7) step 2 (partner business settings, PR 8) step 3 (repairs, prices and brands, with search filters, PR 8) step 4 (team members) step 5 (public repair shop page) and step 6 (job allocation) are built and tested, together with Phase 3 step 1 (booking system and customer tracking, without payment) Phase 3 step 2 (quote approval) and step 3 (booking messages). The step 4 database change was applied by the owner on 2026-12-04.** Phase 1 is complete and live, except the map view (needs a map provider account).
@@ -9,6 +9,13 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
 
 ## Completed work
 
+- 2026-12-11: Online payment with MobilePay (Vipps MobilePay ePayment API), owner's own agreement first, per-shop settings for more shops later:
+  - Money model: the customer pays the shop's own MobilePay; RepairNearMe never holds money (commission is still invoiced separately).
+  - Customer: "Pay X kr. with MobilePay" on the booking once the shop has accepted and the price is known (approved price, else listed price, minus order discount). MobilePay reserves the money; the shop takes it ("Take payment") only when the repair is completed/ready, or releases it; refunds after capture. A full capture marks the repair paid.
+  - States are never trusted from the browser or webhook: the server always reads the payment back from MobilePay and stores it with the service role (`record_job_payment_state`, service_role only). One live payment per repair (unique index).
+  - Admin > Payments (`/admin/payments`): per shop on/off + MSN + key set, webhook registration, latest payments, and an admin-only form to enter the API keys. Keys are encrypted (AES-256-GCM, key derived from a server-only secret) before they reach the database and can never be shown again; keys in the server env take precedence.
+  - Migration `20261212090000_mobilepay_payments`. New env: SUPABASE_SERVICE_ROLE_KEY (install.sh copies it), MOBILEPAY_ENV (test|production), optional MOBILEPAY_MAIN_* keys.
+  - Tests: npm test 94/94; pgTAP 26_mobilepay_payments 38/38 on a local Postgres 16 with all migrations; typecheck, lint, build; Playwright e2e against a local PostgREST + fake MobilePay API: 25/25 (keys via site, MSN, pay, return, reserve, no capture before done, capture, paid, refund, webhook forging ignored). Not yet tested against the real MobilePay API (needs the owner's keys).
 - 2026-12-10: Repair theme pass: sticky header with wrench logo mark (nav inline from xl, Home link dropped), navy hero with search card beside a live OpenStreetMap of approved shops (getFeaturedPartners), trust strip, icon tiles per repair category (new icons in Icon.tsx), dark navy footer. Tests: npm test 87/87, typecheck, lint, build; Playwright at 1440/820/390px on /en, /da/find-repair, /en/how-it-works: 200, no horizontal overflow (map tiles blocked in the container, load on the live site).
 - 2026-12-10: Seven-step customer journey (owner's list) on the home page and How it works, da+en (`HowItWorksSteps` now reads `HowItWorks.journey`). Online payment and Rewards are labelled "coming later". Tests: npm test 87/87, typecheck, lint, build; both pages checked in both languages.
 - 2026-12-10: Website audit and polish (one PR):
