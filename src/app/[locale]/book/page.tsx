@@ -87,7 +87,7 @@ async function Book({
   }
   const t = await getTranslations({ locale, namespace: "Booking" });
   const supabase = await createClient();
-  const [profile, offers, categories, brands, priceList, me, again, saved, companies] = await Promise.all([
+  const [profile, offers, categories, brands, priceList, me, again, saved, companies, online] = await Promise.all([
     getPartnerProfile(partnerId),
     getOffers([partnerId]),
     getCategories(locale),
@@ -111,6 +111,7 @@ async function Book({
       .order("is_default", { ascending: false })
       .order("created_at", { ascending: true }),
     myCompanies(result.user.id),
+    supabase.rpc("shop_takes_online_payment", { p_partner_id: partnerId }),
   ]);
   if (saved.error) console.error("saved addresses load failed", saved.error.code);
   const devices = companies?.length ? await companyDevices(companies.map((c) => c.id), true) : [];
@@ -190,6 +191,7 @@ async function Book({
             minTime={copenhagenNow()}
             hours={profile.hours}
             savedAddresses={savedAddresses}
+            payOnline={online.data === true}
             companies={(companies ?? []).map((c) => ({ id: c.id, name: c.name }))}
             devices={(devices ?? []).map((d) => ({ id: d.id, businessId: d.businessId, label: d.label, brand: d.brand, deviceModel: d.deviceModel }))}
           />

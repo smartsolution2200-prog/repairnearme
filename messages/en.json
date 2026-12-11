@@ -179,8 +179,7 @@
     "howItWorks": "How it works",
     "business": "Business repairs",
     "becomePartner": "Become a partner",
-    "track": "Track my repair",
-    "cart": "Cart"
+    "track": "Track my repair"
   },
   "Footer": {
     "tagline": "Find it. Fix it. Get it back.",
@@ -289,7 +288,7 @@
           "body": "Report a problem from your booking. RepairNearMe follows up with the shop."
         }
       ],
-      "payment": "No payment is taken online today. You pay the shop directly, and the shop records the payment in your booking.",
+      "payment": "Pay online with MobilePay where the shop offers it: the money is only reserved until your repair is done, and released if the booking is declined or cancelled. Or pay the shop directly.",
       "warranty": "Any warranty on the repair is given by the shop. Your statutory rights as a consumer under Danish law always apply, in addition to any shop warranty."
     },
     "parts": {
@@ -341,11 +340,10 @@
         "Search approved shops and compare prices incl. VAT",
         "Book a repair, with price approval and status tracking",
         "Messages and photos from the shop in your booking",
-        "Pay the shop directly when you collect",
+        "Pay online with MobilePay (at shops that offer it) or at the shop",
         "Company accounts with employees and a device list"
       ],
       "laterItems": [
-        "Online payment with MobilePay",
         "RepairNearMe courier pickup and delivery",
         "Send your device by parcel",
         "RepairNearMe Rewards",
@@ -416,8 +414,7 @@
       },
       {
         "title": "Book with clear terms and payment",
-        "body": "See the price before you book and approve any change before the work continues. You pay the shop directly.",
-        "later": "Online payment with MobilePay: coming later",
+        "body": "See the fixed price before you book, check out and pay with MobilePay, or pay at the shop. The money is only taken when your repair is done.",
         "href": "/terms",
         "link": "Read the terms"
       },
@@ -458,7 +455,7 @@
         {
           "heading": "2. Book",
           "body": [
-            "Choose a repair and send a booking request, or add several repairs to your cart and place one order. The shop accepts or declines the request, and you get a booking reference."
+            "Choose your device and repair, see the price and check out in one go. With a fixed price you can pay straight away with MobilePay; the shop then confirms your booking. Repairs without a fixed price are free to book: the shop sends you a price first. You get a booking number at once."
           ]
         },
         {
@@ -476,7 +473,7 @@
         {
           "heading": "5. Payment",
           "body": [
-            "You pay the shop directly, normally when you collect your device. RepairNearMe does not take any payment online today. Online payment with MobilePay is planned and will be clearly shown when it opens."
+            "You pay the shop directly: online with MobilePay at checkout (where the shop offers it) or at the shop. MobilePay only reserves the money; the shop takes it when the repair is completed, and the reservation is released if the shop declines or you cancel. RepairNearMe never holds your money."
           ]
         },
         {
@@ -701,7 +698,7 @@
         {
           "heading": "Payment",
           "body": [
-            "You pay the shop directly. RepairNearMe does not take payment from customers today. Discount codes are deducted by the shop when you pay."
+            "You pay the shop directly, online with MobilePay through the shop's own MobilePay, or at the shop. An online payment is reserved at checkout and taken only when the repair is completed; it is released if the booking is declined or cancelled, or if the price changes. RepairNearMe does not hold customer money. Discount codes are taken off the price you pay."
           ]
         },
         {
@@ -1080,7 +1077,7 @@
     "bookHeading": "Book a repair",
     "bookIntro": "Send a repair request. The shop confirms the price and time with you.",
     "bookButton": "Book this shop",
-    "paymentNotYet": "Online payment is not available yet.",
+    "paymentNotYet": "Pay at the shop when you collect your device.",
     "notBookable": "This shop cannot be booked online yet.",
     "reviewsHeading": "Reviews",
     "stars": "{count, plural, one {# star} other {# stars}} out of 5",
@@ -1103,7 +1100,8 @@
       "smart": "Smart",
       "premium": "Premium"
     },
-    "warrantyNote": "Any warranty is given by the shop. Ask the shop for its warranty terms before the repair. Your statutory consumer rights always apply."
+    "warrantyNote": "Any warranty is given by the shop. Ask the shop for its warranty terms before the repair. Your statutory consumer rights always apply.",
+    "paymentOnline": "Fixed prices can be paid online with MobilePay at checkout. The money is only taken when your repair is done."
   },
   "AdminUsers": {
     "title": "User accounts",
@@ -1134,7 +1132,7 @@
     "backToPartner": "Back to the partner area",
     "backToAdmin": "Back to the admin area",
     "loadError": "This could not be loaded right now. Please try again in a moment.",
-    "bookedNotice": "Your request has been sent to the shop. You can follow it here.",
+    "bookedNotice": "Your booking is placed. The shop confirms it shortly, and you can follow every step here.",
     "cancelledNotice": "Your booking is cancelled.",
     "actionError": "That did not work. Nothing was changed. The job may have moved on already; reload the page and try again.",
     "referenceLabel": "Booking number",
@@ -1158,7 +1156,7 @@
     "estimateQuote": "Price on quote",
     "contact": "Contact",
     "booked": "Booked",
-    "paymentNote": "Online payment is not available yet. The shop confirms the final price with you before it repairs anything. You will not be charged through RepairNearMe until online payment opens.",
+    "paymentNote": "The shop confirms the final price with you before it repairs anything. You pay the shop directly.",
     "notificationsNote": "Email and text message updates are not available yet. Check this page for the latest status.",
     "cancelHeading": "Cancel the booking",
     "cancelHelp": "You can cancel until the shop has your device.",
@@ -1291,7 +1289,7 @@
     "quoteSentAt": "Sent {date}",
     "quoteAnsweredAt": "answered {date}",
     "quoteWaitingHeading": "The shop has sent a price",
-    "quoteAnswerHelp": "Approve to let the shop start the repair. Decline and the shop will not repair the device and will hand it back. You pay the shop directly: online payment is not available yet.",
+    "quoteAnswerHelp": "Approve to let the shop start the repair. Decline and the shop will not repair the device and will hand it back. If you already paid online and the price changes, the old reservation is released and you pay the new price.",
     "quoteApprove": "Approve price",
     "quoteDecline": "Decline price",
     "quoteApprovedNotice": "You approved the price. The shop can start the repair.",
@@ -1423,8 +1421,7 @@
     "contactName": "Name",
     "contactPhone": "Phone",
     "contactPhoneHint": "Only the shop handling your repair sees it.",
-    "paymentNote": "Online payment is not available yet. This sends a repair request; the shop confirms the price and time with you.",
-    "submit": "Send repair request",
+    "submit": "Send repair request (free)",
     "sending": "Sending…",
     "fieldErrors": {
       "required": "Fill in this field.",
@@ -1442,7 +1439,7 @@
       "signIn": "Please log in again to book.",
       "generic": "Something went wrong. Nothing was booked. Please try again.",
       "paused": "Bookings are paused right now. Please try again later.",
-      "cartFull": "Your cart is full. Check out first."
+      "badCode": "The discount code is not valid. Check it, or remove it to continue."
     },
     "shopClosedThen": "The shop is closed on that day. Pick another day, or the shop will suggest a time.",
     "outsideHours": "That is outside the shop's opening hours ({from}–{to} that day). The shop may suggest another time.",
@@ -1458,10 +1455,31 @@
     "companyDeviceNone": "Not a registered device",
     "companyDeviceHint": "Fills in the brand and model. You can still change them.",
     "modelPriceHeading": "Price for your {model}",
-    "modelPriceHint": "The shop's listed price. The final price is agreed before the repair.",
+    "modelPriceHint": "Fixed price from the shop's price list, VAT included. If the shop finds another fault, it asks you before doing more.",
     "modelNoPrices": "This shop has not listed a price for this repair on your model. You can still book, and the shop will give you a price.",
     "standardOption": "Standard",
-    "addToCart": "Add to cart"
+    "checkoutHeading": "Checkout",
+    "total": "Total",
+    "priceAfterCheck": "Price after check",
+    "discountQuestion": "Have a discount code?",
+    "discountCode": "Discount code",
+    "discountHint": "Taken off the price when you pay.",
+    "paymentHeading": "Payment",
+    "paymentOptions": {
+      "mobilepay": "Pay now with MobilePay",
+      "later": "Pay at the shop"
+    },
+    "paymentHints": {
+      "mobilepay": "Your booking is confirmed straight away. MobilePay only reserves the money; the shop takes it when your repair is done. If the shop declines or you cancel, the reservation is released automatically.",
+      "later": "Pay the shop when you collect your device."
+    },
+    "payAtShopOnly": "You pay the shop when you collect your device. This shop does not take online payment yet.",
+    "quoteFlowNote": "This repair has no fixed price for your model. Booking is free: the shop checks the device and sends you a price, and nothing is repaired until you approve it. You can then pay online or at the shop.",
+    "payNowSubmit": "Go to MobilePay · {price}",
+    "bookSubmit": "Confirm booking",
+    "afterRequest": "You get a booking number at once and can follow everything on your booking page.",
+    "afterPayNow": "Next: approve the payment in MobilePay. You then return here with your booking number.",
+    "afterBook": "You get a booking number at once and can follow everything on your booking page."
   },
   "AdminReviews": {
     "title": "Reviews",
@@ -1644,7 +1662,7 @@
     "backToAccount": "Back to your account",
     "intro": "Register your company so employees can book repairs for it, and the owner and company administrators can follow all of the company's repairs in one place.",
     "noCompany": "You are not part of a company account yet. Register your company below, or ask your company's owner or administrator to invite you.",
-    "laterNote": "Consolidated invoices, repair quotes approved by the company, office pickup for many devices and repair reports come later, together with online payment.",
+    "laterNote": "Consolidated invoices, repair quotes approved by the company, office pickup for many devices and repair reports come later.",
     "registerHeading": "Register your company",
     "editHeading": "Company details",
     "fields": {
@@ -2120,32 +2138,15 @@
     "photos": "Photos and videos"
   },
   "Cart": {
-    "title": "Your cart",
-    "remove": "Remove",
     "total": "Total",
-    "plusQuotes": "Some repairs are priced after the shop has looked at the device.",
-    "discountCode": "Discount code (optional)",
-    "payment": "Payment",
-    "payAtShop": "Pay at the shop when you collect your device",
-    "mobilePaySoon": "Online payment with MobilePay is not available yet.",
-    "checkout": "Place order",
-    "empty": "Your cart is empty.",
-    "findRepair": "Find a repair",
     "orderTitle": "Order",
     "orderNumber": "Order number",
-    "thanks": "Thank you. The shops have received your repairs. You pay at the shop.",
+    "thanks": "Thank you. Your booking is placed.",
     "track": "Track",
     "allBookings": "All my bookings",
     "discountApplied": "Discount code {code}: {pct}% off, deducted by the shop when you pay.",
-    "payAtShopNote": "Pay at the shop. Prices on quote are confirmed by the shop before the repair.",
-    "partial": "Some repairs could not be booked and are still in your cart.",
-    "errors": {
-      "badCode": "The discount code is not valid.",
-      "fixFields": "A repair in your cart needs changes. Remove it and add it again.",
-      "notAvailable": "A shop in your cart cannot take bookings right now. Remove that repair.",
-      "paused": "Bookings are paused right now. Please try again later.",
-      "generic": "Something went wrong. Nothing was booked."
-    }
+    "payAtShopNote": "If you paid online, the payment is shown on the booking. Otherwise you pay at the shop.",
+    "partial": "Some repairs could not be booked and are still in your cart."
   },
   "AdminDiscounts": {
     "backToAdmin": "Back to admin",
@@ -2245,13 +2246,13 @@
     "testMode": "Test mode: no real money moves",
     "refunded": "Refunded: {amount}",
     "shopWaiting": "The customer has not paid online yet. They can also pay at the shop.",
-    "captureLater": "The money is reserved. You can take it once the repair is completed.",
+    "captureLater": "The money is reserved. It is taken automatically when you mark the repair completed.",
     "capture": "Take payment ({amount})",
     "cancel": "Release reservation",
     "refund": "Refund {amount}",
     "check": "Check payment status",
     "why": {
-      "status": "You can pay online once the shop has accepted your booking.",
+      "status": "You can pay online once the shop has confirmed the price.",
       "quote_open": "Answer the shop's price first, then you can pay online.",
       "no_price": "You can pay online once the shop has set a price."
     },
@@ -2268,12 +2269,12 @@
     },
     "stateNotice": {
       "created": "MobilePay has not confirmed the payment yet. Check again in a moment.",
-      "authorized": "Thank you. The amount is reserved in MobilePay.",
+      "authorized": "Thank you, your booking is paid. MobilePay has reserved the amount; the shop takes it only when your repair is done.",
       "captured": "The payment has been taken.",
       "refunded": "The payment has been refunded.",
       "cancelled": "The reservation has been released.",
-      "aborted": "The payment was cancelled. Nothing was paid.",
-      "expired": "The payment expired. Nothing was paid.",
+      "aborted": "The payment was cancelled and nothing was paid. Your booking is saved: pay below, or pay at the shop.",
+      "expired": "The payment expired and nothing was paid. Your booking is saved: pay below, or pay at the shop.",
       "terminated": "The payment was stopped. Nothing was paid.",
       "failed": "The payment could not be started. Nothing was paid."
     },
@@ -2291,8 +2292,11 @@
       "not_refund": "This payment can't be refunded.",
       "capture_failed": "MobilePay did not take the payment. Try again or check the MobilePay portal.",
       "cancel_failed": "MobilePay did not release the reservation. Try again or check the MobilePay portal.",
-      "refund_failed": "MobilePay did not make the refund. Try again or check the MobilePay portal."
-    }
+      "refund_failed": "MobilePay did not make the refund. Try again or check the MobilePay portal.",
+      "pay_later": "Your booking is placed. Your appointment is more than 6 days away, and a MobilePay reservation only lasts about a week, so pay here closer to the date, or pay at the shop.",
+      "price_changed": "The price changed, so the old reservation was released. The customer can now pay the new price."
+    },
+    "prepaidConfirm": "The customer has paid: the money is reserved. Accept the booking to confirm it. If you decline, the reservation is released automatically. The money is taken automatically when you mark the repair completed."
   },
   "AdminPayments": {
     "backToAdmin": "Back to admin",

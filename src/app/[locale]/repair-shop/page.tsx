@@ -12,6 +12,7 @@ import Stars from "@/components/reviews/Stars";
 import { formatKr } from "@/lib/partners/services";
 import { WEEKDAYS } from "@/lib/partners/settings";
 import Icon from "@/components/site/Icon";
+import { createPublicClient } from "@/lib/supabase/public";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const CARD = "flex flex-col gap-3 rounded-card border border-border bg-card p-5";
@@ -52,7 +53,7 @@ async function Shop({
   const ts = await getTranslations({ locale, namespace: "Search" });
   const tw = await getTranslations({ locale, namespace: "Partners.settings.weekdays" });
 
-  const [profile, offers, categories, brands, ratings, reviews, priceList, images] = await Promise.all([
+  const [profile, offers, categories, brands, ratings, reviews, priceList, images, online] = await Promise.all([
     getPartnerProfile(id),
     getOffers([id]),
     getCategories(locale),
@@ -61,6 +62,7 @@ async function Shop({
     getReviews(id),
     getPriceList(id, locale),
     getModelImages(),
+    createPublicClient().rpc("shop_takes_online_payment", { p_partner_id: id }),
   ]);
   if (profile === "missing") notFound();
   const back = (
@@ -245,7 +247,7 @@ async function Shop({
                 {t("bookButton")}
               </Link>
             </p>
-            <p className="text-sm text-muted">{t("paymentNotYet")}</p>
+            <p className="text-sm text-muted">{t(online.data === true ? "paymentOnline" : "paymentNotYet")}</p>
           </>
         ) : (
           <p>{t("notBookable")}</p>

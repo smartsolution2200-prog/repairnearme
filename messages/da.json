@@ -179,8 +179,7 @@
     "howItWorks": "Sådan virker det",
     "business": "Erhvervsreparationer",
     "becomePartner": "Bliv partner",
-    "track": "Følg min reparation",
-    "cart": "Kurv"
+    "track": "Følg min reparation"
   },
   "Footer": {
     "tagline": "Find det. Fiks det. Få det tilbage.",
@@ -289,7 +288,7 @@
           "body": "Meld et problem fra din booking. RepairNearMe følger op med værkstedet."
         }
       ],
-      "payment": "Der tages ingen betaling online i dag. Du betaler værkstedet direkte, og værkstedet registrerer betalingen i din booking.",
+      "payment": "Betal online med MobilePay, hvor værkstedet tilbyder det: beløbet er kun reserveret, til reparationen er færdig, og frigives, hvis bookingen afvises eller afbestilles. Eller betal værkstedet direkte.",
       "warranty": "En eventuel garanti på reparationen gives af værkstedet. Dine lovbestemte rettigheder som forbruger efter dansk ret gælder altid, ud over en eventuel garanti fra værkstedet."
     },
     "parts": {
@@ -341,11 +340,10 @@
         "Søg godkendte værksteder, og sammenlign priser inkl. moms",
         "Book en reparation med prisgodkendelse og statusopfølgning",
         "Beskeder og billeder fra værkstedet i din booking",
-        "Betal værkstedet direkte, når du henter",
+        "Betal online med MobilePay (hos værksteder, der tilbyder det) eller i butikken",
         "Virksomhedskonti med medarbejdere og enhedsliste"
       ],
       "laterItems": [
-        "Online betaling med MobilePay",
         "RepairNearMe-budafhentning og -levering",
         "Send din enhed som pakke",
         "RepairNearMe Rewards",
@@ -416,8 +414,7 @@
       },
       {
         "title": "Book med klare vilkår og betaling",
-        "body": "Se prisen, før du booker, og godkend enhver ændring, før arbejdet fortsætter. Du betaler værkstedet direkte.",
-        "later": "Online betaling med MobilePay: kommer senere",
+        "body": "Se den faste pris, før du booker, gå til betaling og betal med MobilePay, eller betal i butikken. Pengene trækkes først, når reparationen er færdig.",
         "href": "/terms",
         "link": "Læs vilkårene"
       },
@@ -458,7 +455,7 @@
         {
           "heading": "2. Book",
           "body": [
-            "Vælg en reparation og send en bookingforespørgsel, eller læg flere reparationer i kurven og afgiv én ordre. Værkstedet accepterer eller afviser forespørgslen, og du får et bookingnummer."
+            "Vælg enhed og reparation, se prisen, og gå til betaling i ét forløb. Med fast pris kan du betale med det samme med MobilePay; værkstedet bekræfter derefter din booking. Reparationer uden fast pris er gratis at booke: værkstedet sender dig først en pris. Du får et bookingnummer med det samme."
           ]
         },
         {
@@ -476,7 +473,7 @@
         {
           "heading": "5. Betaling",
           "body": [
-            "Du betaler værkstedet direkte, normalt når du henter din enhed. RepairNearMe tager ingen betaling online i dag. Online betaling med MobilePay er planlagt og vil blive vist tydeligt, når den åbner."
+            "Du betaler værkstedet direkte: online med MobilePay ved betalingen (hvor værkstedet tilbyder det) eller i butikken. MobilePay reserverer kun beløbet; værkstedet trækker det, når reparationen er færdig, og reservationen frigives, hvis værkstedet afviser, eller du afbestiller. RepairNearMe holder aldrig dine penge."
           ]
         },
         {
@@ -701,7 +698,7 @@
         {
           "heading": "Betaling",
           "body": [
-            "Du betaler værkstedet direkte. RepairNearMe tager ikke imod betaling fra kunder i dag. Rabatkoder fratrækkes af værkstedet, når du betaler."
+            "Du betaler værkstedet direkte, online gennem værkstedets egen MobilePay eller i butikken. En online betaling reserveres ved bookingen og trækkes først, når reparationen er færdig; den frigives, hvis bookingen afvises eller afbestilles, eller hvis prisen ændres. RepairNearMe holder ikke kunders penge. Rabatkoder trækkes fra den pris, du betaler."
           ]
         },
         {
@@ -1080,7 +1077,7 @@
     "bookHeading": "Book en reparation",
     "bookIntro": "Send en reparationsforespørgsel. Butikken bekræfter pris og tidspunkt med dig.",
     "bookButton": "Book denne butik",
-    "paymentNotYet": "Online betaling er ikke tilgængelig endnu.",
+    "paymentNotYet": "Betal i butikken, når du henter din enhed.",
     "notBookable": "Butikken kan ikke bookes online endnu.",
     "reviewsHeading": "Anmeldelser",
     "stars": "{count, plural, one {# stjerne} other {# stjerner}} ud af 5",
@@ -1103,7 +1100,8 @@
       "smart": "Smart",
       "premium": "Premium"
     },
-    "warrantyNote": "En eventuel garanti gives af værkstedet. Spørg værkstedet om dets garantivilkår før reparationen. Dine lovbestemte forbrugerrettigheder gælder altid."
+    "warrantyNote": "En eventuel garanti gives af værkstedet. Spørg værkstedet om dets garantivilkår før reparationen. Dine lovbestemte forbrugerrettigheder gælder altid.",
+    "paymentOnline": "Faste priser kan betales online med MobilePay ved bookingen. Pengene trækkes først, når reparationen er færdig."
   },
   "AdminUsers": {
     "title": "Brugerkonti",
@@ -1134,7 +1132,7 @@
     "backToPartner": "Tilbage til partnerområdet",
     "backToAdmin": "Tilbage til adminområdet",
     "loadError": "Det kunne ikke hentes lige nu. Prøv igen om lidt.",
-    "bookedNotice": "Din forespørgsel er sendt til butikken. Du kan følge den her.",
+    "bookedNotice": "Din booking er afgivet. Værkstedet bekræfter den snarest, og du kan følge hvert skridt her.",
     "cancelledNotice": "Din booking er annulleret.",
     "actionError": "Det lykkedes ikke. Intet blev ændret. Jobbet kan allerede være gået videre; genindlæs siden og prøv igen.",
     "referenceLabel": "Bookingnummer",
@@ -1158,7 +1156,7 @@
     "estimateQuote": "Pris efter aftale",
     "contact": "Kontakt",
     "booked": "Booket",
-    "paymentNote": "Online betaling er ikke tilgængelig endnu. Butikken aftaler den endelige pris med dig, før den reparerer noget. Du bliver ikke opkrævet gennem RepairNearMe, før online betaling åbner.",
+    "paymentNote": "Butikken aftaler den endelige pris med dig, før den reparerer noget. Du betaler værkstedet direkte.",
     "notificationsNote": "Opdateringer på e-mail og sms er ikke tilgængelige endnu. Se denne side for den seneste status.",
     "cancelHeading": "Annullér bookingen",
     "cancelHelp": "Du kan annullere, indtil butikken har din enhed.",
@@ -1291,7 +1289,7 @@
     "quoteSentAt": "Sendt {date}",
     "quoteAnsweredAt": "besvaret {date}",
     "quoteWaitingHeading": "Værkstedet har sendt en pris",
-    "quoteAnswerHelp": "Godkend, så værkstedet kan starte reparationen. Afviser du, reparerer værkstedet ikke enheden og giver den tilbage. Du betaler værkstedet direkte: online betaling er ikke tilgængelig endnu.",
+    "quoteAnswerHelp": "Godkend, så værkstedet kan starte reparationen. Afviser du, reparerer værkstedet ikke enheden og giver den tilbage. Har du allerede betalt online, og prisen ændres, frigives den gamle reservation, og du betaler den nye pris.",
     "quoteApprove": "Godkend pris",
     "quoteDecline": "Afvis pris",
     "quoteApprovedNotice": "Du har godkendt prisen. Værkstedet kan starte reparationen.",
@@ -1423,8 +1421,7 @@
     "contactName": "Navn",
     "contactPhone": "Telefon",
     "contactPhoneHint": "Kun butikken, der reparerer din enhed, kan se det.",
-    "paymentNote": "Online betaling er ikke tilgængelig endnu. Du sender en reparationsforespørgsel; butikken bekræfter pris og tidspunkt med dig.",
-    "submit": "Send reparationsforespørgsel",
+    "submit": "Send reparationsforespørgsel (gratis)",
     "sending": "Sender…",
     "fieldErrors": {
       "required": "Udfyld dette felt.",
@@ -1442,7 +1439,7 @@
       "signIn": "Log ind igen for at booke.",
       "generic": "Noget gik galt. Intet blev booket. Prøv igen.",
       "paused": "Bookinger er sat på pause lige nu. Prøv igen senere.",
-      "cartFull": "Din kurv er fuld. Afgiv ordren først."
+      "badCode": "Rabatkoden er ikke gyldig. Tjek den, eller fjern den for at fortsætte."
     },
     "shopClosedThen": "Butikken har lukket den dag. Vælg en anden dag, eller butikken foreslår et tidspunkt.",
     "outsideHours": "Det er uden for butikkens åbningstid ({from}–{to} den dag). Butikken kan foreslå et andet tidspunkt.",
@@ -1458,10 +1455,31 @@
     "companyDeviceNone": "Ikke en registreret enhed",
     "companyDeviceHint": "Udfylder mærke og model. Du kan stadig ændre dem.",
     "modelPriceHeading": "Pris for din {model}",
-    "modelPriceHint": "Værkstedets listepris. Den endelige pris aftales før reparationen.",
+    "modelPriceHint": "Fast pris fra værkstedets prisliste, inkl. moms. Finder værkstedet en anden fejl, spørger det dig, før det gør mere.",
     "modelNoPrices": "Værkstedet har ikke angivet en pris for denne reparation på din model. Du kan stadig booke, og værkstedet giver dig en pris.",
     "standardOption": "Standard",
-    "addToCart": "Læg i kurv"
+    "checkoutHeading": "Til betaling",
+    "total": "I alt",
+    "priceAfterCheck": "Pris efter tjek",
+    "discountQuestion": "Har du en rabatkode?",
+    "discountCode": "Rabatkode",
+    "discountHint": "Trækkes fra prisen, når du betaler.",
+    "paymentHeading": "Betaling",
+    "paymentOptions": {
+      "mobilepay": "Betal nu med MobilePay",
+      "later": "Betal i butikken"
+    },
+    "paymentHints": {
+      "mobilepay": "Din booking er bekræftet med det samme. MobilePay reserverer kun beløbet; værkstedet trækker det, når reparationen er færdig. Afviser værkstedet, eller afbestiller du, frigives reservationen automatisk.",
+      "later": "Betal værkstedet, når du henter din enhed."
+    },
+    "payAtShopOnly": "Du betaler værkstedet, når du henter din enhed. Dette værksted tager ikke imod online betaling endnu.",
+    "quoteFlowNote": "Denne reparation har ingen fast pris for din model. Det er gratis at booke: værkstedet tjekker enheden og sender dig en pris, og intet repareres, før du godkender den. Derefter kan du betale online eller i butikken.",
+    "payNowSubmit": "Gå til MobilePay · {price}",
+    "bookSubmit": "Bekræft booking",
+    "afterRequest": "Du får et bookingnummer med det samme og kan følge alt på din bookingside.",
+    "afterPayNow": "Næste skridt: godkend betalingen i MobilePay. Derefter kommer du tilbage hertil med dit bookingnummer.",
+    "afterBook": "Du får et bookingnummer med det samme og kan følge alt på din bookingside."
   },
   "AdminReviews": {
     "title": "Anmeldelser",
@@ -1644,7 +1662,7 @@
     "backToAccount": "Tilbage til din konto",
     "intro": "Registrér din virksomhed, så medarbejdere kan booke reparationer for den, og ejeren og virksomhedens administratorer kan følge alle virksomhedens reparationer ét sted.",
     "noCompany": "Du er ikke med i en virksomhedskonto endnu. Registrér din virksomhed herunder, eller bed virksomhedens ejer eller administrator om at invitere dig.",
-    "laterNote": "Samlede fakturaer, tilbud som virksomheden godkender, afhentning af mange enheder på kontoret og reparationsrapporter kommer senere sammen med online betaling.",
+    "laterNote": "Samlede fakturaer, tilbud som virksomheden godkender, afhentning af mange enheder på kontoret og reparationsrapporter kommer senere.",
     "registerHeading": "Registrér din virksomhed",
     "editHeading": "Virksomhedens oplysninger",
     "fields": {
@@ -2120,32 +2138,15 @@
     "photos": "Billeder og video"
   },
   "Cart": {
-    "title": "Din kurv",
-    "remove": "Fjern",
     "total": "I alt",
-    "plusQuotes": "Nogle reparationer prissættes, når butikken har set enheden.",
-    "discountCode": "Rabatkode (valgfri)",
-    "payment": "Betaling",
-    "payAtShop": "Betal i butikken, når du henter din enhed",
-    "mobilePaySoon": "Onlinebetaling med MobilePay er ikke tilgængelig endnu.",
-    "checkout": "Afgiv ordre",
-    "empty": "Din kurv er tom.",
-    "findRepair": "Find en reparation",
     "orderTitle": "Ordre",
     "orderNumber": "Ordrenummer",
-    "thanks": "Tak. Butikkerne har modtaget dine reparationer. Du betaler i butikken.",
+    "thanks": "Tak. Din booking er afgivet.",
     "track": "Følg",
     "allBookings": "Alle mine bookinger",
     "discountApplied": "Rabatkode {code}: {pct}% rabat, som butikken trækker fra, når du betaler.",
-    "payAtShopNote": "Betal i butikken. Priser efter tilbud bekræftes af butikken før reparationen.",
-    "partial": "Nogle reparationer kunne ikke bookes og ligger stadig i kurven.",
-    "errors": {
-      "badCode": "Rabatkoden er ikke gyldig.",
-      "fixFields": "En reparation i kurven skal rettes. Fjern den og tilføj den igen.",
-      "notAvailable": "En butik i kurven kan ikke tage imod bookinger lige nu. Fjern den reparation.",
-      "paused": "Bookinger er sat på pause lige nu. Prøv igen senere.",
-      "generic": "Noget gik galt. Intet blev booket."
-    }
+    "payAtShopNote": "Har du betalt online, ses betalingen på bookingen. Ellers betaler du i butikken.",
+    "partial": "Nogle reparationer kunne ikke bookes og ligger stadig i kurven."
   },
   "AdminDiscounts": {
     "backToAdmin": "Tilbage til admin",
@@ -2245,13 +2246,13 @@
     "testMode": "Testtilstand: ingen rigtige penge flyttes",
     "refunded": "Refunderet: {amount}",
     "shopWaiting": "Kunden har ikke betalt online endnu. Kunden kan også betale i butikken.",
-    "captureLater": "Beløbet er reserveret. Du kan trække det, når reparationen er færdig.",
+    "captureLater": "Beløbet er reserveret. Det trækkes automatisk, når du markerer reparationen som færdig.",
     "capture": "Træk betaling ({amount})",
     "cancel": "Frigiv reservation",
     "refund": "Refundér {amount}",
     "check": "Tjek betalingsstatus",
     "why": {
-      "status": "Du kan betale online, når butikken har accepteret din booking.",
+      "status": "Du kan betale online, når værkstedet har bekræftet prisen.",
       "quote_open": "Svar på butikkens pris først, så kan du betale online.",
       "no_price": "Du kan betale online, når butikken har sat en pris."
     },
@@ -2268,12 +2269,12 @@
     },
     "stateNotice": {
       "created": "MobilePay har ikke bekræftet betalingen endnu. Tjek igen om lidt.",
-      "authorized": "Tak. Beløbet er reserveret i MobilePay.",
+      "authorized": "Tak, din booking er betalt. MobilePay har reserveret beløbet; værkstedet trækker det først, når reparationen er færdig.",
       "captured": "Betalingen er trukket.",
       "refunded": "Betalingen er refunderet.",
       "cancelled": "Reservationen er frigivet.",
-      "aborted": "Betalingen blev afbrudt. Intet er betalt.",
-      "expired": "Betalingen udløb. Intet er betalt.",
+      "aborted": "Betalingen blev afbrudt, og intet er betalt. Din booking er gemt: betal nedenfor, eller betal i butikken.",
+      "expired": "Betalingen udløb, og intet er betalt. Din booking er gemt: betal nedenfor, eller betal i butikken.",
       "terminated": "Betalingen blev stoppet. Intet er betalt.",
       "failed": "Betalingen kunne ikke startes. Intet er betalt."
     },
@@ -2291,8 +2292,11 @@
       "not_refund": "Denne betaling kan ikke refunderes.",
       "capture_failed": "MobilePay trak ikke betalingen. Prøv igen eller tjek MobilePay-portalen.",
       "cancel_failed": "MobilePay frigav ikke reservationen. Prøv igen eller tjek MobilePay-portalen.",
-      "refund_failed": "MobilePay lavede ikke refunderingen. Prøv igen eller tjek MobilePay-portalen."
-    }
+      "refund_failed": "MobilePay lavede ikke refunderingen. Prøv igen eller tjek MobilePay-portalen.",
+      "pay_later": "Din booking er afgivet. Din tid er mere end 6 dage ude i fremtiden, og en MobilePay-reservation holder kun cirka en uge, så betal her tættere på datoen, eller betal i butikken.",
+      "price_changed": "Prisen er ændret, så den gamle reservation er frigivet. Kunden kan nu betale den nye pris."
+    },
+    "prepaidConfirm": "Kunden har betalt: beløbet er reserveret. Acceptér bookingen for at bekræfte den. Afviser du, frigives reservationen automatisk. Beløbet trækkes automatisk, når du markerer reparationen som færdig."
   },
   "AdminPayments": {
     "backToAdmin": "Tilbage til admin",
