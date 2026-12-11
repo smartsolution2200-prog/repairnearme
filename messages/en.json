@@ -1467,11 +1467,13 @@
     "paymentHeading": "Payment",
     "paymentOptions": {
       "mobilepay": "Pay now with MobilePay",
-      "later": "Pay at the shop"
+      "later": "Pay at the shop",
+      "card": "Pay now by card"
     },
     "paymentHints": {
       "mobilepay": "Your booking is confirmed straight away. MobilePay only reserves the money; the shop takes it when your repair is done. If the shop declines or you cancel, the reservation is released automatically.",
-      "later": "Pay the shop when you collect your device."
+      "later": "Pay the shop when you collect your device.",
+      "card": "Visa, Mastercard and other cards on MobilePay's secure card page. Reserved now, taken only when your repair is done."
     },
     "payAtShopOnly": "You pay the shop when you collect your device. This shop does not take online payment yet.",
     "quoteFlowNote": "This repair has no fixed price for your model. Booking is free: the shop checks the device and sends you a price, and nothing is repaired until you approve it. You can then pay online or at the shop.",
@@ -1479,7 +1481,9 @@
     "bookSubmit": "Confirm booking",
     "afterRequest": "You get a booking number at once and can follow everything on your booking page.",
     "afterPayNow": "Next: approve the payment in MobilePay. You then return here with your booking number.",
-    "afterBook": "You get a booking number at once and can follow everything on your booking page."
+    "afterBook": "You get a booking number at once and can follow everything on your booking page.",
+    "payCardSubmit": "Go to card payment · {price}",
+    "afterPayCard": "Next: enter your card details on MobilePay's secure page. You then return here with your booking number."
   },
   "AdminReviews": {
     "title": "Reviews",
@@ -2238,7 +2242,7 @@
     "footer": "See all details at https://repairnearme.dk\n\nThis email was sent automatically by RepairNearMe."
   },
   "OnlinePayment": {
-    "heading": "Pay online with MobilePay",
+    "heading": "Pay online",
     "payHelp": "MobilePay reserves the amount now. The shop takes the money only when your repair is done; if the repair is cancelled, the reservation is released.",
     "pay": "Pay {amount} with MobilePay",
     "how": "You pay the shop directly through its own MobilePay. RepairNearMe never holds your money.",
@@ -2296,7 +2300,10 @@
       "pay_later": "Your booking is placed. Your appointment is more than 6 days away, and a MobilePay reservation only lasts about a week, so pay here closer to the date, or pay at the shop.",
       "price_changed": "The price changed, so the old reservation was released. The customer can now pay the new price."
     },
-    "prepaidConfirm": "The customer has paid: the money is reserved. Accept the booking to confirm it. If you decline, the reservation is released automatically. The money is taken automatically when you mark the repair completed."
+    "prepaidConfirm": "The customer has paid: the money is reserved. Accept the booking to confirm it. If you decline, the reservation is released automatically. The money is taken automatically when you mark the repair completed.",
+    "payCard": "Pay {amount} by card",
+    "methodCard": "Payment method: card (through MobilePay)",
+    "methodWallet": "Payment method: MobilePay app"
   },
   "AdminPayments": {
     "backToAdmin": "Back to admin",

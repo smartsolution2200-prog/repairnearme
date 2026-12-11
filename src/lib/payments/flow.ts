@@ -17,7 +17,7 @@ function siteUrl(): string {
  * The database decides whether they may pay and how much. Returns the
  * MobilePay page to send them to, or a reason key for OnlinePayment.notice.
  */
-export async function beginJobPayment(jobId: string, locale: string): Promise<{ url: string } | { reason: string }> {
+export async function beginJobPayment(jobId: string, locale: string, method: "wallet" | "card" = "wallet"): Promise<{ url: string } | { reason: string }> {
   const supabase = await createClient();
   const db = createServiceClient();
   for (let attempt = 0; attempt < 2; attempt++) {
@@ -29,6 +29,11 @@ export async function beginJobPayment(jobId: string, locale: string): Promise<{ 
     if (!q.payable && q.reason === "live_payment" && q.live_payment_id && db) {
       const { data: live } = await db.from("repair_job_payments").select(PAYMENT_COLUMNS).eq("id", q.live_payment_id).maybeSingle();
       const row = live as PaymentRow | null;
+      if (row?.state === "created" && (row.method ?? "wallet") !== method) {
+        // The customer switched between MobilePay and card: drop the unfinished attempt and start again.
+        await releaseJobReservation(jobId);
+        continue;
+      }
       if (row?.state === "created") {
         const synced = await syncPayment(row.reference);
         if (synced?.state === "created" && row.redirect_url) return { url: row.redirect_url };
@@ -45,7 +50,7 @@ export async function beginJobPayment(jobId: string, locale: string): Promise<{ 
     const reference = paymentReference(q.job_reference);
     const ins = await db.from("repair_job_payments").insert({
       job_id: jobId, partner_id: q.partner_id, reference, msn: q.msn, credential_set: q.credential_set,
-      environment: creds.env, amount_ore: q.amount_ore, created_by: user.user?.id ?? null,
+      environment: creds.env, amount_ore: q.amount_ore, created_by: user.user?.id ?? null, method,
     });
     if (ins.error) {
       console.error("payment insert failed", ins.error.code);
@@ -61,6 +66,7 @@ export async function beginJobPayment(jobId: string, locale: string): Promise<{ 
         returnUrl: `${siteUrl()}/api/payments/mobilepay/return?ref=${reference}&locale=${locale}`,
         description: `${locale === "da" ? "Reparation" : "Repair"} ${q.job_reference} – ${name}`,
         phone: toMobilePayPhone(toE164(String(job?.contact_phone ?? ""))),
+        method,
       });
       redirectUrl = res.redirectUrl;
     } catch (e) {

@@ -6,10 +6,10 @@ import { toPaymentState } from "./mobilepay-core";
 export type PaymentRow = {
   id: string; job_id: string; partner_id: string; reference: string; msn: string; credential_set: string;
   environment: "test" | "production"; amount_ore: number; state: string; captured_ore: number; refunded_ore: number;
-  redirect_url: string | null; created_at: string;
+  redirect_url: string | null; created_at: string; method?: "wallet" | "card";
 };
 
-export const PAYMENT_COLUMNS = "id, job_id, partner_id, reference, msn, credential_set, environment, amount_ore, state, captured_ore, refunded_ore, redirect_url, created_at";
+export const PAYMENT_COLUMNS = "id, job_id, partner_id, reference, msn, credential_set, environment, amount_ore, state, captured_ore, refunded_ore, redirect_url, created_at, method";
 
 /**
  * Reads a payment back from MobilePay and stores what MobilePay says. This is

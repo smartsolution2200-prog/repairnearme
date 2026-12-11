@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 
 export type JobPaymentView = {
   id: string; reference: string; environment: "test" | "production"; amount_ore: number; state: string;
-  captured_ore: number; refunded_ore: number; created_at: string;
+  captured_ore: number; refunded_ore: number; created_at: string; method: "wallet" | "card";
 };
 
 export type OnlinePayment = {
@@ -19,7 +19,7 @@ export async function loadOnlinePayment(jobId: string, partnerId: string, isCust
   const supabase = await createClient();
   const [pays, quote, settings] = await Promise.all([
     supabase.from("repair_job_payments")
-      .select("id, reference, environment, amount_ore, state, captured_ore, refunded_ore, created_at")
+      .select("id, reference, environment, amount_ore, state, captured_ore, refunded_ore, created_at, method")
       .eq("job_id", jobId).order("created_at", { ascending: false }).limit(10),
     isCustomer ? supabase.rpc("job_payment_quote", { p_job_id: jobId }) : Promise.resolve({ data: null, error: null }),
     isCustomer ? Promise.resolve({ data: null }) :

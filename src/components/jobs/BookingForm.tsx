@@ -71,7 +71,7 @@ export default function BookingForm({ partnerId, categories, brands, models, ser
   // A fixed price comes from the shop's model price list; anything else is priced after a check.
   const fixed = !!(model && chosen);
   const [payment, setPayment] = useState<string>(state.payment ?? (payOnline ? "mobilepay" : "later"));
-  const payNow = fixed && payOnline && payment === "mobilepay";
+  const payNow = fixed && payOnline && (payment === "mobilepay" || payment === "card");
 
   useEffect(() => {
     if (state.status === "idle") return;
@@ -315,7 +315,7 @@ export default function BookingForm({ partnerId, categories, brands, models, ser
         {fixed && payOnline ? (
           <div className="flex flex-col gap-2" role="radiogroup" aria-labelledby="payment-heading">
             <p id="payment-heading" className="text-sm font-semibold">{t("paymentHeading")}</p>
-            {(["mobilepay", "later"] as const).map((m) => (
+            {(["mobilepay", "card", "later"] as const).map((m) => (
               <label key={m} className="inline-flex min-h-11 items-center gap-3">
                 <input type="radio" name="payment" value={m} checked={payment === m} onChange={() => setPayment(m)}
                   className="h-5 w-5 accent-[var(--primary)]" />
@@ -331,9 +331,9 @@ export default function BookingForm({ partnerId, categories, brands, models, ser
         )}
         <div className="flex flex-col gap-2">
           <SubmitButton pendingLabel={t("sending")}>
-            {!fixed ? t("submit") : payNow ? t("payNowSubmit", { price: chosen!.price }) : t("bookSubmit")}
+            {!fixed ? t("submit") : payNow ? t(payment === "card" ? "payCardSubmit" : "payNowSubmit", { price: chosen!.price }) : t("bookSubmit")}
           </SubmitButton>
-          <p className="text-sm text-muted">{t(!fixed ? "afterRequest" : payNow ? "afterPayNow" : "afterBook")}</p>
+          <p className="text-sm text-muted">{t(!fixed ? "afterRequest" : payNow ? (payment === "card" ? "afterPayCard" : "afterPayNow") : "afterBook")}</p>
         </div>
       </fieldset>
     </form>

@@ -126,11 +126,13 @@ async function call<T>(c: Creds, method: "GET" | "POST", path: string, body?: un
   return (text ? JSON.parse(text) : {}) as T;
 }
 
-export function createPayment(c: Creds, p: { reference: string; amountOre: number; returnUrl: string; description: string; phone?: string }) {
+/** WALLET = the MobilePay app; CARD = card details on MobilePay's own card page. */
+export function createPayment(c: Creds, p: { reference: string; amountOre: number; returnUrl: string; description: string; phone?: string; method?: "wallet" | "card" }) {
+  const card = p.method === "card";
   return call<{ redirectUrl?: string; reference?: string }>(c, "POST", "/epayment/v1/payments", {
     amount: { currency: "DKK", value: p.amountOre },
-    paymentMethod: { type: "WALLET" },
-    ...(p.phone ? { customer: { phoneNumber: p.phone } } : {}),
+    paymentMethod: { type: card ? "CARD" : "WALLET" },
+    ...(p.phone && !card ? { customer: { phoneNumber: p.phone } } : {}),
     reference: p.reference,
     returnUrl: p.returnUrl,
     userFlow: "WEB_REDIRECT",

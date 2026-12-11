@@ -1467,11 +1467,13 @@
     "paymentHeading": "Betaling",
     "paymentOptions": {
       "mobilepay": "Betal nu med MobilePay",
-      "later": "Betal i butikken"
+      "later": "Betal i butikken",
+      "card": "Betal nu med kort"
     },
     "paymentHints": {
       "mobilepay": "Din booking er bekræftet med det samme. MobilePay reserverer kun beløbet; værkstedet trækker det, når reparationen er færdig. Afviser værkstedet, eller afbestiller du, frigives reservationen automatisk.",
-      "later": "Betal værkstedet, når du henter din enhed."
+      "later": "Betal værkstedet, når du henter din enhed.",
+      "card": "Visa, Mastercard og andre kort på MobilePays sikre kortside. Reserveres nu og trækkes først, når reparationen er færdig."
     },
     "payAtShopOnly": "Du betaler værkstedet, når du henter din enhed. Dette værksted tager ikke imod online betaling endnu.",
     "quoteFlowNote": "Denne reparation har ingen fast pris for din model. Det er gratis at booke: værkstedet tjekker enheden og sender dig en pris, og intet repareres, før du godkender den. Derefter kan du betale online eller i butikken.",
@@ -1479,7 +1481,9 @@
     "bookSubmit": "Bekræft booking",
     "afterRequest": "Du får et bookingnummer med det samme og kan følge alt på din bookingside.",
     "afterPayNow": "Næste skridt: godkend betalingen i MobilePay. Derefter kommer du tilbage hertil med dit bookingnummer.",
-    "afterBook": "Du får et bookingnummer med det samme og kan følge alt på din bookingside."
+    "afterBook": "Du får et bookingnummer med det samme og kan følge alt på din bookingside.",
+    "payCardSubmit": "Gå til kortbetaling · {price}",
+    "afterPayCard": "Næste skridt: indtast dine kortoplysninger på MobilePays sikre side. Derefter kommer du tilbage hertil med dit bookingnummer."
   },
   "AdminReviews": {
     "title": "Anmeldelser",
@@ -2238,7 +2242,7 @@
     "footer": "Se alle detaljer på https://repairnearme.dk\n\nDenne e-mail er sendt automatisk af RepairNearMe."
   },
   "OnlinePayment": {
-    "heading": "Betal online med MobilePay",
+    "heading": "Betal online",
     "payHelp": "MobilePay reserverer beløbet nu. Butikken trækker først pengene, når reparationen er færdig. Bliver reparationen annulleret, frigives reservationen.",
     "pay": "Betal {amount} med MobilePay",
     "how": "Du betaler butikken direkte via butikkens egen MobilePay. RepairNearMe har aldrig dine penge.",
@@ -2296,7 +2300,10 @@
       "pay_later": "Din booking er afgivet. Din tid er mere end 6 dage ude i fremtiden, og en MobilePay-reservation holder kun cirka en uge, så betal her tættere på datoen, eller betal i butikken.",
       "price_changed": "Prisen er ændret, så den gamle reservation er frigivet. Kunden kan nu betale den nye pris."
     },
-    "prepaidConfirm": "Kunden har betalt: beløbet er reserveret. Acceptér bookingen for at bekræfte den. Afviser du, frigives reservationen automatisk. Beløbet trækkes automatisk, når du markerer reparationen som færdig."
+    "prepaidConfirm": "Kunden har betalt: beløbet er reserveret. Acceptér bookingen for at bekræfte den. Afviser du, frigives reservationen automatisk. Beløbet trækkes automatisk, når du markerer reparationen som færdig.",
+    "payCard": "Betal {amount} med kort",
+    "methodCard": "Betalingsmåde: kort (via MobilePay)",
+    "methodWallet": "Betalingsmåde: MobilePay-appen"
   },
   "AdminPayments": {
     "backToAdmin": "Tilbage til admin",
