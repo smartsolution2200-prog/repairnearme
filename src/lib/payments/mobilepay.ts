@@ -157,9 +157,9 @@ export function refundPayment(c: Creds, reference: string, amountOre: number) {
 }
 
 export const WEBHOOK_EVENTS = [
-  "epayment.payment.authorized.v1", "epayment.payment.aborted.v1", "epayment.payment.expired.v1",
-  "epayment.payment.captured.v1", "epayment.payment.cancelled.v1", "epayment.payment.refunded.v1",
-  "epayment.payment.terminated.v1",
+  "epayments.payment.authorized.v1", "epayments.payment.aborted.v1", "epayments.payment.expired.v1",
+  "epayments.payment.captured.v1", "epayments.payment.cancelled.v1", "epayments.payment.refunded.v1",
+  "epayments.payment.terminated.v1",
 ];
 
 /** Registers our webhook for this MSN. MobilePay only tells us a reference changed; we always read the payment back. */
