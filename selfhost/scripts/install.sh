@@ -86,6 +86,7 @@ W="$REPO_DIR/selfhost/.env"
 set_env "$W" ANON_KEY "$(get_env "$SUPA_DIR/.env" ANON_KEY)"
 set_env "$W" SUPABASE_PUBLIC_URL "$(get_env "$SUPA_DIR/.env" SUPABASE_PUBLIC_URL)"
 set_env "$W" SITE_URL "$(get_env "$SUPA_DIR/.env" SITE_URL)"
+set_env "$W" SUPABASE_SERVICE_ROLE_KEY "$(get_env "$SUPA_DIR/.env" SERVICE_ROLE_KEY)"
 cd "$REPO_DIR/selfhost"
 if [ -n "$(get_env "$W" CLOUDFLARE_TUNNEL_TOKEN)" ]; then
   docker compose --profile tunnel up -d --build

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
 export type LiveSource = {
-  table: "repair_jobs" | "repair_job_messages" | "repair_job_quotes" | "support_tickets" | "support_ticket_messages";
+  table: "repair_jobs" | "repair_job_messages" | "repair_job_quotes" | "repair_job_payments" | "support_tickets" | "support_ticket_messages";
   /** A Realtime filter such as "id=eq.<uuid>"; leave out for every row the user may read. */
   filter?: string;
 };

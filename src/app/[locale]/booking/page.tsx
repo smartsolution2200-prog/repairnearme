@@ -9,6 +9,8 @@ import { getUserAccess } from "@/lib/auth/access";
 import { getPartnerProfile } from "@/lib/catalogue";
 import { answerQuote, changeJobStatus, postJobMessage, setReviewHidden, submitReview } from "@/lib/jobs/actions";
 import JobMedia from "@/components/jobs/JobMedia";
+import JobOnlinePayment from "@/components/jobs/JobOnlinePayment";
+import { loadOnlinePayment } from "@/lib/payments/load";
 import Stars from "@/components/reviews/Stars";
 import { dateTimeFormat } from "@/lib/jobs/load";
 import { loadJob } from "@/lib/jobs/load";
@@ -98,6 +100,7 @@ async function Booking({
   const shopName = shop && shop !== "missing" ? shop.name : null;
   const latest = latestQuote(job.quotes);
   const open = latest?.status === "pending" && canSendQuote(job.status) ? latest : null;
+  const online = await loadOnlinePayment(job.id, job.partnerId, isCustomer);
 
   return (
     <>
@@ -106,6 +109,7 @@ async function Booking({
         { table: "repair_jobs", filter: `id=eq.${job.id}` },
         { table: "repair_job_messages", filter: `job_id=eq.${job.id}` },
         { table: "repair_job_quotes", filter: `job_id=eq.${job.id}` },
+        { table: "repair_job_payments", filter: `job_id=eq.${job.id}` },
       ]} />
       {sp.booked === "1" ? <FormMessage tone="success">{t("bookedNotice")}</FormMessage> : null}
       {sp.company === "failed" ? <FormMessage tone="error">{t("companyLinkFailed")}</FormMessage> : null}
@@ -174,7 +178,10 @@ async function Booking({
         <Tracker job={job} history={history} locale={locale} />
       </section>
 
-      <JobMedia jobId={job.id} locale={locale} canAdd={isMember || isAdmin} notice={typeof sp.media === "string" ? sp.media : undefined} />
+      <JobOnlinePayment data={online} jobId={job.id} jobStatus={job.status} locale={locale} isCustomer={isCustomer}
+        canManage={isMember || isAdmin} notice={typeof sp.pay === "string" ? sp.pay : undefined} />
+
+      <JobMedia jobId={job.id} locale={locale} canAdd={isMember || isAdmin} online={online.enabled} notice={typeof sp.media === "string" ? sp.media : undefined} />
 
       <section aria-labelledby="details-heading" className={CARD}>
         <h2 id="details-heading" className="text-lg font-semibold">{t("detailsHeading")}</h2>
@@ -283,7 +290,7 @@ async function Booking({
         )}
       </section>
 
-      <p className="rounded-card border border-border p-4 text-sm">{t("paymentNote")}</p>
+      <p className="rounded-card border border-border p-4 text-sm">{t(online.enabled ? "paymentNoteOnline" : "paymentNote")}</p>
       <p className="text-sm text-muted">{t("notificationsNote")}</p>
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center print:hidden">
         <PrintButton label={t("printSummary")} />
