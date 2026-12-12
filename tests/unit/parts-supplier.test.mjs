@@ -1,0 +1,48 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { mapProduct, productRows, flattenCategories, oauthHeader, authorizeUrl, safeImageUrl } from "../../src/lib/parts/core.ts";
+
+test("maps a MobileSentrix product", () => {
+  const p = mapProduct({ entity_id: "501", sku: "IP13-LCD", name: "iPhone 13 LCD", price: "39.95", qty: "4", category_ids: ["12", "13"], image_url: "https://static.mobilesentrix.eu/a.jpg" });
+  assert.equal(p.supplierId, "501");
+  assert.equal(p.costCents, 3995);
+  assert.equal(p.inStock, true);
+  assert.deepEqual(p.categoryIds, ["12", "13"]);
+  assert.equal(p.imageUrl, "https://static.mobilesentrix.eu/a.jpg");
+});
+
+test("stock flag without quantity, bad rows dropped", () => {
+  assert.equal(mapProduct({ id: 7, title: "X", is_in_stock: "0" }).inStock, false);
+  assert.equal(mapProduct({ id: 7, title: "X", is_in_stock: "1" }).inStock, true);
+  assert.equal(mapProduct({ title: "no id" }), null);
+  assert.equal(mapProduct({ id: "a b", title: "bad id" }), null);
+  assert.equal(mapProduct({ id: 8, title: "free", price: 0 }).costCents, null);
+});
+
+test("only https MobileSentrix pictures", () => {
+  assert.equal(safeImageUrl("http://static.mobilesentrix.com/a.jpg"), null);
+  assert.equal(safeImageUrl("https://evil.example/a.jpg"), null);
+  assert.ok(safeImageUrl("https://www.mobilesentrix.com/a.jpg"));
+});
+
+test("product list shapes", () => {
+  assert.equal(productRows({ data: [{ id: 1 }, { id: 2 }] }).length, 2);
+  assert.equal(productRows({ data: { items: [{ id: 1 }] } }).length, 1);
+  assert.equal(productRows({ "1": { entity_id: 1 }, "2": { entity_id: 2 } }).length, 2);
+  assert.equal(productRows({ data: { entity_id: 5 } }).length, 1);
+});
+
+test("category tree is flattened with parents and depth", () => {
+  const c = flattenCategories({ data: [{ id: 1, name: "Apple", children: [{ id: 2, name: "iPhone", children_data: [{ id: 3, name: "iPhone 13" }] }] }] });
+  assert.deepEqual(c.map((x) => [x.id, x.parentId, x.depth]), [["1", null, 0], ["2", "1", 1], ["3", "2", 2]]);
+});
+
+test("OAuth PLAINTEXT header and sign-in URL", () => {
+  const h = oauthHeader({ consumerKey: "ck", consumerSecret: "c&s", accessToken: "at", accessTokenSecret: "as" }, "n1", 1700000000000);
+  assert.match(h, /^OAuth /);
+  assert.match(h, /oauth_signature="c%2526s%26as"/);
+  assert.match(h, /oauth_timestamp="1700000000"/);
+  const u = new URL(authorizeUrl("https://www.mobilesentrix.eu", "ITSMARTSOLUTIONS", "ck", "https://repairnearme.dk/api/mobilesentrix/callback"));
+  assert.equal(u.pathname, "/oauth/authorize/identifier");
+  assert.equal(u.searchParams.get("callback"), "https://repairnearme.dk/api/mobilesentrix/callback");
+});

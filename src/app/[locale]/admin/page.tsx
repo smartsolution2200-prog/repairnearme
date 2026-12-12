@@ -15,7 +15,7 @@ export function generateMetadata({ params }: PageProps<"/[locale]/admin">) {
 const SECTIONS = [
   "dashboard", "liveMarketplace", "customers", "partnerShops", "technicians",
   "businessAccounts", "allJobs", "jobAllocation", "pickupDelivery", "liveMap",
-  "payments", "commissions", "partnerPayouts", "discounts", "reviews",
+  "payments", "partsShop", "commissions", "partnerPayouts", "discounts", "reviews",
   "support", "messages", "disputes", "reports", "notifications", "websiteContent",
   "categories", "pricingRules", "serviceAreas", "settings", "auditLogs",
 ] as const;
@@ -33,6 +33,7 @@ const LIVE_SECTIONS = {
   technicians: "/admin/technicians",
   notifications: "/admin/notifications",
   payments: "/admin/payments",
+  partsShop: "/admin/parts",
   disputes: "/admin/support",
   auditLogs: "/admin/audit",
   businessAccounts: "/admin/business",

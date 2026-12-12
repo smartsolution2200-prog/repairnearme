@@ -4,7 +4,7 @@ import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { requireArea } from "@/lib/auth/access";
 
-type AdminNs = "AdminPrices" | "AdminPayments" | "AdminMap" | "AdminTechnicians" | "AdminNotifications" | "AdminDiscounts" | "AdminSettings" | "AdminContent" | "AdminDelivery" | "AdminReports";
+type AdminNs = "AdminParts" | "AdminPrices" | "AdminPayments" | "AdminMap" | "AdminTechnicians" | "AdminNotifications" | "AdminDiscounts" | "AdminSettings" | "AdminContent" | "AdminDelivery" | "AdminReports";
 
 /** Shared frame for simple admin pages: back link, title, intro; non-admins get a 404. */
 export function AdminShell({ locale, ns, children }: { locale: Locale; ns: AdminNs; children: React.ReactNode }) {
