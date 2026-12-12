@@ -1,6 +1,6 @@
 # RepairNearMe: Project Status
 
-_Last updated: 2026-12-12 (company details)_
+_Last updated: 2026-12-12 (more repair categories, standard prices)_
 
 ## Current phase
 **Phase 2 is in progress. Step 1 (partner registration with admin approval, PR 7) step 2 (partner business settings, PR 8) step 3 (repairs, prices and brands, with search filters, PR 8) step 4 (team members) step 5 (public repair shop page) and step 6 (job allocation) are built and tested, together with Phase 3 step 1 (booking system and customer tracking, without payment) Phase 3 step 2 (quote approval) and step 3 (booking messages). The step 4 database change was applied by the owner on 2026-12-04.** Phase 1 is complete and live, except the map view (needs a map provider account).
@@ -9,6 +9,12 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
 
 ## Completed work
 
+- 2026-12-12: More repair categories and standard prices (owner):
+  - New data from itsmartsolutions.dk (owner's own shop, read 2026-12-12) in `selfhost/data/40_more_repair_categories.sql` (safe to re-run): 68 models and 566 ITSMARTSOLUTIONS prices: MacBook (35 models), Huawei (22), PlayStation 4/5 (8), Windows PC/laptop services, data recovery (hard disk/SSD, USB stick/memory card). New device type game-console, brand PlayStation, repairs Keyboard, Trackpad, Fan and cleaning, HDMI port, Power supply, Upgrade (RAM/SSD). "From" prices on the source are labelled "(fra-pris)" in the variant. iPad was already imported. itsmartsolutions.dk has no model photos for these pages (MacBook/Huawei have none, PlayStation uses drawings), so no pictures were added; admins can upload them in Admin > Models. Price requests ("Anmod om pris") were skipped. Other websites were not used.
+  - Standard price list: table `default_model_prices` (admin writes, signed-in users read), filled from ITSMARTSOLUTIONS' active prices. A new shop gets the standard prices automatically (trigger on partners insert); shops can still change their own prices.
+  - Admin > Standard prices (`/admin/prices`, the "Pricing Rules" admin link): filter by device type, brand, repair and model name; change all shown prices by %, +/- kr or a fixed price (optional ending in 9); edit or switch off single prices; send to one or all shops ("add missing" keeps shop prices, "replace" needs a tick); copy a shop's prices into the standard list. List pages 100 rows at a time with a fixed order.
+  - Migration `20261214090000_default_prices` (functions `apply_default_prices`, `bulk_update_default_prices`, `copy_partner_prices_to_default`, `default_price_list`).
+  - Tests: pgTAP 28_default_prices 22/22 (local Postgres 16, clean DB and with the 2026-12-09 data export + new data); data script run twice on that DB: 342 models, 2,315 shop prices, 2,315 standard prices. npm test 96/96, typecheck, lint, build. Playwright against local PostgREST: /da/admin/prices loads, filters, +10 % ending in 9 on consoles (46 changed, prices verified in DB), replace without tick refused, add missing to all shops, no horizontal overflow at 390px.
 - 2026-12-12: Company details (owner): RepairNearMe is part of ITSMARTSOLUTIONS, CVR 39832860, Thorsgade 2 kl., 2200 København N, tel. 52 52 95 93. Kept in `SITE.company` (src/lib/site.ts); shown in the footer (Admin > Settings phone still wins) and named as operator in Terms ("Our role") and as data controller in Privacy, da+en. Tests: npm test 96/96, typecheck, lint, build; footer/Terms/Privacy checked in the built site.
 - 2026-12-12: Site redesign (owner: modern, inviting layout like the example site they shared; inspiration only, no copied brand, text or photos):
   - New look on every page through the shared tokens: vivid blue primary (#2448d8, 7.0:1 on white), navy ink, light blue-grey surfaces, larger rounded cards, Poppins display font for all headings (next/font, self-hosted at build), shared `page-title` and `eyebrow` classes (all 39 page titles use `page-title`).

@@ -39,7 +39,7 @@ const LIVE_SECTIONS = {
   categories: "/admin/catalogue",
   serviceAreas: "/admin/service-areas",
   commissions: "/admin/commissions",
-  pricingRules: "/admin/commissions",
+  pricingRules: "/admin/prices",
   partnerPayouts: "/admin/commissions/statements",
   discounts: "/admin/discounts",
   settings: "/admin/settings",
