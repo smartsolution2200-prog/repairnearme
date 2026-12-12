@@ -30,7 +30,7 @@ export default async function PartsPage({ params, searchParams }: PageProps<"/[l
   );
 }
 
-type Row = { id: string; sku: string | null; name: string; model: string | null; image_url: string | null; in_stock: boolean; price_ore: number; total_count: number };
+type Row = { id: string; sku: string | null; name: string; model: string | null; image_url: string | null; in_stock: boolean; price_ore: number; price_ex_vat_ore: number; trade: boolean; total_count: number };
 const PER = 24;
 
 async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
@@ -63,6 +63,7 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
   return (
     <>
       <p className="text-muted">{t("intro")}</p>
+      {items[0]?.trade ? <p className="alert-info">{t("tradeNote")}</p> : null}
       <form method="get" role="search" className="flex max-w-xl gap-2">
         {cat ? <input type="hidden" name="cat" value={cat} /> : null}
         <label className="sr-only" htmlFor="parts-q">{t("search")}</label>
@@ -88,7 +89,7 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
             ) : <div className="surface-muted aspect-square w-full" aria-hidden />}
             <p className="font-semibold">{p.name}</p>
             {p.sku ? <p className="text-xs text-muted">{t("sku")}: {p.sku}</p> : null}
-            <p className="mt-auto text-lg font-bold">{formatKr(p.price_ore, locale)}</p>
+            <p className="mt-auto text-lg font-bold">{p.trade ? <>{formatKr(p.price_ex_vat_ore, locale)} <span className="text-sm font-normal text-muted">{t("exVat")}</span></> : formatKr(p.price_ore, locale)}</p>
             <p className={p.in_stock ? "badge-success w-fit" : "badge-neutral w-fit"}>{p.in_stock ? t("inStock") : t("outOfStock")}</p>
             {p.in_stock ? (
               <Link href={{ pathname: "/parts/order", query: { product: p.id } }} className="btn-primary">{t("buy")}</Link>

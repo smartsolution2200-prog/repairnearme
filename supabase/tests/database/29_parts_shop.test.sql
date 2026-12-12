@@ -1,7 +1,7 @@
 -- Parts webshop (MobileSentrix): prices, catalogue visibility, ordering, payment, admin steps.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(20);
+select plan(23);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000000a1', 'admin@test.dk'),
@@ -28,9 +28,9 @@ reset role;
 -- Admin sets it up.
 set local role authenticated;
 set local request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000c1';
-select throws_ok($$ select public.admin_save_parts_settings(true, null, 0, 7.5, 2500, false, true, false, null, null, null) $$, '42501', null, 'customer cannot change settings');
+select throws_ok($$ select public.admin_save_parts_settings(true, null, 0, null, 7.5, 2500, false, true, false, null, null, null) $$, '42501', null, 'customer cannot change settings');
 set local request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000a1';
-select lives_ok($$ select public.admin_save_parts_settings(true, '00000000-0000-0000-0000-0000000000f1', 3000, 7.46, 2500, true, true, true, 4900, null, 'ITSMARTSOLUTIONS') $$, 'admin saves settings');
+select lives_ok($$ select public.admin_save_parts_settings(true, '00000000-0000-0000-0000-0000000000f1', 3000, 1000, 7.46, 2500, true, true, true, 4900, null, 'ITSMARTSOLUTIONS') $$, 'admin saves settings');
 select lives_ok($$ select public.admin_save_parts_credentials('v1:a:b:c', 'ab12', true) $$, 'admin saves sealed keys');
 select is((select key_hint from public.admin_parts_credentials_status()), 'ab12', 'admin sees only the hint');
 reset role;
@@ -42,6 +42,17 @@ select is((select ready from public.parts_shop_public()), true, 'shop ready');
 select is((select count(*) from public.parts_catalog()), 2::bigint, 'only selected categories');
 select is((select count(*) from public.parts_catalog('lcd 13')), 1::bigint, 'search matches every word');
 select is((select count(*) from public.parts_catalog(null, '10')), 2::bigint, 'parent category includes children');
+reset role;
+
+-- Shop staff get the trade price: 40 * 7.46 * 1.10 * 1.25 = 410.30 -> 411 -> 419 kr; ex VAT 335.20.
+insert into auth.users (id, email) values ('00000000-0000-0000-0000-0000000000b1', 'staff@test.dk');
+insert into public.partner_employees (partner_id, user_id, role) values ('00000000-0000-0000-0000-0000000000f1', '00000000-0000-0000-0000-0000000000b1', 'owner');
+set local role authenticated;
+set local request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000b1';
+select is((select price_ore from public.parts_catalog(null, null, array['00000000-0000-0000-0000-00000000aa01'::uuid])), 41900, 'trade buyer gets trade markup');
+select is((select price_ex_vat_ore from public.parts_catalog(null, null, array['00000000-0000-0000-0000-00000000aa01'::uuid])), 33520, 'ex VAT price for trade');
+set local request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000c1';
+select is((select trade from public.parts_catalog(null, null, array['00000000-0000-0000-0000-00000000aa01'::uuid])), false, 'normal customer is not trade');
 reset role;
 
 -- Customer orders.

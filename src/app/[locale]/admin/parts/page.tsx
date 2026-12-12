@@ -23,7 +23,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[locale
 
 type SP = Promise<Record<string, string | string[] | undefined>>;
 type Settings = {
-  enabled: boolean; seller_partner_id: string | null; markup_bp: number; eur_dkk: number | null; vat_bp: number; price_ending_9: boolean;
+  enabled: boolean; seller_partner_id: string | null; markup_bp: number; trade_markup_bp: number | null; eur_dkk: number | null; vat_bp: number; price_ending_9: boolean;
   pickup_enabled: boolean; shipping_enabled: boolean; shipping_ore: number | null; supplier_base_url: string; consumer_name: string | null;
   last_sync_at: string | null; last_sync_note: string | null;
 };
@@ -90,8 +90,10 @@ async function Body({ locale, searchParams }: { locale: "da" | "en"; searchParam
               {(shops.data ?? []).map((p) => <option key={p.id as string} value={p.id as string}>{p.display_name as string}</option>)}
             </select></label>
           <label className={label}>{t("markup")}<input name="markup" inputMode="decimal" defaultValue={s ? s.markup_bp / 100 : ""} className="field" /></label>
+          <label className={label}>{t("tradeMarkup")}<input name="tradeMarkup" inputMode="decimal" defaultValue={s?.trade_markup_bp != null ? s.trade_markup_bp / 100 : ""} className="field" /></label>
           <label className={label}>{t("rate")}<input name="rate" inputMode="decimal" defaultValue={s?.eur_dkk ?? ""} className="field" /></label>
           <label className={label}>{t("vat")}<input name="vat" inputMode="decimal" defaultValue={s ? s.vat_bp / 100 : 25} className="field" /></label>
+          <span className="hidden sm:block" />
           <label className={label}>{t("shippingKr")}<input name="shippingKr" inputMode="decimal" defaultValue={s?.shipping_ore != null ? s.shipping_ore / 100 : ""} className="field" /></label>
           <label className="flex items-center gap-2"><input type="checkbox" name="ending9" defaultChecked={s?.price_ending_9} />{t("ending9")}</label>
           <label className="flex items-center gap-2"><input type="checkbox" name="pickup" defaultChecked={s?.pickup_enabled ?? true} />{t("pickup")}</label>

@@ -33,6 +33,7 @@ export async function savePartsSettings(formData: FormData): Promise<void> {
   const locale = toLocale(formData.get("locale"));
   const seller = String(formData.get("seller") ?? "");
   const markup = num(formData.get("markup"));
+  const trade = num(formData.get("tradeMarkup"));
   const vat = num(formData.get("vat"));
   const ship = num(formData.get("shippingKr"));
   const supabase = await createClient();
@@ -40,6 +41,7 @@ export async function savePartsSettings(formData: FormData): Promise<void> {
     p_enabled: formData.get("enabled") === "true",
     p_seller_partner_id: UUID.test(seller) ? seller : null,
     p_markup_bp: markup === null ? 0 : Math.round(markup * 100),
+    p_trade_markup_bp: trade === null ? null : Math.round(trade * 100),
     p_eur_dkk: num(formData.get("rate")),
     p_vat_bp: vat === null ? 2500 : Math.round(vat * 100),
     p_price_ending_9: formData.get("ending9") === "on",

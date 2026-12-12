@@ -2497,7 +2497,10 @@
     "nextShipping": "We order your parts and send them to you.",
     "cancel": "Cancel order",
     "myOrders": "My parts orders",
-    "noOrders": "You have no parts orders yet."
+    "noOrders": "You have no parts orders yet.",
+    "exVat": "ex VAT",
+    "inclVat": "{price} incl. VAT (what you pay)",
+    "tradeNote": "You see trade prices ex VAT because you are signed in as a repair shop or business. VAT is added at payment."
   },
   "AdminParts": {
     "backToAdmin": "Back to admin",
@@ -2579,6 +2582,7 @@
         "failed": "That step is not allowed for this order.",
         "pay_failed": "MobilePay could not take or return the money. Nothing was changed."
       }
-    }
+    },
+    "tradeMarkup": "Trade markup % (repair shops and business accounts; empty = same as customers)"
   }
 }

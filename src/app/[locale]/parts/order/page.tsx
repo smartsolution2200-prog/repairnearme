@@ -51,7 +51,7 @@ async function Checkout({ locale, productId, sp }: { locale: Locale; productId: 
     supabase.rpc("parts_catalog", { p_ids: [productId], p_limit: 1 }),
   ]);
   const shop = (pub.data as Pub[] | null)?.[0];
-  const p = (prod.data as { id: string; name: string; sku: string | null; image_url: string | null; in_stock: boolean; price_ore: number }[] | null)?.[0];
+  const p = (prod.data as { id: string; name: string; sku: string | null; image_url: string | null; in_stock: boolean; price_ore: number; price_ex_vat_ore: number; trade: boolean }[] | null)?.[0];
   if (!shop?.ready || !p) notFound();
   const error = typeof sp.error === "string" && ["supplier", "stock", "details", "failed"].includes(sp.error) ? sp.error : null;
   const qty = Math.min(20, Math.max(1, Number(sp.qty) || 1));
@@ -67,7 +67,8 @@ async function Checkout({ locale, productId, sp }: { locale: Locale; productId: 
         <div className="flex flex-col gap-1">
           <p className="font-semibold">{p.name}</p>
           {p.sku ? <p className="text-xs text-muted">{t("sku")}: {p.sku}</p> : null}
-          <p className="text-lg font-bold">{formatKr(p.price_ore, locale)} <span className="text-sm font-normal text-muted">{t("each")}</span></p>
+          <p className="text-lg font-bold">{formatKr(p.trade ? p.price_ex_vat_ore : p.price_ore, locale)} <span className="text-sm font-normal text-muted">{p.trade ? t("exVat") : ""} {t("each")}</span></p>
+          {p.trade ? <p className="text-sm text-muted">{t("inclVat", { price: formatKr(p.price_ore, locale) })}</p> : null}
         </div>
       </div>
       <form action={placePartsOrder} className="flex flex-col gap-4">

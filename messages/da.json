@@ -2497,7 +2497,10 @@
     "nextShipping": "Vi bestiller dine dele og sender dem til dig.",
     "cancel": "Annullér ordre",
     "myOrders": "Mine reservedelsordrer",
-    "noOrders": "Du har ingen reservedelsordrer endnu."
+    "noOrders": "Du har ingen reservedelsordrer endnu.",
+    "exVat": "ekskl. moms",
+    "inclVat": "{price} inkl. moms (det du betaler)",
+    "tradeNote": "Du ser forhandlerpriser ekskl. moms, fordi du er logget ind som værksted eller erhverv. Moms lægges til ved betaling."
   },
   "AdminParts": {
     "backToAdmin": "Tilbage til admin",
@@ -2579,6 +2582,7 @@
         "failed": "Det trin er ikke tilladt for denne ordre.",
         "pay_failed": "MobilePay kunne ikke trække eller give pengene tilbage. Intet er ændret."
       }
-    }
+    },
+    "tradeMarkup": "Forhandler-avance % (værksteder og erhvervskonti; tom = samme som kunder)"
   }
 }

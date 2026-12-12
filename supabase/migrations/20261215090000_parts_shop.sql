@@ -22,6 +22,8 @@ create table public.parts_shop_settings (
   enabled           boolean not null default false,
   seller_partner_id uuid references public.partners (id) on delete set null,
   markup_bp         integer not null default 0 check (markup_bp between 0 and 100000),
+  -- Lower markup for repair shops and business accounts (null = same as customers).
+  trade_markup_bp   integer check (trade_markup_bp between 0 and 100000),
   eur_dkk           numeric(8, 4) check (eur_dkk > 0 and eur_dkk < 100),
   vat_bp            integer not null default 2500 check (vat_bp between 0 and 10000),
   price_ending_9    boolean not null default false,
@@ -194,9 +196,23 @@ grant select, insert, update on public.parts_orders, public.parts_order_items, p
 -- Prices
 -- -----------------------------------------------------------------------------
 
+-- Trade buyers: members of an approved repair shop or of a business account.
+create function private.parts_is_trade()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (select 1 from public.partner_employees e join public.partners p on p.id = e.partner_id
+                  where e.user_id = (select auth.uid()) and e.active and p.status = 'approved')
+      or exists (select 1 from public.business_employees b where b.user_id = (select auth.uid()) and b.active);
+$$;
+
 -- Selling price in øre (incl. VAT) from the supplier price in euro cents (ex VAT).
+-- Trade buyers get the trade markup when one is set.
 -- Rounded up to whole kroner, optionally to the next price ending in 9.
-create function private.parts_price_ore(p_cost_cents integer, s public.parts_shop_settings)
+create function private.parts_price_ore(p_cost_cents integer, s public.parts_shop_settings, p_trade boolean default false)
 returns integer
 language plpgsql
 immutable
@@ -208,7 +224,7 @@ begin
   if p_cost_cents is null or p_cost_cents <= 0 or s.eur_dkk is null then
     return null;
   end if;
-  v_kr := ceil(p_cost_cents::numeric / 100 * s.eur_dkk * (10000 + s.markup_bp) / 10000 * (10000 + s.vat_bp) / 10000 - 0.000001);
+  v_kr := ceil(p_cost_cents::numeric / 100 * s.eur_dkk * (10000 + case when p_trade and s.trade_markup_bp is not null then s.trade_markup_bp else s.markup_bp end) / 10000 * (10000 + s.vat_bp) / 10000 - 0.000001);
   if s.price_ending_9 and v_kr % 10 <> 9 then
     v_kr := floor(v_kr / 10) * 10 + 9;
   end if;
@@ -255,7 +271,7 @@ $$;
 create function public.parts_catalog(p_q text default null, p_category text default null, p_ids uuid[] default null,
                                      p_limit integer default 24, p_offset integer default 0)
 returns table (id uuid, sku text, name text, manufacturer text, model text, image_url text,
-               in_stock boolean, price_ore integer, total_count bigint)
+               in_stock boolean, price_ore integer, price_ex_vat_ore integer, trade boolean, total_count bigint)
 language plpgsql
 stable
 security definer
@@ -265,6 +281,7 @@ declare
   s public.parts_shop_settings;
   v_words text[];
   v_selected text[];
+  v_trade boolean := private.parts_is_trade();
 begin
   if not private.parts_shop_ready() then
     return;
@@ -274,7 +291,9 @@ begin
   v_words := array_remove(regexp_split_to_array(lower(trim(coalesce(left(p_q, 100), ''))), '\s+'), '');
   return query
     select p.id, p.sku, p.name, p.manufacturer, p.model, p.image_url, p.in_stock,
-           private.parts_price_ore(p.cost_cents, s), count(*) over ()
+           private.parts_price_ore(p.cost_cents, s, v_trade),
+           round(private.parts_price_ore(p.cost_cents, s, v_trade)::numeric * 10000 / (10000 + s.vat_bp))::integer,
+           v_trade, count(*) over ()
       from public.parts_products p
      where p.active and p.cost_cents > 0
        and p.category_ids && v_selected
@@ -505,7 +524,7 @@ $$;
 -- -----------------------------------------------------------------------------
 
 create function public.admin_save_parts_settings(
-  p_enabled boolean, p_seller_partner_id uuid, p_markup_bp integer, p_eur_dkk numeric, p_vat_bp integer,
+  p_enabled boolean, p_seller_partner_id uuid, p_markup_bp integer, p_trade_markup_bp integer, p_eur_dkk numeric, p_vat_bp integer,
   p_price_ending_9 boolean, p_pickup boolean, p_shipping boolean, p_shipping_ore integer,
   p_supplier_base_url text, p_consumer_name text)
 returns void
@@ -519,7 +538,7 @@ begin
   end if;
   update public.parts_shop_settings
      set enabled = coalesce(p_enabled, false), seller_partner_id = p_seller_partner_id,
-         markup_bp = p_markup_bp, eur_dkk = p_eur_dkk, vat_bp = p_vat_bp,
+         markup_bp = p_markup_bp, trade_markup_bp = p_trade_markup_bp, eur_dkk = p_eur_dkk, vat_bp = p_vat_bp,
          price_ending_9 = coalesce(p_price_ending_9, false), pickup_enabled = coalesce(p_pickup, false),
          shipping_enabled = coalesce(p_shipping, false), shipping_ore = p_shipping_ore,
          supplier_base_url = coalesce(nullif(trim(p_supplier_base_url), ''), supplier_base_url),
@@ -608,7 +627,8 @@ as $$
   select ciphertext from private.parts_supplier_credentials where id;
 $$;
 
-revoke execute on function private.parts_price_ore(integer, public.parts_shop_settings) from public;
+revoke execute on function private.parts_price_ore(integer, public.parts_shop_settings, boolean) from public;
+revoke execute on function private.parts_is_trade() from public;
 revoke execute on function private.parts_shop_ready() from public;
 revoke execute on function public.parts_shop_public() from public;
 revoke execute on function public.parts_catalog(text, text, uuid[], integer, integer) from public;
@@ -617,7 +637,7 @@ revoke execute on function public.parts_payment_quote(uuid) from public, anon;
 revoke execute on function public.record_parts_payment_state(text, text, integer, integer, integer, integer, text) from public, anon, authenticated;
 revoke execute on function public.admin_update_parts_order(uuid, text, text, text, text) from public, anon;
 revoke execute on function public.parts_cancel_unpaid_order(uuid) from public, anon;
-revoke execute on function public.admin_save_parts_settings(boolean, uuid, integer, numeric, integer, boolean, boolean, boolean, integer, text, text) from public, anon;
+revoke execute on function public.admin_save_parts_settings(boolean, uuid, integer, integer, numeric, integer, boolean, boolean, boolean, integer, text, text) from public, anon;
 revoke execute on function public.admin_set_parts_categories(text[]) from public, anon;
 revoke execute on function public.admin_save_parts_credentials(text, text, boolean) from public, anon;
 revoke execute on function public.admin_delete_parts_credentials() from public, anon;
@@ -631,7 +651,7 @@ grant execute on function public.parts_payment_quote(uuid) to authenticated;
 grant execute on function public.record_parts_payment_state(text, text, integer, integer, integer, integer, text) to service_role;
 grant execute on function public.admin_update_parts_order(uuid, text, text, text, text) to authenticated;
 grant execute on function public.parts_cancel_unpaid_order(uuid) to authenticated;
-grant execute on function public.admin_save_parts_settings(boolean, uuid, integer, numeric, integer, boolean, boolean, boolean, integer, text, text) to authenticated;
+grant execute on function public.admin_save_parts_settings(boolean, uuid, integer, integer, numeric, integer, boolean, boolean, boolean, integer, text, text) to authenticated;
 grant execute on function public.admin_set_parts_categories(text[]) to authenticated;
 grant execute on function public.admin_save_parts_credentials(text, text, boolean) to authenticated;
 grant execute on function public.admin_delete_parts_credentials() to authenticated;
