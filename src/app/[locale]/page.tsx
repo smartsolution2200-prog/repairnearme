@@ -491,39 +491,49 @@ async function HeroVisual({ locale }: { locale: Locale }) {
     getFeaturedPartners(),
     getTranslations({ locale, namespace: "Home.hero" }),
   ]);
-  const pics = groups.flatMap((g) => (g.image ? [{ src: g.image, label: g.label }] : [])).slice(0, 3);
+  const found = groups.flatMap((g) => (g.image ? [{ src: g.image, label: g.label }] : [])).slice(0, 3);
+  // Main device in the middle, raised; the others either side.
+  const pics = found.length === 3 ? [found[1], found[0], found[2]] : found;
+  const main = pics.length === 3 ? 1 : 0;
   const count = partners?.length ?? 0;
-  const place = [
-    "left-[6%] top-[14%] h-[62%] -rotate-6",
-    "left-[34%] top-[6%] z-10 h-[78%]",
-    "right-[4%] top-[18%] h-[58%] rotate-6",
-  ];
   return (
-    <div aria-hidden="true" className="relative h-72 rounded-[1.5rem] bg-gradient-to-br from-[#dfe6ff] via-[#eef2fe] to-background sm:h-96">
-      <div className="absolute inset-6 rounded-full bg-primary/10 blur-3xl" />
+    <div aria-hidden="true" className="relative flex h-80 flex-col justify-between gap-3 overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-[#dfe6ff] via-[#eef2fe] to-background p-4 sm:h-[26rem] sm:p-6">
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/15 blur-3xl" />
+      <div className="relative z-10 flex items-center gap-3 self-start rounded-full bg-background py-1.5 pl-1.5 pr-4 text-ink shadow-lg ring-1 ring-black/5">
+        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-white">
+          <Icon name="shield" className="h-4 w-4" />
+        </span>
+        <span className="text-sm font-bold">{count ? t("chipShops", { count }) : t("chipShopsNone")}</span>
+      </div>
       {pics.length ? (
-        pics.map((p, i) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img key={p.src} src={p.src} alt="" className={`absolute w-auto object-contain drop-shadow-[0_24px_30px_rgba(11,21,48,0.25)] ${place[pics.length === 1 ? 1 : i]}`} />
-        ))
+        <div className="relative z-10 flex flex-1 items-center justify-center gap-3 sm:gap-4">
+          {pics.map((p, i) => (
+            <div
+              key={p.src}
+              className={`flex flex-col items-center rounded-2xl bg-white p-2.5 shadow-[0_18px_40px_-18px_rgba(11,21,48,0.45)] ring-1 ring-black/5 sm:p-3 ${
+                i === main ? "w-[36%] max-w-44" : "w-[28%] max-w-36 translate-y-3"
+              }`}
+            >
+              <div className="flex aspect-square w-full items-center justify-center overflow-hidden rounded-xl bg-white">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={p.src} alt="" className="max-h-full max-w-full object-contain mix-blend-multiply" />
+              </div>
+              <span className="mt-1.5 text-xs font-semibold text-ink sm:text-sm">{p.label}</span>
+            </div>
+          ))}
+        </div>
       ) : (
-        <span className="absolute inset-0 flex items-center justify-center text-primary/40">
+        <span className="relative z-10 flex flex-1 items-center justify-center text-primary/40">
           <Icon name="wrench" className="h-32 w-32" />
         </span>
       )}
-      <div className="absolute left-4 top-4 z-20 flex items-center gap-3 rounded-2xl bg-primary px-4 py-3 text-white shadow-xl sm:left-6 sm:top-6">
-        <Icon name="shield" className="h-6 w-6" />
-        <span className="text-sm font-semibold leading-tight">
-          {count ? t("chipShops", { count }) : t("chipShopsNone")}
-        </span>
-      </div>
-      <div className="absolute bottom-4 right-4 z-20 flex items-center gap-3 rounded-2xl bg-background px-4 py-3 text-ink shadow-xl sm:bottom-6 sm:right-6">
-        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-success-soft text-success">
-          <Icon name="tag" className="h-5 w-5" />
+      <div className="relative z-10 flex items-center gap-3 self-end rounded-full bg-background py-1.5 pl-1.5 pr-4 text-ink shadow-lg ring-1 ring-black/5">
+        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-success-soft text-success">
+          <Icon name="tag" className="h-4 w-4" />
         </span>
         <span className="text-sm leading-tight">
-          <span className="block font-semibold">{t("chipPrice")}</span>
-          <span className="block text-muted">{t("chipPriceSub")}</span>
+          <span className="font-bold">{t("chipPrice")}</span>
+          <span className="hidden text-muted sm:inline"> · {t("chipPriceSub")}</span>
         </span>
       </div>
     </div>
