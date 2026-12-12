@@ -6,6 +6,7 @@ import { requireArea } from "@/lib/auth/access";
 import { areaPageMetadata, initAuthPage } from "@/lib/auth/page";
 import { createClient } from "@/lib/supabase/server";
 import { formatKr } from "@/lib/partners/services";
+import Icon, { type IconName } from "@/components/site/Icon";
 
 export function generateMetadata({ params }: PageProps<"/[locale]/admin">) {
   return areaPageMetadata(params, "admin");
@@ -48,6 +49,55 @@ const LIVE_SECTIONS = {
   pickupDelivery: "/admin/delivery",
   reports: "/admin/reports",
 } as const;
+
+// One icon per section; the colour shows the area at a glance:
+// orange = repair jobs, blue = people, green = money,
+// purple = customer contact, grey = content and settings.
+const GROUP_COLOUR = {
+  jobs: "bg-orange-100 text-orange-700",
+  people: "bg-blue-100 text-blue-700",
+  money: "bg-emerald-100 text-emerald-700",
+  contact: "bg-violet-100 text-violet-700",
+  setup: "bg-slate-200 text-slate-700",
+} as const;
+
+const SECTION_ICON: Record<string, { icon: IconName; group: keyof typeof GROUP_COLOUR }> = {
+  liveMarketplace: { icon: "board", group: "jobs" },
+  allJobs: { icon: "wrench", group: "jobs" },
+  jobAllocation: { icon: "handshake", group: "jobs" },
+  pickupDelivery: { icon: "truck", group: "jobs" },
+  liveMap: { icon: "map", group: "jobs" },
+  customers: { icon: "users", group: "people" },
+  partnerShops: { icon: "store", group: "people" },
+  technicians: { icon: "technician", group: "people" },
+  businessAccounts: { icon: "building", group: "people" },
+  payments: { icon: "card", group: "money" },
+  partsShop: { icon: "cart", group: "money" },
+  commissions: { icon: "percent", group: "money" },
+  partnerPayouts: { icon: "coins", group: "money" },
+  discounts: { icon: "tag", group: "money" },
+  reviews: { icon: "star", group: "contact" },
+  support: { icon: "shield", group: "contact" },
+  messages: { icon: "chat", group: "contact" },
+  disputes: { icon: "alert", group: "contact" },
+  notifications: { icon: "bell", group: "contact" },
+  reports: { icon: "chart", group: "setup" },
+  websiteContent: { icon: "pen", group: "setup" },
+  categories: { icon: "grid", group: "setup" },
+  pricingRules: { icon: "tag", group: "setup" },
+  serviceAreas: { icon: "pin", group: "setup" },
+  settings: { icon: "gear", group: "setup" },
+  auditLogs: { icon: "list", group: "setup" },
+};
+
+function SectionIcon({ section }: { section: string }) {
+  const s = SECTION_ICON[section] ?? { icon: "wrench" as IconName, group: "setup" as const };
+  return (
+    <span aria-hidden="true" className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${GROUP_COLOUR[s.group]}`}>
+      <Icon name={s.icon} className="h-6 w-6" />
+    </span>
+  );
+}
 
 type Stats = {
   accounts: number;
@@ -108,14 +158,19 @@ async function AdminDetails({ locale }: { locale: Locale }) {
                 {href ? (
                   <Link
                     href={href}
-                    className="flex min-h-11 flex-col justify-center rounded-card border border-primary bg-card px-4 py-3 hover:bg-background"
+                    className="group flex min-h-16 items-center gap-3 rounded-card border border-border bg-background px-3 py-2.5 transition hover:border-primary hover:shadow-md"
                   >
-                    <span className="font-semibold underline">{t(`admin.sections.${key}`)}</span>
+                    <SectionIcon section={key} />
+                    <span className="flex-1 font-semibold text-ink group-hover:text-primary">{t(`admin.sections.${key}`)}</span>
+                    <Icon name="arrowRight" className="h-5 w-5 shrink-0 text-muted group-hover:text-primary" />
                   </Link>
                 ) : (
-                  <div className="flex min-h-11 flex-col justify-center rounded-card border border-border bg-card px-4 py-3">
-                    <span className="font-semibold">{t(`admin.sections.${key}`)}</span>
-                    <span className="text-sm text-muted">{t("notAvailableYet")}</span>
+                  <div className="flex min-h-16 items-center gap-3 rounded-card border border-dashed border-border bg-card px-3 py-2.5 opacity-80">
+                    <SectionIcon section={key} />
+                    <span>
+                      <span className="block font-semibold">{t(`admin.sections.${key}`)}</span>
+                      <span className="block text-sm text-muted">{t("notAvailableYet")}</span>
+                    </span>
                   </div>
                 )}
               </li>

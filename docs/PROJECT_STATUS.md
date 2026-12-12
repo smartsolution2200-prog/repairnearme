@@ -9,6 +9,7 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
 
 ## Completed work
 
+- 2026-12-12: Admin dashboard section tiles get a coloured icon each (owner: quicker to recognise). Colour by area: orange = repair jobs, blue = people, green = money, purple = customer contact, grey = content and settings. New inline icons in Icon.tsx (no new dependencies). Tests: npm test 102/102, typecheck, lint, build; icons checked visually.
 - 2026-12-12: Spare parts shop backed by MobileSentrix (owner; lean first version):
   - Admin > Parts shop (`/admin/parts`): MobileSentrix consumer key/secret (+ optional ms-token) encrypted like the MobilePay keys; "Connect to MobileSentrix" signs in at MobileSentrix (OAuth 1.0a) and comes back to `/api/mobilesentrix/callback` (admin only, must have started the sign-in); settings: on/off, selling shop (its MobilePay takes the money), markup %, EUR->DKK rate, VAT %, round to 9, pickup / shipping price. Nothing hardcoded; the shop shows "Coming soon" until all are set.
   - Sync: categories from MobileSentrix, admin ticks which to sell, products of those categories are copied (supplier price admin only). Products missing from a full sync are switched off.
