@@ -1,6 +1,6 @@
 # RepairNearMe: Project Status
 
-_Last updated: 2026-12-12 (site redesign)_
+_Last updated: 2026-12-12 (company details)_
 
 ## Current phase
 **Phase 2 is in progress. Step 1 (partner registration with admin approval, PR 7) step 2 (partner business settings, PR 8) step 3 (repairs, prices and brands, with search filters, PR 8) step 4 (team members) step 5 (public repair shop page) and step 6 (job allocation) are built and tested, together with Phase 3 step 1 (booking system and customer tracking, without payment) Phase 3 step 2 (quote approval) and step 3 (booking messages). The step 4 database change was applied by the owner on 2026-12-04.** Phase 1 is complete and live, except the map view (needs a map provider account).
@@ -9,6 +9,7 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
 
 ## Completed work
 
+- 2026-12-12: Company details (owner): RepairNearMe is part of ITSMARTSOLUTIONS, CVR 39832860, Thorsgade 2 kl., 2200 København N, tel. 52 52 95 93. Kept in `SITE.company` (src/lib/site.ts); shown in the footer (Admin > Settings phone still wins) and named as operator in Terms ("Our role") and as data controller in Privacy, da+en. Tests: npm test 96/96, typecheck, lint, build; footer/Terms/Privacy checked in the built site.
 - 2026-12-12: Site redesign (owner: modern, inviting layout like the example site they shared; inspiration only, no copied brand, text or photos):
   - New look on every page through the shared tokens: vivid blue primary (#2448d8, 7.0:1 on white), navy ink, light blue-grey surfaces, larger rounded cards, Poppins display font for all headings (next/font, self-hosted at build), shared `page-title` and `eyebrow` classes (all 39 page titles use `page-title`).
   - Header: white, logo left, centred menu, search icon, account icon, compact DA/EN switch; phone menu opens as a dropdown. Footer in navy ink.

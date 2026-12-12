@@ -192,7 +192,10 @@
     "privacy": "Privacy policy",
     "cookies": "Cookie policy",
     "terms": "Terms and conditions",
-    "copyright": "© RepairNearMe"
+    "copyright": "© RepairNearMe",
+    "company": "RepairNearMe is part of {name}",
+    "cvr": "CVR {cvr}",
+    "phone": "Tel. {phone}"
   },
   "Home": {
     "hero": {
@@ -611,7 +614,7 @@
         {
           "heading": "Who is responsible",
           "body": [
-            "RepairNearMe, Copenhagen, Denmark, is responsible for the processing of your personal data on this website. Contact: {email}."
+            "RepairNearMe is run by ITSMARTSOLUTIONS (CVR 39832860, Thorsgade 2 kl., 2200 Copenhagen N), which is responsible for the processing of your personal data on this website. Contact: {email}, tel. 52 52 95 93."
           ]
         },
         {
@@ -695,7 +698,7 @@
         {
           "heading": "Our role",
           "body": [
-            "RepairNearMe is a marketplace. We connect customers with independent repair shops. The repair contract is between you and the shop you choose, and the shop carries out the repair."
+            "RepairNearMe is run by ITSMARTSOLUTIONS (CVR 39832860, Thorsgade 2 kl., 2200 Copenhagen N), tel. 52 52 95 93, {email}. RepairNearMe is a marketplace. We connect customers with independent repair shops. The repair contract is between you and the shop you choose, and the shop carries out the repair."
           ]
         },
         {

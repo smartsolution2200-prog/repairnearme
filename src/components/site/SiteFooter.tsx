@@ -19,6 +19,7 @@ export default async function SiteFooter({ locale }: { locale: Locale }) {
   const nav = await getTranslations({ locale, namespace: "Nav" });
   const settings = await getSiteSettings();
   const email = settings.support_email || SITE.contactEmail;
+  const phone = settings.support_phone || SITE.company.phone;
   return (
     <footer className="mt-8 bg-ink text-white print:hidden">
       <div className="mx-auto grid w-full max-w-7xl gap-8 px-4 py-10 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
@@ -54,15 +55,19 @@ export default async function SiteFooter({ locale }: { locale: Locale }) {
         </nav>
         <div>
           <h2 className="text-sm font-semibold text-white">{t("contactHeading")}</h2>
-          <p className="mt-2 text-sm text-white/80">{t("city")}</p>
-          <a href={`mailto:${email}`} className={linkClass}>
+          <address className="mt-2 text-sm not-italic leading-6 text-white/80">
+            {t("company", { name: SITE.company.name })}
+            <br />
+            {SITE.company.street}, {SITE.company.postcode} {SITE.company.city}
+            <br />
+            {t("cvr", { cvr: SITE.company.cvr })}
+          </address>
+          <a href={`mailto:${email}`} className={`${linkClass} block`}>
             {email}
           </a>
-          {settings.support_phone ? (
-            <a href={`tel:${settings.support_phone.replace(/[^+\d]/g, "")}`} className={`${linkClass} block`}>
-              {settings.support_phone}
-            </a>
-          ) : null}
+          <a href={`tel:+45${phone.replace(/[^\d]/g, "").slice(-8)}`} className={`${linkClass} block`}>
+            {t("phone", { phone })}
+          </a>
         </div>
       </div>
       <p className="mx-auto w-full max-w-7xl px-4 pb-8 text-xs text-white/70 sm:px-6">
