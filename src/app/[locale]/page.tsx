@@ -41,16 +41,16 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               )}
             </h1>
             <p className="max-w-xl text-lg leading-8 text-muted">{settings[`hero_subtitle_${locale}`] || t("hero.lead")}</p>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <Link href="/devices" className="btn-primary min-h-13 px-7 text-base">
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Link href="/devices" className="btn-primary min-h-13 whitespace-nowrap px-5 text-base">
                 {t("hero.ctaPrimary")}
                 <Icon name="arrowRight" className="h-5 w-5" />
               </Link>
-              <Link href="/find-repair" className="btn-outline min-h-13 px-7 text-base">
+              <Link href="/find-repair" className="btn-outline min-h-13 whitespace-nowrap px-5 text-base">
                 <Icon name="pin" className="h-5 w-5" />
                 {t("hero.ctaSecondary")}
               </Link>
-              <Link href="/parts" className="btn-outline min-h-13 px-7 text-base">
+              <Link href="/parts" className="btn-outline min-h-13 whitespace-nowrap px-5 text-base">
                 {t("hero.ctaParts")}
               </Link>
             </div>
