@@ -131,6 +131,7 @@
         "pickupDelivery": "Afhentning og levering",
         "liveMap": "Live kort",
         "payments": "Betalinger",
+        "partsShop": "Reservedelsbutik",
         "commissions": "Kommissioner",
         "partnerPayouts": "Partnerudbetalinger",
         "discounts": "Rabatter og kuponer",
@@ -225,7 +226,8 @@
       "chipShops": "{count, plural, one {# godkendt værksted} other {# godkendte værksteder}}",
       "chipShopsNone": "Godkendte lokale værksteder",
       "chipPrice": "Se prisen, før du booker",
-      "chipPriceSub": "Inkl. moms"
+      "chipPriceSub": "Inkl. moms",
+      "ctaParts": "Find reservedele"
     },
     "categories": {
       "heading": "Hvad er der galt?",
@@ -2435,6 +2437,148 @@
       "value": "Tjek beløbet og prøv igen.",
       "confirm": "Sæt flueben for at bekræfte, at butikkens priser bliver erstattet.",
       "generic": "Noget gik galt. Intet blev ændret."
+    }
+  },
+  "Parts": {
+    "title": "Reservedele",
+    "intro": "Skærme, batterier og andre dele til telefoner, tablets og computere. Priser er inkl. moms. Lagerstatus tjekkes igen, før du betaler.",
+    "loading": "Henter reservedele…",
+    "soon": "Kommer snart",
+    "soonText": "Vores reservedelsbutik åbner snart. Indtil da kan du booke en reparation hos et værksted nær dig.",
+    "search": "Søg",
+    "searchPlaceholder": "fx iPhone 13 skærm",
+    "categories": "Kategorier",
+    "all": "Alle",
+    "count": "{count, plural, =0 {Ingen dele fundet} one {# del} other {# dele}}",
+    "sku": "Varenr.",
+    "inStock": "På lager",
+    "outOfStock": "Ikke på lager",
+    "buy": "Køb",
+    "prev": "Forrige",
+    "next": "Næste",
+    "orderTitle": "Reservedelsordre",
+    "checkout": "Kassen",
+    "each": "pr. stk.",
+    "qty": "Antal",
+    "delivery": "Levering",
+    "pickup": "Hent hos {shop} (gratis)",
+    "shipping": "Send til min adresse ({price})",
+    "name": "Navn",
+    "phone": "Telefon",
+    "addressHelp": "Kun nødvendigt, hvis vi sender delene til dig.",
+    "address": "Adresse",
+    "postcode": "Postnr.",
+    "city": "By",
+    "payNote": "MobilePay reserverer kun beløbet. Pengene trækkes, når dine dele er sendt eller klar til afhentning.",
+    "payMobilePay": "Betal med MobilePay",
+    "payCard": "Betal med kort",
+    "error": {
+      "supplier": "Vi kunne ikke tjekke lagerstatus hos vores leverandør lige nu. Intet er bestilt. Prøv igen senere.",
+      "stock": "Beklager, delen er netop udsolgt. Intet er bestilt.",
+      "details": "Tjek dine oplysninger (adresse og 4-cifret postnr. ved levering).",
+      "failed": "Ordren kunne ikke oprettes. Der er ikke trukket penge."
+    },
+    "orderNumber": "Ordrenummer",
+    "payProblem": "Betalingen kunne ikke startes. Du kan prøve igen herunder.",
+    "payment": "Betaling",
+    "status": {
+      "awaiting_payment": "Afventer betaling",
+      "paid": "Betalt (beløb reserveret)",
+      "ordered": "Bestilt hos leverandør",
+      "ready": "Klar til afhentning",
+      "shipped": "Sendt",
+      "completed": "Afsluttet",
+      "cancelled": "Annulleret"
+    },
+    "shippingLine": "Fragt",
+    "total": "I alt",
+    "tracking": "Sporing",
+    "nextPickup": "Vi bestiller dine dele og giver besked, når de er klar til afhentning.",
+    "nextShipping": "Vi bestiller dine dele og sender dem til dig.",
+    "cancel": "Annullér ordre",
+    "myOrders": "Mine reservedelsordrer",
+    "noOrders": "Du har ingen reservedelsordrer endnu."
+  },
+  "AdminParts": {
+    "backToAdmin": "Tilbage til admin",
+    "title": "Reservedelsbutik (MobileSentrix)",
+    "intro": "Sælg MobileSentrix-dele på siden. Kunden betaler den sælgende butik med MobilePay eller kort; derefter bestiller I delene hos MobileSentrix.",
+    "ready": "Reservedelsbutikken er åben for kunder.",
+    "notReady": "Reservedelsbutikken viser \"Kommer snart\". Den åbner, når MobileSentrix er forbundet, EUR-kurs og sælgende butik er sat, butikken tager MobilePay, og status er Til.",
+    "keysHeading": "MobileSentrix API-nøgler",
+    "keysHelp": "Indsæt nøglerne fra MobileSentrix' godkendelsesmail. De krypteres på serveren og kan aldrig vises igen. Tryk derefter Forbind og log ind på jeres MobileSentrix-konto.",
+    "connected": "Forbundet (nøgle …{hint})",
+    "keysSaved": "Nøgler gemt (…{hint}), ikke forbundet endnu: tryk Forbind.",
+    "noKeys": "Ingen nøgler gemt.",
+    "msToken": "ms-token (kun hvis MobileSentrix har givet jer en)",
+    "saveKeys": "Gem nøgler",
+    "connect": "Forbind til MobileSentrix",
+    "reconnect": "Forbind igen",
+    "deleteKeys": "Slet nøgler",
+    "settingsHeading": "Butiksindstillinger",
+    "status": "Status",
+    "on": "Til",
+    "off": "Fra",
+    "seller": "Sælgende butik (dens MobilePay modtager pengene)",
+    "markup": "Avance %",
+    "rate": "EUR til DKK kurs",
+    "vat": "Moms %",
+    "shippingKr": "Fragtpris (kr.)",
+    "ending9": "Rund priser op, så de ender på 9",
+    "pickup": "Afhentning i butikken",
+    "shipping": "Send til kunden",
+    "consumerName": "Consumer name (som på API-formularen)",
+    "baseUrl": "MobileSentrix-adresse",
+    "priceHelp": "Salgspris = MobileSentrix-pris (EUR ekskl. moms) × kurs × (1 + avance) × (1 + moms), rundet op til hele kroner.",
+    "save": "Gem",
+    "catsHeading": "Kategorier og varer",
+    "syncInfo": "{products} varer til salg. Sidst hentet: {when} {note}",
+    "syncNow": "Hent fra MobileSentrix nu",
+    "saveCats": "Gem kategorier",
+    "catsHelp": "Sæt flueben ved de kategorier, I vil sælge, gem, og hent igen for at få deres varer.",
+    "noCats": "Forbind MobileSentrix og hent for at se deres kategorier.",
+    "ordersHeading": "Åbne ordrer",
+    "ordersHelp": "Bestil de viste varenumre på mobilesentrix.eu og skriv deres ordrenummer. Automatisk bestilling findes ikke endnu: MobileSentrix deler først den del af API'et efter godkendelse. Pengene trækkes, når I markerer ordren klar eller sendt, og gives tilbage, hvis I annullerer.",
+    "supplierRef": "MobileSentrix ordrenr.",
+    "tracking": "Sporing",
+    "noOrders": "Ingen åbne ordrer.",
+    "to": {
+      "ordered": "Bestilt hos MobileSentrix",
+      "ready": "Klar til afhentning",
+      "shipped": "Sendt",
+      "completed": "Afsluttet",
+      "cancelled": "Annullér og refundér"
+    },
+    "notice": {
+      "saved": {
+        "1": "Indstillinger gemt.",
+        "0": "Kunne ikke gemme. Tjek tallene (og fragtpris, hvis forsendelse er slået til)."
+      },
+      "keys": {
+        "saved": "Nøgler gemt. Tryk nu Forbind.",
+        "deleted": "Nøgler slettet.",
+        "invalid": "En nøgle ser forkert ud. Indsæt den igen uden mellemrum.",
+        "failed": "Kunne ikke gemme nøglerne.",
+        "no_secret": "Serverens hemmelige nøgle mangler, så nøglerne kan ikke gemmes sikkert."
+      },
+      "cats": {
+        "1": "Kategorier gemt. Hent igen for at få deres varer.",
+        "0": "Kunne ikke gemme kategorierne."
+      },
+      "sync": {
+        "1": "Hentet fra MobileSentrix.",
+        "0": "Hentning fra MobileSentrix fejlede. Se noten under overskriften."
+      },
+      "connect": {
+        "ok": "MobileSentrix er forbundet.",
+        "failed": "Forbindelsen fejlede. Tjek nøglerne og prøv igen.",
+        "missing": "Gem først nøglerne og consumer name."
+      },
+      "order": {
+        "saved": "Ordre opdateret.",
+        "failed": "Det trin er ikke tilladt for denne ordre.",
+        "pay_failed": "MobilePay kunne ikke trække eller give pengene tilbage. Intet er ændret."
+      }
     }
   }
 }

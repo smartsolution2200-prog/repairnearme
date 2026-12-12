@@ -131,6 +131,7 @@
         "pickupDelivery": "Pickup and Delivery",
         "liveMap": "Live Map",
         "payments": "Payments",
+        "partsShop": "Parts shop",
         "commissions": "Commissions",
         "partnerPayouts": "Partner Payouts",
         "discounts": "Discounts and Coupons",
@@ -225,7 +226,8 @@
       "chipShops": "{count, plural, one {# approved shop} other {# approved shops}}",
       "chipShopsNone": "Approved local shops",
       "chipPrice": "See the price before you book",
-      "chipPriceSub": "Incl. VAT"
+      "chipPriceSub": "Incl. VAT",
+      "ctaParts": "Find spare parts"
     },
     "categories": {
       "heading": "What's wrong?",
@@ -2435,6 +2437,148 @@
       "value": "Check the amount and try again.",
       "confirm": "Tick the box to confirm that the shop's prices will be replaced.",
       "generic": "Something went wrong. Nothing was changed."
+    }
+  },
+  "Parts": {
+    "title": "Spare parts",
+    "intro": "Screens, batteries and other parts for phones, tablets and computers. Prices include VAT. Stock is checked again before you pay.",
+    "loading": "Loading parts…",
+    "soon": "Coming soon",
+    "soonText": "Our spare parts shop opens soon. Until then, book a repair with a shop near you.",
+    "search": "Search",
+    "searchPlaceholder": "e.g. iPhone 13 screen",
+    "categories": "Categories",
+    "all": "All",
+    "count": "{count, plural, =0 {No parts found} one {# part} other {# parts}}",
+    "sku": "Item no.",
+    "inStock": "In stock",
+    "outOfStock": "Out of stock",
+    "buy": "Buy",
+    "prev": "Previous",
+    "next": "Next",
+    "orderTitle": "Spare parts order",
+    "checkout": "Checkout",
+    "each": "each",
+    "qty": "Quantity",
+    "delivery": "Delivery",
+    "pickup": "Pick up at {shop} (free)",
+    "shipping": "Send to my address ({price})",
+    "name": "Name",
+    "phone": "Phone",
+    "addressHelp": "Only needed if we send the parts to you.",
+    "address": "Address",
+    "postcode": "Postcode",
+    "city": "City",
+    "payNote": "MobilePay only reserves the money. It is taken when your parts are sent or ready for pickup.",
+    "payMobilePay": "Pay with MobilePay",
+    "payCard": "Pay by card",
+    "error": {
+      "supplier": "We could not check stock with our supplier right now. Nothing was ordered. Please try again later.",
+      "stock": "Sorry, this part just sold out. Nothing was ordered.",
+      "details": "Please check your details (address and 4-digit postcode for delivery).",
+      "failed": "The order could not be placed. Nothing was charged."
+    },
+    "orderNumber": "Order number",
+    "payProblem": "The payment could not be started. You can try again below.",
+    "payment": "Payment",
+    "status": {
+      "awaiting_payment": "Waiting for payment",
+      "paid": "Paid (money reserved)",
+      "ordered": "Ordered from supplier",
+      "ready": "Ready for pickup",
+      "shipped": "Sent",
+      "completed": "Completed",
+      "cancelled": "Cancelled"
+    },
+    "shippingLine": "Shipping",
+    "total": "Total",
+    "tracking": "Tracking",
+    "nextPickup": "We order your parts and tell you when they are ready for pickup.",
+    "nextShipping": "We order your parts and send them to you.",
+    "cancel": "Cancel order",
+    "myOrders": "My parts orders",
+    "noOrders": "You have no parts orders yet."
+  },
+  "AdminParts": {
+    "backToAdmin": "Back to admin",
+    "title": "Parts shop (MobileSentrix)",
+    "intro": "Sell MobileSentrix parts on the site. Customers pay the selling shop with MobilePay or card; you then order the parts from MobileSentrix.",
+    "ready": "The parts shop is open for customers.",
+    "notReady": "The parts shop shows \"Coming soon\". It opens when MobileSentrix is connected, the EUR rate and selling shop are set, that shop takes MobilePay, and the status is On.",
+    "keysHeading": "MobileSentrix API keys",
+    "keysHelp": "Paste the keys from MobileSentrix's approval email. They are encrypted on the server and can never be shown again. Then press Connect and sign in to your MobileSentrix account.",
+    "connected": "Connected (key …{hint})",
+    "keysSaved": "Keys saved (…{hint}), not connected yet: press Connect.",
+    "noKeys": "No keys saved.",
+    "msToken": "ms-token (only if MobileSentrix gave you one)",
+    "saveKeys": "Save keys",
+    "connect": "Connect to MobileSentrix",
+    "reconnect": "Connect again",
+    "deleteKeys": "Delete keys",
+    "settingsHeading": "Shop settings",
+    "status": "Status",
+    "on": "On",
+    "off": "Off",
+    "seller": "Selling shop (its MobilePay takes the money)",
+    "markup": "Markup %",
+    "rate": "EUR to DKK rate",
+    "vat": "VAT %",
+    "shippingKr": "Shipping price (kr)",
+    "ending9": "Round prices up to end in 9",
+    "pickup": "Pickup in the shop",
+    "shipping": "Send to customer",
+    "consumerName": "Consumer name (as on the API form)",
+    "baseUrl": "MobileSentrix address",
+    "priceHelp": "Selling price = MobileSentrix price (EUR ex VAT) × rate × (1 + markup) × (1 + VAT), rounded up to whole kroner.",
+    "save": "Save",
+    "catsHeading": "Categories and products",
+    "syncInfo": "{products} products for sale. Last sync: {when} {note}",
+    "syncNow": "Fetch from MobileSentrix now",
+    "saveCats": "Save categories",
+    "catsHelp": "Tick the categories you want to sell, save, then fetch again to load their products.",
+    "noCats": "Connect MobileSentrix and fetch to see their categories.",
+    "ordersHeading": "Open orders",
+    "ordersHelp": "Order the listed SKUs on mobilesentrix.eu and enter their order number. Automatic ordering is not available yet: MobileSentrix only shares that part of the API after approval. Money is taken when you mark an order ready or sent, and given back if you cancel.",
+    "supplierRef": "MobileSentrix order no.",
+    "tracking": "Tracking",
+    "noOrders": "No open orders.",
+    "to": {
+      "ordered": "Ordered at MobileSentrix",
+      "ready": "Ready for pickup",
+      "shipped": "Sent",
+      "completed": "Completed",
+      "cancelled": "Cancel and refund"
+    },
+    "notice": {
+      "saved": {
+        "1": "Settings saved.",
+        "0": "Could not save the settings. Check the numbers (and a shipping price if sending is on)."
+      },
+      "keys": {
+        "saved": "Keys saved. Now press Connect.",
+        "deleted": "Keys deleted.",
+        "invalid": "A key looks wrong. Paste it again without spaces.",
+        "failed": "Could not save the keys.",
+        "no_secret": "The server secret is missing, so keys cannot be stored safely."
+      },
+      "cats": {
+        "1": "Categories saved. Fetch again to load their products.",
+        "0": "Could not save the categories."
+      },
+      "sync": {
+        "1": "Fetched from MobileSentrix.",
+        "0": "Fetching from MobileSentrix failed. See the note under the heading."
+      },
+      "connect": {
+        "ok": "MobileSentrix is connected.",
+        "failed": "Connecting failed. Check the keys and try again.",
+        "missing": "Save the keys and the consumer name first."
+      },
+      "order": {
+        "saved": "Order updated.",
+        "failed": "That step is not allowed for this order.",
+        "pay_failed": "MobilePay could not take or return the money. Nothing was changed."
+      }
     }
   }
 }

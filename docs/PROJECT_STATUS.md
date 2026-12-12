@@ -1,6 +1,6 @@
 # RepairNearMe: Project Status
 
-_Last updated: 2026-12-12 (more repair categories, standard prices)_
+_Last updated: 2026-12-12 (spare parts shop with MobileSentrix)_
 
 ## Current phase
 **Phase 2 is in progress. Step 1 (partner registration with admin approval, PR 7) step 2 (partner business settings, PR 8) step 3 (repairs, prices and brands, with search filters, PR 8) step 4 (team members) step 5 (public repair shop page) and step 6 (job allocation) are built and tested, together with Phase 3 step 1 (booking system and customer tracking, without payment) Phase 3 step 2 (quote approval) and step 3 (booking messages). The step 4 database change was applied by the owner on 2026-12-04.** Phase 1 is complete and live, except the map view (needs a map provider account).
@@ -8,6 +8,14 @@ _Last updated: 2026-12-12 (more repair categories, standard prices)_
 Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built and tested (PR 6).** Steps 1 to 5 are merged and live. After step 6, Phase 1 is complete except the map view (needs a map provider account). Step 3 (auth) is merged and live. Step 1 (project setup) is done. Step 2 (database schema) is **applied to the cloud Supabase project and tested** (see Tests, 2026-12-03). The site is hosted on Vercel and connected to Supabase. Step 3 (sign up, log in, log out, password reset) is **built and checked locally and on a Vercel preview, in PR 2. The full email flow against Supabase is not tested yet** (needs the Supabase URL settings below and a test by the owner).
 
 ## Completed work
+
+- 2026-12-12: Spare parts shop backed by MobileSentrix (owner; lean first version):
+  - Admin > Parts shop (`/admin/parts`): MobileSentrix consumer key/secret (+ optional ms-token) encrypted like the MobilePay keys; "Connect to MobileSentrix" signs in at MobileSentrix (OAuth 1.0a) and comes back to `/api/mobilesentrix/callback` (admin only, must have started the sign-in); settings: on/off, selling shop (its MobilePay takes the money), markup %, EUR->DKK rate, VAT %, round to 9, pickup / shipping price. Nothing hardcoded; the shop shows "Coming soon" until all are set.
+  - Sync: categories from MobileSentrix, admin ticks which to sell, products of those categories are copied (supplier price admin only). Products missing from a full sync are switched off.
+  - Shop `/parts` (search, categories, price incl. VAT, stock), "Find spare parts" button on the home page, checkout for one part `/parts/order?product=` (pickup or shipping), stock and price re-checked live at MobileSentrix before the order is created, then MobilePay/card (same ePayment, reference prefix `rnmp-`). Money is reserved; taken when admin marks the order ready/sent; released/refunded on cancel. My parts orders at `/parts/order`.
+  - Ordering at MobileSentrix is manual for now (admin sees SKUs and enters MobileSentrix order no.): their order API is only documented after account approval. API field names follow what MobileSentrix's REST API returns in practice; check once the keys arrive.
+  - Migration `20261215090000_parts_shop`.
+  - Tests: pgTAP 29_parts_shop 20/20; npm test 102/102 (6 new); typecheck, lint, build; Playwright against local PostgREST + fake MobileSentrix 16/16 (keys, connect + callback, sync, price 40 EUR -> 489 kr, search, out of stock, live stock check, order, 390px, admin order list). Not tested against the real MobileSentrix or MobilePay.
 
 - 2026-12-12: More repair categories and standard prices (owner):
   - New data from itsmartsolutions.dk (owner's own shop, read 2026-12-12) in `selfhost/data/40_more_repair_categories.sql` (safe to re-run): 68 models and 566 ITSMARTSOLUTIONS prices: MacBook (35 models), Huawei (22), PlayStation 4/5 (8), Windows PC/laptop services, data recovery (hard disk/SSD, USB stick/memory card). New device type game-console, brand PlayStation, repairs Keyboard, Trackpad, Fan and cleaning, HDMI port, Power supply, Upgrade (RAM/SSD). "From" prices on the source are labelled "(fra-pris)" in the variant. iPad was already imported. itsmartsolutions.dk has no model photos for these pages (MacBook/Huawei have none, PlayStation uses drawings), so no pictures were added; admins can upload them in Admin > Models. Price requests ("Anmod om pris") were skipped. Other websites were not used.

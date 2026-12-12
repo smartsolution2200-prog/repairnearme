@@ -1,0 +1,158 @@
+/**
+ * MobileSentrix helpers without server dependencies (unit-tested).
+ *
+ * MobileSentrix runs a Magento 1 style REST API at <base>/api/rest/... with
+ * OAuth 1.0a (PLAINTEXT signature). The consumer key/secret come with the API
+ * account; the access token/secret come from their sign-in flow, which sends
+ * the admin back to our callback URL with oauth_token + oauth_verifier.
+ * Some accounts also get an "ms-token" header value for their Cloudflare.
+ * Their documentation is only given to approved accounts, so the field names
+ * below follow the shapes seen in practice and are read defensively.
+ */
+
+export type SupplierKeys = {
+  consumerKey: string;
+  consumerSecret: string;
+  accessToken?: string;
+  accessTokenSecret?: string;
+  msToken?: string;
+};
+
+export type SupplierProduct = {
+  supplierId: string;
+  sku: string | null;
+  name: string;
+  costCents: number | null;
+  inStock: boolean;
+  quantity: number | null;
+  categoryIds: string[];
+  manufacturer: string | null;
+  model: string | null;
+  imageUrl: string | null;
+};
+
+export type SupplierCategory = { id: string; parentId: string | null; name: string; depth: number; position: number };
+
+export function oauthEncode(v: string): string {
+  return encodeURIComponent(v).replace(/[!'()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
+}
+
+/** OAuth 1.0a header with the PLAINTEXT signature (sent over HTTPS only). */
+export function oauthHeader(k: SupplierKeys, nonce: string, now: number = Date.now()): string {
+  const params: Record<string, string> = {
+    oauth_consumer_key: k.consumerKey,
+    oauth_token: k.accessToken ?? "",
+    oauth_signature_method: "PLAINTEXT",
+    oauth_signature: `${oauthEncode(k.consumerSecret)}&${oauthEncode(k.accessTokenSecret ?? "")}`,
+    oauth_timestamp: Math.floor(now / 1000).toString(),
+    oauth_nonce: nonce,
+    oauth_version: "1.0",
+  };
+  return "OAuth " + Object.entries(params).map(([a, b]) => `${oauthEncode(a)}="${oauthEncode(b)}"`).join(", ");
+}
+
+/** MobileSentrix sign-in page that sends the admin back to our callback. */
+export function authorizeUrl(base: string, consumerName: string, consumerKey: string, callback: string): string {
+  const u = new URL("/oauth/authorize/identifier", base);
+  u.searchParams.set("consumer", consumerName);
+  u.searchParams.set("authtype", "1");
+  u.searchParams.set("flowentry", "SignIn");
+  u.searchParams.set("consumer_key", consumerKey);
+  u.searchParams.set("callback", callback);
+  return u.toString();
+}
+
+const rec = (v: unknown): Record<string, unknown> => (v && typeof v === "object" && !Array.isArray(v) ? (v as Record<string, unknown>) : {});
+const list = (v: unknown): unknown[] => (Array.isArray(v) ? v : v && typeof v === "object" ? Object.values(v) : []);
+
+function text(r: Record<string, unknown>, keys: string[]): string | null {
+  for (const k of keys) {
+    const v = r[k];
+    if (typeof v === "string" && v.trim()) return v.trim();
+    if (typeof v === "number" && Number.isFinite(v)) return String(v);
+  }
+  return null;
+}
+
+function num(r: Record<string, unknown>, keys: string[]): number | null {
+  const t = text(r, keys);
+  if (t === null) return null;
+  const n = Number(t.replace(",", "."));
+  return Number.isFinite(n) ? n : null;
+}
+
+const ID = /^[A-Za-z0-9_-]{1,40}$/;
+const IMAGE_HOSTS = /(^|\.)mobilesentrix\.(com|eu)$/;
+
+/** Only https pictures from MobileSentrix's own hosts. */
+export function safeImageUrl(v: string | null): string | null {
+  if (!v) return null;
+  try {
+    const u = new URL(v);
+    return u.protocol === "https:" && IMAGE_HOSTS.test(u.hostname) ? u.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
+/** One product from the API, or null when it has no usable id or name. */
+export function mapProduct(v: unknown): SupplierProduct | null {
+  const r = rec(v);
+  const supplierId = text(r, ["product_id", "entity_id", "id"]);
+  const name = text(r, ["title", "name"]);
+  if (!supplierId || !ID.test(supplierId) || !name) return null;
+  const price = num(r, ["price", "final_price"]);
+  const quantity = num(r, ["quantity", "qty", "stock_qty"]);
+  const flag = text(r, ["is_in_stock", "in_stock", "stock_status"]);
+  const inStock = quantity !== null ? quantity > 0 : flag !== null && ["1", "true", "in_stock", "instock"].includes(flag.toLowerCase());
+  const cats = r.category_ids;
+  const categoryIds = (Array.isArray(cats) ? cats.map(String) : typeof cats === "string" ? cats.split(/[,\s]|\[:ATTR:\]/) : [])
+    .map((s) => s.trim()).filter((s) => ID.test(s));
+  return {
+    supplierId,
+    sku: text(r, ["sku", "product_code"])?.slice(0, 100) ?? null,
+    name: name.slice(0, 300),
+    costCents: price !== null && price > 0 ? Math.round(price * 100) : null,
+    inStock,
+    quantity: quantity !== null ? Math.max(0, Math.floor(quantity)) : null,
+    categoryIds,
+    manufacturer: text(r, ["manufacturer_text", "device_manufacturer_text", "manufacturer"])?.slice(0, 100) ?? null,
+    model: text(r, ["model_text", "device_model_text", "model"])?.slice(0, 200) ?? null,
+    imageUrl: safeImageUrl(text(r, ["image_link", "image_url", "default_image", "image"])),
+  };
+}
+
+/** The API's product list in any of its shapes: {data: [...]}, {data: {items}}, or a keyed object. */
+export function productRows(payload: unknown): unknown[] {
+  const p = rec(payload);
+  const data = "data" in p ? p.data : payload;
+  const d = rec(data);
+  if (Array.isArray(data)) return data;
+  if (d.entity_id || d.product_id) return [data];
+  if (Array.isArray(d.items)) return d.items;
+  return list(data);
+}
+
+/** Flattens the category tree (children / children_data). */
+export function flattenCategories(payload: unknown): SupplierCategory[] {
+  const out: SupplierCategory[] = [];
+  const seen = new Set<string>();
+  const p = rec(payload);
+  const data = "data" in p ? p.data : payload;
+  const d = rec(data);
+  const visit = (values: unknown, parent: string | null, depth: number) => {
+    if (depth > 12) return;
+    for (const v of list(values)) {
+      const r = rec(v);
+      const id = text(r, ["category_id", "entity_id", "id"]);
+      const name = text(r, ["title", "name"]);
+      if (!id || !ID.test(id) || !name || seen.has(id)) continue;
+      seen.add(id);
+      out.push({ id, parentId: parent ?? text(r, ["parent_id"]), name: name.slice(0, 200), depth, position: out.length });
+      const kids = r.children ?? r.children_data ?? r.categories;
+      if (kids && typeof kids === "object") visit(kids, id, depth + 1);
+    }
+  };
+  visit(d.items ?? (d.id || d.category_id || d.entity_id ? [data] : data), null, 0);
+  return out;
+}

@@ -1,0 +1,104 @@
+import "server-only";
+import { randomUUID } from "node:crypto";
+import { createServiceClient } from "@/lib/supabase/service";
+import { keySecret } from "@/lib/payments/mobilepay";
+import { openJson, sealJson } from "@/lib/payments/key-box";
+import {
+  type SupplierCategory, type SupplierKeys, type SupplierProduct,
+  flattenCategories, mapProduct, oauthHeader, productRows,
+} from "./core";
+
+const PURPOSE = "parts-supplier-keys";
+
+export class SupplierError extends Error {
+  constructor(message: string, public status: number) {
+    super(message);
+  }
+}
+
+export function sealSupplierKeys(k: SupplierKeys): string {
+  return sealJson(Object.fromEntries(Object.entries(k).filter(([, v]) => typeof v === "string" && v)) as Record<string, string>, keySecret(), PURPOSE);
+}
+
+/** Keys saved by an admin (sealed), opened with the server secret. Null when missing. */
+export async function supplierKeys(): Promise<SupplierKeys | null> {
+  const db = createServiceClient();
+  if (!db) return null;
+  const { data, error } = await db.rpc("parts_credentials_ciphertext");
+  if (error || typeof data !== "string") return null;
+  const o = openJson(data, keySecret(), PURPOSE);
+  return o?.consumerKey && o.consumerSecret ? (o as unknown as SupplierKeys) : null;
+}
+
+export async function supplierBase(): Promise<{ base: string; consumerName: string | null }> {
+  const db = createServiceClient();
+  const { data } = db ? await db.from("parts_shop_settings").select("supplier_base_url, consumer_name").maybeSingle() : { data: null };
+  // MOBILESENTRIX_API_URL is only for tests.
+  return { base: process.env.MOBILESENTRIX_API_URL || String(data?.supplier_base_url ?? "https://www.mobilesentrix.eu"), consumerName: (data?.consumer_name as string | null) ?? null };
+}
+
+async function request(path: string, query: Record<string, string | number> = {}): Promise<unknown> {
+  const keys = await supplierKeys();
+  if (!keys?.accessToken || !keys.accessTokenSecret) throw new SupplierError("not connected", 401);
+  const { base } = await supplierBase();
+  const url = new URL(`/api/rest${path}`, base);
+  for (const [k, v] of Object.entries(query)) url.searchParams.set(k, String(v));
+  const headers: Record<string, string> = { accept: "application/json", authorization: oauthHeader(keys, randomUUID().replace(/-/g, "")) };
+  if (keys.msToken) headers["ms-token"] = keys.msToken;
+  const res = await fetch(url, { headers, cache: "no-store", signal: AbortSignal.timeout(20_000) });
+  const body = await res.text();
+  let json: unknown = null;
+  try {
+    json = body ? JSON.parse(body) : null;
+  } catch {
+    throw new SupplierError(res.status === 403 ? "blocked before the API (Cloudflare): ask MobileSentrix for the ms-token" : `not JSON (${res.status})`, res.status || 502);
+  }
+  if (!res.ok) throw new SupplierError(`${path.split("/")[1]}: ${res.status}`, res.status);
+  return json;
+}
+
+/** Trades the token from the sign-in callback for an access token and secret. */
+export async function exchangeTokens(oauthToken: string, oauthVerifier: string): Promise<{ accessToken: string; accessTokenSecret: string }> {
+  const keys = await supplierKeys();
+  if (!keys) throw new SupplierError("no keys", 400);
+  const { base } = await supplierBase();
+  const res = await fetch(new URL("/oauth/authorize/identifiercallback", base), {
+    method: "POST",
+    headers: { accept: "application/json", "content-type": "application/json" },
+    body: JSON.stringify({ consumer_key: keys.consumerKey, consumer_secret: keys.consumerSecret, oauth_token: oauthToken, oauth_verifier: oauthVerifier }),
+    cache: "no-store",
+    signal: AbortSignal.timeout(20_000),
+  });
+  const json = (await res.json().catch(() => null)) as { status?: unknown; data?: { access_token?: unknown; access_token_secret?: unknown } } | null;
+  const accessToken = typeof json?.data?.access_token === "string" ? json.data.access_token : "";
+  const accessTokenSecret = typeof json?.data?.access_token_secret === "string" ? json.data.access_token_secret : "";
+  if (!res.ok || !accessToken || !accessTokenSecret) throw new SupplierError(`token exchange: ${res.status}`, res.status || 502);
+  return { accessToken, accessTokenSecret };
+}
+
+export async function fetchCategories(): Promise<SupplierCategory[]> {
+  return flattenCategories(await request("/categories"));
+}
+
+const PAGE = 100;
+
+/** All products of one category, page by page (stops on a short or repeated page). */
+export async function fetchCategoryProducts(categoryId: string): Promise<SupplierProduct[]> {
+  const out = new Map<string, SupplierProduct>();
+  for (let page = 1; page <= 200; page++) {
+    const rows = productRows(await request("/products", { category_id: categoryId, page, limit: PAGE }));
+    const before = out.size;
+    for (const r of rows) {
+      const p = mapProduct(r);
+      if (p) out.set(p.supplierId, { ...p, categoryIds: [...new Set([...p.categoryIds, categoryId])] });
+    }
+    if (rows.length < PAGE || out.size === before) break;
+  }
+  return [...out.values()];
+}
+
+/** One product, read live (stock and price right before a customer pays). */
+export async function fetchProduct(supplierId: string): Promise<SupplierProduct | null> {
+  const rows = productRows(await request(`/products/${encodeURIComponent(supplierId)}`));
+  return rows.map(mapProduct).find((p) => p?.supplierId === supplierId) ?? null;
+}

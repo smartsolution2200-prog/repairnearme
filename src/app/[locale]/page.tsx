@@ -50,6 +50,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                 <Icon name="pin" className="h-5 w-5" />
                 {t("hero.ctaSecondary")}
               </Link>
+              <Link href="/parts" className="btn-outline min-h-13 px-7 text-base">
+                {t("hero.ctaParts")}
+              </Link>
             </div>
             <form
               action={`/${locale}/find-repair`}
