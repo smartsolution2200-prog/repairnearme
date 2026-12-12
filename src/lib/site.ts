@@ -5,6 +5,15 @@
 export const SITE = {
   /** Public contact address shown in the footer and on info pages. */
   contactEmail: "info@repairnearme.dk",
+  /** Company behind the site (footer, Terms, Privacy). Admin > Settings phone wins. */
+  company: {
+    name: "ITSMARTSOLUTIONS",
+    cvr: "39832860",
+    street: "Thorsgade 2 kl.",
+    postcode: "2200",
+    city: "København N",
+    phone: "52 52 95 93",
+  },
   /** Launch city centre (Copenhagen City Hall), used for "featured near you". */
   launchCity: { lat: 55.6761, lng: 12.5683 },
   /** Radius and count for the homepage "featured local repair providers". */
