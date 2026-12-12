@@ -68,7 +68,7 @@ async function AdminUsers({ locale, searchParams }: { locale: Locale; searchPara
           {t("back")}
         </Link>
       </p>
-      <h1 className="text-3xl font-bold tracking-tight">{t("title")}</h1>
+      <h1 className="page-title">{t("title")}</h1>
       <p className="text-muted">{t("intro")}</p>
       {sp.done ? <FormMessage tone="success">{t("confirmed")}</FormMessage> : null}
       {sp.error || error ? <FormMessage tone="error">{t("error")}</FormMessage> : null}

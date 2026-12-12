@@ -99,7 +99,7 @@ async function Shop({
     <>
       {back}
       <header className="flex flex-col gap-2">
-        <h1 className="flex items-center gap-3 hyphens-auto break-words text-3xl font-bold tracking-tight">
+        <h1 className="flex items-center gap-3 hyphens-auto break-words page-title">
           <Icon name="store" className="h-7 w-7 shrink-0 text-primary" />
           {profile.name}
         </h1>

@@ -54,7 +54,7 @@ async function PartnerCommission({ locale, searchParams }: { locale: Locale; sea
   );
   // Commission is for owners and managers; the database shows technicians nothing either.
   if (membership.role === "technician") {
-    return (<>{back}<h1 className="text-3xl font-bold tracking-tight">{t("shopTitle")}</h1><p className="text-muted">{t("ownersOnly")}</p></>);
+    return (<>{back}<h1 className="page-title">{t("shopTitle")}</h1><p className="text-muted">{t("ownersOnly")}</p></>);
   }
 
   const supabase = await createClient();
@@ -90,7 +90,7 @@ async function PartnerCommission({ locale, searchParams }: { locale: Locale; sea
   return (
     <>
       {back}
-      <h1 className="text-3xl font-bold tracking-tight">{t("shopTitle")}</h1>
+      <h1 className="page-title">{t("shopTitle")}</h1>
       <p className="text-muted">{t("shopIntro", { shop: membership.displayName })}</p>
       <p className="rounded-card border border-border bg-card p-4">
         {rule ? t("currentRate", { rate: formatCommission(rule.kind, rule.percent_bp, rule.fixed_ore, locale) }) : t("noRate")}

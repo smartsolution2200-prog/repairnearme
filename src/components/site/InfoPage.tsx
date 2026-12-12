@@ -52,7 +52,7 @@ export async function InfoPage({
   return (
     <article className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-4 py-12 sm:px-6">
       <header className="flex flex-col gap-3">
-        <h1 className="hyphens-auto break-words text-3xl font-bold tracking-tight sm:text-4xl">{t("title")}</h1>
+        <h1 className="hyphens-auto break-words page-title">{t("title")}</h1>
         <p className="text-lg leading-8 text-muted">{t("intro")}</p>
         {t.has("notice") ? (
           <p className="rounded-card border border-border bg-card p-4 text-sm font-semibold">

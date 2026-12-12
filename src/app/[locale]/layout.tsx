@@ -1,6 +1,6 @@
 import type { Locale } from "@/i18n/routing";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Poppins } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getSiteSettings } from "@/lib/site-settings";
@@ -19,6 +19,13 @@ import "../globals.css";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+});
+
+// Display face for headings (rounded, friendly, bold).
+const display = Poppins({
+  variable: "--font-display-face",
+  subsets: ["latin", "latin-ext"],
+  weight: ["600", "700", "800"],
 });
 
 const geistMono = Geist_Mono({
@@ -82,7 +89,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${display.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
         <NextIntlClientProvider messages={clientMessages}>
@@ -92,30 +99,38 @@ export default async function LocaleLayout({
           >
             {t("skipToContent")}
           </a>
-          <header className="sticky top-0 z-40 border-b border-border bg-background/95 shadow-sm backdrop-blur print:static print:hidden">
-            <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2 sm:px-6">
+          <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur print:static print:hidden">
+            <div className="relative mx-auto flex w-full max-w-7xl items-center gap-1 px-3 py-2.5 sm:gap-2 sm:px-6">
               <Link
                 href="/"
                 aria-label={t("homeLink")}
-                className="flex min-h-11 items-center gap-2 text-xl font-bold tracking-tight text-primary"
+                className="mr-auto flex min-h-11 items-center gap-2 font-display text-lg font-bold sm:text-xl tracking-tight text-ink xl:mr-0"
               >
-                <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-white">
+                <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-white shadow-[0_6px_14px_-6px_rgba(36,72,216,0.7)]">
                   <Icon name="wrench" className="h-5 w-5" />
                 </span>
                 <span>
                   {t.rich("brandMark", {
                     accent: (chunks) => (
-                      <span className="text-accent">{chunks}</span>
+                      <span className="text-primary">{chunks}</span>
                     ),
                   })}
                 </span>
               </Link>
               <MainNav />
-              <div className="flex flex-wrap items-center gap-1">
+              <div className="flex items-center gap-1">
+                <Link
+                  href="/find-repair"
+                  aria-label={t("searchLink")}
+                  title={t("searchLink")}
+                  className="hidden h-11 w-11 items-center justify-center rounded-full text-ink hover:bg-card sm:inline-flex"
+                >
+                  <Icon name="search" className="h-5 w-5" />
+                </Link>
                 {/* Reads the session per request, so it streams in. */}
                 <Suspense
                   fallback={
-                    <span aria-hidden="true" className="inline-block h-11 w-24" />
+                    <span aria-hidden="true" className="inline-block h-11 w-11" />
                   }
                 >
                   <AuthNav locale={locale} />

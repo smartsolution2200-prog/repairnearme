@@ -94,7 +94,7 @@ async function AdminStatements({ locale, searchParams }: { locale: Locale; searc
   return (
     <>
       <p><Link href="/admin/commissions" className="text-sm font-semibold text-primary underline">{t("backToCommissions")}</Link></p>
-      <h1 className="text-3xl font-bold tracking-tight">{t("adminTitle")}</h1>
+      <h1 className="page-title">{t("adminTitle")}</h1>
       <p className="text-muted">{t("adminIntro")}</p>
       {notice ? <FormMessage tone="success">{t(`notices.${notice}`)}</FormMessage> : null}
       {sp.error || failed ? <FormMessage tone="error">{t("error")}</FormMessage> : null}

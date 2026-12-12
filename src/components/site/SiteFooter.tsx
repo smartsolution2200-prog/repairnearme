@@ -20,20 +20,20 @@ export default async function SiteFooter({ locale }: { locale: Locale }) {
   const settings = await getSiteSettings();
   const email = settings.support_email || SITE.contactEmail;
   return (
-    <footer className="bg-primary text-white print:hidden">
-      <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
+    <footer className="mt-8 bg-ink text-white print:hidden">
+      <div className="mx-auto grid w-full max-w-7xl gap-8 px-4 py-10 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
         <div>
-          <p className="flex items-center gap-2 text-lg font-bold">
-            <span aria-hidden="true" className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-white">
+          <p className="flex items-center gap-2 font-display text-lg font-bold">
+            <span aria-hidden="true" className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-white">
               <Icon name="wrench" className="h-5 w-5" />
             </span>
-            Repair<span className="text-[#7dd3c8]">NearMe</span>
+            <span>Repair<span className="text-[#a9b8ff]">NearMe</span></span>
           </p>
           <p className="mt-2 text-sm text-white/80">{t("tagline")}</p>
           <p className="mt-2 text-sm text-white/80">{t("role")}</p>
         </div>
         <nav aria-labelledby="footer-site-heading">
-          <h2 id="footer-site-heading" className="text-sm font-semibold">{t("siteHeading")}</h2>
+          <h2 id="footer-site-heading" className="text-sm font-semibold text-white">{t("siteHeading")}</h2>
           <ul className="mt-2">
             {NAV_ITEMS.map(({ href, key }) => (
               <li key={key}>
@@ -43,7 +43,7 @@ export default async function SiteFooter({ locale }: { locale: Locale }) {
           </ul>
         </nav>
         <nav aria-labelledby="footer-legal-heading">
-          <h2 id="footer-legal-heading" className="text-sm font-semibold">{t("legalHeading")}</h2>
+          <h2 id="footer-legal-heading" className="text-sm font-semibold text-white">{t("legalHeading")}</h2>
           <ul className="mt-2">
             {LEGAL.map(({ href, key }) => (
               <li key={key}>
@@ -53,7 +53,7 @@ export default async function SiteFooter({ locale }: { locale: Locale }) {
           </ul>
         </nav>
         <div>
-          <h2 className="text-sm font-semibold">{t("contactHeading")}</h2>
+          <h2 className="text-sm font-semibold text-white">{t("contactHeading")}</h2>
           <p className="mt-2 text-sm text-white/80">{t("city")}</p>
           <a href={`mailto:${email}`} className={linkClass}>
             {email}
@@ -65,7 +65,7 @@ export default async function SiteFooter({ locale }: { locale: Locale }) {
           ) : null}
         </div>
       </div>
-      <p className="mx-auto w-full max-w-6xl px-4 pb-8 text-xs text-muted sm:px-6">
+      <p className="mx-auto w-full max-w-7xl px-4 pb-8 text-xs text-white/70 sm:px-6">
         {t("copyright")}
       </p>
     </footer>

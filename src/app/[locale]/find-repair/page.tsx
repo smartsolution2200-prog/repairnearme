@@ -52,7 +52,7 @@ export default async function FindRepairPage({
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 px-4 py-12 sm:px-6">
       <header className="flex flex-col gap-2">
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{t("title")}</h1>
+        <h1 className="page-title">{t("title")}</h1>
         <p className="text-lg text-muted">{t("intro")}</p>
       </header>
       {/* The query string is request data, so the form and results stream in. */}

@@ -86,7 +86,7 @@ async function AdminDetails({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: "Areas" });
   return (
     <>
-      <h1 className="text-3xl font-bold tracking-tight">{t("admin.title")}</h1>
+      <h1 className="page-title">{t("admin.title")}</h1>
       <p>
         <Link href="/partner/board" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-gradient-to-r from-teal-600 to-slate-800 px-5 font-bold text-white shadow">
           🛠️ {t("admin.trackerBoard")}

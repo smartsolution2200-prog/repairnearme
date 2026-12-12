@@ -64,7 +64,7 @@ async function AdminSupport({
       <p>
         <Link href="/admin" className="text-sm font-semibold text-primary underline">{t("backToAdminHome")}</Link>
       </p>
-      <h1 className="text-3xl font-bold tracking-tight">{t("adminTitle")}</h1>
+      <h1 className="page-title">{t("adminTitle")}</h1>
       <LiveRefresh label={t("liveUpdated")} sources={[{ table: "support_tickets" }]} />
       <p className="text-muted">{t("adminIntro")}</p>
       {error ? <FormMessage tone="error">{t("loadError")}</FormMessage> : null}

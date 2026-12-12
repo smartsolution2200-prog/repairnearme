@@ -2,28 +2,29 @@
 
 /*
  * RepairNearMe design tokens (one system for every page, Danish and English).
- * Deep navy primary, medium blue secondary, restrained teal accent,
- * white background, light neutral surfaces, charcoal text, subtle borders.
- * Contrast (WCAG 2.2): charcoal on white 14.9:1, white on primary 14.2:1,
- * white on secondary 6.2:1, accent on white 5.5:1, muted on white 7.6:1,
- * muted on card 7.1:1; semantic text colours are >= 4.5:1 on their soft
- * backgrounds. All pass AA.
+ * Vivid blue primary, darker blue links, navy ink headings, restrained teal
+ * accent, white background, light blue-grey surfaces, rounded cards.
+ * Contrast (WCAG 2.2): charcoal on white 14.9:1, white on primary 7.0:1,
+ * primary on card 6.5:1, links on white 8.2:1, ink on white 18:1,
+ * accent on white 5.5:1, muted on white 7.6:1, muted on card 7.0:1;
+ * semantic text colours are >= 4.5:1 on their soft backgrounds. All pass AA.
  */
 :root {
   --background: #ffffff;
-  --foreground: #1f2933; /* charcoal */
+  --foreground: #1f2933; /* charcoal body text */
+  --ink: #0b1530; /* headings, footer */
   --muted: #4b5563; /* secondary text */
-  --primary: #13294b; /* deep navy */
-  --primary-hover: #0b1a33;
+  --primary: #2448d8; /* vivid repair blue: buttons, accents */
+  --primary-hover: #1b38b3;
   --primary-foreground: #ffffff;
-  --secondary: #1d5fbf; /* medium blue: links, highlights */
-  --secondary-hover: #174c99;
-  --secondary-soft: #eef4fc;
+  --secondary: #1f3fc4; /* links, highlights */
+  --secondary-hover: #1b38b3;
+  --secondary-soft: #eef2fe;
   --accent: #0f766e; /* restrained teal */
   --accent-soft: #edf7f6;
-  --card: #f5f7fa; /* light neutral surface */
-  --border: #dde3ea;
-  --focus-ring: #1d5fbf;
+  --card: #f3f6fc; /* light blue-grey surface */
+  --border: #e1e7f0;
+  --focus-ring: #2448d8;
   --danger: #b42318; /* 6.0:1 on danger-soft */
   --danger-soft: #fef3f2;
   --success: #067647; /* 5.3:1 on success-soft */
@@ -31,12 +32,13 @@
   --warning: #93370d; /* 6.6:1 on warning-soft */
   --warning-soft: #fffaeb;
   --star: #b54708; /* amber stars: 5:1 on white */
-  --radius-card: 0.875rem;
+  --radius-card: 1.25rem;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
@@ -59,6 +61,7 @@
   --radius-card: var(--radius-card);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-display-face), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
 /*
@@ -75,18 +78,19 @@
   padding-inline: 1.5rem;
   font-weight: 600;
   text-align: center;
+  transition: background-color 150ms, border-color 150ms, color 150ms, box-shadow 150ms;
 }
 @utility btn-primary {
-  @apply btn bg-primary text-primary-foreground hover:bg-primary-hover;
+  @apply btn bg-primary text-primary-foreground shadow-[0_6px_16px_-6px_rgba(36,72,216,0.6)] hover:bg-primary-hover;
 }
 @utility btn-secondary {
   @apply btn bg-secondary text-white hover:bg-secondary-hover;
 }
 @utility btn-outline {
-  @apply btn border-2 border-primary text-primary hover:bg-card;
+  @apply btn border-2 border-border bg-background text-ink hover:border-primary hover:text-primary;
 }
 @utility surface {
-  @apply rounded-card border border-border bg-background p-5 sm:p-6;
+  @apply rounded-card border border-border bg-background p-5 shadow-[0_1px_2px_rgba(11,21,48,0.04)] sm:p-6;
 }
 @utility surface-muted {
   @apply rounded-card border border-border bg-card p-5 sm:p-6;
@@ -124,6 +128,13 @@
 @utility field {
   @apply min-h-11 w-full rounded-lg border border-border bg-background px-3 text-foreground;
 }
+/* Page title block used at the top of inner pages. */
+@utility page-title {
+  @apply text-3xl font-extrabold tracking-tight text-ink sm:text-4xl;
+}
+@utility eyebrow {
+  @apply text-xs font-bold uppercase tracking-[0.18em] text-primary;
+}
 @utility link {
   @apply font-semibold text-secondary underline underline-offset-2 hover:text-secondary-hover;
 }
@@ -131,6 +142,16 @@
 body {
   background: var(--background);
   color: var(--foreground);
+}
+
+/* Headings use the display face on every page. */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
 }
 
 /* Visible keyboard focus everywhere. */

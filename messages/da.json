@@ -6,7 +6,8 @@
   "Layout": {
     "skipToContent": "Gå til hovedindhold",
     "brandMark": "Repair<accent>NearMe</accent>",
-    "homeLink": "RepairNearMe – forside"
+    "homeLink": "RepairNearMe – forside",
+    "searchLink": "Søg efter en reparation"
   },
   "LanguageSwitcher": {
     "label": "Sprog",
@@ -201,7 +202,7 @@
       "searchLabel": "Find en reparation i nærheden",
       "inputLabel": "Hvor er du?",
       "inputPlaceholder": "f.eks. 2200 København N",
-      "submit": "Find reparation",
+      "submit": "Søg",
       "deviceLabel": "Din enhed eller reparation",
       "devicePlaceholder": "fx iPhone 13 skærm",
       "hint": "Udfyld det ene eller begge. Du ser værkstedets pris, før du booker, og værkstedet beder om din godkendelse før ekstra arbejde.",
@@ -210,18 +211,26 @@
       "mapLabel": "Kort over godkendte værksteder i København",
       "mapCentre": "Københavns centrum",
       "mapNote": "Direkte fra vores liste over godkendte værksteder. Tryk på en nål for at åbne værkstedet og dets priser.",
-      "mapEmpty": "Godkendte værksteder vises her, så snart de er godkendt."
+      "mapEmpty": "Godkendte værksteder vises her, så snart de er godkendt.",
+      "titleLead": "Din enhed fikset",
+      "titleAccent": "tæt på dig.",
+      "lead": "Sammenlign godkendte værksteder i København, se prisen inkl. moms, og book på få minutter.",
+      "ctaPrimary": "Vælg din enhed",
+      "ctaSecondary": "Find værksted nær dig",
+      "quickLabel": "Søg model, reparation eller postnummer",
+      "quickPlaceholder": "fx iPhone 13 skærm 2200",
+      "chipShops": "{count, plural, one {# godkendt værksted} other {# godkendte værksteder}}",
+      "chipShopsNone": "Godkendte lokale værksteder",
+      "chipPrice": "Se prisen, før du booker",
+      "chipPriceSub": "Inkl. moms"
     },
     "categories": {
-      "heading": "Hvad skal repareres?",
+      "heading": "Hvad er der galt?",
       "intro": "Vælg problemet, og se godkendte værksteder, der fikser det, og deres priser."
     },
     "services": {
       "heading": "Fire måder at få det repareret på",
       "intro": "Vælg det, der passer dig. Hver partner viser, hvilke muligheder de tilbyder."
-    },
-    "brands": {
-      "heading": "Populære mærker"
     },
     "featured": {
       "heading": "Reparationspartnere i nærheden",
@@ -254,10 +263,6 @@
       "heading": "Bliv reparationspartner",
       "body": "Har du et reparationsværksted, eller arbejder du som mobil tekniker i København? Bliv fundet af nye kunder, og styr bookinger, priser, beskeder og statusopdateringer ét sted.",
       "cta": "Bliv partner"
-    },
-    "models": {
-      "heading": "Populære modeller",
-      "intro": "Vælg din enhed for at se værksteder, der reparerer den, og deres priser."
     },
     "protection": {
       "heading": "RepairNearMe-løftet",
@@ -368,6 +373,16 @@
         "title": "Følg hvert trin",
         "body": "Statusopdateringer med dato og tid."
       }
+    },
+    "devices": {
+      "heading": "Hvilken enhed skal fikses?",
+      "all": "Se alle enheder",
+      "popularHeading": "Populære reparationer",
+      "popularItem": "{repair} – {device}"
+    },
+    "nearby": {
+      "heading": "Værksteder nær dig",
+      "intro": "Alle værksteder på kortet er gennemgået og godkendt. Tryk på et værksted for at se priser og booke."
     }
   },
   "Services": {
@@ -2344,5 +2359,22 @@
       "failed": "Kunne ikke gemme nøglerne.",
       "no_secret": "Serveren har endnu ingen hemmelighed at kryptere nøgler med, så intet blev gemt."
     }
+  },
+  "Devices": {
+    "eyebrow": "Trin 1 af 3",
+    "title": "Vælg din enhed",
+    "intro": "Vælg din enhed og model. Derefter ser du værksteder, der reparerer den, og deres priser.",
+    "notFound": "Den enhed fandt vi ikke. Vælg en af disse:",
+    "empty": "Der er ingen modeller i kataloget endnu.",
+    "loading": "Henter enheder …",
+    "breadcrumb": "Brødkrumme",
+    "back": "← Alle enheder",
+    "count": "{count, plural, one {# model} other {# modeller}}",
+    "groupTitle": "Vælg din {device}-model",
+    "groupIntro": "Tryk på din model for at se værksteder i nærheden og deres priser.",
+    "otherSeries": "Andre modeller",
+    "seeRepairs": "Se reparationer",
+    "otherBody": "Kan du ikke finde din model? Søg i stedet efter reparation og område.",
+    "otherCta": "Søg efter reparation"
   }
 }

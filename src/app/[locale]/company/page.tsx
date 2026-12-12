@@ -67,7 +67,7 @@ async function CompanyArea({ locale, searchParams }: { locale: Locale; searchPar
       <p>
         <Link href="/account" className="text-sm font-semibold text-primary underline">{t("backToAccount")}</Link>
       </p>
-      <h1 className="text-3xl font-bold tracking-tight">{t("title")}</h1>
+      <h1 className="page-title">{t("title")}</h1>
       <p className="text-muted">{t("intro")}</p>
       {notice ? <FormMessage tone="success">{t(`notices.${notice}`)}</FormMessage> : null}
       {error || !companies || invites.error ? <FormMessage tone="error">{t(`pageErrors.${error ?? "generic"}`)}</FormMessage> : null}

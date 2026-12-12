@@ -19,7 +19,7 @@ export default async function AccountPage({
   const { locale, t } = await initAuthPage(params);
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-12 sm:px-6">
-      <h1 className="text-3xl font-bold tracking-tight">{t("account.title")}</h1>
+      <h1 className="page-title">{t("account.title")}</h1>
       {/* The session is read per request, so it streams in behind Suspense. */}
       <Suspense
         fallback={<p className="text-muted">{t("account.loading")}</p>}
