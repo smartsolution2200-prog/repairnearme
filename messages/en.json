@@ -6,7 +6,8 @@
   "Layout": {
     "skipToContent": "Skip to main content",
     "brandMark": "Repair<accent>NearMe</accent>",
-    "homeLink": "RepairNearMe – home"
+    "homeLink": "RepairNearMe – home",
+    "searchLink": "Search for a repair"
   },
   "LanguageSwitcher": {
     "label": "Language",
@@ -201,7 +202,7 @@
       "searchLabel": "Find a repair near you",
       "inputLabel": "Where are you?",
       "inputPlaceholder": "e.g. 2200 København N",
-      "submit": "Find repair",
+      "submit": "Search",
       "deviceLabel": "Your device or repair",
       "devicePlaceholder": "e.g. iPhone 13 screen",
       "hint": "Fill in one or both. You see the shop's price before you book, and the shop asks for your approval before any extra work.",
@@ -210,18 +211,26 @@
       "mapLabel": "Map of approved repair shops in Copenhagen",
       "mapCentre": "Copenhagen city centre",
       "mapNote": "Live from our list of approved shops. Tap a pin to open the shop and its prices.",
-      "mapEmpty": "Approved shops appear here as soon as they are approved."
+      "mapEmpty": "Approved shops appear here as soon as they are approved.",
+      "titleLead": "Your device fixed,",
+      "titleAccent": "close to you.",
+      "lead": "Compare approved repair shops in Copenhagen, see the price incl. VAT and book in minutes.",
+      "ctaPrimary": "Choose your device",
+      "ctaSecondary": "Find a shop near you",
+      "quickLabel": "Search model, repair or postcode",
+      "quickPlaceholder": "e.g. iPhone 13 screen 2200",
+      "chipShops": "{count, plural, one {# approved shop} other {# approved shops}}",
+      "chipShopsNone": "Approved local shops",
+      "chipPrice": "See the price before you book",
+      "chipPriceSub": "Incl. VAT"
     },
     "categories": {
-      "heading": "What needs fixing?",
+      "heading": "What's wrong?",
       "intro": "Pick the problem to see approved shops that fix it and their prices."
     },
     "services": {
       "heading": "Four ways to get it repaired",
       "intro": "Choose what suits you. Each partner shows which options they offer."
-    },
-    "brands": {
-      "heading": "Popular brands"
     },
     "featured": {
       "heading": "Repair partners near you",
@@ -254,10 +263,6 @@
       "heading": "Become a repair partner",
       "body": "Run a repair shop or work as a mobile technician in Copenhagen? Get found by new customers and manage bookings, prices, messages and status updates in one dashboard.",
       "cta": "Become a partner"
-    },
-    "models": {
-      "heading": "Popular models",
-      "intro": "Pick your device to see shops that repair it and their prices."
     },
     "protection": {
       "heading": "The RepairNearMe promise",
@@ -368,6 +373,16 @@
         "title": "Follow every step",
         "body": "Status updates with date and time."
       }
+    },
+    "devices": {
+      "heading": "Which device needs fixing?",
+      "all": "See all devices",
+      "popularHeading": "Popular repairs",
+      "popularItem": "{device} {repair}"
+    },
+    "nearby": {
+      "heading": "Repair shops near you",
+      "intro": "Every shop on the map has been reviewed and approved. Tap a shop to see prices and book."
     }
   },
   "Services": {
@@ -2344,5 +2359,22 @@
       "failed": "Could not save the keys.",
       "no_secret": "The server has no secret to encrypt keys with yet, so nothing was saved."
     }
+  },
+  "Devices": {
+    "eyebrow": "Step 1 of 3",
+    "title": "Choose your device",
+    "intro": "Choose your device and model. Then you see shops that repair it and their prices.",
+    "notFound": "We could not find that device. Choose one of these:",
+    "empty": "There are no models in the catalogue yet.",
+    "loading": "Loading devices …",
+    "breadcrumb": "Breadcrumb",
+    "back": "← All devices",
+    "count": "{count, plural, one {# model} other {# models}}",
+    "groupTitle": "Choose your {device} model",
+    "groupIntro": "Tap your model to see shops nearby and their prices.",
+    "otherSeries": "Other models",
+    "seeRepairs": "See repairs",
+    "otherBody": "Can't find your model? Search by repair and area instead.",
+    "otherCta": "Search for a repair"
   }
 }

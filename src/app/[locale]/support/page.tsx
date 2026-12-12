@@ -76,7 +76,7 @@ async function CaseList({ locale, sp, userId }: { locale: Locale; sp: SP; userId
 
   return (
     <>
-      <h1 className="text-3xl font-bold tracking-tight">{t("title")}</h1>
+      <h1 className="page-title">{t("title")}</h1>
       <p className="text-muted">{t("intro")}</p>
       {errorKey ? <FormMessage tone="error">{t(errorKey)}</FormMessage> : null}
       {error ? <FormMessage tone="error">{t("loadError")}</FormMessage> : null}
@@ -177,7 +177,7 @@ async function CaseDetail({ locale, id, sp, userId, isAdmin }: { locale: Locale;
       {sp.error === "empty" ? <FormMessage tone="error">{t("errorEmpty")}</FormMessage> : sp.error ? <FormMessage tone="error">{t("error")}</FormMessage> : null}
       <header className="flex flex-col gap-2">
         <p className="text-sm font-semibold text-muted">{caseNumber(c.id)}</p>
-        <h1 className="text-3xl font-bold tracking-tight">{t(`topics.${c.topic}`)}</h1>
+        <h1 className="page-title">{t(`topics.${c.topic}`)}</h1>
         <LiveRefresh label={t("liveUpdated")} sources={[
           { table: "support_tickets", filter: `id=eq.${c.id}` },
           { table: "support_ticket_messages", filter: `ticket_id=eq.${c.id}` },

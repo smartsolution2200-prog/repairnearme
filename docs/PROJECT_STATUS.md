@@ -1,6 +1,6 @@
 # RepairNearMe: Project Status
 
-_Last updated: 2026-12-11 (card payments)_
+_Last updated: 2026-12-12 (site redesign)_
 
 ## Current phase
 **Phase 2 is in progress. Step 1 (partner registration with admin approval, PR 7) step 2 (partner business settings, PR 8) step 3 (repairs, prices and brands, with search filters, PR 8) step 4 (team members) step 5 (public repair shop page) and step 6 (job allocation) are built and tested, together with Phase 3 step 1 (booking system and customer tracking, without payment) Phase 3 step 2 (quote approval) and step 3 (booking messages). The step 4 database change was applied by the owner on 2026-12-04.** Phase 1 is complete and live, except the map view (needs a map provider account).
@@ -9,6 +9,13 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
 
 ## Completed work
 
+- 2026-12-12: Site redesign (owner: modern, inviting layout like the example site they shared; inspiration only, no copied brand, text or photos):
+  - New look on every page through the shared tokens: vivid blue primary (#2448d8, 7.0:1 on white), navy ink, light blue-grey surfaces, larger rounded cards, Poppins display font for all headings (next/font, self-hosted at build), shared `page-title` and `eyebrow` classes (all 39 page titles use `page-title`).
+  - Header: white, logo left, centred menu, search icon, account icon, compact DA/EN switch; phone menu opens as a dropdown. Footer in navy ink.
+  - Home: big rounded hero card (headline with blue second line, two buttons "Choose your device" and "Find a shop near you", quick search, our own model pictures with two true facts: approved shop count and "see the price before you book"), trust strip, "Which device needs fixing?" cards with model pictures and arrows (iPhone, Samsung, iPad, ... from the catalogue), popular repair links, "What's wrong?" icons, how it works, map of shops near you, rest of the existing sections restyled. Popular models and brands lists replaced by the device cards.
+  - New page `/devices` (choose device, then model by series; each model opens the shop search for it). Grouping in `src/lib/catalogue-groups.ts`.
+  - No migrations, no new npm dependencies.
+  - Tests: npm test 96/96 (2 new catalogue-groups tests), typecheck, lint, production build. Playwright against a local fake Supabase: /da home at 1440px and 390px, /en/devices, /en/devices?group=iphone, /da/find-repair, /da/how-it-works (390px), /da/login: all 200, no horizontal overflow.
 - 2026-12-11: Card payments next to MobilePay (owner: the agreement already accepts cards). Checkout offers "Pay now with MobilePay", "Pay now by card" and "Pay at the shop"; the booking page has both pay buttons. Same Vipps MobilePay ePayment API with paymentMethod CARD (no phone sent), same reserve -> auto capture/release. `repair_job_payments.method` (wallet|card), migration `20261213100000_card_payments`; switching method drops an unfinished attempt. Tests: npm test 94/94, typecheck, lint, build; e2e with fake MobilePay 28/28 (4 new card checks). MobilePay's card page does not exist in their test environment, so the first real card payment is the live test.
 - 2026-12-11: One checkout, pay first (owner: "booking free and add to cart is not making sense; payment should go through, approval later"):
   - The separate cart is gone. One path: pick device and repair, see the fixed price, checkout on the same page (summary, optional discount code, payment choice) and pay straight away with MobilePay. The shop confirms afterwards. Old /cart links go to My bookings; the Cart menu item is removed. Old orders still show on /order.

@@ -59,7 +59,7 @@ async function AdminBusiness({ locale, searchParams }: { locale: Locale; searchP
       <p>
         <Link href="/admin" className="text-sm font-semibold text-primary underline">{t("backToAdmin")}</Link>
       </p>
-      <h1 className="text-3xl font-bold tracking-tight">{t("adminTitle")}</h1>
+      <h1 className="page-title">{t("adminTitle")}</h1>
       <p className="text-muted">{t("adminIntro")}</p>
       {error ? <FormMessage tone="error">{t("pageErrors.generic")}</FormMessage> : null}
       <form role="search" action="" className="flex flex-col gap-2 sm:flex-row sm:items-end">

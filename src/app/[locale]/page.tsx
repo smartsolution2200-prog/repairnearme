@@ -4,7 +4,8 @@ import { getSiteSettings } from "@/lib/site-settings";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { toLocale } from "@/lib/auth/redirects";
-import { getBrands, getCategories, getFeaturedPartners, getModelImages, getModels } from "@/lib/catalogue";
+import { getCategories, getFeaturedPartners, getModels } from "@/lib/catalogue";
+import { DeviceCards, getDeviceGroups } from "@/components/site/DeviceCards";
 import Icon, { type IconName } from "@/components/site/Icon";
 import { ServiceOptions } from "@/components/site/ServiceOptions";
 import { HowItWorksSteps } from "@/components/site/HowItWorksSteps";
@@ -16,8 +17,7 @@ import { SITE } from "@/lib/site";
 // ratings or reviews (CLAUDE.md honesty rules).
 
 const section = "mx-auto w-full max-w-7xl px-4 sm:px-6";
-const ctaSecondary =
-  "inline-flex min-h-11 items-center justify-center rounded-full border border-foreground px-6 font-semibold hover:bg-card";
+const ctaSecondary = "btn-outline";
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const locale = toLocale((await params).locale);
@@ -27,78 +27,63 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   return (
     <div className="flex flex-col gap-16 pb-16 sm:gap-20">
-      {/* 1 + 2. Hero: repair search beside a live map of approved shops */}
-      <section aria-labelledby="hero-heading" className="bg-primary text-white">
-        <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:py-16">
-          <div className="flex flex-col gap-6">
-            <p className="inline-flex items-center gap-2 self-start rounded-full bg-white/10 px-3 py-1 text-sm font-semibold text-[#9fe3da]">
-              <Icon name="pin" className="h-4 w-4" />
-              {t("hero.eyebrow")}
-            </p>
-            <h1 id="hero-heading" className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
-              {settings[`hero_title_${locale}`] || t("hero.title")}
+      {/* 1. Hero card: headline, two actions, quick search, device visual */}
+      <section aria-labelledby="hero-heading" className={`${section} pt-4 sm:pt-6`}>
+        <div className="relative grid grid-cols-1 gap-10 overflow-hidden rounded-[1.75rem] bg-card px-5 py-10 [&>*]:min-w-0 sm:px-10 sm:py-14 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-12 lg:px-14">
+          <div className="relative z-10 flex flex-col gap-6">
+            <p className="eyebrow">{t("hero.eyebrow")}</p>
+            <h1 id="hero-heading" className="text-[2.25rem] font-extrabold leading-[1.05] break-words tracking-tight text-ink sm:text-6xl">
+              {settings[`hero_title_${locale}`] || (
+                <>
+                  {t("hero.titleLead")}{" "}
+                  <span className="block text-primary">{t("hero.titleAccent")}</span>
+                </>
+              )}
             </h1>
-            <p className="max-w-xl text-lg leading-8 text-white/85">{settings[`hero_subtitle_${locale}`] || t("hero.intro")}</p>
+            <p className="max-w-xl text-lg leading-8 text-muted">{settings[`hero_subtitle_${locale}`] || t("hero.lead")}</p>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <Link href="/devices" className="btn-primary min-h-13 px-7 text-base">
+                {t("hero.ctaPrimary")}
+                <Icon name="arrowRight" className="h-5 w-5" />
+              </Link>
+              <Link href="/find-repair" className="btn-outline min-h-13 px-7 text-base">
+                <Icon name="pin" className="h-5 w-5" />
+                {t("hero.ctaSecondary")}
+              </Link>
+            </div>
             <form
               action={`/${locale}/find-repair`}
               method="get"
               role="search"
               aria-label={t("hero.searchLabel")}
-              className="flex w-full flex-col gap-3 rounded-card bg-background p-4 text-foreground shadow-xl sm:p-5"
+              className="flex max-w-xl items-center gap-2 rounded-full border border-border bg-background p-1.5 pl-4 shadow-sm focus-within:border-primary"
             >
-              <div className="grid gap-3 sm:grid-cols-2">
-                <div className="flex flex-col gap-1">
-                  <label htmlFor="hero-device" className="text-sm font-semibold">{t("hero.deviceLabel")}</label>
-                  <input id="hero-device" name="device" type="text" list="hero-models" autoComplete="off"
-                    placeholder={t("hero.devicePlaceholder")} className="field" />
-                  <Suspense fallback={null}>
-                    <ModelOptions />
-                  </Suspense>
-                </div>
-                <div className="flex flex-col gap-1">
-                  <label htmlFor="hero-q" className="text-sm font-semibold">{t("hero.inputLabel")}</label>
-                  <input id="hero-q" name="q" type="text" autoComplete="postal-code"
-                    placeholder={t("hero.inputPlaceholder")} className="field" />
-                </div>
-              </div>
-              <button type="submit" className="btn bg-accent text-white hover:bg-[#0b5e58]">
-                <Icon name="search" className="h-5 w-5" />
-                {t("hero.submit")}
-              </button>
-              <p className="text-sm text-muted">{t("hero.hint")}</p>
+              <Icon name="search" className="h-5 w-5 shrink-0 text-muted" />
+              <label htmlFor="hero-q" className="sr-only">{t("hero.quickLabel")}</label>
+              <input id="hero-q" name="q" type="search" list="hero-models" autoComplete="off"
+                placeholder={t("hero.quickPlaceholder")}
+                className="min-h-11 min-w-0 flex-1 bg-transparent text-foreground outline-none placeholder:text-muted" />
+              <Suspense fallback={null}>
+                <ModelOptions />
+              </Suspense>
+              <button type="submit" className="btn min-h-11 bg-ink px-5 text-white hover:bg-primary">{t("hero.submit")}</button>
             </form>
           </div>
-          <Suspense fallback={<div className="h-80 rounded-card bg-white/10 lg:h-[26rem]" />}>
-            <HeroMap locale={locale} />
+          <Suspense fallback={<div className="h-72 rounded-card bg-background/60 sm:h-96" />}>
+            <HeroVisual locale={locale} />
           </Suspense>
         </div>
       </section>
 
       <TrustBar locale={locale} />
 
+      {/* 2. What should we repair? Device cards with pictures */}
+      <Suspense fallback={null}>
+        <Devices locale={locale} />
+      </Suspense>
+
       <Suspense fallback={null}>
         <Categories locale={locale} />
-      </Suspense>
-
-      {/* 3. Four service options */}
-      <section aria-labelledby="services-heading" className={section}>
-        <h2 id="services-heading" className="text-3xl font-bold tracking-tight">
-          {t("services.heading")}
-        </h2>
-        <p className="mt-2 max-w-2xl text-muted">{t("services.intro")}</p>
-        <ServiceOptions locale={locale} />
-      </section>
-
-      <Suspense fallback={null}>
-        <Brands locale={locale} />
-      </Suspense>
-
-      <Suspense fallback={null}>
-        <PopularModels locale={locale} />
-      </Suspense>
-
-      <Suspense fallback={null}>
-        <FeaturedPartners locale={locale} />
       </Suspense>
 
       {/* 6. How it works */}
@@ -110,6 +95,30 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         <Link href="/how-it-works" className={`${ctaSecondary} mt-6`}>
           {t("how.more")}
         </Link>
+      </section>
+
+      {/* Shops near you: live map and approved partners */}
+      <section aria-labelledby="nearby-heading" className={section}>
+        <h2 id="nearby-heading" className="text-3xl font-bold tracking-tight">{t("nearby.heading")}</h2>
+        <p className="mt-2 max-w-2xl text-muted">{t("nearby.intro")}</p>
+        <div className="mt-6">
+          <Suspense fallback={<div className="h-80 rounded-card bg-card" />}>
+            <HeroMap locale={locale} />
+          </Suspense>
+        </div>
+      </section>
+
+      <Suspense fallback={null}>
+        <FeaturedPartners locale={locale} />
+      </Suspense>
+
+      {/* Four service options */}
+      <section aria-labelledby="services-heading" className={section}>
+        <h2 id="services-heading" className="text-3xl font-bold tracking-tight">
+          {t("services.heading")}
+        </h2>
+        <p className="mt-2 max-w-2xl text-muted">{t("services.intro")}</p>
+        <ServiceOptions locale={locale} />
       </section>
 
       <ProtectionPromise locale={locale} />
@@ -149,14 +158,14 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
       {/* 10. Become a repair partner */}
       <section aria-labelledby="partner-heading" className={section}>
-        <div className="flex flex-col gap-4 rounded-card bg-primary p-8 text-primary-foreground sm:p-12">
+        <div className="flex flex-col gap-4 rounded-[1.75rem] bg-ink bg-[radial-gradient(circle_at_85%_20%,rgba(36,72,216,0.55),transparent_55%)] p-8 text-white sm:p-12">
           <h2 id="partner-heading" className="text-3xl font-bold tracking-tight">
             {t("partner.heading")}
           </h2>
           <p className="max-w-2xl text-lg opacity-90">{t("partner.body")}</p>
           <Link
             href="/become-partner"
-            className="inline-flex min-h-11 items-center justify-center self-start rounded-full bg-background px-6 font-semibold text-foreground hover:bg-card"
+            className="btn self-start bg-background text-ink hover:bg-secondary-soft"
           >
             {t("partner.cta")}
           </Link>
@@ -217,12 +226,12 @@ async function Categories({ locale }: { locale: Locale }) {
           <li key={c.slug}>
             <Link
               href={{ pathname: "/find-repair", query: { category: c.slug } }}
-              className="group flex h-full min-h-20 items-center gap-3 rounded-card border border-border bg-background p-4 font-semibold shadow-sm transition-colors hover:border-accent hover:bg-accent-soft"
+              className="group flex h-full min-h-20 items-center gap-3 rounded-card border border-border bg-background p-4 font-semibold transition-colors hover:border-primary hover:bg-secondary-soft"
             >
-              <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent group-hover:bg-accent group-hover:text-white">
+              <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-secondary-soft text-primary group-hover:bg-primary group-hover:text-white">
                 <Icon name={CATEGORY_ICON[c.slug] ?? "wrench"} className="h-6 w-6" />
               </span>
-              <span className="text-sm leading-5">{c.name}</span>
+              <span className="text-sm leading-5 text-ink">{c.name}</span>
             </Link>
           </li>
         ))}
@@ -239,63 +248,6 @@ async function ModelOptions() {
     <datalist id="hero-models">
       {models.map((m) => <option key={m.id} value={m.name} />)}
     </datalist>
-  );
-}
-
-/** Models with a picture, newest first per brand: one tap searches shops that repair it. */
-async function PopularModels({ locale }: { locale: Locale }) {
-  const [models, images] = await Promise.all([getModels(), getModelImages()]);
-  const shown = (models ?? []).filter((m) => images.has(`${m.brand}/${m.slug}`)).slice(0, 12);
-  if (!shown.length) return null;
-  const t = await getTranslations({ locale, namespace: "Home" });
-  return (
-    <section aria-labelledby="models-heading" className={section}>
-      <h2 id="models-heading" className="text-3xl font-bold tracking-tight">
-        {t("models.heading")}
-      </h2>
-      <p className="mt-2 max-w-2xl text-muted">{t("models.intro")}</p>
-      <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">
-        {shown.map((m) => (
-          <li key={m.id}>
-            <Link
-              href={{ pathname: "/find-repair", query: { device: m.name } }}
-              className="flex h-full flex-col items-center gap-2 rounded-card border border-border bg-card p-3 text-center text-sm font-semibold hover:border-primary hover:text-primary"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={images.get(`${m.brand}/${m.slug}`)} alt="" width={96} height={96} loading="lazy" className="h-24 w-24 object-contain" />
-              {m.name}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
-// 4. Popular phone brands (catalogue).
-async function Brands({ locale }: { locale: Locale }) {
-  const brands = await getBrands(locale);
-  if (!brands?.length) return null;
-  const t = await getTranslations({ locale, namespace: "Home" });
-  return (
-    <section aria-labelledby="brands-heading" className={section}>
-      <h2 id="brands-heading" className="text-3xl font-bold tracking-tight">
-        {t("brands.heading")}
-      </h2>
-      <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-        {brands.map((b) => (
-          <li key={b.slug}>
-            <Link
-              href={{ pathname: "/find-repair", query: { brand: b.slug } }}
-              className="flex min-h-16 items-center justify-center gap-2 rounded-card border border-border bg-card px-3 text-center font-semibold hover:border-primary hover:text-primary"
-            >
-              <Icon name="phone" className="h-5 w-5 shrink-0" />
-              {b.name}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </section>
   );
 }
 
@@ -479,21 +431,21 @@ async function HeroMap({ locale }: { locale: Locale }) {
       : [],
   );
   return (
-    <div className="flex flex-col gap-3 rounded-card bg-white/10 p-3 ring-1 ring-white/15">
+    <div className="flex flex-col gap-3 rounded-card border border-border bg-card p-3">
       <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-        <p className="flex items-center gap-2 font-semibold">
-          <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#5eead4]" />
+        <p className="flex items-center gap-2 font-semibold text-ink">
+          <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-success" />
           {t("mapHeading", { count: shops.length })}
         </p>
-        <Link href="/find-repair" className="text-sm font-semibold text-white underline underline-offset-2">
+        <Link href="/find-repair" className="link text-sm">
           {t("mapCta")}
         </Link>
       </div>
-      <div className="bg-background text-foreground rounded-card">
+      <div className="overflow-hidden rounded-xl bg-background text-foreground">
         <ShopMap origin={SITE.launchCity} shops={shops} label={t("mapLabel")} originLabel={t("mapCentre")}
-          googleLabel={ts("openInGoogleMaps")} className="h-80 lg:h-[24rem]" />
+          googleLabel={ts("openInGoogleMaps")} className="h-80 lg:h-[26rem]" />
       </div>
-      <p className="px-1 text-xs text-white/75">{shops.length ? t("mapNote") : t("mapEmpty")}</p>
+      <p className="px-1 text-xs text-muted">{shops.length ? t("mapNote") : t("mapEmpty")}</p>
     </div>
   );
 }
@@ -508,20 +460,112 @@ async function TrustBar({ locale }: { locale: Locale }) {
     { icon: "track", key: "tracking" },
   ];
   return (
-    <section aria-label={t("label")} className="-mt-16 sm:-mt-20">
-      <ul className={`${section} grid gap-3 sm:grid-cols-2 lg:grid-cols-4`}>
+    <section aria-label={t("label")} className={`${section} -mt-8 sm:-mt-12`}>
+      <ul className="grid gap-x-6 gap-y-4 rounded-card border border-border bg-background px-5 py-5 shadow-[0_10px_30px_-18px_rgba(11,21,48,0.35)] sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
         {items.map((i) => (
-          <li key={i.key} className="flex items-start gap-3 rounded-card border border-border bg-background p-4 shadow-md">
-            <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary text-white">
+          <li key={i.key} className="flex items-center gap-3">
+            <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary-soft text-primary">
               <Icon name={i.icon} className="h-5 w-5" />
             </span>
             <span>
-              <span className="block font-semibold">{t(`${i.key}.title`)}</span>
+              <span className="block font-semibold text-ink">{t(`${i.key}.title`)}</span>
               <span className="block text-sm text-muted">{t(`${i.key}.body`)}</span>
             </span>
           </li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+/**
+ * Right side of the hero: our own model pictures on a soft panel, with two
+ * small facts that are always true (shop count from the database).
+ */
+async function HeroVisual({ locale }: { locale: Locale }) {
+  const [groups, partners, t] = await Promise.all([
+    getDeviceGroups(locale),
+    getFeaturedPartners(),
+    getTranslations({ locale, namespace: "Home.hero" }),
+  ]);
+  const pics = groups.flatMap((g) => (g.image ? [{ src: g.image, label: g.label }] : [])).slice(0, 3);
+  const count = partners?.length ?? 0;
+  const place = [
+    "left-[6%] top-[14%] h-[62%] -rotate-6",
+    "left-[34%] top-[6%] z-10 h-[78%]",
+    "right-[4%] top-[18%] h-[58%] rotate-6",
+  ];
+  return (
+    <div aria-hidden="true" className="relative h-72 rounded-[1.5rem] bg-gradient-to-br from-[#dfe6ff] via-[#eef2fe] to-background sm:h-96">
+      <div className="absolute inset-6 rounded-full bg-primary/10 blur-3xl" />
+      {pics.length ? (
+        pics.map((p, i) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img key={p.src} src={p.src} alt="" className={`absolute w-auto object-contain drop-shadow-[0_24px_30px_rgba(11,21,48,0.25)] ${place[pics.length === 1 ? 1 : i]}`} />
+        ))
+      ) : (
+        <span className="absolute inset-0 flex items-center justify-center text-primary/40">
+          <Icon name="wrench" className="h-32 w-32" />
+        </span>
+      )}
+      <div className="absolute left-4 top-4 z-20 flex items-center gap-3 rounded-2xl bg-primary px-4 py-3 text-white shadow-xl sm:left-6 sm:top-6">
+        <Icon name="shield" className="h-6 w-6" />
+        <span className="text-sm font-semibold leading-tight">
+          {count ? t("chipShops", { count }) : t("chipShopsNone")}
+        </span>
+      </div>
+      <div className="absolute bottom-4 right-4 z-20 flex items-center gap-3 rounded-2xl bg-background px-4 py-3 text-ink shadow-xl sm:bottom-6 sm:right-6">
+        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-success-soft text-success">
+          <Icon name="tag" className="h-5 w-5" />
+        </span>
+        <span className="text-sm leading-tight">
+          <span className="block font-semibold">{t("chipPrice")}</span>
+          <span className="block text-muted">{t("chipPriceSub")}</span>
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/** "Which device needs fixing?" cards plus popular repair links. */
+async function Devices({ locale }: { locale: Locale }) {
+  const [groups, categories, t] = await Promise.all([
+    getDeviceGroups(locale),
+    getCategories(locale),
+    getTranslations({ locale, namespace: "Home.devices" }),
+  ]);
+  if (!groups.length) return null;
+  const wanted = ["screen-replacement", "battery-replacement", "charging-port", "back-glass"];
+  const cats = wanted.flatMap((slug) => categories?.find((c) => c.slug === slug) ?? []);
+  const popular = groups.slice(0, 3).flatMap((g) =>
+    cats.map((c) => ({ key: `${g.key}-${c.slug}`, label: t("popularItem", { repair: c.name, device: g.label }), brand: g.brand, category: c.slug })),
+  );
+  return (
+    <section aria-labelledby="devices-heading" className={section}>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <h2 id="devices-heading" className="text-3xl font-bold tracking-tight sm:text-4xl">{t("heading")}</h2>
+        <Link href="/devices" className="link">{t("all")}</Link>
+      </div>
+      <div className="mt-6">
+        <DeviceCards groups={groups} locale={locale} limit={6} />
+      </div>
+      {popular.length ? (
+        <div className="mt-6">
+          <h3 className="text-sm font-semibold text-muted">{t("popularHeading")}</h3>
+          <ul className="mt-2 flex flex-wrap gap-2">
+            {popular.map((p) => (
+              <li key={p.key}>
+                <Link
+                  href={{ pathname: "/find-repair", query: { brand: p.brand, category: p.category } }}
+                  className="inline-flex min-h-10 items-center rounded-full border border-border bg-background px-4 text-sm font-medium text-ink hover:border-primary hover:text-primary"
+                >
+                  {p.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
     </section>
   );
 }

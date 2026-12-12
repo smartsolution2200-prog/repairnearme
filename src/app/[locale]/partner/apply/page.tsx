@@ -22,7 +22,7 @@ export default async function ApplyPage({ params }: PageProps<"/[locale]/partner
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-12 sm:px-6">
       <header className="flex flex-col gap-2">
-        <h1 className="text-3xl font-bold tracking-tight">{t("title")}</h1>
+        <h1 className="page-title">{t("title")}</h1>
         <p className="text-muted">{t("intro")}</p>
       </header>
       <Suspense fallback={<p className="text-muted">{t("loading")}</p>}>

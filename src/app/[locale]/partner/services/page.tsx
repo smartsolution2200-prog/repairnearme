@@ -79,7 +79,7 @@ async function Services({
           {t("back")}
         </Link>
       </p>
-      <h1 className="hyphens-auto break-words text-3xl font-bold tracking-tight">{t("title")}</h1>
+      <h1 className="hyphens-auto break-words page-title">{t("title")}</h1>
       <p className="text-muted">{membership.displayName}</p>
       <p>
         <Link

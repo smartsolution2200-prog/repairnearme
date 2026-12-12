@@ -146,7 +146,7 @@ async function AdminCommissions({ locale, searchParams }: { locale: Locale; sear
   return (
     <>
       <p><Link href="/admin" className="text-sm font-semibold text-primary underline">{t("backToAdmin")}</Link></p>
-      <h1 className="text-3xl font-bold tracking-tight">{t("title")}</h1>
+      <h1 className="page-title">{t("title")}</h1>
       <p className="text-muted">{t("intro")}</p>
       <p className="rounded-card border border-border bg-card p-4 text-sm">{t("noPayments")}</p>
       <p><Link href="/admin/commissions/statements" className="font-semibold text-primary underline">{t("statementsLink")}</Link></p>

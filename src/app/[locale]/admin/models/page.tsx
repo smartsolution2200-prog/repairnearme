@@ -72,7 +72,7 @@ async function AdminModels({ locale, searchParams }: { locale: Locale; searchPar
   return (
     <>
       <p><Link href="/admin" className="text-sm font-semibold text-primary underline">{t("backToAdmin")}</Link></p>
-      <h1 className="text-3xl font-bold tracking-tight">{t("title")}</h1>
+      <h1 className="page-title">{t("title")}</h1>
       <p className="text-muted">{t("intro")}</p>
       {notice ? <FormMessage tone="success">{t(`notices.${notice}`)}</FormMessage> : null}
       {problem ? <FormMessage tone="error">{t(`errors.${problem}`)}</FormMessage> : null}

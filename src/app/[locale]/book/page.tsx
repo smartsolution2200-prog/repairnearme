@@ -158,7 +158,7 @@ async function Book({
     <>
       {back}
       <header className="flex flex-col gap-2">
-        <h1 className="text-3xl font-bold tracking-tight">{t("title")}</h1>
+        <h1 className="page-title">{t("title")}</h1>
         <p className="text-muted">{t("withShop", { name: profile.name })}</p>
         {prev ? <p className="text-sm">{t("rebookNote")}</p> : null}
       </header>

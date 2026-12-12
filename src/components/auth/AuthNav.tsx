@@ -2,9 +2,10 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { isSignedIn } from "@/lib/auth/user";
+import Icon from "@/components/site/Icon";
 
 const linkClass =
-  "inline-flex min-h-11 items-center rounded-full px-3 text-sm font-semibold text-primary hover:bg-card";
+  "inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full px-2 text-sm font-semibold text-ink hover:bg-card sm:px-3";
 
 /** Header link: "Log in" for visitors, "My account" when signed in. */
 export default async function AuthNav({ locale }: { locale: Locale }) {
@@ -12,11 +13,13 @@ export default async function AuthNav({ locale }: { locale: Locale }) {
   const signedIn = await isSignedIn().catch(() => false);
   return signedIn ? (
     <Link href="/account" className={linkClass}>
-      {t("nav.account")}
+      <Icon name="user" className="h-5 w-5" />
+      <span className="sr-only sm:not-sr-only">{t("nav.account")}</span>
     </Link>
   ) : (
     <Link href="/login" className={linkClass}>
-      {t("nav.login")}
+      <Icon name="user" className="h-5 w-5" />
+      <span className="sr-only sm:not-sr-only">{t("nav.login")}</span>
     </Link>
   );
 }

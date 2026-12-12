@@ -72,7 +72,7 @@ async function AdminJobs({
       <p>
         <Link href="/admin" className="text-sm font-semibold text-primary underline">{t("backToAdmin")}</Link>
       </p>
-      <h1 className="text-3xl font-bold tracking-tight">{t("adminTitle")}</h1>
+      <h1 className="page-title">{t("adminTitle")}</h1>
       <LiveRefresh label={t("liveUpdated")} sources={[{ table: "repair_jobs" }]} />
       {sp.done ? <FormMessage tone="success">{t(sp.done === "reassigned" ? "reassignedNotice" : "adminDone")}</FormMessage> : null}
       {sp.error || error ? <FormMessage tone="error">{t("actionError")}</FormMessage> : null}

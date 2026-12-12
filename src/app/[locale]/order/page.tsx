@@ -56,7 +56,7 @@ async function Order({ locale, searchParams }: { locale: Locale; searchParams: P
       {sp.partial ? <p role="alert" className="rounded-card bg-danger-soft p-4 font-semibold text-danger">{t("partial")}</p> : null}
       <div className="rounded-card border border-border bg-card p-6">
         <p className="text-sm text-muted">{t("orderNumber")}</p>
-        <h1 className="text-3xl font-bold tracking-tight">{order.order_number}</h1>
+        <h1 className="page-title">{order.order_number}</h1>
         <p className="mt-2">{t("thanks")}</p>
       </div>
       <ul className="flex flex-col gap-3">

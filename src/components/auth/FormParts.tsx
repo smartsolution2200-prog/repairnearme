@@ -93,7 +93,7 @@ export function AuthCard({
   return (
     <div className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 py-12 sm:px-6">
       <div className="flex flex-col gap-2">
-        <h1 className="text-3xl font-bold tracking-tight">{title}</h1>
+        <h1 className="page-title">{title}</h1>
         {intro ? <p className="text-muted">{intro}</p> : null}
       </div>
       <div className="rounded-card border border-border bg-card p-6">

@@ -13,11 +13,11 @@ export default function LanguageSwitcher() {
 
   return (
     <nav aria-label={t("label")}>
-      <ul className="flex items-center gap-1 text-sm">
+      <ul className="flex items-center rounded-full border-border text-sm sm:border sm:p-0.5">
         {routing.locales.map((l) => {
           const active = l === locale;
           return (
-            <li key={l}>
+            <li key={l} className={active ? "hidden sm:block" : undefined}>
               <Link
                 href={pathname}
                 locale={l}
@@ -26,11 +26,12 @@ export default function LanguageSwitcher() {
                 aria-current={active ? "true" : undefined}
                 className={
                   active
-                    ? "inline-flex min-h-11 items-center rounded-full bg-primary px-4 font-semibold text-primary-foreground"
-                    : "inline-flex min-h-11 items-center rounded-full px-4 font-medium text-foreground hover:bg-card"
+                    ? "inline-flex min-h-10 items-center rounded-full bg-ink px-3 font-semibold text-white"
+                    : "inline-flex min-h-10 items-center rounded-full px-3 font-medium text-foreground hover:bg-card"
                 }
               >
-                {t(l)}
+                <span aria-hidden="true">{l.toUpperCase()}</span>
+                <span className="sr-only">{t(l)}</span>
               </Link>
             </li>
           );

@@ -91,7 +91,7 @@ async function AdminServiceAreas({ locale, searchParams }: { locale: Locale; sea
       <p>
         <Link href="/admin" className="text-sm font-semibold text-primary underline">{t("backToAdmin")}</Link>
       </p>
-      <h1 className="text-3xl font-bold tracking-tight">{t("title")}</h1>
+      <h1 className="page-title">{t("title")}</h1>
       <p className="text-muted">{t("intro")}</p>
       {notice ? <FormMessage tone="success">{t("saved")}</FormMessage> : null}
       {problem ? <FormMessage tone="error">{t("error")}</FormMessage> : null}

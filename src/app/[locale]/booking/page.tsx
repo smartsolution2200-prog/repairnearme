@@ -125,7 +125,7 @@ async function Booking({
       {sp.error && sp.error !== "message" && sp.error !== "rating" ? <FormMessage tone="error">{t("actionError")}</FormMessage> : null}
       <header className="flex flex-col gap-2">
         <p className="text-sm font-semibold text-muted">{t("referenceLabel")}</p>
-        <h1 className="text-3xl font-bold tracking-tight">{job.reference}</h1>
+        <h1 className="page-title">{job.reference}</h1>
         <p>
           <StatusBadge status={job.status} label={t(`status.${job.status}`)} />
         </p>
