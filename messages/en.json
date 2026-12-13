@@ -122,6 +122,7 @@
       "sections": {
         "dashboard": "Dashboard",
         "liveMarketplace": "Live Marketplace",
+        "repairTasks": "Repair tasks",
         "customers": "Customers",
         "partnerShops": "Partner Shops",
         "technicians": "Technicians",
@@ -181,7 +182,8 @@
     "howItWorks": "How it works",
     "business": "Business repairs",
     "becomePartner": "Become a partner",
-    "track": "Track my repair"
+    "track": "Track my repair",
+    "tasks": "Repair tasks"
   },
   "Footer": {
     "tagline": "Find it. Fix it. Get it back.",
@@ -2584,5 +2586,140 @@
       }
     },
     "tradeMarkup": "Trade markup % (repair shops and business accounts; empty = same as customers)"
+  },
+  "Tasks": {
+    "eyebrow": "Repair tasks",
+    "title": "Post a repair task and get offers",
+    "intro": "Describe what is wrong, say what you would like to pay, and let approved repair shops send you offers. You choose the offer you like.",
+    "steps": {
+      "post": "Describe the problem, add photos and your budget.",
+      "review": "RepairNearMe checks the task before shops see it.",
+      "offers": "Approved shops accept your price or send their own.",
+      "pick": "Pick an offer, pay securely and bring the device to the shop."
+    },
+    "loading": "Loading…",
+    "signInFirst": "Log in or create a free account to post a repair task. Your name and phone number are only shared with the shop you pick.",
+    "login": "Log in",
+    "signup": "Create account",
+    "form": {
+      "heading": "Post a new task",
+      "category": "What needs fixing?",
+      "choose": "Choose a repair",
+      "brand": "Brand (optional)",
+      "brandAny": "Other / not sure",
+      "deviceModel": "Device and model",
+      "deviceModelHint": "For example iPhone 13 Pro",
+      "description": "Describe the problem",
+      "descriptionHint": "At least 20 characters. What happened, what works and what does not. Do not write your phone number here.",
+      "budget": "Your budget in kr. (optional)",
+      "budgetHint": "Shops can accept your price or offer another one.",
+      "postcode": "Postcode (optional)",
+      "postcodeHint": "Only the postcode is shown to shops, never your address.",
+      "photos": "Photos (optional, up to {n})",
+      "photosHint": "Up to {n} JPG, PNG or WebP pictures, max 10 MB each.",
+      "reviewNote": "We check every task before repair shops can see it, usually within one working day.",
+      "submit": "Post task"
+    },
+    "errors": {
+      "field": {
+        "category": "Choose what needs fixing.",
+        "brand": "Choose a brand from the list.",
+        "deviceModel": "Write the device and model (2 to 100 characters).",
+        "description": "Describe the problem in 20 to 2,000 characters.",
+        "budget": "Write the budget as a number in kroner, for example 800.",
+        "postcode": "A postcode has 4 digits."
+      },
+      "photos": "Use up to 3 JPG, PNG or WebP pictures of at most 10 MB each.",
+      "tooMany": "You already have 5 tasks waiting or open. Pick an offer or cancel a task first.",
+      "contact": "Write your name and a phone number the shop can call.",
+      "offerGone": "That offer is no longer open. Please choose another.",
+      "generic": "Something went wrong. Please try again."
+    },
+    "done": {
+      "posted": "Your task is posted. We will check it and then shops can send offers.",
+      "cancelled": "The task is cancelled.",
+      "photosFailed": "Some photos could not be saved."
+    },
+    "mine": "My tasks",
+    "noTasks": "You have not posted any tasks yet.",
+    "waitingReview": "Waiting for RepairNearMe to check the task.",
+    "reviewNote": "Note from RepairNearMe: {note}",
+    "openBooking": "Open the booking",
+    "offers": "Offers ({n})",
+    "noOffers": "No offers yet. Shops are notified when they open their task list.",
+    "matchesBudget": "Your price",
+    "shop": "Repair shop",
+    "pick": "Choose this offer",
+    "contactName": "Your name",
+    "contactPhone": "Phone number",
+    "pickNote": "This books the repair at this price with the shop. Next you can pay (the money is only taken when the repair is done) and bring the device to the shop. Other offers are declined.",
+    "pickButton": "Book for {price}",
+    "cancel": "Cancel task",
+    "status": {
+      "pending_review": "Being checked",
+      "open": "Open for offers",
+      "rejected": "Not approved",
+      "assigned": "Booked",
+      "cancelled": "Cancelled",
+      "expired": "Expired"
+    },
+    "area": "Area {postcode}",
+    "posted": "Posted {date}",
+    "openUntil": "Open until {date}",
+    "budget": "Budget: {price}",
+    "noBudget": "No budget given: shops send their price",
+    "photos": "Photos",
+    "photoAlt": "Photo {n} of the problem",
+    "partnerLink": "Repair tasks",
+    "backToPartner": "Back to partner area",
+    "backToAdmin": "Back to admin",
+    "shopTitle": "Repair tasks from customers",
+    "shopIntro": "Open tasks approved by RepairNearMe. Accept the customer's price or send your own price with a short note. If the customer picks {shop}, the task becomes a normal booking (drop-off at your shop) with the agreed price.",
+    "shopNotApproved": "Tasks are shown once RepairNearMe has approved your shop.",
+    "ownersOnly": "Only owners and managers can send offers. You can still look at the tasks.",
+    "shopErrors": {
+      "price": "Write a price of at least 1 kr., or accept the customer's budget.",
+      "taskGone": "That task is no longer open.",
+      "generic": "Something went wrong. Please try again."
+    },
+    "shopDone": {
+      "sent": "Your offer is sent to the customer.",
+      "withdrawn": "Your offer is withdrawn."
+    },
+    "openTasks": "Open tasks ({n})",
+    "noOpenTasks": "There are no open tasks right now.",
+    "yourOffer": "Your offer: {price}. The customer can pick it until the task closes.",
+    "withdraw": "Withdraw offer",
+    "makeOffer": "Your offer",
+    "changeOffer": "Change your offer",
+    "acceptBudget": "Accept the customer's price: {price}",
+    "ownPrice": "Offer my own price",
+    "priceLabel": "Your price in kr. (incl. VAT)",
+    "noteLabel": "Note to the customer (optional)",
+    "noteHint": "For example part quality, warranty or how quickly you can do it.",
+    "sendOffer": "Send offer",
+    "closedTasks": "Closed tasks you made an offer on",
+    "offerPicked": "The customer picked your offer of {price}.",
+    "offerNotPicked": "Your offer was not picked.",
+    "adminTitle": "Repair tasks",
+    "adminIntro": "Check new tasks before repair shops see them. Approve tasks that describe a real repair; reject spam, personal data or anything that is not a repair. An approved task is open for offers for 14 days.",
+    "filterLabel": "Show tasks",
+    "filters": {
+      "pending_review": "To check",
+      "open": "Open",
+      "all": "All"
+    },
+    "adminEmpty": "No tasks here.",
+    "adminDone": "Saved.",
+    "adminNote": "Note to the customer (optional, shown when rejected)",
+    "approve": "Approve",
+    "reject": "Reject",
+    "close": "Close task",
+    "offerStatus": {
+      "pending": "waiting",
+      "accepted": "picked",
+      "declined": "not picked",
+      "withdrawn": "withdrawn"
+    }
   }
 }

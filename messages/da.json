@@ -122,6 +122,7 @@
       "sections": {
         "dashboard": "Overblik",
         "liveMarketplace": "Live markedsplads",
+        "repairTasks": "Reparationsopgaver",
         "customers": "Kunder",
         "partnerShops": "Partnerværksteder",
         "technicians": "Teknikere",
@@ -181,7 +182,8 @@
     "howItWorks": "Sådan virker det",
     "business": "Erhvervsreparationer",
     "becomePartner": "Bliv partner",
-    "track": "Følg min reparation"
+    "track": "Følg min reparation",
+    "tasks": "Opgaver"
   },
   "Footer": {
     "tagline": "Find det. Fiks det. Få det tilbage.",
@@ -2584,5 +2586,140 @@
       }
     },
     "tradeMarkup": "Forhandler-avance % (værksteder og erhvervskonti; tom = samme som kunder)"
+  },
+  "Tasks": {
+    "eyebrow": "Reparationsopgaver",
+    "title": "Opret en reparationsopgave og få tilbud",
+    "intro": "Beskriv hvad der er galt, skriv hvad du gerne vil betale, og lad godkendte reparationsværksteder sende dig tilbud. Du vælger det tilbud, du kan lide.",
+    "steps": {
+      "post": "Beskriv problemet, tilføj billeder og dit budget.",
+      "review": "RepairNearMe tjekker opgaven, før værkstederne ser den.",
+      "offers": "Godkendte værksteder accepterer din pris eller sender deres egen.",
+      "pick": "Vælg et tilbud, betal sikkert og aflever enheden i butikken."
+    },
+    "loading": "Indlæser…",
+    "signInFirst": "Log ind eller opret en gratis konto for at oprette en reparationsopgave. Dit navn og telefonnummer deles kun med det værksted, du vælger.",
+    "login": "Log ind",
+    "signup": "Opret konto",
+    "form": {
+      "heading": "Opret en ny opgave",
+      "category": "Hvad skal repareres?",
+      "choose": "Vælg en reparation",
+      "brand": "Mærke (valgfrit)",
+      "brandAny": "Andet / ved ikke",
+      "deviceModel": "Enhed og model",
+      "deviceModelHint": "For eksempel iPhone 13 Pro",
+      "description": "Beskriv problemet",
+      "descriptionHint": "Mindst 20 tegn. Hvad skete der, hvad virker og hvad virker ikke. Skriv ikke dit telefonnummer her.",
+      "budget": "Dit budget i kr. (valgfrit)",
+      "budgetHint": "Værkstederne kan acceptere din pris eller tilbyde en anden.",
+      "postcode": "Postnummer (valgfrit)",
+      "postcodeHint": "Kun postnummeret vises for værkstederne, aldrig din adresse.",
+      "photos": "Billeder (valgfrit, op til {n})",
+      "photosHint": "Op til {n} JPG-, PNG- eller WebP-billeder, maks. 10 MB hver.",
+      "reviewNote": "Vi tjekker alle opgaver, før værkstederne kan se dem, normalt inden for én hverdag.",
+      "submit": "Opret opgave"
+    },
+    "errors": {
+      "field": {
+        "category": "Vælg hvad der skal repareres.",
+        "brand": "Vælg et mærke fra listen.",
+        "deviceModel": "Skriv enhed og model (2 til 100 tegn).",
+        "description": "Beskriv problemet med 20 til 2.000 tegn.",
+        "budget": "Skriv budgettet som et tal i kroner, for eksempel 800.",
+        "postcode": "Et postnummer har 4 cifre."
+      },
+      "photos": "Brug op til 3 JPG-, PNG- eller WebP-billeder på højst 10 MB hver.",
+      "tooMany": "Du har allerede 5 opgaver, der venter eller er åbne. Vælg et tilbud eller annullér en opgave først.",
+      "contact": "Skriv dit navn og et telefonnummer, værkstedet kan ringe til.",
+      "offerGone": "Det tilbud er ikke længere åbent. Vælg venligst et andet.",
+      "generic": "Noget gik galt. Prøv venligst igen."
+    },
+    "done": {
+      "posted": "Din opgave er oprettet. Vi tjekker den, og derefter kan værkstederne sende tilbud.",
+      "cancelled": "Opgaven er annulleret.",
+      "photosFailed": "Nogle billeder kunne ikke gemmes."
+    },
+    "mine": "Mine opgaver",
+    "noTasks": "Du har ikke oprettet nogen opgaver endnu.",
+    "waitingReview": "Venter på at RepairNearMe tjekker opgaven.",
+    "reviewNote": "Besked fra RepairNearMe: {note}",
+    "openBooking": "Åbn bookingen",
+    "offers": "Tilbud ({n})",
+    "noOffers": "Ingen tilbud endnu. Værkstederne ser opgaven, når de åbner deres opgaveliste.",
+    "matchesBudget": "Din pris",
+    "shop": "Værksted",
+    "pick": "Vælg dette tilbud",
+    "contactName": "Dit navn",
+    "contactPhone": "Telefonnummer",
+    "pickNote": "Dette booker reparationen til denne pris hos værkstedet. Derefter kan du betale (pengene trækkes først, når reparationen er færdig) og aflevere enheden i butikken. Andre tilbud afvises.",
+    "pickButton": "Book for {price}",
+    "cancel": "Annullér opgave",
+    "status": {
+      "pending_review": "Bliver tjekket",
+      "open": "Åben for tilbud",
+      "rejected": "Ikke godkendt",
+      "assigned": "Booket",
+      "cancelled": "Annulleret",
+      "expired": "Udløbet"
+    },
+    "area": "Område {postcode}",
+    "posted": "Oprettet {date}",
+    "openUntil": "Åben til {date}",
+    "budget": "Budget: {price}",
+    "noBudget": "Intet budget: værkstederne sender deres pris",
+    "photos": "Billeder",
+    "photoAlt": "Billede {n} af problemet",
+    "partnerLink": "Reparationsopgaver",
+    "backToPartner": "Tilbage til partnerområdet",
+    "backToAdmin": "Tilbage til admin",
+    "shopTitle": "Reparationsopgaver fra kunder",
+    "shopIntro": "Åbne opgaver godkendt af RepairNearMe. Acceptér kundens pris eller send din egen pris med en kort besked. Hvis kunden vælger {shop}, bliver opgaven en almindelig booking (aflevering i jeres butik) til den aftalte pris.",
+    "shopNotApproved": "Opgaver vises, når RepairNearMe har godkendt jeres værksted.",
+    "ownersOnly": "Kun ejere og ledere kan sende tilbud. Du kan stadig se opgaverne.",
+    "shopErrors": {
+      "price": "Skriv en pris på mindst 1 kr., eller acceptér kundens budget.",
+      "taskGone": "Den opgave er ikke længere åben.",
+      "generic": "Noget gik galt. Prøv venligst igen."
+    },
+    "shopDone": {
+      "sent": "Dit tilbud er sendt til kunden.",
+      "withdrawn": "Dit tilbud er trukket tilbage."
+    },
+    "openTasks": "Åbne opgaver ({n})",
+    "noOpenTasks": "Der er ingen åbne opgaver lige nu.",
+    "yourOffer": "Dit tilbud: {price}. Kunden kan vælge det, indtil opgaven lukker.",
+    "withdraw": "Træk tilbud tilbage",
+    "makeOffer": "Dit tilbud",
+    "changeOffer": "Ændr dit tilbud",
+    "acceptBudget": "Acceptér kundens pris: {price}",
+    "ownPrice": "Tilbyd min egen pris",
+    "priceLabel": "Din pris i kr. (inkl. moms)",
+    "noteLabel": "Besked til kunden (valgfrit)",
+    "noteHint": "For eksempel reservedelskvalitet, garanti eller hvor hurtigt I kan gøre det.",
+    "sendOffer": "Send tilbud",
+    "closedTasks": "Lukkede opgaver, I har givet tilbud på",
+    "offerPicked": "Kunden valgte jeres tilbud på {price}.",
+    "offerNotPicked": "Jeres tilbud blev ikke valgt.",
+    "adminTitle": "Reparationsopgaver",
+    "adminIntro": "Tjek nye opgaver, før værkstederne ser dem. Godkend opgaver, der beskriver en rigtig reparation; afvis spam, persondata eller noget, der ikke er en reparation. En godkendt opgave er åben for tilbud i 14 dage.",
+    "filterLabel": "Vis opgaver",
+    "filters": {
+      "pending_review": "Til tjek",
+      "open": "Åbne",
+      "all": "Alle"
+    },
+    "adminEmpty": "Ingen opgaver her.",
+    "adminDone": "Gemt.",
+    "adminNote": "Besked til kunden (valgfrit, vises ved afvisning)",
+    "approve": "Godkend",
+    "reject": "Afvis",
+    "close": "Luk opgave",
+    "offerStatus": {
+      "pending": "venter",
+      "accepted": "valgt",
+      "declined": "ikke valgt",
+      "withdrawn": "trukket tilbage"
+    }
   }
 }

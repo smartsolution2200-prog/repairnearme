@@ -1,6 +1,6 @@
 # RepairNearMe: Project Status
 
-_Last updated: 2026-12-12 (spare parts shop with MobileSentrix)_
+_Last updated: 2026-12-13 (repair task board with offers)_
 
 ## Current phase
 **Phase 2 is in progress. Step 1 (partner registration with admin approval, PR 7) step 2 (partner business settings, PR 8) step 3 (repairs, prices and brands, with search filters, PR 8) step 4 (team members) step 5 (public repair shop page) and step 6 (job allocation) are built and tested, together with Phase 3 step 1 (booking system and customer tracking, without payment) Phase 3 step 2 (quote approval) and step 3 (booking messages). The step 4 database change was applied by the owner on 2026-12-04.** Phase 1 is complete and live, except the map view (needs a map provider account).
@@ -9,6 +9,14 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
 
 ## Completed work
 
+- 2026-12-13: Repair task board with offers (owner; flow like a task marketplace, own wording):
+  - Customer page `/tasks` ("Repair tasks" in the menu): post a task (repair, optional brand, device/model, description, optional budget, optional postcode, up to 3 photos). An admin checks it first. Open tasks show offers (price, shop, note, "your price" badge); picking one asks for name and phone and books it. Customer can cancel while nothing is booked. Max 5 waiting/open tasks per customer.
+  - Admin `/admin/tasks` (tile "Repair tasks" on the dashboard): approve (open 14 days), reject with a note, or close an open task; sees all offers.
+  - Shop `/partner/tasks?id=` (link in the partner area, approved shops only): open tasks with photos; owners/managers accept the budget or send their own price with a note; a new offer replaces the old one; withdraw. Closed tasks show whether the shop was picked, with the booking link. Technicians can look but not offer.
+  - Picking an offer creates a normal booking (drop-off at the shop) already accepted by the shop, with the price approved (repair_job_quotes). From there the existing flow applies: pay first with MobilePay/card on the booking page, status steps, messages, SMS/email "new booking" notice to the shop, 10% commission on completion. Other offers are declined.
+  - Privacy: shops only see the postcode; name and phone go only to the booking of the picked shop. Photos in private bucket `task-photos`.
+  - Migration `20261216090000_repair_tasks` (repair_tasks, repair_task_offers, create_repair_task, set_repair_task_photos, review_repair_task, cancel_repair_task, send_task_offer, withdraw_task_offer, accept_task_offer).
+  - Tests: pgTAP 30_repair_tasks 40/40 (local Postgres 16 with all migrations); npm test 108/108 (6 new); typecheck, lint, build; Playwright against local PostgREST + fake storage 22/22 (visitor prompt, post with photo, fake image refused, hidden before approval, admin approve, shop accepts budget then counter-offers, customer picks, accepted booking at 750 kr. with MobilePay pay button, booked status + links, shop sees result, no overflow at 390px). Not tested on the live server yet (needs the migration applied there).
 - 2026-12-12: Home hero picture cleaned up (owner): model photos (white JPG backgrounds) now sit in three even white cards with the device name, main device raised in the middle, no overlap or cropping; the two facts are clear pill badges above and below. Tests: npm test, typecheck, lint, build; checked at 1440px and 390px (no overflow).
 - 2026-12-12: Admin dashboard section tiles get a coloured icon each (owner: quicker to recognise). Colour by area: orange = repair jobs, blue = people, green = money, purple = customer contact, grey = content and settings. New inline icons in Icon.tsx (no new dependencies). Tests: npm test 102/102, typecheck, lint, build; icons checked visually.
 - 2026-12-12: Spare parts shop backed by MobileSentrix (owner; lean first version):
