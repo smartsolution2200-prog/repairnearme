@@ -198,7 +198,8 @@
     "copyright": "© RepairNearMe",
     "company": "RepairNearMe er en del af {name}",
     "cvr": "CVR {cvr}",
-    "phone": "Tlf. {phone}"
+    "phone": "Tlf. {phone}",
+    "photoCredits": "Fotokreditering"
   },
   "Home": {
     "hero": {
@@ -749,6 +750,16 @@
         }
       ],
       "back": "Tilbage til forsiden"
+    },
+    "photoCredits": {
+      "title": "Fotokreditering",
+      "intro": "Nogle billeder af enheder på RepairNearMe er fotos delt under frie licenser. Her er fotograferne, licenserne og hvor hvert foto kommer fra.",
+      "empty": "Ingen krediterede fotos endnu.",
+      "model": "Enhed",
+      "author": "Foto",
+      "license": "Licens",
+      "source": "Kilde",
+      "open": "Åbn kildeside"
     }
   },
   "Search": {

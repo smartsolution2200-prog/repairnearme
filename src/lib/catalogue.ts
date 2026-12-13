@@ -430,3 +430,37 @@ export async function getModelImages(): Promise<Map<string, string>> {
   }
   return out;
 }
+
+export type PhotoCredit = { brand: string; model: string; author: string; license: string | null; sourceUrl: string | null };
+
+/** Model pictures that carry a credit (author, licence, source), for the Photo credits page. */
+export async function getPhotoCredits(): Promise<PhotoCredit[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(CATALOGUE_TAG);
+  try {
+    const { data, error } = await createPublicClient()
+      .from("device_models")
+      .select("id, name, image_credit, image_license, image_source_url, brand:brands(name)")
+      .eq("active", true)
+      .not("image_path", "is", null)
+      .not("image_credit", "is", null)
+      .order("id")
+      .range(0, 999);
+    if (error || !data) return [];
+    return data
+      .map((m) => {
+        const b = (Array.isArray(m.brand) ? m.brand[0] : m.brand) as { name: string } | null;
+        return {
+          brand: b?.name ?? "",
+          model: m.name as string,
+          author: m.image_credit as string,
+          license: (m.image_license as string | null) ?? null,
+          sourceUrl: (m.image_source_url as string | null) ?? null,
+        };
+      })
+      .sort((a, b) => a.brand.localeCompare(b.brand) || a.model.localeCompare(b.model, undefined, { numeric: true }));
+  } catch {
+    return [];
+  }
+}

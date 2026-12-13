@@ -198,7 +198,8 @@
     "copyright": "© RepairNearMe",
     "company": "RepairNearMe is part of {name}",
     "cvr": "CVR {cvr}",
-    "phone": "Tel. {phone}"
+    "phone": "Tel. {phone}",
+    "photoCredits": "Photo credits"
   },
   "Home": {
     "hero": {
@@ -749,6 +750,16 @@
         }
       ],
       "back": "Back to the homepage"
+    },
+    "photoCredits": {
+      "title": "Photo credits",
+      "intro": "Some device pictures on RepairNearMe are photos shared under free licences. Here are the photographers, the licences and where each photo comes from.",
+      "empty": "No credited photos yet.",
+      "model": "Device",
+      "author": "Photo",
+      "license": "Licence",
+      "source": "Source",
+      "open": "Open source page"
     }
   },
   "Search": {

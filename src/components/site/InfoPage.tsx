@@ -11,7 +11,8 @@ export type InfoKey =
   | "track"
   | "privacy"
   | "cookies"
-  | "terms";
+  | "terms"
+  | "photoCredits";
 
 const CTA_CLASS =
   "inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-6 font-semibold text-primary-foreground hover:bg-primary-hover";
