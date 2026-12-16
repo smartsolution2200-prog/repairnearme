@@ -139,7 +139,14 @@ const PAGE = 100;
 export async function fetchCategoryProducts(categoryId: string): Promise<SupplierProduct[]> {
   const out = new Map<string, SupplierProduct>();
   for (let page = 1; page <= 200; page++) {
-    const rows = productRows(await request("/products", { category_id: categoryId, page, limit: PAGE }));
+    let rows: unknown[];
+    try {
+      rows = productRows(await request("/products", { category_id: categoryId, page, limit: PAGE }));
+    } catch (e) {
+      // Past the last page the API answers 400: keep what was read so far.
+      if (page > 1 && e instanceof SupplierError && e.status === 400) break;
+      throw e;
+    }
     const before = out.size;
     for (const r of rows) {
       const p = mapProduct(r);

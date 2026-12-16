@@ -1,4 +1,6 @@
 import "server-only";
+import { after } from "next/server";
+import { sendPartsMails } from "./mail";
 import { createClient } from "@/lib/supabase/server";
 import { createServiceClient } from "@/lib/supabase/service";
 import { toE164 } from "@/lib/notify/sms-text";
@@ -59,8 +61,19 @@ export async function syncCatalogue(): Promise<{ ok: boolean; note: string }> {
     }
     const { data: selected } = await db.from("parts_categories").select("id").eq("selected", true);
     const merged = new Map<string, SupplierProduct>();
+    // A category the supplier refuses is skipped (and named in the note) instead of
+    // stopping the whole fetch; parts are then not switched off this time.
+    const skipped: string[] = [];
     for (const c of selected ?? []) {
-      for (const p of await fetchCategoryProducts(String(c.id))) {
+      let found: SupplierProduct[];
+      try {
+        found = await fetchCategoryProducts(String(c.id));
+      } catch (e) {
+        if (!(e instanceof SupplierError) || e.status === 401 || e.status === 403) throw e;
+        skipped.push(String(c.id));
+        continue;
+      }
+      for (const p of found) {
         const old = merged.get(p.supplierId);
         merged.set(p.supplierId, old ? { ...p, categoryIds: [...new Set([...old.categoryIds, ...p.categoryIds])] } : p);
       }
@@ -70,8 +83,8 @@ export async function syncCatalogue(): Promise<{ ok: boolean; note: string }> {
       const { error } = await db.from("parts_products").upsert(rows.slice(i, i + 500), { onConflict: "supplier_id" });
       if (error) throw new Error(`products ${error.code}`);
     }
-    await db.from("parts_products").update({ active: false }).lt("synced_at", started).eq("active", true);
-    note = `${cats.length} categories, ${rows.length} products`;
+    if (!skipped.length) await db.from("parts_products").update({ active: false }).lt("synced_at", started).eq("active", true);
+    note = `${cats.length} categories, ${rows.length} products${skipped.length ? `, skipped ${skipped.length}: ${skipped.slice(0, 10).join(" ")}` : ""}`;
     ok = true;
   } catch (e) {
     note = `failed: ${e instanceof Error ? e.message : "error"}`;
@@ -126,6 +139,8 @@ export async function syncPartsPayment(reference: string): Promise<{ state: stri
       p_reference: reference, p_state: state, p_authorized: amounts.authorized, p_captured: amounts.captured,
       p_refunded: amounts.refunded, p_cancelled: amounts.cancelled, p_error: null,
     });
+    // Reserved or taken: send the order confirmation / invoice e-mail (once each), after the response.
+    if (state === "authorized" || state === "captured") after(() => sendPartsMails(row.order_id));
     return { state, orderId: row.order_id };
   } catch (e) {
     if (e instanceof MobilePayError && e.status === 404 && row.state === "created") {

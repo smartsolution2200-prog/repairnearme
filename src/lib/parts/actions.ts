@@ -146,14 +146,23 @@ export async function placePartsOrder(formData: FormData): Promise<void> {
   if (!(await getUserAccess())) return redirect({ href: { pathname: "/login", query: { next: `/${locale}/parts/order?${new URLSearchParams(page)}` } }, locale });
   if (!(await supplierKeys()) || !(await refreshProducts(items.map((i) => i.id)))) return back("supplier");
   const supabase = await createClient();
+  const field = (k: string, max: number) => String(formData.get(k) ?? "").trim().slice(0, max);
+  // "Same as billing address": ship to the billing address.
+  const same = formData.get("sameAddress") === "1";
   const { data, error } = await supabase.rpc("parts_place_order", {
     p_items: items,
     p_delivery: formData.get("delivery") === "shipping" ? "shipping" : "pickup",
-    p_name: String(formData.get("name") ?? "").slice(0, 120),
-    p_phone: String(formData.get("phone") ?? "").slice(0, 30),
-    p_address: String(formData.get("address") ?? "").slice(0, 200),
-    p_postcode: String(formData.get("postcode") ?? "").trim(),
-    p_city: String(formData.get("city") ?? "").slice(0, 100),
+    p_name: field("name", 120),
+    p_phone: field("phone", 30),
+    p_address: same ? field("billAddress", 200) : field("address", 200),
+    p_postcode: same ? field("billPostcode", 4) : field("postcode", 4),
+    p_city: same ? field("billCity", 100) : field("city", 100),
+    p_email: field("email", 200) || null,
+    p_bill_address: field("billAddress", 200) || null,
+    p_bill_postcode: field("billPostcode", 4) || null,
+    p_bill_city: field("billCity", 100) || null,
+    p_company: field("company", 160) || null,
+    p_cvr: field("cvr", 20).replace(/\D/g, "").slice(0, 8) || null,
   });
   if (error || typeof data !== "string") {
     console.error("parts place", error?.code, error?.message);
