@@ -239,3 +239,40 @@ export async function settlePartsPayment(orderId: string, op: "capture" | "relea
   await syncPartsPayment(row.reference);
   return true;
 }
+
+/**
+ * Admin: pay a received return back over MobilePay on the order's captured
+ * payment. The return is only marked refunded once MobilePay's own figures
+ * (read back right after) show the money went back; otherwise the error is
+ * kept on the return and it stays open. `quote` comes from
+ * admin_parts_return_refund_quote, which only admins may call.
+ */
+export async function refundPartsReturn(returnId: string, quote: { refund_ore: number; payment_reference: string; return_reference: string; room_ore: number }): Promise<"refunded" | "failed"> {
+  const db = createServiceClient();
+  if (!db) return "failed";
+  const fail = async (msg: string) => {
+    await db.rpc("parts_return_record_refund", { p_return: returnId, p_error: msg });
+    return "failed" as const;
+  };
+  const { data } = await db.from("parts_order_payments").select(PAY_COLS).eq("reference", quote.payment_reference).maybeSingle();
+  const row = data as PayRow | null;
+  if (!row) return fail("no captured payment");
+  const creds = await credentials(row.credential_set, row.msn);
+  if (!creds || creds.env !== row.environment) return fail("MobilePay is not set up for this payment");
+  // Already sent earlier (e.g. the page was reloaded): just read it back.
+  await syncPartsPayment(row.reference);
+  const first = await db.rpc("parts_return_record_refund", { p_return: returnId, p_error: null });
+  if (first.data) return "refunded";
+  if (quote.refund_ore > quote.room_ore) return fail("refund is more than what is left on the payment");
+  try {
+    // One idempotency key per return: a retry never refunds twice.
+    await refundPayment(creds, row.reference, quote.refund_ore, `${row.reference}-${quote.return_reference.toLowerCase()}`);
+  } catch (e) {
+    console.error("parts return refund", e instanceof Error ? e.message : "error");
+    await syncPartsPayment(row.reference);
+    return fail(e instanceof MobilePayError ? `MobilePay: ${e.message}`.slice(0, 300) : "MobilePay could not be reached");
+  }
+  await syncPartsPayment(row.reference);
+  const done = await db.rpc("parts_return_record_refund", { p_return: returnId, p_error: null });
+  return done.data ? "refunded" : "failed";
+}

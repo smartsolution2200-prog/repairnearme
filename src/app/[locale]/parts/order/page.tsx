@@ -8,9 +8,12 @@ import { toLocale } from "@/lib/auth/redirects";
 import { getUserAccess } from "@/lib/auth/access";
 import { formatKr } from "@/lib/partners/services";
 import { createClient } from "@/lib/supabase/server";
-import { cancelPartsOrder, payPartsOrder } from "@/lib/parts/actions";
+import { cancelPartsOrder, payPartsOrder, requestPartsReturn } from "@/lib/parts/actions";
+import { SITE } from "@/lib/site";
+import { PendingButton } from "@/components/site/PendingButton";
 import { type CartLine, MAX_LINES, MAX_QTY, decodeCart, encodeCart } from "@/lib/parts/cart";
 import { CartDone } from "../Cart";
+import { EU_COUNTRIES } from "@/lib/parts/eu";
 import { type CoAddress, type CoLabels, type CoLine, type CoPrefill, CheckoutForm } from "./CheckoutForm";
 
 // ?cart=id:qty,...: checkout for the cart. ?product=<id>(&qty=n): checkout for one part.
@@ -48,13 +51,15 @@ async function Body({ locale, searchParams }: { locale: Locale; searchParams: SP
   return narrow(<MyOrders locale={locale} />);
 }
 
-type Pub = { ready: boolean; pickup_enabled: boolean; shipping_enabled: boolean; shipping_ore: number | null; seller_name: string | null };
+type Pub = { ready: boolean; pickup_enabled: boolean; shipping_enabled: boolean; shipping_ore: number | null; seller_name: string | null;
+  shipping_carrier: string; free_shipping_from_ore: number | null; eu_enabled: boolean; eu_shipping_ore: number | null };
 type CatRow = { id: string; name: string; sku: string | null; image_url: string | null; in_stock: boolean; quantity: number | null; price_ore: number; price_ex_vat_ore: number; trade: boolean };
 
 const CO_KEYS = ["home", "cart", "checkout", "billing", "name", "company", "cvr", "cvrHelp", "street", "postcode", "city", "phone", "email",
   "sameAddress", "shipTo", "useSaved", "useNew", "pickSaved", "deliveryMethod", "pickup", "pickupInfo", "shipping", "shippingInfo",
   "free", "payMethod", "mobilepay", "mobilepayInfo", "card", "cardInfo", "yourCart", "each", "less", "more", "remove",
-  "subtotalEx", "delivery", "vat", "total", "pay", "paying", "payNote", "empty", "continue", "tradeNote"] as const;
+  "subtotalEx", "delivery", "vat", "total", "pay", "paying", "payNote", "empty", "continue", "tradeNote",
+  "country", "vatNo", "vatHelp", "euNote", "reverseCharge", "shippingEu", "freeOver", "freeLeft", "freeReached"] as const;
 
 /**
  * Checkout (cart or one part). Names, prices and stock are read again from the
@@ -105,7 +110,13 @@ async function Checkout({ locale, cart, single, sp }: { locale: Locale; cart: Ca
     city: company?.city ?? home?.city ?? "",
   };
   const error = typeof sp.error === "string" && ["supplier", "stock", "details", "failed"].includes(sp.error) ? sp.error : null;
-  const labels = Object.fromEntries(CO_KEYS.map((k) => [k, k === "pickupInfo" ? tc(k, { shop: shop.seller_name ?? "" }) : tc(k)])) as CoLabels;
+  // {amount} is filled in by the form (it changes with the cart).
+  const labels = Object.fromEntries(CO_KEYS.map((k) => [k, k === "pickupInfo" ? tc(k, { shop: shop.seller_name ?? "" })
+    : k === "freeOver" || k === "freeLeft" ? tc(k, { amount: "{amount}" }) : tc(k)])) as CoLabels;
+  // Denmark first; other EU countries only when reverse charge is offered.
+  const names = new Intl.DisplayNames([locale === "da" ? "da" : "en"], { type: "region" });
+  const countries = [{ code: "DK", name: names.of("DK") ?? "DK" },
+    ...(shop.eu_enabled ? [...EU_COUNTRIES].map((c) => ({ code: c, name: names.of(c) ?? c })).sort((a, b) => a.name.localeCompare(b.name, locale)) : [])];
   return (
     <>
       <nav aria-label={tc("crumbs")} className="text-sm text-muted">
@@ -120,19 +131,21 @@ async function Checkout({ locale, cart, single, sp }: { locale: Locale; cart: Ca
       <h1 className="page-title">{tc("checkout")}</h1>
       {error ? <p role="alert" className="alert-danger">{t(`error.${error as "failed"}`)}</p> : null}
       {lines.length < cart.length ? <p role="status" className="alert-warning">{t("cartGone")}</p> : null}
-      <CheckoutForm locale={locale} lines={lines} single={single} trade={trade} saved={saved} prefill={prefill} labels={labels}
-        shop={{ pickup: shop.pickup_enabled, shipping: shop.shipping_enabled, shippingOre: shop.shipping_ore ?? 0, seller: shop.seller_name ?? "" }} />
+      <CheckoutForm locale={locale} lines={lines} single={single} trade={trade} saved={saved} prefill={prefill} labels={labels} countries={countries}
+        shop={{ pickup: shop.pickup_enabled, shipping: shop.shipping_enabled, shippingOre: shop.shipping_ore ?? 0, seller: shop.seller_name ?? "",
+          carrier: shop.shipping_carrier, freeFromOre: shop.free_shipping_from_ore, eu: shop.eu_enabled, euShippingOre: shop.eu_shipping_ore ?? 0 }} />
     </>
   );
 }
 
-type OrderRow = { id: string; reference: string; status: string; delivery: string; subtotal_ore: number; shipping_ore: number; total_ore: number; tracking: string | null; created_at: string; invoice_no: number | null };
+type OrderRow = { id: string; reference: string; status: string; delivery: string; subtotal_ore: number; shipping_ore: number; total_ore: number; tracking: string | null; created_at: string; invoice_no: number | null;
+  shipping_carrier: string | null; reverse_charge: boolean; buyer_vat_no: string | null };
 
 async function Order({ locale, id, sp }: { locale: Locale; id: string; sp: Record<string, string | string[] | undefined> }) {
   const t = await getTranslations({ locale, namespace: "Parts" });
   const supabase = await createClient();
   const [o, items, pays] = await Promise.all([
-    supabase.from("parts_orders").select("id, reference, status, delivery, subtotal_ore, shipping_ore, total_ore, tracking, created_at, invoice_no").eq("id", id).maybeSingle(),
+    supabase.from("parts_orders").select("id, reference, status, delivery, subtotal_ore, shipping_ore, total_ore, tracking, created_at, invoice_no, shipping_carrier, reverse_charge, buyer_vat_no").eq("id", id).maybeSingle(),
     supabase.from("parts_order_items").select("line, name, sku, quantity, unit_price_ore").eq("order_id", id).order("line"),
     supabase.from("parts_order_payments").select("state").eq("order_id", id).order("created_at", { ascending: false }).limit(1),
   ]);
@@ -163,12 +176,17 @@ async function Order({ locale, id, sp }: { locale: Locale; id: string; sp: Recor
             <span>{formatKr((i.unit_price_ore as number) * (i.quantity as number), locale)}</span>
           </li>
         ))}
-        {order.shipping_ore ? <li className="flex justify-between"><span>{t("shippingLine")}</span><span>{formatKr(order.shipping_ore, locale)}</span></li> : null}
+        {order.delivery === "shipping" ? (
+          <li className="flex justify-between"><span>{t("shippingLine")}{order.shipping_carrier ? ` (${order.shipping_carrier})` : ""}</span>
+            <span>{order.shipping_ore ? formatKr(order.shipping_ore, locale) : t("freeShipping")}</span></li>
+        ) : null}
+        {order.reverse_charge ? <li className="text-sm text-muted">{t("reverseChargeLine", { vat: order.buyer_vat_no ?? "" })}</li> : null}
         <li className="flex justify-between border-t border-border pt-2 font-bold"><span>{t("total")}</span><span>{formatKr(order.total_ore, locale)}</span></li>
       </ul>
       {payState ? <p className="text-sm text-muted">{t("payment")}: {payState}</p> : null}
       {order.tracking ? <p>{t("tracking")}: {order.tracking}</p> : null}
       <p className="text-sm text-muted">{t(order.delivery === "shipping" ? "nextShipping" : "nextPickup")}</p>
+      <Returns locale={locale} orderId={order.id} sp={sp} />
       {order.status === "awaiting_payment" ? (
         <div className="flex flex-col gap-3 sm:flex-row">
           <form action={payPartsOrder}>
@@ -214,5 +232,89 @@ async function MyOrders({ locale }: { locale: Locale }) {
       ) : <p className="text-muted">{t("noOrders")}</p>}
       <Link href="/parts" className="btn-primary w-fit">{t("title")}</Link>
     </>
+  );
+}
+
+type Returnable = { line: number; name: string; sku: string | null; ordered: number; returnable: number; unit_price_ore: number; window_open: boolean; until: string | null };
+type ReturnRow = { id: string; reference: string; status: string; reason: string; admin_note: string | null; refund_ore: number | null; refund_error: string | null; created_at: string;
+  items: { line: number; quantity: number }[] };
+
+/** The order's returns, and the "Request return" form while the return window is open. */
+async function Returns({ locale, orderId, sp }: { locale: Locale; orderId: string; sp: Record<string, string | string[] | undefined> }) {
+  const t = await getTranslations({ locale, namespace: "PartsReturns" });
+  const supabase = await createClient();
+  const [rows, rets] = await Promise.all([
+    supabase.rpc("parts_returnable", { p_order: orderId }),
+    supabase.from("parts_returns").select("id, reference, status, reason, admin_note, refund_ore, refund_error, created_at, items:parts_return_items(line, quantity)")
+      .eq("order_id", orderId).order("created_at"),
+  ]);
+  const lines = (rows.data ?? []) as Returnable[];
+  const returns = (rets.data ?? []) as ReturnRow[];
+  const open = lines.some((l) => l.window_open) && lines.some((l) => l.returnable > 0);
+  const until = lines[0]?.until;
+  const day = (iso: string) => new Intl.DateTimeFormat(locale === "da" ? "da-DK" : "en-GB", { dateStyle: "long", timeZone: "Europe/Copenhagen" }).format(new Date(iso));
+  const name = new Map(lines.map((l) => [l.line, l.name]));
+  const c = SITE.company;
+  const err = typeof sp.rerr === "string" ? sp.rerr : "";
+  if (!open && !returns.length) return null;
+  return (
+    <section aria-labelledby="returns" className="flex flex-col gap-3">
+      <h2 id="returns" className="text-lg font-semibold">{t("heading")}</h2>
+      {sp.returned === "1" ? <p role="status" className="alert-success">{t("sent")}{sp.photos === "failed" ? ` ${t("photosFailed")}` : ""}</p> : null}
+      {returns.map((r) => (
+        <div key={r.id} className="surface flex flex-col gap-2 p-4">
+          <p className="font-semibold">{r.reference} · {t(`status.${r.status as "requested"}`)}</p>
+          <p className="text-sm">{t(`reason.${r.reason as "wrong"}`)} · {r.items.map((i) => `${i.quantity} × ${name.get(i.line) ?? ""}`).join(", ")}</p>
+          {r.status === "approved" ? (
+            <p className="alert-info text-sm">{t("howTo", { ref: r.reference, address: `${c.name}, ${c.street}, ${c.postcode} ${c.city}` })}</p>
+          ) : null}
+          {r.admin_note && r.status !== "requested" ? <p className="text-sm">{t("note")}: {r.admin_note}</p> : null}
+          {r.status === "refunded" && r.refund_ore !== null ? (
+            <p className="text-sm">
+              {t("refunded", { amount: formatKr(r.refund_ore, locale) })}{" "}
+              <Link href={{ pathname: "/parts/order/invoice", query: { id: orderId, credit: r.id } }} className="link">{t("creditNote")}</Link>
+            </p>
+          ) : null}
+        </div>
+      ))}
+      {open ? (
+        sp.ret === "1" ? (
+          <form action={requestPartsReturn} className="surface flex flex-col gap-4 p-4">
+            <input type="hidden" name="locale" value={locale} /><input type="hidden" name="orderId" value={orderId} />
+            <p className="text-sm text-muted">{until ? t("window", { date: day(until) }) : t("windowShipped")}</p>
+            {err ? <p role="alert" className="alert-warning">{t.has(`error.${err}`) ? t(`error.${err as "failed"}`) : t("error.failed")}</p> : null}
+            <fieldset className="flex flex-col gap-2">
+              <legend className="text-sm font-semibold">{t("items")}</legend>
+              {lines.filter((l) => l.returnable > 0).map((l) => (
+                <label key={l.line} className="flex items-center justify-between gap-3 text-sm">
+                  <span>{l.name}{l.sku ? ` (${l.sku})` : ""} · {formatKr(l.unit_price_ore, locale)}</span>
+                  <select name={`qty_${l.line}`} defaultValue={lines.filter((x) => x.returnable > 0).length === 1 ? String(l.returnable) : "0"} className="field w-20">
+                    {Array.from({ length: l.returnable + 1 }, (_, n) => <option key={n} value={n}>{n}</option>)}
+                  </select>
+                </label>
+              ))}
+            </fieldset>
+            <fieldset className="flex flex-col gap-2">
+              <legend className="text-sm font-semibold">{t("reasonLabel")}</legend>
+              {(["wrong", "faulty", "changed_mind"] as const).map((k) => (
+                <label key={k} className="flex items-center gap-2 text-sm"><input type="radio" name="reason" value={k} required />{t(`reason.${k}`)}</label>
+              ))}
+            </fieldset>
+            <label className="flex flex-col gap-1 text-sm font-semibold">{t("comment")}
+              <textarea name="comment" maxLength={1000} rows={3} className="field" /></label>
+            <label className="flex flex-col gap-1 text-sm font-semibold">{t("photos")}
+              <input type="file" name="photos" accept="image/jpeg,image/png,image/webp" multiple className="text-sm font-normal" />
+              <span className="text-xs font-normal text-muted">{t("photosHelp")}</span></label>
+            <p className="text-xs text-muted">{t("shippingRule")}</p>
+            <div className="flex flex-wrap gap-3">
+              <PendingButton className="btn-primary" pendingLabel={t("sending")}>{t("send")}</PendingButton>
+              <Link href={{ pathname: "/parts/order", query: { id: orderId } }} className="btn-outline">{t("cancel")}</Link>
+            </div>
+          </form>
+        ) : (
+          <Link href={{ pathname: "/parts/order", query: { id: orderId, ret: "1" } }} className="btn-outline w-fit">{t("request")}</Link>
+        )
+      ) : null}
+    </section>
   );
 }

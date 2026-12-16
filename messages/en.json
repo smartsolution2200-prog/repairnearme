@@ -2469,7 +2469,14 @@
     "adminText": "New paid spare parts order {ref} from {name}: DKK {total} ({delivery}). Order the parts at MobileSentrix and update the order.",
     "notYet": "The invoice is made when the payment has been taken (when the parts are ready or sent).",
     "back": "Back to the order",
-    "print": "Print or save as PDF"
+    "print": "Print or save as PDF",
+    "reverseCharge": "Omvendt betalingspligt / Reverse charge",
+    "vatNo": "VAT no.",
+    "creditNote": "Credit note",
+    "creditNoteNo": "Credit note no.",
+    "creditFor": "Credits invoice {no}",
+    "refunded": "The amount has been paid back via MobilePay.",
+    "adjustment": "Adjustment"
   },
   "Parts": {
     "title": "Spare parts",
@@ -2521,7 +2528,9 @@
       "supplier": "We could not check stock with our supplier right now. Nothing was ordered. Please try again later.",
       "stock": "Sorry, this part just sold out. Nothing was ordered.",
       "details": "Please check your details (address and 4-digit postcode for delivery).",
-      "failed": "The order could not be placed. Nothing was charged."
+      "failed": "The order could not be placed. Nothing was charged.",
+      "vat_invalid": "The EU VAT system (VIES) does not confirm this VAT number for that country. Please check it. Nothing was ordered.",
+      "vat_unavailable": "We could not check the VAT number with the EU (VIES) right now. Please try again shortly. Nothing was ordered."
     },
     "orderNumber": "Order number",
     "payProblem": "The payment could not be started. You can try again below.",
@@ -2593,7 +2602,16 @@
       "payNote": "The amount is reserved first and taken when the parts are ready or sent. The order confirmation and invoice come by email.",
       "empty": "Your cart is empty.",
       "continue": "Continue shopping",
-      "tradeNote": "You are buying as a company: prices are shown excl. VAT and you pay incl. VAT. An invoice with your CVR is sent by email."
+      "tradeNote": "You are buying as a company: prices are shown excl. VAT and you pay incl. VAT. An invoice with your CVR is sent by email.",
+      "country": "Country",
+      "vatNo": "EU VAT number",
+      "vatHelp": "With the country code, e.g. DE123456789. We check it with the EU (VIES).",
+      "euNote": "Company in another EU country: with a valid EU VAT number you pay no Danish VAT (reverse charge). Shipping only.",
+      "reverseCharge": "VAT (reverse charge)",
+      "shippingEu": "We ship the parts to your company in the EU and give you a tracking number.",
+      "freeOver": "Free shipping on orders over {amount}.",
+      "freeLeft": "Add {amount} more for free shipping.",
+      "freeReached": "You get free shipping."
     },
     "received": {
       "title": "Thank you for your order!",
@@ -2670,7 +2688,10 @@
         "returnsQ": "Returns and complaints",
         "returnsA": "Unused parts in their original packaging can be returned within 14 days. Contact us if a part is faulty."
       }
-    }
+    },
+    "freeShippingOver": "Free shipping on orders over {amount}",
+    "freeShipping": "Free",
+    "reverseChargeLine": "Reverse charge: no Danish VAT (VAT no. {vat})."
   },
   "AdminParts": {
     "backToAdmin": "Back to admin",
@@ -2723,8 +2744,8 @@
     },
     "notice": {
       "saved": {
-        "1": "Settings saved.",
-        "0": "Could not save the settings. Check the numbers (and a shipping price if sending is on)."
+        "0": "Could not save the settings. Check the numbers (and a shipping price if sending is on).",
+        "1": "Settings saved."
       },
       "keys": {
         "saved": "Keys saved. Now press Connect.",
@@ -2734,12 +2755,12 @@
         "no_secret": "The server secret is missing, so keys cannot be stored safely."
       },
       "cats": {
-        "1": "Categories saved. Fetch again to load their products.",
-        "0": "Could not save the categories."
+        "0": "Could not save the categories.",
+        "1": "Categories saved. Fetch again to load their products."
       },
       "sync": {
-        "1": "Fetching has started. It takes a few minutes. Reload the page to see the result.",
         "0": "Fetching from MobileSentrix failed. See the note under the heading.",
+        "1": "Fetching has started. It takes a few minutes. Reload the page to see the result.",
         "busy": "A fetch is already running. Reload the page in a moment."
       },
       "connect": {
@@ -2751,6 +2772,13 @@
         "saved": "Order updated.",
         "failed": "That step is not allowed for this order.",
         "pay_failed": "MobilePay could not take or return the money. Nothing was changed."
+      },
+      "ret": {
+        "saved": "Return updated.",
+        "failed": "That did not work. See the error on the return.",
+        "amount": "The amount is missing or too high.",
+        "no_payment": "There is no captured payment to refund on this order.",
+        "refunded": "The money was paid back and the credit note was sent."
       }
     },
     "tradeMarkup": "Trade markup % (repair shops and business accounts; empty = same as customers)",
@@ -2758,7 +2786,17 @@
     "preview": "The shop is ready but hidden. Only admins can see and test /parts. Choose \"Published\" when everything works.",
     "working": "Working…",
     "syncRunning": "Fetching…",
-    "syncRunningHelp": "Fetching from MobileSentrix. This takes a few minutes. The page updates by itself."
+    "syncRunningHelp": "Fetching from MobileSentrix. This takes a few minutes. The page updates by itself.",
+    "carrier": "Carrier",
+    "freeShippingEur": "Free shipping from (EUR)",
+    "freeShippingKr": "= {kr} incl. VAT at your EUR rate",
+    "freeShippingHelp": "Empty = no free shipping. Compared with the goods incl. VAT.",
+    "euShippingKr": "Shipping to an EU company (kr, no VAT)",
+    "euShippingHelp": "Empty = no sales to other EU countries.",
+    "reverseCharge": "Sell to companies in other EU countries without VAT (reverse charge, checked in VIES)",
+    "returnDays": "Return window (days from pickup/delivery)",
+    "reverseChargeOrder": "Reverse charge · VAT no. {vat} (checked in VIES)",
+    "orderLabel": "order"
   },
   "Tasks": {
     "eyebrow": "Repair tasks",
@@ -2893,6 +2931,76 @@
       "accepted": "picked",
       "declined": "not picked",
       "withdrawn": "withdrawn"
+    }
+  },
+  "PartsReturns": {
+    "heading": "Returns",
+    "sent": "Thank you. We have received your return request and will reply by e-mail.",
+    "photosFailed": "The photos could not be saved.",
+    "status": {
+      "requested": "Requested",
+      "approved": "Approved – send the part",
+      "rejected": "Rejected",
+      "received": "Received",
+      "refunded": "Refunded",
+      "closed": "Closed"
+    },
+    "reason": {
+      "wrong": "Wrong part",
+      "faulty": "Faulty",
+      "changed_mind": "Changed my mind"
+    },
+    "howTo": "Hand the part in at the shop, or send it to {address}. Write return number {ref} on the parcel.",
+    "note": "Message from us",
+    "refunded": "{amount} has been paid back.",
+    "creditNote": "Credit note",
+    "window": "You can return until {date}.",
+    "windowShipped": "You can return once you have received the parts (14-day right of withdrawal for private buyers).",
+    "error": {
+      "reason": "Choose a reason.",
+      "qty": "Choose at least one part (no more than you bought).",
+      "photos": "Up to 3 photos (JPG, PNG or WebP, max 10 MB).",
+      "window": "The return period has ended.",
+      "failed": "The return could not be created. Please try again."
+    },
+    "items": "What do you want to return?",
+    "reasonLabel": "Why?",
+    "comment": "Comment (optional)",
+    "photos": "Photos (optional, up to 3)",
+    "photosHelp": "E.g. of the fault or the packaging.",
+    "shippingRule": "Shipping is refunded if the part is wrong or faulty. Business purchases have no right of withdrawal; we judge each case.",
+    "sending": "Sending …",
+    "send": "Send return request",
+    "cancel": "Cancel",
+    "request": "Return parts",
+    "adminHeading": "Returns",
+    "adminHelp": "Approve or reject, mark the part received and pay the money back. Returning to MobileSentrix is manual.",
+    "business": "Business purchase (no right of withdrawal)",
+    "photoAlt": "Photo {n}",
+    "refundError": "Refund failed",
+    "approve": "Approve",
+    "reject": "Reject",
+    "refundKr": "Amount to refund (kr)",
+    "refundShipping": "Incl. shipping",
+    "markReceived": "Part received",
+    "close": "Close without refund",
+    "refundNow": "Pay {amount} back via MobilePay",
+    "supplierNote": "Returning to MobileSentrix is manual.",
+    "supplierDone": "Returned to MobileSentrix",
+    "supplierMark": "Mark returned to MobileSentrix",
+    "adminNone": "No open returns.",
+    "seeOrder": "See your order",
+    "mail": {
+      "requestSubject": "Return request {ref} received",
+      "requestText": "Hi {name}. We have received your return request {ref} for order {order}. We will get back to you as soon as possible.",
+      "approvedSubject": "Return {ref} approved",
+      "approvedText": "Hi {name}. Your return {ref} (order {order}) is approved. Hand the part in at the shop, or send it to {address}. Write {ref} on the parcel. We pay the money back once we have received the part.",
+      "rejectedSubject": "Return {ref} rejected",
+      "rejectedText": "Hi {name}. Unfortunately we cannot approve your return {ref} (order {order}).",
+      "refundSubject": "Credit note {no} – return {ref}",
+      "refundText": "Hi {name}. We have paid {amount} kr back for return {ref} (order {order}). Here is the credit note:",
+      "adminSubject": "New return request {ref}",
+      "adminText": "New return request {ref} on order {order} from {name}. Handle it under Returns."
     }
   }
 }
