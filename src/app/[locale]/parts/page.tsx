@@ -54,7 +54,9 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
   const preview = own !== null && own.enabled === false;
   const info = shop as unknown as { pickup_enabled: boolean; shipping_enabled: boolean; shipping_ore: number; seller_name: string | null };
   const [cats, rows] = await Promise.all([
-    supabase.from("parts_categories").select("id, name, parent_id, depth, selected").order("position"),
+    // Ticked categories, everything under them and their parents (customers may
+    // not read unticked rows directly, so this comes from a database function).
+    supabase.rpc("parts_browse_categories"),
     supabase.rpc("parts_catalog", { p_q: q || null, p_category: cat || null, p_limit: PER, p_offset: (page - 1) * PER }),
   ]);
   type Cat = { id: string; name: string; parent_id: string | null; depth: number; selected: boolean };
@@ -64,6 +66,13 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
   const sold = (c: Cat | undefined, n = 0): boolean => !!c && n < 8 && (c.selected || sold(c.parent_id ? byId.get(c.parent_id) : undefined, n + 1));
   const categories = all.filter((c) => sold(c));
   const top = categories.filter((c) => c.selected && !sold(c.parent_id ? byId.get(c.parent_id) : undefined));
+  // Device brands: the children of the "Replacement Parts" group (Apple, Samsung, ...),
+  // or of the only parent above the ticked series. Other ticked groups are shown as chips.
+  const kidsOf = (id: string) => all.filter((c) => c.parent_id === id);
+  const deviceRoot = all.find((c) => c.depth === 0 && /replacement|reservedel/i.test(c.name) && kidsOf(c.id).length)
+    ?? all.find((c) => c.depth === 0 && kidsOf(c.id).some((k) => kidsOf(k.id).length));
+  const brands = deviceRoot ? kidsOf(deviceRoot.id).filter((b) => kidsOf(b.id).length) : [];
+  const others = top.filter((c) => c.id !== deviceRoot?.id);
   const current = cat ? byId.get(cat) : undefined;
   const children = categories.filter((c) => c.parent_id === cat);
   const trail: { id: string; name: string }[] = [];
@@ -83,25 +92,25 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
       {landing ? (
         <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
           <a href="#parts-latest"
-            className="group relative overflow-hidden rounded-[1.25rem] bg-gradient-to-br from-[#0b1530] via-[#1d3aa8] to-[#3b5cf0] p-8 text-white shadow-sm transition hover:shadow-lg sm:p-10">
+            className="group relative overflow-hidden rounded-[1.25rem] bg-gradient-to-br from-[#0b1530] via-[#1d3aa8] to-[#3b5cf0] p-6 text-white transition-colors hover:from-[#0f1d42] sm:p-7">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/60">{t("land.newEyebrow")}</p>
-            <p className="mt-3 max-w-md font-display text-3xl font-semibold sm:text-4xl">{t("land.newTitle")}</p>
+            <p className="mt-3 max-w-md font-display text-2xl font-semibold sm:text-3xl">{t("land.newTitle")}</p>
             <p className="mt-3 max-w-md text-white/85">{t("intro")}</p>
             <span className={`${cardLink} mt-6`}>{t("land.newCta")} <Arrow /></span>
             <Sparkle />
           </a>
           {tools ? (
             <Link href={{ pathname: "/parts", query: { cat: tools.id } }}
-              className="group relative overflow-hidden rounded-[1.25rem] bg-gradient-to-br from-[#eef3ff] to-[#d9e5ff] p-8 text-[#0b1530] shadow-sm transition hover:shadow-lg sm:p-10">
+              className="group relative overflow-hidden rounded-[1.25rem] bg-gradient-to-br from-[#eef3ff] to-[#d9e5ff] p-6 text-[#0b1530] transition-colors hover:to-[#c9daff] sm:p-7">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0b1530]/60">{t("land.toolsEyebrow")}</p>
-              <p className="mt-3 font-display text-3xl font-semibold">{t("land.toolsTitle")}</p>
+              <p className="mt-2 font-display text-2xl font-semibold">{t("land.toolsTitle")}</p>
               <p className="mt-3">{t("land.toolsText")}</p>
               <span className={`${cardLink} mt-6`}>{t("land.toolsCta")} <Arrow /></span>
             </Link>
           ) : (
-            <div className="rounded-[1.25rem] bg-gradient-to-br from-[#eef3ff] to-[#d9e5ff] p-8 text-[#0b1530] shadow-sm sm:p-10">
+            <div className="rounded-[1.25rem] bg-gradient-to-br from-[#eef3ff] to-[#d9e5ff] p-6 text-[#0b1530] sm:p-7">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0b1530]/60">{t("land.tradeEyebrow")}</p>
-              <p className="mt-3 font-display text-3xl font-semibold">{t("land.tradeTitle")}</p>
+              <p className="mt-2 font-display text-2xl font-semibold">{t("land.tradeTitle")}</p>
               <p className="mt-3">{t("land.tradeText")}</p>
               <Link href="/become-partner" className={`${cardLink} mt-6`}>{t("land.tradeCta")} <Arrow /></Link>
             </div>
@@ -115,22 +124,38 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
         <input id="parts-q" name="q" defaultValue={q} placeholder={t("searchPlaceholder")} className="field flex-1" />
         <button type="submit" className="btn-primary">{t("search")}</button>
       </form>
-      {landing && top.length ? (
-        <section aria-labelledby="parts-brands" className="flex flex-col gap-4">
+      {landing && (brands.length || top.length) ? (
+        <section aria-labelledby="parts-brands" className="flex flex-col gap-3">
           <div>
-            <h2 id="parts-brands" className="font-display text-2xl font-semibold">{t("land.deviceTitle")}</h2>
-            <p className="mt-1 max-w-2xl text-muted">{t("land.deviceText")}</p>
+            <h2 id="parts-brands" className="font-display text-xl font-semibold sm:text-2xl">{t("land.deviceTitle")}</h2>
+            <p className="mt-1 max-w-2xl text-sm text-muted">{t("land.deviceText")}</p>
           </div>
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-            {top.map((c) => (
+          <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
+            {(brands.length ? brands : top).map((c, i) => (
               <li key={c.id}>
                 <Link href={{ pathname: "/parts", query: { cat: c.id } }}
-                  className="surface flex min-h-20 items-center justify-between gap-2 p-5 font-semibold transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md">
-                  {c.name} <Arrow />
+                  className={`group flex min-h-14 items-center gap-3 rounded-xl border bg-background px-3 py-2.5 text-sm font-semibold text-ink transition-colors ${tone(i).tile}`}>
+                  <span aria-hidden className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg text-base font-bold text-white ${tone(i).dot}`}>{c.name.slice(0, 1)}</span>
+                  <span className="min-w-0 flex-1 truncate">{c.name}</span>
+                  <Arrow />
                 </Link>
               </li>
             ))}
           </ul>
+          {brands.length && others.length ? (
+            <div className="flex flex-col gap-2 pt-1">
+              <h3 className="text-sm font-semibold text-muted">{t("land.otherTitle")}</h3>
+              <ul className="flex flex-wrap gap-2">
+                {others.map((c, i) => (
+                  <li key={c.id}>
+                    <Link href={{ pathname: "/parts", query: { cat: c.id } }} className={`inline-flex min-h-9 items-center gap-2 rounded-full border bg-background px-3.5 text-sm font-semibold text-ink transition-colors ${tone(i + 3).tile}`}>
+                      <span aria-hidden className={`h-2.5 w-2.5 rounded-full ${tone(i + 3).dot}`} />{c.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
         </section>
       ) : null}
       {landing ? (
@@ -153,25 +178,25 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
       {!landing && (children.length || !cat) ? (
         <nav aria-label={t("subcategories")} className="flex flex-wrap gap-2">
           {(cat ? children : top).map((c) => (
-            <Link key={c.id} href={{ pathname: "/parts", query: { cat: c.id, ...(q ? { q } : {}) } }} className={`${chip} border-border`}>{c.name}</Link>
+            <Link key={c.id} href={{ pathname: "/parts", query: { cat: c.id, ...(q ? { q } : {}) } }} className={`${chip} border-border bg-background`}>{c.name}</Link>
           ))}
         </nav>
       ) : null}
       {landing ? <h2 id="parts-latest" className="scroll-mt-24 font-display text-2xl font-semibold">{t("land.latest")}</h2> : null}
       <p className="text-sm text-muted" role="status">{t("count", { count: total })}</p>
-      <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+      <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
         {items.map((p) => (
-          <li key={p.id} className="surface flex flex-col gap-3 p-4 transition hover:-translate-y-0.5 hover:shadow-md">
+          <li key={p.id} className="flex flex-col gap-2 rounded-xl border border-border bg-background p-3 transition-colors hover:border-primary">
             {p.image_url ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={p.image_url} alt="" loading="lazy" className="aspect-square w-full rounded-lg bg-white object-contain" />
-            ) : <div className="surface-muted aspect-square w-full" aria-hidden />}
-            <p className="font-semibold">{p.name}</p>
+              <img src={p.image_url} alt="" loading="lazy" decoding="async" width={160} height={160} className="mx-auto aspect-square w-full max-w-40 rounded-lg bg-white object-contain" />
+            ) : <div className="mx-auto aspect-square w-full max-w-40 rounded-lg bg-card" aria-hidden />}
+            <p className="line-clamp-3 text-sm font-semibold leading-snug" title={p.name}>{p.name}</p>
             {p.sku ? <p className="text-xs text-muted">{t("sku")}: {p.sku}</p> : null}
-            <p className="mt-auto text-lg font-bold">{p.trade ? <>{formatKr(p.price_ex_vat_ore, locale)} <span className="text-sm font-normal text-muted">{t("exVat")}</span></> : formatKr(p.price_ore, locale)}</p>
+            <p className="mt-auto text-base font-bold">{p.trade ? <>{formatKr(p.price_ex_vat_ore, locale)} <span className="text-sm font-normal text-muted">{t("exVat")}</span></> : formatKr(p.price_ore, locale)}</p>
             <p className={p.in_stock ? "badge-success w-fit" : "badge-neutral w-fit"}>{p.in_stock ? t("inStock") : t("outOfStock")}</p>
             {p.in_stock ? (
-              <Link href={{ pathname: "/parts/order", query: { product: p.id } }} className="btn-primary">{t("buy")}</Link>
+              <Link href={{ pathname: "/parts/order", query: { product: p.id } }} className="btn-primary min-h-10 text-sm">{t("buy")}</Link>
             ) : null}
           </li>
         ))}
@@ -206,7 +231,7 @@ function Arrow() {
 
 function Sparkle() {
   return (
-    <svg aria-hidden viewBox="0 0 100 100" className="pointer-events-none absolute right-8 top-8 hidden h-28 w-28 text-white/50 sm:block" fill="none" stroke="currentColor" strokeWidth="2">
+    <svg aria-hidden viewBox="0 0 100 100" className="pointer-events-none absolute right-6 top-6 hidden h-20 w-20 text-white/50 sm:block" fill="none" stroke="currentColor" strokeWidth="2">
       <path d="M50 12l9 27h28l-23 17 9 28-23-17-23 17 9-28-23-17h28z" /><path d="M86 8v12M80 14h12M10 80v10M5 85h10" />
     </svg>
   );
@@ -227,8 +252,19 @@ function InfoCard({ icon, title, text, href }: { icon: keyof typeof ICONS; title
   );
   return (
     <li>
-      {href ? <Link href={href} className="surface flex h-full gap-4 p-5 transition hover:border-primary hover:shadow-md">{body}</Link>
-        : <div className="surface flex h-full gap-4 p-5">{body}</div>}
+      {href ? <Link href={href} className="surface flex h-full gap-3 p-4 transition-colors hover:border-primary">{body}</Link>
+        : <div className="surface flex h-full gap-3 p-4">{body}</div>}
     </li>
   );
 }
+
+// Colours for the device tiles (solid, no blur or glow; AA contrast on white text).
+const TONES = [
+  { dot: "bg-[#2448d8]", tile: "border-[#2448d8]/25 hover:border-[#2448d8] hover:bg-[#2448d8]/5" },
+  { dot: "bg-[#0f766e]", tile: "border-[#0f766e]/25 hover:border-[#0f766e] hover:bg-[#0f766e]/5" },
+  { dot: "bg-[#7c3aed]", tile: "border-[#7c3aed]/25 hover:border-[#7c3aed] hover:bg-[#7c3aed]/5" },
+  { dot: "bg-[#c2410c]", tile: "border-[#c2410c]/25 hover:border-[#c2410c] hover:bg-[#c2410c]/5" },
+  { dot: "bg-[#be185d]", tile: "border-[#be185d]/25 hover:border-[#be185d] hover:bg-[#be185d]/5" },
+  { dot: "bg-[#15803d]", tile: "border-[#15803d]/25 hover:border-[#15803d] hover:bg-[#15803d]/5" },
+] as const;
+const tone = (i: number) => TONES[i % TONES.length];
