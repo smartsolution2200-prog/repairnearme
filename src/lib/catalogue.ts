@@ -446,3 +446,11 @@ export async function getLatestReviews(): Promise<LatestReview[] | null> {
     return null;
   }
 }
+
+/** Active device types (smartphones, tablets, laptops, ...). Null when unavailable. */
+export async function getDeviceTypes(locale: Locale): Promise<CatalogueItem[] | null> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(CATALOGUE_TAG);
+  return readCatalogue("device_types", locale);
+}

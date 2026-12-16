@@ -9,7 +9,7 @@ import { NAV_ITEMS, type NavCategory } from "./nav";
 const HEADER_ITEMS = NAV_ITEMS.filter((i) => !("footerOnly" in i && i.footerOnly));
 
 const linkBase =
-  "inline-flex min-h-11 w-full items-center whitespace-nowrap rounded-full px-3 text-[0.95rem] font-semibold hover:bg-card hover:text-primary";
+  "inline-flex min-h-11 w-full items-center whitespace-nowrap rounded-full px-2.5 text-[0.9rem] font-semibold 2xl:px-3 2xl:text-[0.95rem] hover:bg-card hover:text-primary";
 
 function CategoryLinks({ categories, parts, onPick }: { categories: NavCategory[]; parts: boolean; onPick?: () => void }) {
   const t = useTranslations("Nav");
