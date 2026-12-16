@@ -4,14 +4,15 @@ import type { Locale } from "@/i18n/routing";
 import { formatKr } from "@/lib/partners/services";
 import { PART_TYPES, type PartType, partQuality } from "@/lib/parts/part-types";
 import { createClient } from "@/lib/supabase/server";
+import { AddToCart } from "./Cart";
 import { type ModelGroup, ModelSearch } from "./ModelSearch";
-import { type Cat, PictureTile } from "./ui";
+import { type Cat, PictureTile, stockLabel } from "./ui";
 
 // One category of the parts shop (a brand, series or model): the brand and
 // its models in a side panel, the way down as removable chips, part-type
 // chips with counts, a search inside the results and the parts.
 
-type Row = { id: string; sku: string | null; name: string; model: string | null; image_url: string | null; in_stock: boolean; price_ore: number; price_ex_vat_ore: number; trade: boolean; total_count: number };
+type Row = { id: string; sku: string | null; name: string; model: string | null; image_url: string | null; in_stock: boolean; quantity: number | null; price_ore: number; price_ex_vat_ore: number; trade: boolean; total_count: number };
 const PER = 24;
 const TYPES = Object.keys(PART_TYPES) as PartType[];
 
@@ -164,8 +165,8 @@ export async function CategoryView({ locale, cat, q, type, page }: { locale: Loc
                 <p className="line-clamp-3 text-sm font-semibold leading-snug" title={p.name}>{p.name}</p>
                 {p.sku ? <p className="text-xs text-muted">{t("sku")}: {p.sku}</p> : null}
                 <p className="mt-auto text-base font-bold">{p.trade ? <>{formatKr(p.price_ex_vat_ore, locale)} <span className="text-xs font-normal text-muted">{t("exVat")}</span></> : formatKr(p.price_ore, locale)}</p>
-                <p className={`${p.in_stock ? "badge-success" : "badge-neutral"} w-fit`}>{p.in_stock ? t("inStock") : t("outOfStock")}</p>
-                {p.in_stock ? <Link href={{ pathname: "/parts/order", query: { product: p.id } }} className="btn-primary min-h-10 text-sm">{t("buy")}</Link> : null}
+                <p className={`${p.in_stock ? "badge-success" : "badge-neutral"} w-fit`}>{stockLabel(p, t)}</p>
+                {p.in_stock ? <AddToCart id={p.id} max={p.quantity || 20} labels={{ add: t("addToCart"), inCart: t.raw("inCart") as string, qty: t("qty"), less: t("less"), more: t("more") }} /> : null}
               </li>
             );
           })}

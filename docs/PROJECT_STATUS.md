@@ -507,3 +507,16 @@ _Previous (done):_ commission on completed repairs, model pictures, SMS notices,
 - **Files changed:** src/app/[locale]/parts/{page,CategoryView,ModelSearch,ui}.tsx, src/lib/parts/{core,part-types,server,supplier}.ts, admin/parts/page.tsx, messages, migrations 20261218090000_parts_shop_browse and 20261219090000_parts_category_menu (both already applied on the store-PC DB).
 - **Tests:** typecheck, lint, npm test 112/112.
 - **Remaining issues:** The owner has to run the fetch again to load all models and pictures. 20261217090000_parts_shop_publish isn't recorded in the PC's schema_migrations (the change itself is applied).
+
+## 2026-12-16: Parts shop sidebar, stock quantity and cart
+
+- **Completed:** The left panel follows the owner's reference. It has group tabs with a green underline, a dark brand dropdown and "Søg model ⓘ". The dark model list shows every series of the brand as a foldable group, with radio-dot models (the current one is green) and a green scrollbar. Product cards and the one-part checkout show the stock ("5 på lager", "10+ på lager", "Ikke på lager"). There is a cart kept in the browser (localStorage, ids and quantities only):
+  - Each card has a − n + stepper with "Læg i kurv". Once a part is added the box turns green ("✓ 2 i kurven", with −/+), capped at the stock and at 20.
+  - A cart button with a live count sits by the page title.
+  - The cart page is /parts/order?cart=id:qty,…. Names, prices and stock are read again from parts_catalog, and lines can be changed or removed before the usual checkout. parts_place_order prices the order itself.
+  - After an order from the cart, the server sets a cookie so the browser empties the cart.
+  - ?product= checkout still works.
+- **Files changed:** src/app/[locale]/parts/{page,CategoryView,ModelSearch,ui,Cart}.tsx, src/app/[locale]/parts/order/page.tsx, src/lib/parts/{cart,actions}.ts, src/app/globals.css, messages/da.json, messages/en.json, tests/unit/parts-cart.test.mjs, migration 20261220090000_parts_catalog_quantity (parts_catalog and parts_catalog_filtered also return quantity; applied on the store-PC DB).
+- **Tests:** typecheck, lint, build and npm test 115/115 pass.
+- **Remaining issues:** The cart can't be checked by clicking through on the PC (no admin login there). The "New" model label from the reference is left out (the supplier gives no such flag). The shop stays hidden.
+- **Next task:** The owner checks the cart and model list in the admin preview, then publishes.

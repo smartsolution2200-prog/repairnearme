@@ -7,8 +7,9 @@ import { toLocale } from "@/lib/auth/redirects";
 import { formatKr } from "@/lib/partners/services";
 import { createClient } from "@/lib/supabase/server";
 import { toPartType } from "@/lib/parts/part-types";
+import { AddToCart, CartLink } from "./Cart";
 import { CategoryView } from "./CategoryView";
-import { type Cat, PictureTile } from "./ui";
+import { type Cat, PictureTile, stockLabel } from "./ui";
 
 // Spare parts shop: MobileSentrix parts copied by the admin's sync, priced by
 // the database (supplier price x rate x markup x VAT). "Coming soon" until
@@ -25,15 +26,14 @@ export default async function PartsPage({ params, searchParams }: PageProps<"/[l
   const t = await getTranslations({ locale, namespace: "Parts" });
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 py-10 sm:px-6 sm:py-12">
-      <h1 className="page-title">{t("title")}</h1>
-      <Suspense fallback={<p className="text-muted">{t("loading")}</p>}>
+      <Suspense fallback={<><h1 className="page-title">{t("title")}</h1><p className="text-muted">{t("loading")}</p></>}>
         <Shop locale={locale} searchParams={searchParams} />
       </Suspense>
     </div>
   );
 }
 
-type Row = { id: string; sku: string | null; name: string; model: string | null; image_url: string | null; in_stock: boolean; price_ore: number; price_ex_vat_ore: number; trade: boolean; total_count: number };
+type Row = { id: string; sku: string | null; name: string; model: string | null; image_url: string | null; in_stock: boolean; quantity: number | null; price_ore: number; price_ex_vat_ore: number; trade: boolean; total_count: number };
 const PER = 24;
 
 async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
@@ -47,10 +47,13 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
   const shop = (pub as { ready: boolean }[] | null)?.[0];
   if (!shop?.ready) {
     return (
-      <div className="surface flex flex-col gap-2 p-6">
-        <p className="text-xl font-semibold">{t("soon")}</p>
-        <p className="text-muted">{t("soonText")}</p>
-      </div>
+      <>
+        <h1 className="page-title">{t("title")}</h1>
+        <div className="surface flex flex-col gap-2 p-6">
+          <p className="text-xl font-semibold">{t("soon")}</p>
+          <p className="text-muted">{t("soonText")}</p>
+        </div>
+      </>
     );
   }
   const { data: own } = await supabase.from("parts_shop_settings").select("enabled").maybeSingle();
@@ -63,6 +66,7 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
   if (cat) {
     return (
       <>
+        <Header title={t("title")} cart={t("cart")} />
         {preview ? <p role="status" className="alert-warning">{t("preview")}</p> : null}
         <CategoryView locale={locale} cat={cat} q={q} type={toPartType(sp.type)} page={page} />
       </>
@@ -86,6 +90,7 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
   const cardLink = "inline-flex items-center gap-2 font-semibold";
   return (
     <>
+      <Header title={t("title")} cart={t("cart")} />
       {preview ? <p role="status" className="alert-warning">{t("preview")}</p> : null}
       {landing ? (
         <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
@@ -162,9 +167,9 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
             <p className="line-clamp-3 text-sm font-semibold leading-snug" title={p.name}>{p.name}</p>
             {p.sku ? <p className="text-xs text-muted">{t("sku")}: {p.sku}</p> : null}
             <p className="mt-auto text-base font-bold">{p.trade ? <>{formatKr(p.price_ex_vat_ore, locale)} <span className="text-sm font-normal text-muted">{t("exVat")}</span></> : formatKr(p.price_ore, locale)}</p>
-            <p className={p.in_stock ? "badge-success w-fit" : "badge-neutral w-fit"}>{p.in_stock ? t("inStock") : t("outOfStock")}</p>
+            <p className={p.in_stock ? "badge-success w-fit" : "badge-neutral w-fit"}>{stockLabel(p, t)}</p>
             {p.in_stock ? (
-              <Link href={{ pathname: "/parts/order", query: { product: p.id } }} className="btn-primary min-h-10 text-sm">{t("buy")}</Link>
+              <AddToCart id={p.id} max={p.quantity || 20} labels={{ add: t("addToCart"), inCart: t.raw("inCart") as string, qty: t("qty"), less: t("less"), more: t("more") }} />
             ) : null}
           </li>
         ))}
@@ -226,3 +231,13 @@ function InfoCard({ icon, title, text, href }: { icon: keyof typeof ICONS; title
   );
 }
 
+
+/** Page title with the cart button (only once the shop is open). */
+function Header({ title, cart }: { title: string; cart: string }) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <h1 className="page-title">{title}</h1>
+      <CartLink label={cart} />
+    </div>
+  );
+}
