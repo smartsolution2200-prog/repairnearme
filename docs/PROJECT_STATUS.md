@@ -569,3 +569,11 @@ _Previous (done):_ commission on completed repairs, model pictures, SMS notices,
   - Not tested: a real MobilePay refund, real e-mails, and a click-through of checkout, returns or admin as a signed-in user.
   - The UPS prices (DK and EU) are not set, so UPS and EU sales stay hidden.
 - **Next recommended task:** enter the UPS prices, then test one order end to end with a small real payment, a return and a refund.
+
+## 2026-12-17: Website finish touch (homepage sections, FAQ, about/contact, 404)
+
+- Completed: homepage "Popular brands" (spec 10 item 4, from the catalogue, links to the search filtered by brand); "Customer reviews" now shows the latest real reviews with a comment from approved shops (new `partner_reviews_latest`, no customer names), with the old empty note when there are none; new FAQ page (`/faq`) and About and contact page (`/about`, contact details from the admin site settings); branded 404 page in Danish/English with links home, to search and to tracking (unknown addresses now get it via `[...rest]`); footer gets a "Help" column (FAQ, About and contact, Customer service, and Spare parts only when the parts shop is published); sitemap includes the new pages.
+- Files changed: `supabase/migrations/20261224090000_public_latest_reviews.sql` (applied live), `src/lib/catalogue.ts`, `src/app/[locale]/page.tsx`, `src/app/[locale]/faq/page.tsx`, `src/app/[locale]/about/page.tsx`, `src/app/[locale]/not-found.tsx`, `src/app/[locale]/[...rest]/page.tsx`, `src/components/site/ContactCard.tsx`, `src/components/site/InfoPage.tsx`, `src/components/site/SiteFooter.tsx`, `src/app/sitemap.ts`, `messages/da.json`, `messages/en.json`.
+- Tests: next build with type check OK, eslint OK, npm test 123/123; the reviews function was run as anon in a rolled-back transaction; after the deploy all main pages answer 200 (da/en), an unknown address answers 404 with the new page, the public site answers 200.
+- Outstanding: the FAQ and About texts should be read by the owner; the 404 tab title still shows the site title. No reviews exist yet, so the review cards were not seen with real data. Rollback image `repairnearme-web-rollback:720e378`; DB dump `D:\Server\backups\db_before_site_finish_2026-12-17.dump`.
+- Next: owner sets the UPS prices; then a real end-to-end order, return and refund test.
