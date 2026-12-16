@@ -500,3 +500,10 @@ _Previous (done):_ commission on completed repairs, model pictures, SMS notices,
 - **Files changed:** src/app/[locale]/parts/page.tsx, messages/da.json, messages/en.json.
 - **Tests:** typecheck, lint, npm test 112/112 and build pass. Desktop and mobile screenshots were checked against the local fake data.
 - **Remaining issues:** Not yet checked with the 13,101 real products on the store PC (the fetch there finished: 687 categories, 13,101 active products). The shop stays hidden.
+
+## 2026-12-16: Parts shop picture menu (built and deployed on the store PC)
+
+- **Completed:** Picture menu by group, brand, series and model. Model page with a dark side model list and search, device chips with ×, part-type chips with counts, and quality badges read from the name. The sync walks deeper and saves a category picture. This code was built and deployed on the store PC (live since ~21:40 Copenhagen) and brought to GitHub as a patch (sha256 checked).
+- **Files changed:** src/app/[locale]/parts/{page,CategoryView,ModelSearch,ui}.tsx, src/lib/parts/{core,part-types,server,supplier}.ts, admin/parts/page.tsx, messages, migrations 20261218090000_parts_shop_browse and 20261219090000_parts_category_menu (both already applied on the store-PC DB).
+- **Tests:** typecheck, lint, npm test 112/112.
+- **Remaining issues:** The owner has to run the fetch again to load all models and pictures. 20261217090000_parts_shop_publish isn't recorded in the PC's schema_migrations (the change itself is applied).
