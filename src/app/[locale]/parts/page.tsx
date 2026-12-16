@@ -6,6 +6,9 @@ import type { Locale } from "@/i18n/routing";
 import { toLocale } from "@/lib/auth/redirects";
 import { formatKr } from "@/lib/partners/services";
 import { createClient } from "@/lib/supabase/server";
+import { toPartType } from "@/lib/parts/part-types";
+import { CategoryView } from "./CategoryView";
+import { type Cat, PictureTile } from "./ui";
 
 // Spare parts shop: MobileSentrix parts copied by the admin's sync, priced by
 // the database (supplier price x rate x markup x VAT). "Coming soon" until
@@ -31,7 +34,6 @@ export default async function PartsPage({ params, searchParams }: PageProps<"/[l
 }
 
 type Row = { id: string; sku: string | null; name: string; model: string | null; image_url: string | null; in_stock: boolean; price_ore: number; price_ex_vat_ore: number; trade: boolean; total_count: number };
-type Cat = { id: string; parent_id: string | null; name: string; depth: number; image_url: string | null; children: number };
 const PER = 24;
 
 async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
@@ -58,22 +60,22 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
   // from database functions: customers may not read unticked parents directly.
   const id = (v: unknown) => (typeof v === "string" && /^[A-Za-z0-9_-]{1,40}$/.test(v) ? v : "");
   const level = async (parent: string | null) => ((await supabase.rpc("parts_browse_level", { p_parent: parent })).data ?? []) as Cat[];
-  const [groups, trailData, children, rows] = await Promise.all([
+  if (cat) {
+    return (
+      <>
+        {preview ? <p role="status" className="alert-warning">{t("preview")}</p> : null}
+        <CategoryView locale={locale} cat={cat} q={q} type={toPartType(sp.type)} page={page} />
+      </>
+    );
+  }
+  const [groups, rows] = await Promise.all([
     level(null),
-    cat ? supabase.rpc("parts_browse_trail", { p_id: cat }).then((r) => (r.data ?? []) as Cat[]) : Promise.resolve([] as Cat[]),
-    cat ? level(cat) : Promise.resolve([] as Cat[]),
-    supabase.rpc("parts_catalog", { p_q: q || null, p_category: cat || null, p_limit: PER, p_offset: (page - 1) * PER }),
+    supabase.rpc("parts_catalog", { p_q: q || null, p_category: null, p_limit: PER, p_offset: (page - 1) * PER }),
   ]);
-  const trail = trailData;
-  const current = trail.find((c) => c.id === cat);
   const tabs = groups.filter((g) => g.children > 0);
   const deviceRoot = tabs.find((g) => /replacement|reservedel/i.test(g.name)) ?? tabs[0];
   const tab = tabs.find((g) => g.id === id(sp.g)) ?? deviceRoot;
-  const tabItems = !cat && tab ? await level(tab.id) : [];
-  // Brand page: series on the left, the models of the chosen series on the right.
-  const twoPane = children.some((c) => c.children > 0);
-  const series = twoPane ? (children.find((c) => c.id === id(sp.s)) ?? children.find((c) => c.children > 0) ?? children[0]) : undefined;
-  const models = series ? await level(series.id) : [];
+  const tabItems = tab ? await level(tab.id) : [];
   const tools = groups.find((c) => /tool|supplie|værktøj/i.test(c.name));
   const items = (rows.data ?? []) as Row[];
   const total = items[0]?.total_count ?? 0;
@@ -147,58 +149,6 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
           <InfoCard icon="truck" title={t("land.deliveryTitle")} text={delivery} />
           <InfoCard icon="shield" title={t("land.returnsTitle")} text={t("land.returnsText")} href="/terms" />
         </ul>
-      ) : null}
-      {trail.length ? (
-        <nav aria-label={t("categories")} className="flex flex-wrap items-center gap-2 text-sm">
-          <Link href="/parts" className="link">{t("title")}</Link>
-          {trail.map((c) => (
-            <span key={c.id} className="flex items-center gap-2"><span aria-hidden className="text-muted">/</span>
-              {c.id === cat ? <span className="font-semibold">{c.name}</span> : <Link href={{ pathname: "/parts", query: { cat: c.id } }} className="link">{c.name}</Link>}
-            </span>
-          ))}
-        </nav>
-      ) : null}
-      {current ? (
-        <div className="flex items-center gap-4">
-          {current.image_url ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={current.image_url} alt="" className="h-16 w-16 shrink-0 rounded-xl border border-border bg-white object-contain p-1.5" />
-          ) : null}
-          <h2 className="font-display text-2xl font-semibold sm:text-3xl">{current.name}</h2>
-        </div>
-      ) : null}
-      {twoPane && series ? (
-        <section aria-label={t("subcategories")} className="surface grid gap-5 p-4 sm:p-6 md:grid-cols-[15rem_1fr]">
-          <nav aria-label={t("subcategories")}>
-            <ul className="flex gap-1.5 overflow-x-auto md:flex-col md:overflow-visible">
-              {children.map((c) => (
-                <li key={c.id} className="shrink-0">
-                  <Link href={{ pathname: "/parts", query: { cat, s: c.id } }} aria-current={c.id === series.id ? "true" : undefined}
-                    className={`flex min-h-10 items-center justify-between gap-2 rounded-full px-4 text-sm font-semibold transition-colors ${c.id === series.id ? "bg-[#0b1530] text-white" : "text-ink hover:bg-card"}`}>
-                    {c.name}{c.children ? <span aria-hidden className="text-xs opacity-60">{c.children}</span> : null}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <div className="flex flex-col gap-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-lg font-semibold">{series.name}</h3>
-              <Link href={{ pathname: "/parts", query: { cat: series.id } }} className="link text-sm">{t("land.viewAll", { name: series.name })}</Link>
-            </div>
-            {models.length ? (
-              <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-                {models.map((c, i) => <li key={c.id}><PictureTile c={c} i={i} href={{ pathname: "/parts", query: { cat: c.id } }} /></li>)}
-              </ul>
-            ) : <p className="text-sm text-muted">{t("land.noModels")}</p>}
-          </div>
-        </section>
-      ) : children.length ? (
-        <section aria-label={t("subcategories")}>
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-            {children.map((c, i) => <li key={c.id}><PictureTile c={c} i={i} href={{ pathname: "/parts", query: { cat: c.id, ...(q ? { q } : {}) } }} /></li>)}
-          </ul>
-        </section>
       ) : null}
       {landing ? <h2 id="parts-latest" className="scroll-mt-24 font-display text-2xl font-semibold">{t("land.latest")}</h2> : null}
       <p className="text-sm text-muted" role="status">{t("count", { count: total })}</p>
@@ -276,30 +226,3 @@ function InfoCard({ icon, title, text, href }: { icon: keyof typeof ICONS; title
   );
 }
 
-// Colours for the device tiles (solid, no blur or glow; AA contrast on white text).
-const TONES = [
-  { dot: "bg-[#2448d8]", tile: "border-[#2448d8]/25 hover:border-[#2448d8] hover:bg-[#2448d8]/5" },
-  { dot: "bg-[#0f766e]", tile: "border-[#0f766e]/25 hover:border-[#0f766e] hover:bg-[#0f766e]/5" },
-  { dot: "bg-[#7c3aed]", tile: "border-[#7c3aed]/25 hover:border-[#7c3aed] hover:bg-[#7c3aed]/5" },
-  { dot: "bg-[#c2410c]", tile: "border-[#c2410c]/25 hover:border-[#c2410c] hover:bg-[#c2410c]/5" },
-  { dot: "bg-[#be185d]", tile: "border-[#be185d]/25 hover:border-[#be185d] hover:bg-[#be185d]/5" },
-  { dot: "bg-[#15803d]", tile: "border-[#15803d]/25 hover:border-[#15803d] hover:bg-[#15803d]/5" },
-] as const;
-const tone = (i: number) => TONES[i % TONES.length];
-
-/** A category with its MobileSentrix picture (brand logo, series or model photo), or a coloured letter. */
-function PictureTile({ c, i, href }: { c: Cat; i: number; href: { pathname: "/parts"; query: Record<string, string> } }) {
-  return (
-    <Link href={href} className={`group flex h-full flex-col items-center gap-2 rounded-xl border bg-background p-3 text-center text-sm font-semibold text-ink transition-colors ${tone(i).tile}`}>
-      <span className="grid h-24 w-full place-items-center">
-        {c.image_url ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={c.image_url} alt="" loading="lazy" decoding="async" className="max-h-24 max-w-full object-contain" />
-        ) : (
-          <span aria-hidden className={`grid h-14 w-14 place-items-center rounded-xl text-2xl font-bold text-white ${tone(i).dot}`}>{c.name.slice(0, 1)}</span>
-        )}
-      </span>
-      <span className="line-clamp-2 leading-snug">{c.name}</span>
-    </Link>
-  );
-}
