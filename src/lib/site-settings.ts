@@ -9,6 +9,19 @@ export const SETTING_KEYS = [
 ] as const;
 export type SettingKey = (typeof SETTING_KEYS)[number];
 
+/** True when the parts shop is published (checked as a visitor, so an admin preview does not count). */
+export async function isPartsShopPublished(): Promise<boolean> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag(SETTINGS_TAG);
+  try {
+    const { data } = await createPublicClient().rpc("parts_shop_public");
+    return !!(data as { ready: boolean }[] | null)?.[0]?.ready;
+  } catch {
+    return false;
+  }
+}
+
 /** Admin-edited settings and website texts (site_settings); empty on error. */
 export async function getSiteSettings(): Promise<Partial<Record<SettingKey, string>>> {
   "use cache";

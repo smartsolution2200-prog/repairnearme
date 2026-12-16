@@ -5,7 +5,7 @@ import { keySecret } from "@/lib/payments/mobilepay";
 import { openJson, sealJson } from "@/lib/payments/key-box";
 import {
   type SupplierCategory, type SupplierKeys, type SupplierProduct,
-  flattenCategories, mapProduct, oauthHeader, productRows,
+  flattenCategories, mapProduct, oauthHeader, parseTokenReply, productRows, signedHeader,
 } from "./core";
 
 const PURPOSE = "parts-supplier-keys";
@@ -14,6 +14,16 @@ export class SupplierError extends Error {
   constructor(message: string, public status: number) {
     super(message);
   }
+}
+
+/** Seals the request token between sign-in steps (kept in an httpOnly cookie). */
+export function sealRequestToken(t: { key: string; secret: string; locale: string }): string {
+  return sealJson(t, keySecret(), "parts-oauth-request");
+}
+
+export function openRequestToken(box: string): { key: string; secret: string; locale: string } | null {
+  const o = openJson(box, keySecret(), "parts-oauth-request");
+  return o?.key && o.secret ? { key: o.key, secret: o.secret, locale: o.locale === "en" ? "en" : "da" } : null;
 }
 
 export function sealSupplierKeys(k: SupplierKeys): string {
@@ -57,23 +67,38 @@ async function request(path: string, query: Record<string, string | number> = {}
   return json;
 }
 
-/** Trades the token from the sign-in callback for an access token and secret. */
-export async function exchangeTokens(oauthToken: string, oauthVerifier: string): Promise<{ accessToken: string; accessTokenSecret: string }> {
+async function oauthPost(path: string, keys: SupplierKeys, token: { key: string; secret: string } | null, extra: Record<string, string>) {
+  const { base } = await supplierBase();
+  const url = new URL(path, base).toString();
+  const headers: Record<string, string> = {
+    accept: "application/json, application/x-www-form-urlencoded",
+    authorization: signedHeader("POST", url, keys.consumerKey, keys.consumerSecret, token, extra, randomUUID().replace(/-/g, "")),
+  };
+  if (keys.msToken) headers["ms-token"] = keys.msToken;
+  const res = await fetch(url, { method: "POST", headers, cache: "no-store", signal: AbortSignal.timeout(20_000) });
+  const body = await res.text();
+  const t = res.ok ? parseTokenReply(body) : null;
+  if (!t) throw new SupplierError(`${path}: ${res.status} ${body.replace(/oauth_token_secret=[^&]*/g, "").slice(0, 120)}`, res.status || 502);
+  return t;
+}
+
+/** Step 1: a request token, and the MobileSentrix page where the admin signs in. */
+export async function startSignIn(callback: string): Promise<{ url: string; token: { key: string; secret: string } }> {
   const keys = await supplierKeys();
   if (!keys) throw new SupplierError("no keys", 400);
+  const token = await oauthPost("/oauth/initiate", keys, null, { oauth_callback: callback });
   const { base } = await supplierBase();
-  const res = await fetch(new URL("/oauth/authorize/identifiercallback", base), {
-    method: "POST",
-    headers: { accept: "application/json", "content-type": "application/json" },
-    body: JSON.stringify({ consumer_key: keys.consumerKey, consumer_secret: keys.consumerSecret, oauth_token: oauthToken, oauth_verifier: oauthVerifier }),
-    cache: "no-store",
-    signal: AbortSignal.timeout(20_000),
-  });
-  const json = (await res.json().catch(() => null)) as { status?: unknown; data?: { access_token?: unknown; access_token_secret?: unknown } } | null;
-  const accessToken = typeof json?.data?.access_token === "string" ? json.data.access_token : "";
-  const accessTokenSecret = typeof json?.data?.access_token_secret === "string" ? json.data.access_token_secret : "";
-  if (!res.ok || !accessToken || !accessTokenSecret) throw new SupplierError(`token exchange: ${res.status}`, res.status || 502);
-  return { accessToken, accessTokenSecret };
+  const u = new URL("/oauth/authorize", base);
+  u.searchParams.set("oauth_token", token.key);
+  return { url: u.toString(), token };
+}
+
+/** Step 3: trades the signed-in request token for an access token and secret. */
+export async function exchangeTokens(request: { key: string; secret: string }, oauthVerifier: string): Promise<{ accessToken: string; accessTokenSecret: string }> {
+  const keys = await supplierKeys();
+  if (!keys) throw new SupplierError("no keys", 400);
+  const t = await oauthPost("/oauth/token", keys, request, { oauth_verifier: oauthVerifier });
+  return { accessToken: t.key, accessTokenSecret: t.secret };
 }
 
 export async function fetchCategories(): Promise<SupplierCategory[]> {

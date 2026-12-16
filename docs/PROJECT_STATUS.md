@@ -9,6 +9,8 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
 
 ## Completed work
 
+- 2026-12-16: MobileSentrix connect fixed: mobilesentrix.eu has no /oauth/authorize/identifier page (404), so "Forbind" now uses standard OAuth 1.0a: /oauth/initiate (HMAC-SHA1, callback) -> /oauth/authorize (owner signs in) -> /api/mobilesentrix/callback -> /oauth/token. The request token is kept sealed in a 15-minute httpOnly cookie. Hide/Publish (owner): the shop is hidden by default ("Skjult"); admins can preview and test /parts once it is set up; customers and the home button only see it when "Publiceret". Migration `20261217090000_parts_shop_publish`. Tests: pgTAP 29_parts_shop 25/25, npm test 110/110 (HMAC-SHA1 checked against the OAuth 1.0 spec example), typecheck, lint, build, Playwright with fake MobileSentrix 22/22. Not yet tried against the real MobileSentrix.
+
 - 2026-12-13: Repair task board with offers (owner; flow like a task marketplace, own wording):
   - Customer page `/tasks` ("Repair tasks" in the menu): post a task (repair, optional brand, device/model, description, optional budget, optional postcode, up to 3 photos). An admin checks it first. Open tasks show offers (price, shop, note, "your price" badge); picking one asks for name and phone and books it. Customer can cancel while nothing is booked. Max 5 waiting/open tasks per customer.
   - Admin `/admin/tasks` (tile "Repair tasks" on the dashboard): approve (open 14 days), reject with a note, or close an open task; sees all offers.

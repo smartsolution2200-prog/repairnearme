@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { getSiteSettings } from "@/lib/site-settings";
+import { getSiteSettings, isPartsShopPublished } from "@/lib/site-settings";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { toLocale } from "@/lib/auth/redirects";
@@ -24,6 +24,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "Home" });
   const settings = await getSiteSettings();
+  const partsPublished = await isPartsShopPublished();
 
   return (
     <div className="flex flex-col gap-16 pb-16 sm:gap-20">
@@ -50,9 +51,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                 <Icon name="pin" className="h-5 w-5" />
                 {t("hero.ctaSecondary")}
               </Link>
-              <Link href="/parts" className="btn-outline min-h-13 whitespace-nowrap px-5 text-base">
-                {t("hero.ctaParts")}
-              </Link>
+              {partsPublished ? (
+                <Link href="/parts" className="btn-outline min-h-13 whitespace-nowrap px-5 text-base">
+                  {t("hero.ctaParts")}
+                </Link>
+              ) : null}
             </div>
             <form
               action={`/${locale}/find-repair`}

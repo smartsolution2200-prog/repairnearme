@@ -2502,14 +2502,14 @@
     "noOrders": "You have no parts orders yet.",
     "exVat": "ex VAT",
     "inclVat": "{price} incl. VAT (what you pay)",
-    "tradeNote": "You see trade prices ex VAT because you are signed in as a repair shop or business. VAT is added at payment."
+    "tradeNote": "You see trade prices ex VAT because you are signed in as a repair shop or business. VAT is added at payment.",
+    "preview": "Preview: the shop is hidden from customers. Only admins can see it. Publish it in Admin > Parts shop."
   },
   "AdminParts": {
     "backToAdmin": "Back to admin",
     "title": "Parts shop (MobileSentrix)",
     "intro": "Sell MobileSentrix parts on the site. Customers pay the selling shop with MobilePay or card; you then order the parts from MobileSentrix.",
-    "ready": "The parts shop is open for customers.",
-    "notReady": "The parts shop shows \"Coming soon\". It opens when MobileSentrix is connected, the EUR rate and selling shop are set, that shop takes MobilePay, and the status is On.",
+    "notReady": "The shop is hidden. It can be tested once MobileSentrix is connected, the EUR rate and selling shop are set, and that shop takes MobilePay.",
     "keysHeading": "MobileSentrix API keys",
     "keysHelp": "Paste the keys from MobileSentrix's approval email. They are encrypted on the server and can never be shown again. Then press Connect and sign in to your MobileSentrix account.",
     "connected": "Connected (key …{hint})",
@@ -2521,9 +2521,9 @@
     "reconnect": "Connect again",
     "deleteKeys": "Delete keys",
     "settingsHeading": "Shop settings",
-    "status": "Status",
-    "on": "On",
-    "off": "Off",
+    "status": "Visibility",
+    "on": "Published (customers can see it)",
+    "off": "Hidden (only admins can test)",
     "seller": "Selling shop (its MobilePay takes the money)",
     "markup": "Markup %",
     "rate": "EUR to DKK rate",
@@ -2585,7 +2585,9 @@
         "pay_failed": "MobilePay could not take or return the money. Nothing was changed."
       }
     },
-    "tradeMarkup": "Trade markup % (repair shops and business accounts; empty = same as customers)"
+    "tradeMarkup": "Trade markup % (repair shops and business accounts; empty = same as customers)",
+    "published": "The parts shop is published and open for customers.",
+    "preview": "The shop is ready but hidden. Only admins can see and test /parts. Choose \"Published\" when everything works."
   },
   "Tasks": {
     "eyebrow": "Repair tasks",
