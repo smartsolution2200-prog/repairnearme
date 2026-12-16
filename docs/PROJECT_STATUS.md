@@ -537,3 +537,35 @@ _Previous (done):_ commission on completed repairs, model pictures, SMS notices,
 - **Tests:** typecheck, lint, build, npm test 118/118. A rolled-back DB test placed an order and checked the claims: no confirmation while unpaid, once after paid, no invoice before capture, an invoice number after capture, and no second invoice.
 - **Remaining issues:** A real MobilePay payment and e-mail delivery were not tested (that needs a real payment and an admin login). The shop stays hidden.
 - **Next task:** The owner places a small test order with MobilePay in the admin preview, then marks it ready to check the invoice e-mail.
+
+## 2026-12-17: Parts shop UPS shipping, free shipping, EU reverse charge and returns
+
+- **Completed:**
+  - UPS shipping. The carrier name, the Danish price and the EU price are admin settings. UPS only shows when shipping is ticked and a price is set.
+  - Free shipping from an amount in EUR (set to 300 EUR). Customers see it in kr at the shop's EUR rate (now 2.241 kr). It is compared with the goods incl. VAT and shown on the parts page and in checkout ("X kr mere til gratis fragt").
+  - EU reverse charge. A company in another EU country gives its VAT number. The website checks it live with VIES (the shop's DK number as requester) and records the answer. `parts_place_order` accepts reverse charge only with a valid answer under 30 minutes old, for that buyer and number. The order is shipped only, priced ex VAT with `vat_bp` 0, and the invoice says "Omvendt betalingspligt / Reverse charge" with both VAT numbers. Invalid or unreachable VIES means the order is refused.
+  - Orders store their VAT rate, carrier, countries, buyer VAT number and VIES date/reference. Danish postcodes stay 4 digits; other countries use their own format.
+  - Returns:
+    - The customer can request a return within the return window (admin setting, default 14 days from completion, or while shipped). They pick the items, a reason (wrong, faulty, changed mind), and can add a comment and up to 3 photos (private bucket `parts-returns`). Each return gets a number, RNM-R….
+    - Admin can approve or reject with a note, mark the part received with the refund (prefilled; shipping included for wrong or faulty parts), refund via MobilePay (partial, one idempotency key per return), close, and tick "returned to MobileSentrix".
+    - A return is marked refunded only when MobilePay's refunded total covers it. It then gets a credit note number (`private.parts_credit_no_seq`), with the credit note at `/parts/order/invoice?id=…&credit=…`.
+    - E-mails for request, decision and refund are sent once each (claimed).
+- **Files changed:**
+  - Migrations: `supabase/migrations/20261222090000_parts_ups_freeship_reverse_charge.sql`, `20261223090000_parts_returns.sql`
+  - New: `src/lib/parts/eu.ts`, `vies.ts`
+  - Changed: `actions.ts`, `invoice.ts`, `mail.ts`, `server.ts`, `src/lib/payments/mobilepay.ts`, and the parts, checkout, order, invoice and admin parts pages
+  - Messages: `messages/da.json`, `en.json`
+  - Tests: `tests/unit/parts-eu-returns.test.mjs`
+- **Tests:**
+  - tsc, eslint and `next build` pass. 123/123 unit tests pass.
+  - Rolled-back database runs:
+    - DK order with 49 kr shipping. Free shipping over the limit.
+    - DE reverse charge with no VAT. Refused without a VIES check, with pickup, or with a bad DK postcode.
+    - Return window, quantity limit and suggested refund.
+    - Refund refused until the MobilePay refunded total covers it.
+    - Mail claims are sent once.
+  - The live VIES call works from the server. Both migrations are applied, and the pages return 200. The shop is still hidden.
+- **Outstanding problems:**
+  - Not tested: a real MobilePay refund, real e-mails, and a click-through of checkout, returns or admin as a signed-in user.
+  - The UPS prices (DK and EU) are not set, so UPS and EU sales stay hidden.
+- **Next recommended task:** enter the UPS prices, then test one order end to end with a small real payment, a return and a refund.

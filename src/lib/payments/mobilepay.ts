@@ -153,9 +153,10 @@ export function cancelPayment(c: Creds, reference: string) {
   return call(c, "POST", `/epayment/v1/payments/${encodeURIComponent(reference)}/cancel`, {}, `${reference}-cancel`);
 }
 
-export function refundPayment(c: Creds, reference: string, amountOre: number) {
+/** Refund; `key` makes it a separate refund (e.g. one per return) so equal amounts are not merged as a retry. */
+export function refundPayment(c: Creds, reference: string, amountOre: number, key?: string) {
   return call(c, "POST", `/epayment/v1/payments/${encodeURIComponent(reference)}/refund`,
-    { modificationAmount: { currency: "DKK", value: amountOre } }, `${reference}-refund-${amountOre}`);
+    { modificationAmount: { currency: "DKK", value: amountOre } }, key ?? `${reference}-refund-${amountOre}`);
 }
 
 export const WEBHOOK_EVENTS = [

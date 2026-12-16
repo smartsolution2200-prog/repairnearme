@@ -2469,7 +2469,14 @@
     "adminText": "Ny betalt reservedelsordre {ref} fra {name}: {total} kr. ({delivery}). Bestil delene hos MobileSentrix og opdatér ordren.",
     "notYet": "Fakturaen laves, når betalingen er trukket (når delene er klar eller sendt).",
     "back": "Tilbage til ordren",
-    "print": "Udskriv eller gem som PDF"
+    "print": "Udskriv eller gem som PDF",
+    "reverseCharge": "Omvendt betalingspligt / Reverse charge",
+    "vatNo": "Momsnr.",
+    "creditNote": "Kreditnota",
+    "creditNoteNo": "Kreditnotanr.",
+    "creditFor": "Krediterer faktura {no}",
+    "refunded": "Beløbet er betalt tilbage via MobilePay.",
+    "adjustment": "Regulering"
   },
   "Parts": {
     "title": "Reservedele",
@@ -2521,7 +2528,9 @@
       "supplier": "Vi kunne ikke tjekke lagerstatus hos vores leverandør lige nu. Intet er bestilt. Prøv igen senere.",
       "stock": "Beklager, delen er netop udsolgt. Intet er bestilt.",
       "details": "Tjek dine oplysninger (adresse og 4-cifret postnr. ved levering).",
-      "failed": "Ordren kunne ikke oprettes. Der er ikke trukket penge."
+      "failed": "Ordren kunne ikke oprettes. Der er ikke trukket penge.",
+      "vat_invalid": "EU's momssystem (VIES) godkender ikke momsnummeret for det land. Tjek nummeret. Intet er bestilt.",
+      "vat_unavailable": "Vi kunne ikke tjekke momsnummeret hos EU (VIES) lige nu. Prøv igen om lidt. Intet er bestilt."
     },
     "orderNumber": "Ordrenummer",
     "payProblem": "Betalingen kunne ikke startes. Du kan prøve igen herunder.",
@@ -2593,7 +2602,16 @@
       "payNote": "Beløbet reserveres først og trækkes, når delene er klar eller sendt. Ordrebekræftelse og faktura kommer på e-mail.",
       "empty": "Kurven er tom.",
       "continue": "Fortsæt med at handle",
-      "tradeNote": "Du handler som firma: priserne vises ekskl. moms, og du betaler inkl. moms. Faktura med CVR sendes på e-mail."
+      "tradeNote": "Du handler som firma: priserne vises ekskl. moms, og du betaler inkl. moms. Faktura med CVR sendes på e-mail.",
+      "country": "Land",
+      "vatNo": "EU-momsnummer",
+      "vatHelp": "Med landekode, fx DE123456789. Vi tjekker det hos EU (VIES).",
+      "euNote": "Firma i et andet EU-land: med et gyldigt EU-momsnummer betaler du ingen dansk moms (omvendt betalingspligt). Kun forsendelse.",
+      "reverseCharge": "Moms (omvendt betalingspligt)",
+      "shippingEu": "Vi sender delene til dit firma i EU og giver dig et sporingsnummer.",
+      "freeOver": "Gratis fragt ved køb over {amount}.",
+      "freeLeft": "Køb for {amount} mere, så er fragten gratis.",
+      "freeReached": "Du får gratis fragt."
     },
     "received": {
       "title": "Tak for din ordre!",
@@ -2670,7 +2688,10 @@
         "returnsQ": "Retur og reklamation",
         "returnsA": "Ubrugte dele i original emballage kan returneres inden for 14 dage. Kontakt os, hvis en del er defekt."
       }
-    }
+    },
+    "freeShippingOver": "Gratis fragt ved køb over {amount}",
+    "freeShipping": "Gratis",
+    "reverseChargeLine": "Omvendt betalingspligt: ingen dansk moms (momsnr. {vat})."
   },
   "AdminParts": {
     "backToAdmin": "Tilbage til admin",
@@ -2723,8 +2744,8 @@
     },
     "notice": {
       "saved": {
-        "1": "Indstillinger gemt.",
-        "0": "Kunne ikke gemme. Tjek tallene (og fragtpris, hvis forsendelse er slået til)."
+        "0": "Kunne ikke gemme. Tjek tallene (og fragtpris, hvis forsendelse er slået til).",
+        "1": "Indstillinger gemt."
       },
       "keys": {
         "saved": "Nøgler gemt. Tryk nu Forbind.",
@@ -2734,12 +2755,12 @@
         "no_secret": "Serverens hemmelige nøgle mangler, så nøglerne kan ikke gemmes sikkert."
       },
       "cats": {
-        "1": "Kategorier gemt. Hent igen for at få deres varer.",
-        "0": "Kunne ikke gemme kategorierne."
+        "0": "Kunne ikke gemme kategorierne.",
+        "1": "Kategorier gemt. Hent igen for at få deres varer."
       },
       "sync": {
-        "1": "Hentningen er startet. Den tager nogle minutter. Genindlæs siden for at se resultatet.",
         "0": "Hentning fra MobileSentrix fejlede. Se noten under overskriften.",
+        "1": "Hentningen er startet. Den tager nogle minutter. Genindlæs siden for at se resultatet.",
         "busy": "En hentning kører allerede. Genindlæs siden om lidt."
       },
       "connect": {
@@ -2751,6 +2772,13 @@
         "saved": "Ordre opdateret.",
         "failed": "Det trin er ikke tilladt for denne ordre.",
         "pay_failed": "MobilePay kunne ikke trække eller give pengene tilbage. Intet er ændret."
+      },
+      "ret": {
+        "saved": "Returen er opdateret.",
+        "failed": "Det lykkedes ikke. Se fejlen på returen.",
+        "amount": "Beløbet er for højt eller mangler.",
+        "no_payment": "Der er ingen trukket betaling at refundere på ordren.",
+        "refunded": "Pengene er betalt tilbage, og kreditnotaen er sendt."
       }
     },
     "tradeMarkup": "Forhandler-avance % (værksteder og erhvervskonti; tom = samme som kunder)",
@@ -2758,7 +2786,17 @@
     "preview": "Butikken er klar, men skjult. Kun admin kan se og teste /parts. Vælg \"Publiceret\", når alt virker.",
     "working": "Arbejder…",
     "syncRunning": "Henter…",
-    "syncRunningHelp": "Henter fra MobileSentrix. Det tager nogle minutter. Siden opdateres selv."
+    "syncRunningHelp": "Henter fra MobileSentrix. Det tager nogle minutter. Siden opdateres selv.",
+    "carrier": "Fragtfirma",
+    "freeShippingEur": "Gratis fragt fra (EUR)",
+    "freeShippingKr": "= {kr} inkl. moms med jeres EUR-kurs",
+    "freeShippingHelp": "Tom = ingen gratis fragt. Sammenlignes med varernes pris inkl. moms.",
+    "euShippingKr": "Fragt til EU-firma (kr., uden moms)",
+    "euShippingHelp": "Tom = intet salg til andre EU-lande.",
+    "reverseCharge": "Sælg til firmaer i andre EU-lande uden moms (omvendt betalingspligt, tjekkes i VIES)",
+    "returnDays": "Returret (dage fra afhentning/levering)",
+    "reverseChargeOrder": "Omvendt betalingspligt · momsnr. {vat} (tjekket i VIES)",
+    "orderLabel": "ordre"
   },
   "Tasks": {
     "eyebrow": "Reparationsopgaver",
@@ -2893,6 +2931,76 @@
       "accepted": "valgt",
       "declined": "ikke valgt",
       "withdrawn": "trukket tilbage"
+    }
+  },
+  "PartsReturns": {
+    "heading": "Returnering",
+    "sent": "Tak. Vi har modtaget din returanmodning og svarer på e-mail.",
+    "photosFailed": "Billederne kunne ikke gemmes.",
+    "status": {
+      "requested": "Anmodet",
+      "approved": "Godkendt – send delen",
+      "rejected": "Afvist",
+      "received": "Modtaget",
+      "refunded": "Refunderet",
+      "closed": "Lukket"
+    },
+    "reason": {
+      "wrong": "Forkert del",
+      "faulty": "Defekt",
+      "changed_mind": "Fortrudt køb"
+    },
+    "howTo": "Aflever delen i butikken, eller send den til {address}. Skriv returnummer {ref} på pakken.",
+    "note": "Besked fra os",
+    "refunded": "{amount} er betalt tilbage.",
+    "creditNote": "Kreditnota",
+    "window": "Du kan returnere til og med {date}.",
+    "windowShipped": "Du kan returnere, når du har modtaget delene (14 dages fortrydelsesret for private).",
+    "error": {
+      "reason": "Vælg en grund.",
+      "qty": "Vælg mindst én del (ikke flere end du har købt).",
+      "photos": "Op til 3 billeder (JPG, PNG eller WebP, højst 10 MB).",
+      "window": "Fristen for at returnere er overskredet.",
+      "failed": "Returen kunne ikke oprettes. Prøv igen."
+    },
+    "items": "Hvad vil du returnere?",
+    "reasonLabel": "Hvorfor?",
+    "comment": "Kommentar (valgfri)",
+    "photos": "Billeder (valgfri, op til 3)",
+    "photosHelp": "Fx af fejlen eller emballagen.",
+    "shippingRule": "Fragten betales tilbage, hvis delen er forkert eller defekt. Firmakøb har ikke fortrydelsesret; vi vurderer hver sag.",
+    "sending": "Sender …",
+    "send": "Send returanmodning",
+    "cancel": "Fortryd",
+    "request": "Returnér dele",
+    "adminHeading": "Returneringer",
+    "adminHelp": "Godkend eller afvis, markér delen modtaget og betal pengene tilbage. Retur til MobileSentrix sker manuelt.",
+    "business": "Firmakøb (ingen fortrydelsesret)",
+    "photoAlt": "Billede {n}",
+    "refundError": "Refundering fejlede",
+    "approve": "Godkend",
+    "reject": "Afvis",
+    "refundKr": "Beløb at refundere (kr.)",
+    "refundShipping": "Inkl. fragt",
+    "markReceived": "Delen er modtaget",
+    "close": "Luk uden refundering",
+    "refundNow": "Betal {amount} tilbage via MobilePay",
+    "supplierNote": "Retur til MobileSentrix sker manuelt.",
+    "supplierDone": "Sendt retur til MobileSentrix",
+    "supplierMark": "Markér sendt retur til MobileSentrix",
+    "adminNone": "Ingen åbne returneringer.",
+    "seeOrder": "Se din ordre",
+    "mail": {
+      "requestSubject": "Returanmodning {ref} modtaget",
+      "requestText": "Hej {name}. Vi har modtaget din returanmodning {ref} for ordre {order}. Vi vender tilbage hurtigst muligt.",
+      "approvedSubject": "Retur {ref} er godkendt",
+      "approvedText": "Hej {name}. Din retur {ref} (ordre {order}) er godkendt. Aflever delen i butikken, eller send den til {address}. Skriv {ref} på pakken. Vi betaler pengene tilbage, når vi har modtaget delen.",
+      "rejectedSubject": "Retur {ref} er afvist",
+      "rejectedText": "Hej {name}. Vi kan desværre ikke godkende din retur {ref} (ordre {order}).",
+      "refundSubject": "Kreditnota {no} – retur {ref}",
+      "refundText": "Hej {name}. Vi har betalt {amount} kr. tilbage for retur {ref} (ordre {order}). Her er kreditnotaen:",
+      "adminSubject": "Ny returanmodning {ref}",
+      "adminText": "Ny returanmodning {ref} på ordre {order} fra {name}. Behandl den under Returneringer."
     }
   }
 }

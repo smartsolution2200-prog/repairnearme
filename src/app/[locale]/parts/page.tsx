@@ -58,7 +58,9 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
   }
   const { data: own } = await supabase.from("parts_shop_settings").select("enabled").maybeSingle();
   const preview = own !== null && own.enabled === false;
-  const info = shop as unknown as { pickup_enabled: boolean; shipping_enabled: boolean; shipping_ore: number; seller_name: string | null };
+  const info = shop as unknown as { pickup_enabled: boolean; shipping_enabled: boolean; shipping_ore: number; seller_name: string | null; free_shipping_from_ore: number | null };
+  // "Free shipping over X kr" (the limit is set in EUR on /admin/parts; the database gives it in kr).
+  const freeNote = info.shipping_enabled && info.free_shipping_from_ore ? t("freeShippingOver", { amount: formatKr(info.free_shipping_from_ore, locale) }) : null;
   // The category menu (group -> brand -> series -> model) comes level by level
   // from database functions: customers may not read unticked parents directly.
   const id = (v: unknown) => (typeof v === "string" && /^[A-Za-z0-9_-]{1,40}$/.test(v) ? v : "");
@@ -66,7 +68,7 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
   if (cat) {
     return (
       <>
-        <Header title={t("title")} cart={t("cart")} />
+        <Header title={t("title")} cart={t("cart")} free={freeNote} />
         {preview ? <p role="status" className="alert-warning">{t("preview")}</p> : null}
         <CategoryView locale={locale} cat={cat} q={q} type={toPartType(sp.type)} page={page} />
       </>
@@ -90,7 +92,7 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
   const cardLink = "inline-flex items-center gap-2 font-semibold";
   return (
     <>
-      <Header title={t("title")} cart={t("cart")} />
+      <Header title={t("title")} cart={t("cart")} free={freeNote} />
       {preview ? <p role="status" className="alert-warning">{t("preview")}</p> : null}
       {landing ? (
         <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
@@ -233,11 +235,14 @@ function InfoCard({ icon, title, text, href }: { icon: keyof typeof ICONS; title
 
 
 /** Page title with the cart button (only once the shop is open). */
-function Header({ title, cart }: { title: string; cart: string }) {
+function Header({ title, cart, free }: { title: string; cart: string; free: string | null }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
       <h1 className="page-title">{title}</h1>
-      <CartLink label={cart} />
+      <div className="flex flex-wrap items-center gap-3">
+        {free ? <p className="rounded-full bg-[#15803d]/10 px-3 py-1 text-sm font-semibold text-[#15803d]"><span aria-hidden>🚚 </span>{free}</p> : null}
+        <CartLink label={cart} />
+      </div>
     </div>
   );
 }

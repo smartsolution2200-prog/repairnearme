@@ -9,12 +9,14 @@ import { placePartsOrder } from "@/lib/parts/actions";
 export type CoLine = { id: string; name: string; sku: string | null; image: string | null; qty: number; max: number; unitIncl: number; unitEx: number };
 export type CoAddress = { id: string; label: string; street: string; postcode: string; city: string };
 export type CoPrefill = { name: string; email: string; phone: string; company: string; cvr: string; street: string; postcode: string; city: string };
-export type CoShop = { pickup: boolean; shipping: boolean; shippingOre: number; seller: string };
+export type CoShop = { pickup: boolean; shipping: boolean; shippingOre: number; seller: string; carrier: string; freeFromOre: number | null; eu: boolean; euShippingOre: number };
+export type CoCountry = { code: string; name: string };
 export type CoLabels = Record<
   | "home" | "cart" | "checkout" | "billing" | "name" | "company" | "cvr" | "cvrHelp" | "street" | "postcode" | "city" | "phone" | "email"
   | "sameAddress" | "shipTo" | "useSaved" | "useNew" | "pickSaved" | "deliveryMethod" | "pickup" | "pickupInfo" | "shipping" | "shippingInfo"
   | "free" | "payMethod" | "mobilepay" | "mobilepayInfo" | "card" | "cardInfo" | "yourCart" | "each" | "less" | "more" | "remove"
-  | "subtotalEx" | "delivery" | "vat" | "total" | "pay" | "paying" | "payNote" | "empty" | "continue" | "tradeNote",
+  | "subtotalEx" | "delivery" | "vat" | "total" | "pay" | "paying" | "payNote" | "empty" | "continue" | "tradeNote"
+  | "country" | "vatNo" | "vatHelp" | "euNote" | "reverseCharge" | "shippingEu" | "freeOver" | "freeLeft" | "freeReached",
   string>;
 
 function kr(ore: number, locale: string) {
@@ -51,8 +53,8 @@ function Choice({ name, value, checked, onChange, title, price, children }: {
   );
 }
 
-export function CheckoutForm({ locale, lines, single, trade, shop, prefill, saved, labels: l }: {
-  locale: string; lines: CoLine[]; single: boolean; trade: boolean; shop: CoShop; prefill: CoPrefill; saved: CoAddress[]; labels: CoLabels;
+export function CheckoutForm({ locale, lines, single, trade, shop, prefill, saved, countries, labels: l }: {
+  locale: string; lines: CoLine[]; single: boolean; trade: boolean; shop: CoShop; prefill: CoPrefill; saved: CoAddress[]; countries: CoCountry[]; labels: CoLabels;
 }) {
   const router = useRouter();
   const [delivery, setDelivery] = useState<"pickup" | "shipping">(shop.pickup ? "pickup" : "shipping");
@@ -60,7 +62,12 @@ export function CheckoutForm({ locale, lines, single, trade, shop, prefill, save
   const [same, setSame] = useState(true);
   const [useSaved, setUseSaved] = useState(saved.length > 0);
   const [savedId, setSavedId] = useState(saved[0]?.id ?? "");
-  const ship = saved.find((a) => a.id === savedId);
+  const [country, setCountry] = useState("DK");
+  // A company in another EU country: reverse charge (no Danish VAT), sent by the carrier only.
+  const rc = shop.eu && country !== "DK";
+  const how = rc ? "shipping" : delivery;
+  const ship = rc ? undefined : saved.find((a) => a.id === savedId);
+  const postcodePattern = rc ? "[A-Za-z0-9][A-Za-z0-9 \-]{1,9}" : "[0-9]{4}";
 
   const cart: CartLine[] = lines.map((x) => ({ id: x.id, qty: x.qty }));
   const change = (next: CartLine[]) => {
@@ -73,13 +80,18 @@ export function CheckoutForm({ locale, lines, single, trade, shop, prefill, save
     router.replace({ pathname: "/parts/order", query: { cart: encodeCart(next) } }, { scroll: false });
   };
 
+  // Shown here only; the database prices the order again.
   const subIncl = lines.reduce((n, x) => n + x.unitIncl * x.qty, 0);
   const subEx = lines.reduce((n, x) => n + x.unitEx * x.qty, 0);
-  const shipIncl = delivery === "shipping" ? shop.shippingOre : 0;
+  // Free shipping once the goods incl. VAT reach the limit (set on /admin/parts).
+  const freeShip = shop.freeFromOre !== null && subIncl >= shop.freeFromOre;
+  const shipPrice = rc ? shop.euShippingOre : shop.shippingOre;
+  const shipCharged = how === "shipping" && !freeShip ? shipPrice : 0;
   // VAT share taken from the parts' own prices (the database sets them), so no rate is hardcoded here.
-  const shipEx = subIncl ? Math.round((shipIncl * subEx) / subIncl) : shipIncl;
-  const total = subIncl + shipIncl;
-  const vat = total - (subEx + shipEx);
+  const shipEx = rc ? shipCharged : subIncl ? Math.round((shipCharged * subEx) / subIncl) : shipCharged;
+  const total = rc ? subEx + shipCharged : subIncl + shipCharged;
+  const vat = rc ? 0 : total - (subEx + shipEx);
+  const freeLeft = shop.freeFromOre !== null && !freeShip ? shop.freeFromOre - subIncl : 0;
 
   if (!lines.length) {
     return (
@@ -99,10 +111,24 @@ export function CheckoutForm({ locale, lines, single, trade, shop, prefill, save
       <div className="flex min-w-0 flex-col gap-5">
         <section className={card} aria-labelledby="co-billing">
           <h2 id="co-billing" className={h2}>1. {l.billing}</h2>
-          {trade ? <p className="alert-info text-sm">{l.tradeNote}</p> : null}
+          {trade && !rc ? <p className="alert-info text-sm">{l.tradeNote}</p> : null}
+          {rc ? <p className="alert-info text-sm">{l.euNote}</p> : null}
           <div className="grid gap-4 sm:grid-cols-2">
+            {shop.eu ? (
+              <label className={`${lab} sm:col-span-2`}>{l.country}
+                <select name="country" value={country} onChange={(e) => setCountry(e.target.value)} autoComplete="country" className="field">
+                  {countries.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}
+                </select>
+              </label>
+            ) : null}
             <label className={`${lab} sm:col-span-2`}>{l.name}<input name="name" required maxLength={120} autoComplete="name" defaultValue={prefill.name} className="field" /></label>
-            {trade ? (
+            {rc ? (
+              <>
+                <label className={lab}>{l.company}<input name="company" required maxLength={160} autoComplete="organization" defaultValue={prefill.company} className="field" /></label>
+                <label className={lab}>{l.vatNo}<input name="vatNo" required maxLength={30} aria-describedby="co-vat-help" className="field" />
+                  <span id="co-vat-help" className="text-xs font-normal text-muted">{l.vatHelp}</span></label>
+              </>
+            ) : trade ? (
               <>
                 <label className={lab}>{l.company}<input name="company" required maxLength={160} autoComplete="organization" defaultValue={prefill.company} className="field" /></label>
                 <label className={lab}>{l.cvr}<input name="cvr" required pattern="(DK)?[0-9 ]{8,11}" inputMode="numeric" defaultValue={prefill.cvr} aria-describedby="co-cvr-help" className="field" />
@@ -110,7 +136,7 @@ export function CheckoutForm({ locale, lines, single, trade, shop, prefill, save
               </>
             ) : null}
             <label className={`${lab} sm:col-span-2`}>{l.street}<input name="billAddress" required maxLength={200} autoComplete="street-address" defaultValue={prefill.street} className="field" /></label>
-            <label className={lab}>{l.postcode}<input name="billPostcode" required pattern="[0-9]{4}" inputMode="numeric" autoComplete="postal-code" defaultValue={prefill.postcode} className="field" /></label>
+            <label className={lab}>{l.postcode}<input key={rc ? "eu" : "dk"} name="billPostcode" required pattern={postcodePattern} inputMode={rc ? "text" : "numeric"} autoComplete="postal-code" defaultValue={rc ? "" : prefill.postcode} className="field" /></label>
             <label className={lab}>{l.city}<input name="billCity" required maxLength={100} autoComplete="address-level2" defaultValue={prefill.city} className="field" /></label>
             <label className={lab}>{l.phone}<input name="phone" required minLength={6} maxLength={30} type="tel" autoComplete="tel" defaultValue={prefill.phone} className="field" /></label>
             <label className={lab}>{l.email}<input name="email" required type="email" maxLength={200} autoComplete="email" defaultValue={prefill.email} className="field" /></label>
@@ -126,21 +152,23 @@ export function CheckoutForm({ locale, lines, single, trade, shop, prefill, save
         <section className={card} aria-labelledby="co-delivery">
           <h2 id="co-delivery" className={h2}>2. {l.deliveryMethod}</h2>
           <div className="flex flex-col gap-3">
-            {shop.pickup ? (
-              <Choice name="delivery" value="pickup" checked={delivery === "pickup"} onChange={() => setDelivery("pickup")} title={l.pickup} price={l.free}>
+            {shop.pickup && !rc ? (
+              <Choice name="delivery" value="pickup" checked={how === "pickup"} onChange={() => setDelivery("pickup")} title={l.pickup} price={l.free}>
                 {l.pickupInfo}
               </Choice>
             ) : null}
             {shop.shipping ? (
-              <Choice name="delivery" value="shipping" checked={delivery === "shipping"} onChange={() => setDelivery("shipping")} title={l.shipping} price={kr(shop.shippingOre, locale)}>
-                {l.shippingInfo}
+              <Choice name="delivery" value="shipping" checked={how === "shipping"} onChange={() => setDelivery("shipping")} title={shop.carrier}
+                price={freeShip ? l.free : kr(shipPrice, locale)}>
+                {rc ? l.shippingEu : l.shippingInfo}
+                {shop.freeFromOre !== null ? <><br />{l.freeOver.replace("{amount}", kr(shop.freeFromOre, locale))}</> : null}
               </Choice>
             ) : null}
           </div>
-          {delivery === "shipping" && !same ? (
+          {how === "shipping" && !same ? (
             <div className="flex flex-col gap-3 border-t border-border pt-4">
               <p className="font-semibold">{l.shipTo}</p>
-              {saved.length ? (
+              {saved.length && !rc ? (
                 <div className="flex flex-wrap gap-4 text-sm">
                   <label className="flex items-center gap-2"><input type="radio" checked={useSaved} onChange={() => setUseSaved(true)} className="accent-[var(--primary)]" />{l.useSaved}</label>
                   <label className="flex items-center gap-2"><input type="radio" checked={!useSaved} onChange={() => setUseSaved(false)} className="accent-[var(--primary)]" />{l.useNew}</label>
@@ -160,7 +188,7 @@ export function CheckoutForm({ locale, lines, single, trade, shop, prefill, save
               ) : (
                 <div className="grid gap-4 sm:grid-cols-[1fr_8rem_1fr]">
                   <label className={lab}>{l.street}<input name="address" required maxLength={200} autoComplete="shipping street-address" className="field" /></label>
-                  <label className={lab}>{l.postcode}<input name="postcode" required pattern="[0-9]{4}" inputMode="numeric" autoComplete="shipping postal-code" className="field" /></label>
+                  <label className={lab}>{l.postcode}<input key={rc ? "eu" : "dk"} name="postcode" required pattern={postcodePattern} inputMode={rc ? "text" : "numeric"} autoComplete="shipping postal-code" className="field" /></label>
                   <label className={lab}>{l.city}<input name="city" required maxLength={100} autoComplete="shipping address-level2" className="field" /></label>
                 </div>
               )}
@@ -202,7 +230,7 @@ export function CheckoutForm({ locale, lines, single, trade, shop, prefill, save
                         <span className="w-7 text-center text-sm font-semibold" aria-live="polite">{x.qty}</span>
                         <button type="button" onClick={() => set(x.qty + 1)} disabled={x.qty >= limit} aria-label={l.more} className={step}>+</button>
                       </div>
-                      <span className="text-sm font-bold">{kr((trade ? x.unitEx : x.unitIncl) * x.qty, locale)}</span>
+                      <span className="text-sm font-bold">{kr((trade || rc ? x.unitEx : x.unitIncl) * x.qty, locale)}</span>
                     </div>
                   </div>
                 </li>
@@ -211,8 +239,13 @@ export function CheckoutForm({ locale, lines, single, trade, shop, prefill, save
           </ul>
           <dl className="flex flex-col gap-1.5 border-t border-border pt-4 text-sm">
             <div className="flex justify-between"><dt>{l.subtotalEx}</dt><dd>{kr(subEx, locale)}</dd></div>
-            <div className="flex justify-between"><dt>{l.delivery}</dt><dd>{shipIncl ? kr(shipEx, locale) : l.free}</dd></div>
-            <div className="flex justify-between"><dt>{l.vat}</dt><dd>{kr(vat, locale)}</dd></div>
+            <div className="flex justify-between"><dt>{l.delivery}</dt><dd>{shipCharged ? kr(shipEx, locale) : l.free}</dd></div>
+            {how === "shipping" && shop.freeFromOre !== null ? (
+              <p className={`text-xs ${freeShip ? "font-semibold text-[#15803d]" : "text-muted"}`}>
+                {freeShip ? l.freeReached : l.freeLeft.replace("{amount}", kr(freeLeft, locale))}
+              </p>
+            ) : null}
+            <div className="flex justify-between"><dt>{rc ? l.reverseCharge : l.vat}</dt><dd>{kr(vat, locale)}</dd></div>
             <div className="flex justify-between border-t border-border pt-2 text-lg font-bold"><dt>{l.total}</dt><dd>{kr(total, locale)}</dd></div>
           </dl>
           <PayButton label={`${l.pay} ${kr(total, locale)}`} busy={l.paying} />

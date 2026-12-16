@@ -10,10 +10,15 @@ import { redirect } from "@/i18n/navigation";
 import { getUserAccess } from "@/lib/auth/access";
 import { toLocale } from "@/lib/auth/redirects";
 import { createClient } from "@/lib/supabase/server";
+import { createServiceClient } from "@/lib/supabase/service";
+import { isEuCountry } from "./eu";
+import { checkVatNumber } from "./vies";
 import { cleanKey } from "@/lib/payments/key-box";
 import { keySecret } from "@/lib/payments/mobilepay";
 import { sealSupplierKeys, supplierKeys } from "./supplier";
-import { beginPartsPayment, markSyncStarted, refreshProducts, settlePartsPayment, syncCatalogue } from "./server";
+import { beginPartsPayment, markSyncStarted, refreshProducts, refundPartsReturn, settlePartsPayment, syncCatalogue } from "./server";
+import { sendReturnMails } from "./mail";
+import { TASK_PHOTO_MAX, TASK_PHOTO_TYPES, TASK_PHOTOS, looksLikeImage } from "@/lib/tasks/tasks";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
@@ -40,6 +45,8 @@ export async function savePartsSettings(formData: FormData): Promise<void> {
   const trade = num(formData.get("tradeMarkup"));
   const vat = num(formData.get("vat"));
   const ship = num(formData.get("shippingKr"));
+  const euShip = num(formData.get("euShippingKr"));
+  const freeEur = num(formData.get("freeShippingEur"));
   const supabase = await createClient();
   const { error } = await supabase.rpc("admin_save_parts_settings", {
     p_enabled: formData.get("enabled") === "true",
@@ -54,10 +61,17 @@ export async function savePartsSettings(formData: FormData): Promise<void> {
     p_shipping_ore: ship === null ? null : Math.round(ship * 100),
     p_supplier_base_url: String(formData.get("baseUrl") ?? "").trim().replace(/\/+$/, ""),
     p_consumer_name: String(formData.get("consumerName") ?? ""),
+    p_shipping_carrier: String(formData.get("carrier") ?? "").trim().slice(0, 40) || null,
+    p_free_shipping_eur: freeEur !== null && freeEur > 0 ? freeEur : null,
+    p_eu_shipping_ore: euShip === null ? null : Math.round(euShip * 100),
+    p_reverse_charge: formData.get("reverseCharge") === "on",
   });
+  const days = num(formData.get("returnDays"));
+  const rd = error ? null : await supabase.rpc("admin_save_parts_return_days", { p_days: days === null ? 14 : Math.round(days) });
+  if (rd?.error) console.error("parts return days", rd.error.code);
   if (error) console.error("parts settings", error.code, error.message);
   updateTag(SETTINGS_TAG);
-  return toAdmin(locale, { saved: error ? "0" : "1" });
+  return toAdmin(locale, { saved: error || rd?.error ? "0" : "1" });
 }
 
 /** Admin: MobileSentrix consumer key/secret (+ optional ms-token), sealed before they reach the database. */
@@ -149,24 +163,44 @@ export async function placePartsOrder(formData: FormData): Promise<void> {
   const field = (k: string, max: number) => String(formData.get(k) ?? "").trim().slice(0, max);
   // "Same as billing address": ship to the billing address.
   const same = formData.get("sameAddress") === "1";
+  // A company in another EU country (reverse charge): VIES must confirm the
+  // VAT number first; the answer is recorded and parts_place_order checks it.
+  const country = String(formData.get("country") ?? "DK").toUpperCase();
+  let vatNo: string | null = null;
+  if (country !== "DK") {
+    if (!isEuCountry(country)) return back("failed");
+    const check = await checkVatNumber(country, field("vatNo", 30));
+    if (check.state !== "valid") return back(check.state === "invalid" ? "vat_invalid" : "vat_unavailable");
+    const db = createServiceClient();
+    const uid = (await getUserAccess())?.user.id;
+    if (!db || !uid) return back("vat_unavailable");
+    const rec = await db.rpc("parts_record_vat_check", { p_user: uid, p_vat_no: check.vatNo, p_valid: true, p_name: check.name, p_ref: check.ref });
+    if (rec.error) {
+      console.error("parts vat record", rec.error.code);
+      return back("vat_unavailable");
+    }
+    vatNo = check.vatNo;
+  }
   const { data, error } = await supabase.rpc("parts_place_order", {
     p_items: items,
-    p_delivery: formData.get("delivery") === "shipping" ? "shipping" : "pickup",
+    p_delivery: country !== "DK" || formData.get("delivery") === "shipping" ? "shipping" : "pickup",
     p_name: field("name", 120),
     p_phone: field("phone", 30),
     p_address: same ? field("billAddress", 200) : field("address", 200),
-    p_postcode: same ? field("billPostcode", 4) : field("postcode", 4),
+    p_postcode: same ? field("billPostcode", 10) : field("postcode", 10),
     p_city: same ? field("billCity", 100) : field("city", 100),
     p_email: field("email", 200) || null,
     p_bill_address: field("billAddress", 200) || null,
-    p_bill_postcode: field("billPostcode", 4) || null,
+    p_bill_postcode: field("billPostcode", 10) || null,
     p_bill_city: field("billCity", 100) || null,
     p_company: field("company", 160) || null,
     p_cvr: field("cvr", 20).replace(/\D/g, "").slice(0, 8) || null,
+    p_country: country,
+    p_vat_no: vatNo,
   });
   if (error || typeof data !== "string") {
     console.error("parts place", error?.code, error?.message);
-    return back(error?.code === "P0003" ? "stock" : error?.code === "23514" ? "details" : "failed");
+    return back(error?.code === "P0003" ? "stock" : error?.code === "23514" ? (vatNo ? "vat_invalid" : "details") : "failed");
   }
   // The order exists: let the browser empty its cart on the next parts page it shows.
   if (fromCart) (await cookies()).set(CART_DONE_COOKIE, "1", { path: "/", maxAge: 86400, sameSite: "lax", httpOnly: false });
@@ -193,4 +227,94 @@ export async function cancelPartsOrder(formData: FormData): Promise<void> {
   await supabase.rpc("parts_cancel_unpaid_order", { p_order_id: id });
   revalidatePath(`/${locale}/parts/order`);
   return redirect({ href: { pathname: "/parts/order", query: { id } }, locale });
+}
+
+// ---------------------------------------------------------------------------
+// Returns
+// ---------------------------------------------------------------------------
+
+const RETURN_REASONS = ["wrong", "faulty", "changed_mind"] as const;
+
+/** Customer: ask to return parts of their order (items, reason, comment, up to 3 photos). */
+export async function requestPartsReturn(formData: FormData): Promise<void> {
+  const locale = toLocale(formData.get("locale"));
+  const orderId = String(formData.get("orderId") ?? "");
+  if (!UUID.test(orderId)) return redirect({ href: "/parts/order", locale });
+  const back = (query: Record<string, string>) => redirect({ href: { pathname: "/parts/order", query: { id: orderId, ...query } }, locale });
+  const reason = String(formData.get("reason") ?? "");
+  if (!(RETURN_REASONS as readonly string[]).includes(reason)) return back({ ret: "1", rerr: "reason" });
+  const items = [...formData.entries()]
+    .filter(([k]) => /^qty_\d{1,3}$/.test(k))
+    .map(([k, v]) => ({ line: Number(k.slice(4)), qty: Math.max(0, Math.min(20, Math.floor(Number(v) || 0))) }))
+    .filter((i) => i.qty > 0);
+  if (!items.length) return back({ ret: "1", rerr: "qty" });
+  // Check the photos before anything is stored.
+  const files = formData.getAll("photos").filter((f): f is File => f instanceof File && f.size > 0);
+  if (files.length > TASK_PHOTOS) return back({ ret: "1", rerr: "photos" });
+  const photos: { bytes: Uint8Array; type: keyof typeof TASK_PHOTO_TYPES }[] = [];
+  for (const f of files) {
+    const type = f.type as keyof typeof TASK_PHOTO_TYPES;
+    if (!(type in TASK_PHOTO_TYPES) || f.size > TASK_PHOTO_MAX) return back({ ret: "1", rerr: "photos" });
+    const bytes = new Uint8Array(await f.arrayBuffer());
+    if (!looksLikeImage(bytes, type)) return back({ ret: "1", rerr: "photos" });
+    photos.push({ bytes, type });
+  }
+  const supabase = await createClient();
+  const { data: returnId, error } = await supabase.rpc("parts_request_return", {
+    p_order: orderId, p_items: items, p_reason: reason, p_comment: String(formData.get("comment") ?? "").slice(0, 1000) || null,
+  });
+  if (error || typeof returnId !== "string") {
+    console.error("parts return request", error?.code, error?.hint);
+    return back({ ret: "1", rerr: error?.hint === "window" ? "window" : error?.hint === "qty" ? "qty" : "failed" });
+  }
+  const paths: string[] = [];
+  for (const [i, p] of photos.entries()) {
+    const path = `returns/${returnId}/p${i + 1}-${Date.now().toString(36)}.${TASK_PHOTO_TYPES[p.type]}`;
+    const up = await supabase.storage.from("parts-returns").upload(path, p.bytes, { contentType: p.type });
+    if (up.error) console.error("parts return photo", up.error.message);
+    else paths.push(path);
+  }
+  let photoProblem = paths.length < photos.length;
+  if (paths.length) {
+    const set = await supabase.rpc("set_parts_return_photos", { p_return: returnId, p_paths: paths });
+    if (set.error) {
+      console.error("parts return photos", set.error.code);
+      photoProblem = true;
+    }
+  }
+  after(() => sendReturnMails(returnId));
+  revalidatePath(`/${locale}/admin/parts`);
+  return back(photoProblem ? { returned: "1", photos: "failed" } : { returned: "1" });
+}
+
+/** Admin: approve / reject, mark received with the refund, close, supplier tick, or pay the refund. */
+export async function updatePartsReturn(formData: FormData): Promise<void> {
+  const locale = toLocale(formData.get("locale"));
+  const returnId = String(formData.get("returnId") ?? "");
+  const action = String(formData.get("action") ?? "");
+  if (!UUID.test(returnId) || !(await isAdmin())) return toAdmin(locale, { ret: "failed" });
+  const supabase = await createClient();
+  if (action === "refund") {
+    const { data, error } = await supabase.rpc("admin_parts_return_refund_quote", { p_return: returnId });
+    const quote = (data as { refund_ore: number; payment_reference: string; return_reference: string; room_ore: number }[] | null)?.[0];
+    if (error || !quote) {
+      console.error("parts return quote", error?.code);
+      return toAdmin(locale, { ret: "no_payment" });
+    }
+    const result = await refundPartsReturn(returnId, quote);
+    if (result === "refunded") after(() => sendReturnMails(returnId));
+    return toAdmin(locale, { ret: result });
+  }
+  if (!["approve", "reject", "received", "close", "supplier_done", "supplier_undo"].includes(action)) return toAdmin(locale, { ret: "failed" });
+  const kr = num(formData.get("refundKr"));
+  const { error } = await supabase.rpc("admin_parts_return_update", {
+    p_return: returnId, p_action: action, p_note: String(formData.get("note") ?? "").slice(0, 1000) || null,
+    p_refund_ore: kr === null ? null : Math.round(kr * 100), p_refund_shipping: formData.get("refundShipping") === "on",
+  });
+  if (error) {
+    console.error("parts return update", action, error.code);
+    return toAdmin(locale, { ret: error.hint === "amount" ? "amount" : "failed" });
+  }
+  if (action === "approve" || action === "reject") after(() => sendReturnMails(returnId));
+  return toAdmin(locale, { ret: "saved" });
 }
