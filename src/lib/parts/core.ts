@@ -34,7 +34,7 @@ export type SupplierProduct = {
   imageUrl: string | null;
 };
 
-export type SupplierCategory = { id: string; parentId: string | null; name: string; depth: number; position: number };
+export type SupplierCategory = { id: string; parentId: string | null; name: string; depth: number; position: number; hasChildren: boolean };
 
 export function oauthEncode(v: string): string {
   return encodeURIComponent(v).replace(/[!'()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
@@ -134,10 +134,15 @@ export function mapProduct(v: unknown): SupplierProduct | null {
   const supplierId = text(r, ["product_id", "entity_id", "id"]);
   const name = text(r, ["title", "name"]);
   if (!supplierId || !ID.test(supplierId) || !name) return null;
-  const price = num(r, ["price", "final_price"]);
-  const quantity = num(r, ["quantity", "qty", "stock_qty"]);
+  // customer_price = our own (account) price; MobileSentrix .eu prices are EUR ex VAT.
+  const currency = text(r, ["display_currency"]);
+  const price = currency && currency.toUpperCase() !== "EUR" ? null
+    : num(r, ["customer_price", "final_price_without_tax", "price", "final_price"]);
+  const quantity = num(r, ["in_stock_qty", "quantity", "qty", "stock_qty"]);
   const flag = text(r, ["is_in_stock", "in_stock", "stock_status"]);
-  const inStock = quantity !== null ? quantity > 0 : flag !== null && ["1", "true", "in_stock", "instock"].includes(flag.toLowerCase());
+  const status = text(r, ["status"]);
+  const off = [false, 0, "0", "false"].includes(r.is_saleable as never) || (status !== null && status !== "1");
+  const inStock = !off && (quantity !== null ? quantity > 0 : flag !== null && ["1", "true", "in_stock", "instock"].includes(flag.toLowerCase()));
   const cats = r.category_ids;
   const categoryIds = (Array.isArray(cats) ? cats.map(String) : typeof cats === "string" ? cats.split(/[,\s]|\[:ATTR:\]/) : [])
     .map((s) => s.trim()).filter((s) => ID.test(s));
@@ -150,7 +155,7 @@ export function mapProduct(v: unknown): SupplierProduct | null {
     quantity: quantity !== null ? Math.max(0, Math.floor(quantity)) : null,
     categoryIds,
     manufacturer: text(r, ["manufacturer_text", "device_manufacturer_text", "manufacturer"])?.slice(0, 100) ?? null,
-    model: text(r, ["model_text", "device_model_text", "model"])?.slice(0, 200) ?? null,
+    model: (Array.isArray(r.model_text) ? r.model_text.map(String).join(", ") : text(r, ["model_text", "device_model_text"]))?.slice(0, 200) || null,
     imageUrl: safeImageUrl(text(r, ["image_link", "image_url", "default_image", "image"])),
   };
 }
@@ -166,8 +171,12 @@ export function productRows(payload: unknown): unknown[] {
   return list(data);
 }
 
-/** Flattens the category tree (children / children_data). */
-export function flattenCategories(payload: unknown): SupplierCategory[] {
+/**
+ * Flattens a category reply. Nested children (children / children_data) are
+ * followed; MobileSentrix .eu instead returns one level per call with a
+ * has_children flag, so `parent`/`depth` say where this reply sits in the tree.
+ */
+export function flattenCategories(payload: unknown, parent: string | null = null, baseDepth = 0): SupplierCategory[] {
   const out: SupplierCategory[] = [];
   const seen = new Set<string>();
   const p = rec(payload);
@@ -181,11 +190,12 @@ export function flattenCategories(payload: unknown): SupplierCategory[] {
       const name = text(r, ["title", "name"]);
       if (!id || !ID.test(id) || !name || seen.has(id)) continue;
       seen.add(id);
-      out.push({ id, parentId: parent ?? text(r, ["parent_id"]), name: name.slice(0, 200), depth, position: out.length });
+      if (["0", "false"].includes(String(r.is_active ?? "1"))) continue;
+      out.push({ id, parentId: parent ?? text(r, ["parent_id"]), name: name.slice(0, 200), depth, position: out.length, hasChildren: r.has_children === true || r.has_children === "1" });
       const kids = r.children ?? r.children_data ?? r.categories;
       if (kids && typeof kids === "object") visit(kids, id, depth + 1);
     }
   };
-  visit(d.items ?? (d.id || d.category_id || d.entity_id ? [data] : data), null, 0);
+  visit(d.items ?? (d.id || d.category_id || d.entity_id ? [data] : data), parent, baseDepth);
   return out;
 }

@@ -19,6 +19,19 @@ function productRow(p: SupplierProduct, now: string) {
   };
 }
 
+const RUNNING = "running since ";
+
+/** Marks a sync as running; false when one started less than 30 minutes ago. */
+export async function markSyncStarted(): Promise<boolean> {
+  const db = createServiceClient();
+  if (!db) return false;
+  const { data } = await db.from("parts_shop_settings").select("last_sync_note").maybeSingle();
+  const note = String(data?.last_sync_note ?? "");
+  if (note.startsWith(RUNNING) && Date.now() - Date.parse(note.slice(RUNNING.length)) < 30 * 60_000) return false;
+  await db.from("parts_shop_settings").update({ last_sync_note: RUNNING + new Date().toISOString() }).eq("id", true);
+  return true;
+}
+
 /**
  * Copies MobileSentrix's categories and the products of the selected
  * categories. Products not seen in a complete run are switched off.

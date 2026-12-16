@@ -9,6 +9,8 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
 
 ## Completed work
 
+- 2026-12-16: MobileSentrix sync matched to their real API (checked read-only on the store PC): categories come one level per call (`/api/rest/categories`, then `/api/rest/categories/<id>` for each `has_children`), now walked 3 levels deep so admins can pick e.g. Apple/iPhone; products come as an object keyed by id with `customer_price` (EUR ex VAT, our account price), `in_stock_qty`, `is_saleable`, `model_text` array; non-EUR prices are ignored. The sync now runs in the background (it takes minutes; Cloudflare cuts requests after 100 s) and shows "running since ..." until done. Tests: npm test 112/112 (real reply shapes), typecheck, lint, build, Playwright with fake MobileSentrix in the real shapes 23/23.
+
 - 2026-12-16: MobileSentrix connect fixed: mobilesentrix.eu has no /oauth/authorize/identifier page (404), so "Forbind" now uses standard OAuth 1.0a: /oauth/initiate (HMAC-SHA1, callback) -> /oauth/authorize (owner signs in) -> /api/mobilesentrix/callback -> /oauth/token. The request token is kept sealed in a 15-minute httpOnly cookie. Hide/Publish (owner): the shop is hidden by default ("Skjult"); admins can preview and test /parts once it is set up; customers and the home button only see it when "Publiceret". Migration `20261217090000_parts_shop_publish`. Tests: pgTAP 29_parts_shop 25/25, npm test 110/110 (HMAC-SHA1 checked against the OAuth 1.0 spec example), typecheck, lint, build, Playwright with fake MobileSentrix 22/22. Not yet tried against the real MobileSentrix.
 
 - 2026-12-13: Repair task board with offers (owner; flow like a task marketplace, own wording):

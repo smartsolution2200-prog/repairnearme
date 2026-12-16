@@ -101,8 +101,31 @@ export async function exchangeTokens(request: { key: string; secret: string }, o
   return { accessToken: t.key, accessTokenSecret: t.secret };
 }
 
-export async function fetchCategories(): Promise<SupplierCategory[]> {
-  return flattenCategories(await request("/categories"));
+/**
+ * The category tree. MobileSentrix returns one level per call
+ * (/categories, then /categories/<id> for each has_children), so we walk it
+ * a few levels deep, 4 calls at a time.
+ */
+export async function fetchCategories(maxDepth = 3): Promise<SupplierCategory[]> {
+  const all = flattenCategories(await request("/categories"));
+  const seen = new Set(all.map((c) => c.id));
+  let queue = all.filter((c) => c.hasChildren);
+  for (let depth = 1; depth < maxDepth && queue.length; depth++) {
+    const next: SupplierCategory[] = [];
+    for (let i = 0; i < queue.length; i += 4) {
+      const replies = await Promise.all(queue.slice(i, i + 4).map(async (c) => flattenCategories(await request(`/categories/${encodeURIComponent(c.id)}`), c.id, depth)));
+      for (const kids of replies) {
+        for (const k of kids) {
+          if (seen.has(k.id)) continue;
+          seen.add(k.id);
+          all.push({ ...k, position: all.length });
+          if (k.hasChildren) next.push(k);
+        }
+      }
+    }
+    queue = next;
+  }
+  return all;
 }
 
 const PAGE = 100;

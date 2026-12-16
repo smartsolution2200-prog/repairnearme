@@ -2571,8 +2571,9 @@
         "0": "Kunne ikke gemme kategorierne."
       },
       "sync": {
-        "1": "Hentet fra MobileSentrix.",
-        "0": "Hentning fra MobileSentrix fejlede. Se noten under overskriften."
+        "1": "Hentningen er startet. Den tager nogle minutter. Genindlæs siden for at se resultatet.",
+        "0": "Hentning fra MobileSentrix fejlede. Se noten under overskriften.",
+        "busy": "En hentning kører allerede. Genindlæs siden om lidt."
       },
       "connect": {
         "ok": "MobileSentrix er forbundet.",
