@@ -4,7 +4,7 @@ import { getSiteSettings, isPartsShopPublished } from "@/lib/site-settings";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { toLocale } from "@/lib/auth/redirects";
-import { getCategories, getFeaturedPartners, getModels } from "@/lib/catalogue";
+import { getBrands, getCategories, getFeaturedPartners, getLatestReviews, getModels } from "@/lib/catalogue";
 import { DeviceCards, getDeviceGroups } from "@/components/site/DeviceCards";
 import Icon, { type IconName } from "@/components/site/Icon";
 import { ServiceOptions } from "@/components/site/ServiceOptions";
@@ -89,6 +89,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       </Suspense>
 
       <Suspense fallback={null}>
+        <Brands locale={locale} />
+      </Suspense>
+
+      <Suspense fallback={null}>
         <Categories locale={locale} />
       </Suspense>
 
@@ -150,15 +154,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       </div>
 
       {/* 9. Customer reviews: only real reviews from completed repairs. */}
-      <section aria-labelledby="reviews-heading" className={section}>
-        <h2 id="reviews-heading" className="text-3xl font-bold tracking-tight">
-          {t("reviews.heading")}
-        </h2>
-        <div className="mt-6 flex items-start gap-4 rounded-card border border-border p-6">
-          <Icon name="star" className="h-6 w-6 shrink-0 text-primary" />
-          <p className="text-muted">{t("reviews.empty")}</p>
-        </div>
-      </section>
+      <Suspense fallback={null}>
+        <Reviews locale={locale} />
+      </Suspense>
 
       <Rewards locale={locale} />
 
@@ -582,6 +580,64 @@ async function Devices({ locale }: { locale: Locale }) {
           </ul>
         </div>
       ) : null}
+    </section>
+  );
+}
+
+// 4. Popular phone brands (spec section 10): the catalogue's active brands.
+async function Brands({ locale }: { locale: Locale }) {
+  const [brands, t] = await Promise.all([getBrands(locale), getTranslations({ locale, namespace: "Home.brands" })]);
+  const list = (brands ?? []).filter((b) => b.slug !== "other");
+  if (!list.length) return null;
+  return (
+    <section aria-labelledby="brands-heading" className={section}>
+      <h2 id="brands-heading" className="text-3xl font-bold tracking-tight">{t("heading")}</h2>
+      <p className="mt-2 max-w-2xl text-muted">{t("intro")}</p>
+      <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        {list.map((b) => (
+          <li key={b.slug}>
+            <Link
+              href={{ pathname: "/find-repair", query: { brand: b.slug } }}
+              className="flex min-h-16 items-center justify-center rounded-card border border-border bg-background px-4 text-center font-display text-lg font-bold text-ink transition hover:-translate-y-0.5 hover:border-primary hover:text-primary hover:shadow-sm"
+            >
+              {b.name}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+// 9. Customer reviews: only real reviews from completed repairs (none are invented).
+async function Reviews({ locale }: { locale: Locale }) {
+  const [reviews, t] = await Promise.all([getLatestReviews(), getTranslations({ locale, namespace: "Home.reviews" })]);
+  const day = new Intl.DateTimeFormat(locale === "da" ? "da-DK" : "en-GB", { dateStyle: "medium", timeZone: "Europe/Copenhagen" });
+  return (
+    <section aria-labelledby="reviews-heading" className={section}>
+      <h2 id="reviews-heading" className="text-3xl font-bold tracking-tight">{t("heading")}</h2>
+      {reviews?.length ? (
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {reviews.map((r, i) => (
+            <li key={i} className="flex flex-col gap-3 rounded-card border border-border bg-background p-6">
+              <p className="flex gap-0.5 text-[#f59e0b]" aria-label={t("stars", { rating: r.rating })}>
+                {Array.from({ length: 5 }, (_, n) => (
+                  <Icon key={n} name="star" className={`h-5 w-5 ${n < r.rating ? "" : "opacity-25"}`} />
+                ))}
+              </p>
+              <blockquote className="leading-7 text-ink">“{r.comment}”</blockquote>
+              <p className="mt-auto text-sm text-muted">
+                <Link href={{ pathname: "/repair-shop", query: { id: r.shopId } }} className="link">{r.shopName}</Link> · {day.format(new Date(r.createdAt))}
+              </p>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div className="mt-6 flex items-start gap-4 rounded-card border border-border p-6">
+          <Icon name="star" className="h-6 w-6 shrink-0 text-primary" />
+          <p className="text-muted">{t("empty")}</p>
+        </div>
+      )}
     </section>
   );
 }
