@@ -2503,7 +2503,42 @@
     "exVat": "ekskl. moms",
     "inclVat": "{price} inkl. moms (det du betaler)",
     "tradeNote": "Du ser forhandlerpriser ekskl. moms, fordi du er logget ind som værksted eller erhverv. Moms lægges til ved betaling.",
-    "preview": "Forhåndsvisning: butikken er skjult for kunder. Kun admin kan se den. Publicér den under Admin > Reservedelsbutik."
+    "preview": "Forhåndsvisning: butikken er skjult for kunder. Kun admin kan se den. Publicér den under Admin > Reservedelsbutik.",
+    "subcategories": "Underkategorier",
+    "land": {
+      "newEyebrow": "Nyt i butikken",
+      "newTitle": "Reservedele til din reparation",
+      "newCta": "Se produkterne",
+      "toolsEyebrow": "Til dit værksted",
+      "toolsTitle": "Værktøj og forbrugsvarer",
+      "toolsText": "Udstyr og forbrugsvarer til din næste reparation.",
+      "toolsCta": "Se værktøjet",
+      "tradeEyebrow": "For reparationsbutikker",
+      "tradeTitle": "Forhandlerpriser",
+      "tradeText": "Godkendte reparationsbutikker og erhvervskunder får lavere priser, vist uden moms.",
+      "tradeCta": "Bliv partner",
+      "deviceTitle": "Vælg først din enhed",
+      "deviceText": "Vælg mærke og derefter model for at se de dele, der passer. Eller søg efter delen ovenfor.",
+      "findTitle": "Find den rigtige del",
+      "findText": "Søg på mærke, model eller varenummer",
+      "deliveryTitle": "Levering",
+      "deliveryPickup": "Hent gratis hos {shop}",
+      "deliveryShip": "Vi sender delene til dig for {price}",
+      "deliveryBoth": "Hent gratis, eller vi sender dem for {price}",
+      "returnsTitle": "Retur og reklamation",
+      "returnsText": "Læs vores betingelser",
+      "latest": "Vores dele",
+      "faqTitle": "Levering og betaling",
+      "ask": "Stil os et spørgsmål",
+      "faq": {
+        "payQ": "Hvornår betaler jeg?",
+        "payA": "MobilePay eller dit kort reserverer kun beløbet. Det trækkes, når dine dele er klar til afhentning eller sendt.",
+        "batteryQ": "Dele med batterier",
+        "batteryA": "Batterier pakkes og håndteres sikkert. Montér dem forsigtigt, og brug ikke et batteri, der er beskadiget eller opsvulmet.",
+        "returnsQ": "Retur og reklamation",
+        "returnsA": "Ubrugte dele i original emballage kan returneres inden for 14 dage. Kontakt os, hvis en del er defekt."
+      }
+    }
   },
   "AdminParts": {
     "backToAdmin": "Tilbage til admin",
@@ -2588,7 +2623,10 @@
     },
     "tradeMarkup": "Forhandler-avance % (værksteder og erhvervskonti; tom = samme som kunder)",
     "published": "Reservedelsbutikken er publiceret og åben for kunder.",
-    "preview": "Butikken er klar, men skjult. Kun admin kan se og teste /parts. Vælg \"Publiceret\", når alt virker."
+    "preview": "Butikken er klar, men skjult. Kun admin kan se og teste /parts. Vælg \"Publiceret\", når alt virker.",
+    "working": "Arbejder…",
+    "syncRunning": "Henter…",
+    "syncRunningHelp": "Henter fra MobileSentrix. Det tager nogle minutter. Siden opdateres selv."
   },
   "Tasks": {
     "eyebrow": "Reparationsopgaver",

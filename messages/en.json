@@ -2503,7 +2503,42 @@
     "exVat": "ex VAT",
     "inclVat": "{price} incl. VAT (what you pay)",
     "tradeNote": "You see trade prices ex VAT because you are signed in as a repair shop or business. VAT is added at payment.",
-    "preview": "Preview: the shop is hidden from customers. Only admins can see it. Publish it in Admin > Parts shop."
+    "preview": "Preview: the shop is hidden from customers. Only admins can see it. Publish it in Admin > Parts shop.",
+    "subcategories": "Subcategories",
+    "land": {
+      "newEyebrow": "New in the shop",
+      "newTitle": "Spare parts for your repair",
+      "newCta": "See the products",
+      "toolsEyebrow": "For your workshop",
+      "toolsTitle": "Tools and supplies",
+      "toolsText": "Equipment and consumables for your next repair.",
+      "toolsCta": "See the tools",
+      "tradeEyebrow": "For repair shops",
+      "tradeTitle": "Trade prices",
+      "tradeText": "Approved repair shops and business customers get lower prices, shown without VAT.",
+      "tradeCta": "Become a partner",
+      "deviceTitle": "First, choose your device",
+      "deviceText": "Pick a brand, then the model, to see the parts that fit. Or search for the part above.",
+      "findTitle": "Find the right part",
+      "findText": "Search by brand, model or item number",
+      "deliveryTitle": "Delivery",
+      "deliveryPickup": "Pick up free at {shop}",
+      "deliveryShip": "We send the parts to you for {price}",
+      "deliveryBoth": "Pick up free, or we send them for {price}",
+      "returnsTitle": "Returns and complaints",
+      "returnsText": "Read our terms",
+      "latest": "Our parts",
+      "faqTitle": "Delivery and payment",
+      "ask": "Ask us a question",
+      "faq": {
+        "payQ": "When do I pay?",
+        "payA": "MobilePay or your card only reserves the money. It is taken when your parts are ready for pickup or sent.",
+        "batteryQ": "Parts with batteries",
+        "batteryA": "Batteries are packed and handled safely. Fit them carefully and don't use a battery that is damaged or swollen.",
+        "returnsQ": "Returns and complaints",
+        "returnsA": "Unused parts in their original packaging can be returned within 14 days. Contact us if a part is faulty."
+      }
+    }
   },
   "AdminParts": {
     "backToAdmin": "Back to admin",
@@ -2588,7 +2623,10 @@
     },
     "tradeMarkup": "Trade markup % (repair shops and business accounts; empty = same as customers)",
     "published": "The parts shop is published and open for customers.",
-    "preview": "The shop is ready but hidden. Only admins can see and test /parts. Choose \"Published\" when everything works."
+    "preview": "The shop is ready but hidden. Only admins can see and test /parts. Choose \"Published\" when everything works.",
+    "working": "Working…",
+    "syncRunning": "Fetching…",
+    "syncRunningHelp": "Fetching from MobileSentrix. This takes a few minutes. The page updates by itself."
   },
   "Tasks": {
     "eyebrow": "Repair tasks",

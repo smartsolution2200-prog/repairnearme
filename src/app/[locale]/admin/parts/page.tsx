@@ -4,7 +4,9 @@ import { toLocale } from "@/lib/auth/redirects";
 import { AdminShell } from "@/lib/admin/page-shell";
 import { createClient } from "@/lib/supabase/server";
 import { formatKr } from "@/lib/partners/services";
+import { AutoRefresh, PendingButton } from "@/components/site/PendingButton";
 import { deletePartsKeys, savePartsCategories, savePartsKeys, savePartsSettings, syncPartsNow, updatePartsOrder } from "@/lib/parts/actions";
+import { isSyncRunning } from "@/lib/parts/server";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/admin/parts">): Promise<Metadata> {
   const t = await getTranslations({ locale: toLocale((await params).locale), namespace: "AdminParts" });
@@ -51,6 +53,7 @@ async function Body({ locale, searchParams }: { locale: "da" | "en"; searchParam
   const key = (keys.data as { key_hint: string | null; connected: boolean }[] | null)?.[0];
   const { data: pub } = await supabase.rpc("parts_shop_public");
   const ready = !!(pub as { ready: boolean }[] | null)?.[0]?.ready;
+  const syncing = isSyncRunning(s?.last_sync_note);
   const state = ready ? (s?.enabled ? "published" : "preview") : "notReady";
   const notice = ["saved", "keys", "cats", "sync", "connect", "order"].map((k) => (typeof sp[k] === "string" ? `${k}.${sp[k]}` : null)).find(Boolean);
   const when = new Intl.DateTimeFormat(locale === "da" ? "da-DK" : "en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Copenhagen" });
@@ -69,12 +72,12 @@ async function Body({ locale, searchParams }: { locale: "da" | "en"; searchParam
           <label className={label}>Consumer key<input name="consumerKey" type="password" required autoComplete="off" spellCheck={false} className="field" /></label>
           <label className={label}>Consumer secret<input name="consumerSecret" type="password" required autoComplete="off" spellCheck={false} className="field" /></label>
           <label className={label}>{t("msToken")}<input name="msToken" type="password" autoComplete="off" spellCheck={false} className="field" /></label>
-          <div><button type="submit" className="btn-primary">{t("saveKeys")}</button></div>
+          <div><PendingButton className="btn-primary" pendingLabel={t("working")}>{t("saveKeys")}</PendingButton></div>
         </form>
         <div className="flex flex-wrap gap-3">
           {key ? <a href={`/api/mobilesentrix/connect?locale=${locale}`} className="btn-outline">{key.connected ? t("reconnect") : t("connect")}</a> : null}
           {key ? (
-            <form action={deletePartsKeys}><input type="hidden" name="locale" value={locale} /><button type="submit" className="link text-danger">{t("deleteKeys")}</button></form>
+            <form action={deletePartsKeys}><input type="hidden" name="locale" value={locale} /><PendingButton className="link text-danger" pendingLabel={t("working")}>{t("deleteKeys")}</PendingButton></form>
           ) : null}
         </div>
       </section>
@@ -103,14 +106,15 @@ async function Body({ locale, searchParams }: { locale: "da" | "en"; searchParam
           <label className={label}>{t("consumerName")}<input name="consumerName" defaultValue={s?.consumer_name ?? ""} className="field" /></label>
           <label className={label}>{t("baseUrl")}<input name="baseUrl" type="url" defaultValue={s?.supplier_base_url ?? ""} className="field" /></label>
           <p className="text-sm text-muted sm:col-span-2">{t("priceHelp")}</p>
-          <div><button type="submit" className="btn-primary">{t("save")}</button></div>
+          <div><PendingButton className="btn-primary" pendingLabel={t("working")}>{t("save")}</PendingButton></div>
         </form>
       </section>
 
       <section aria-labelledby="ms-cats" className="surface flex flex-col gap-3 p-4">
         <h2 id="ms-cats" className="text-lg font-semibold">{t("catsHeading")}</h2>
+        {syncing ? <p role="status" className="alert-info flex items-center gap-2"><span aria-hidden className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />{t("syncRunningHelp")}<AutoRefresh /></p> : null}
         <p className="text-sm">{t("syncInfo", { products: count.count ?? 0, when: s?.last_sync_at ? when.format(new Date(s.last_sync_at)) : "—", note: s?.last_sync_note ?? "" })}</p>
-        <form action={syncPartsNow}><input type="hidden" name="locale" value={locale} /><button type="submit" className="btn-outline" disabled={!key?.connected}>{t("syncNow")}</button></form>
+        <form action={syncPartsNow}><input type="hidden" name="locale" value={locale} /><PendingButton className="btn-primary" pendingLabel={t("working")} disabled={!key?.connected || syncing}>{syncing ? t("syncRunning") : t("syncNow")}</PendingButton></form>
         {(cats.data ?? []).length ? (
           <form action={savePartsCategories} className="flex flex-col gap-2">
             <input type="hidden" name="locale" value={locale} />
@@ -121,7 +125,7 @@ async function Body({ locale, searchParams }: { locale: "da" | "en"; searchParam
                 </label>
               ))}
             </div>
-            <div><button type="submit" className="btn-primary">{t("saveCats")}</button></div>
+            <div><PendingButton className="btn-primary" pendingLabel={t("working")}>{t("saveCats")}</PendingButton></div>
             <p className="text-sm text-muted">{t("catsHelp")}</p>
           </form>
         ) : <p className="text-sm text-muted">{t("noCats")}</p>}
@@ -146,7 +150,7 @@ async function Body({ locale, searchParams }: { locale: "da" | "en"; searchParam
                     {o.status === "paid" ? <label className={label}>{t("supplierRef")}<input name="supplierRef" className="field" /></label> : null}
                     {o.status === "ordered" && o.delivery === "shipping" ? <label className={label}>{t("tracking")}<input name="tracking" className="field" /></label> : null}
                     {(NEXT[o.status] ?? []).map((n) => (
-                      <button key={n} type="submit" name="status" value={n} className={n === "cancelled" ? "btn-outline" : "btn-primary"}>{t(`to.${n as "ordered"}`)}</button>
+                      <PendingButton key={n} name="status" value={n} pendingLabel={t("working")} className={n === "cancelled" ? "btn-outline" : "btn-primary"}>{t(`to.${n as "ordered"}`)}</PendingButton>
                     ))}
                   </form>
                 ) : null}
