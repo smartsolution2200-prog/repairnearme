@@ -53,17 +53,16 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
   const { data: own } = await supabase.from("parts_shop_settings").select("enabled").maybeSingle();
   const preview = own !== null && own.enabled === false;
   const info = shop as unknown as { pickup_enabled: boolean; shipping_enabled: boolean; shipping_ore: number; seller_name: string | null };
-  const [cats, counts, rows] = await Promise.all([
-    supabase.from("parts_categories").select("id, name, parent_id, depth").order("position"),
+  const [counts, rows] = await Promise.all([
     supabase.rpc("parts_category_counts"),
     supabase.rpc("parts_catalog", { p_q: q || null, p_category: cat || null, p_limit: PER, p_offset: (page - 1) * PER }),
   ]);
-  type Cat = { id: string; name: string; parent_id: string | null; depth: number; n: number };
-  // Only categories that hold parts for sale, with how many.
-  const n = new Map(((counts.data ?? []) as { id: string; products: number }[]).map((r) => [r.id, Number(r.products)]));
-  const all = ((cats.data ?? []) as Omit<Cat, "n">[]).map((c) => ({ ...c, n: n.get(c.id) ?? 0 }));
-  const byId = new Map(all.map((c) => [c.id, c]));
-  const categories = all.filter((c) => c.n > 0);
+  type Cat = { id: string; name: string; parent_id: string | null; n: number };
+  // Only categories that hold parts for sale, with how many (read via RPC:
+  // customers can't read untick parent/child categories directly).
+  const categories: Cat[] = ((counts.data ?? []) as { id: string; name: string; parent_id: string | null; products: number }[])
+    .map((r) => ({ id: r.id, name: r.name, parent_id: r.parent_id, n: Number(r.products) }));
+  const byId = new Map(categories.map((c) => [c.id, c]));
   const kids = (id: string | null) => categories.filter((c) => (id ? c.parent_id === id : !c.parent_id || !byId.has(c.parent_id)));
   const roots = kids(null);
   // Devices: the brands inside the biggest group (e.g. Replacement Parts > Apple, Samsung).
