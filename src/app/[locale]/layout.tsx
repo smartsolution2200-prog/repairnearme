@@ -84,6 +84,7 @@ export default async function LocaleLayout({
     Addresses: allMessages.Addresses,
     Business: allMessages.Business,
     ShopAlert: allMessages.ShopAlert,
+    ErrorPage: allMessages.ErrorPage,
   };
 
   return (

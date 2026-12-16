@@ -1,6 +1,6 @@
 # RepairNearMe: Project Status
 
-_Last updated: 2026-12-13 (repair task board with offers)_
+_Last updated: 2026-12-17 (whole-site finishing touch)_
 
 ## Current phase
 **Phase 2 is in progress. Step 1 (partner registration with admin approval, PR 7) step 2 (partner business settings, PR 8) step 3 (repairs, prices and brands, with search filters, PR 8) step 4 (team members) step 5 (public repair shop page) and step 6 (job allocation) are built and tested, together with Phase 3 step 1 (booking system and customer tracking, without payment) Phase 3 step 2 (quote approval) and step 3 (booking messages). The step 4 database change was applied by the owner on 2026-12-04.** Phase 1 is complete and live, except the map view (needs a map provider account).
@@ -8,6 +8,15 @@ _Last updated: 2026-12-13 (repair task board with offers)_
 Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built and tested (PR 6).** Steps 1 to 5 are merged and live. After step 6, Phase 1 is complete except the map view (needs a map provider account). Step 3 (auth) is merged and live. Step 1 (project setup) is done. Step 2 (database schema) is **applied to the cloud Supabase project and tested** (see Tests, 2026-12-03). The site is hosted on Vercel and connected to Supabase. Step 3 (sign up, log in, log out, password reset) is **built and checked locally and on a Vercel preview, in PR 2. The full email flow against Supabase is not tested yet** (needs the Supabase URL settings below and a test by the owner).
 
 ## Completed work
+
+- 2026-12-17: Whole-site finishing touch (owner: add missing sections, consistent look, one go):
+  - New pages `/about`, `/contact` (booking help, customer service case, company details with map link, shops) and `/faq` (10 questions, open/close rows). Shared `FaqList` (src/components/site/Faq.tsx). Added to sitemap.
+  - Own "page not found" page (`[locale]/not-found.tsx` + catch-all) and error page (`[locale]/error.tsx`) in the site look, da+en.
+  - Home: real customer reviews (latest written reviews of the featured shops via `partner_reviews_public`; honest empty note when none), "Post a repair task" section, FAQ teaser (5 questions), closing "Ready to get your device fixed?" card next to the partner card. Availability and Rewards moved lower.
+  - Info pages (how it works, business, partner, track, legal, about, contact, FAQ) get the same rounded header band as the home hero.
+  - Footer: new "Company" column (About, Contact, FAQ, Customer service); email and phone no longer run together on phones.
+  - Parts shop stays hidden (unchanged). No migrations, no new dependencies.
+  - Tests: npm test 123/123, typecheck, lint, production build; Playwright against a local fake Supabase: /da, /en/about, /da/contact, /en/faq, /da/how-it-works at 1440px and 390px all 200 with no horizontal overflow; unknown page 404 with own page; FAQ rows open with the keyboard.
 
 - 2026-12-16: MobileSentrix sync matched to their real API (checked read-only on the store PC): categories come one level per call (`/api/rest/categories`, then `/api/rest/categories/<id>` for each `has_children`), now walked 3 levels deep so admins can pick e.g. Apple/iPhone; products come as an object keyed by id with `customer_price` (EUR ex VAT, our account price), `in_stock_qty`, `is_saleable`, `model_text` array; non-EUR prices are ignored. The sync now runs in the background (it takes minutes; Cloudflare cuts requests after 100 s) and shows "running since ..." until done. Tests: npm test 112/112 (real reply shapes), typecheck, lint, build, Playwright with fake MobileSentrix in the real shapes 23/23.
 
@@ -577,3 +586,7 @@ _Previous (done):_ commission on completed repairs, model pictures, SMS notices,
 - Tests: next build with type check OK, eslint OK, npm test 123/123; the reviews function was run as anon in a rolled-back transaction; after the deploy all main pages answer 200 (da/en), an unknown address answers 404 with the new page, the public site answers 200.
 - Outstanding: the FAQ and About texts should be read by the owner; the 404 tab title still shows the site title. No reviews exist yet, so the review cards were not seen with real data. Rollback image `repairnearme-web-rollback:720e378`; DB dump `D:\Server\backups\db_before_site_finish_2026-12-17.dump`.
 - Next: owner sets the UPS prices; then a real end-to-end order, return and refund test.
+
+## 2026-12-17: Combined the two whole-site finish versions
+- The store-PC version (live) is the base. From PR 62, the conflicting pages, home, footer, InfoPage and sitemap were replaced by the live version. Kept from PR 62: `[locale]/error.tsx`, and message keys that the live version lacks. `/contact` now redirects to `/about` (the combined "About us and contact" page). The unused `Faq.tsx` was removed. The PR 62 entry above describes things that are no longer in main: TasksPromo, FaqTeaser, finalCta and the PR 62 LatestReviews.
+- Tests: typecheck, lint, npm test 123/123. Not deployed: the only new things for the live site at the next deploy are `error.tsx` and the `/contact` redirect.
