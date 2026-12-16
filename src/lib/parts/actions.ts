@@ -1,5 +1,6 @@
 "use server";
 
+import { after } from "next/server";
 import { revalidatePath, updateTag } from "next/cache";
 import { SETTINGS_TAG } from "@/lib/site-settings";
 import { redirect as nextRedirect } from "next/navigation";
@@ -10,7 +11,7 @@ import { createClient } from "@/lib/supabase/server";
 import { cleanKey } from "@/lib/payments/key-box";
 import { keySecret } from "@/lib/payments/mobilepay";
 import { sealSupplierKeys, supplierKeys } from "./supplier";
-import { beginPartsPayment, refreshProducts, settlePartsPayment, syncCatalogue } from "./server";
+import { beginPartsPayment, markSyncStarted, refreshProducts, settlePartsPayment, syncCatalogue } from "./server";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
@@ -95,8 +96,12 @@ export async function savePartsCategories(formData: FormData): Promise<void> {
 export async function syncPartsNow(formData: FormData): Promise<void> {
   const locale = toLocale(formData.get("locale"));
   if (!(await isAdmin())) return redirect({ href: "/", locale });
-  const r = await syncCatalogue();
-  return toAdmin(locale, { sync: r.ok ? "1" : "0" });
+  // Walking the whole catalogue takes minutes (longer than a page request may
+  // stay open through Cloudflare), so it runs after the reply; the page shows
+  // the progress note.
+  const started = await markSyncStarted();
+  if (started) after(() => syncCatalogue().then(() => undefined));
+  return toAdmin(locale, { sync: started ? "1" : "busy" });
 }
 
 /** Admin: move an order on. Ready/sent takes the money first; cancel gives it back first. */

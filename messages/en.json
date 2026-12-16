@@ -2571,8 +2571,9 @@
         "0": "Could not save the categories."
       },
       "sync": {
-        "1": "Fetched from MobileSentrix.",
-        "0": "Fetching from MobileSentrix failed. See the note under the heading."
+        "1": "Fetching has started. It takes a few minutes. Reload the page to see the result.",
+        "0": "Fetching from MobileSentrix failed. See the note under the heading.",
+        "busy": "A fetch is already running. Reload the page in a moment."
       },
       "connect": {
         "ok": "MobileSentrix is connected.",
