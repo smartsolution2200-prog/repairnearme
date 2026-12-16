@@ -13,13 +13,13 @@ export default async function AuthNav({ locale }: { locale: Locale }) {
   const signedIn = await isSignedIn().catch(() => false);
   return signedIn ? (
     <Link href="/account" className={linkClass}>
-      <Icon name="user" className="h-5 w-5" />
-      <span className="sr-only sm:not-sr-only">{t("nav.account")}</span>
+      <Icon name="user" className="h-5 w-5 shrink-0" />
+      <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">{t("nav.account")}</span>
     </Link>
   ) : (
     <Link href="/login" className={linkClass}>
-      <Icon name="user" className="h-5 w-5" />
-      <span className="sr-only sm:not-sr-only">{t("nav.login")}</span>
+      <Icon name="user" className="h-5 w-5 shrink-0" />
+      <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">{t("nav.login")}</span>
     </Link>
   );
 }
