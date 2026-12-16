@@ -44,7 +44,8 @@ async function Body({ locale, searchParams }: { locale: "da" | "en"; searchParam
     supabase.from("parts_shop_settings").select("*").maybeSingle(),
     supabase.rpc("admin_parts_credentials_status"),
     supabase.from("partners").select("id, display_name").eq("status", "approved").order("display_name"),
-    supabase.from("parts_categories").select("id, name, depth, selected").order("position").limit(3000),
+    // Models (depth 3) are left out: ticking a series sells all its models.
+    supabase.from("parts_categories").select("id, name, depth, selected").lte("depth", 2).order("position").limit(3000),
     supabase.from("parts_orders").select("id, reference, status, delivery, total_ore, contact_name, contact_phone, ship_address, ship_postcode, ship_city, supplier_order_ref, created_at, items:parts_order_items(name, sku, supplier_id, quantity)")
       .neq("status", "completed").neq("status", "cancelled").order("created_at", { ascending: false }).limit(50),
     supabase.from("parts_products").select("id", { count: "exact", head: true }).eq("active", true),

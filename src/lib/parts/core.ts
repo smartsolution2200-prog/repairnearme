@@ -34,7 +34,7 @@ export type SupplierProduct = {
   imageUrl: string | null;
 };
 
-export type SupplierCategory = { id: string; parentId: string | null; name: string; depth: number; position: number; hasChildren: boolean };
+export type SupplierCategory = { id: string; parentId: string | null; name: string; depth: number; position: number; hasChildren: boolean; imageUrl?: string | null };
 
 export function oauthEncode(v: string): string {
   return encodeURIComponent(v).replace(/[!'()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
@@ -191,7 +191,7 @@ export function flattenCategories(payload: unknown, parent: string | null = null
       if (!id || !ID.test(id) || !name || seen.has(id)) continue;
       seen.add(id);
       if (["0", "false"].includes(String(r.is_active ?? "1"))) continue;
-      out.push({ id, parentId: parent ?? text(r, ["parent_id"]), name: name.slice(0, 200), depth, position: out.length, hasChildren: r.has_children === true || r.has_children === "1" });
+      out.push({ id, parentId: parent ?? text(r, ["parent_id"]), name: name.slice(0, 200), depth, position: out.length, hasChildren: r.has_children === true || r.has_children === "1", imageUrl: safeImageUrl(text(r, ["image_url", "image"])) });
       const kids = r.children ?? r.children_data ?? r.categories;
       if (kids && typeof kids === "object") visit(kids, id, depth + 1);
     }

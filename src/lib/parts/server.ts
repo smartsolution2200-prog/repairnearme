@@ -49,10 +49,11 @@ export async function syncCatalogue(): Promise<{ ok: boolean; note: string }> {
   let note: string;
   let ok = false;
   try {
-    const cats = await fetchCategories();
+    const { data: ticked } = await db.from("parts_categories").select("id").eq("selected", true);
+    const cats = await fetchCategories(3, new Set((ticked ?? []).map((c) => String(c.id))));
     for (let i = 0; i < cats.length; i += 500) {
       const { error } = await db.from("parts_categories").upsert(
-        cats.slice(i, i + 500).map((c) => ({ id: c.id, parent_id: c.parentId, name: c.name, depth: c.depth, position: c.position, synced_at: started })),
+        cats.slice(i, i + 500).map((c) => ({ id: c.id, parent_id: c.parentId, name: c.name, depth: c.depth, position: c.position, image_url: c.imageUrl ?? null, synced_at: started })),
         { onConflict: "id" });
       if (error) throw new Error(`categories ${error.code}`);
     }

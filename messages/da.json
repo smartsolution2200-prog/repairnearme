@@ -2519,6 +2519,8 @@
       "tradeCta": "Bliv partner",
       "deviceTitle": "Vælg først din enhed",
       "otherTitle": "Flere kategorier",
+      "viewAll": "Se alle dele til {name}",
+      "noModels": "Ingen modeller her endnu. Se alle dele i stedet.",
       "deviceText": "Vælg mærke og derefter model for at se de dele, der passer. Eller søg efter delen ovenfor.",
       "findTitle": "Find den rigtige del",
       "findText": "Søg på mærke, model eller varenummer",

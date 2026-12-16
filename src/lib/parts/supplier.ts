@@ -104,13 +104,17 @@ export async function exchangeTokens(request: { key: string; secret: string }, o
 /**
  * The category tree. MobileSentrix returns one level per call
  * (/categories, then /categories/<id> for each has_children), so we walk it
- * a few levels deep, 4 calls at a time.
+ * a few levels deep, 4 calls at a time. Under the categories the admin
+ * ticked we go `deeper` levels further, down to the exact models
+ * (Replacement Parts > Apple > iPhone > iPhone 15 Pro).
  */
-export async function fetchCategories(maxDepth = 3): Promise<SupplierCategory[]> {
+export async function fetchCategories(maxDepth = 3, selected: Set<string> = new Set(), deeper = 1, cap = 6000): Promise<SupplierCategory[]> {
   const all = flattenCategories(await request("/categories"));
   const seen = new Set(all.map((c) => c.id));
+  const sold = new Set(all.filter((c) => selected.has(c.id)).map((c) => c.id));
   let queue = all.filter((c) => c.hasChildren);
-  for (let depth = 1; depth < maxDepth && queue.length; depth++) {
+  for (let depth = 1; depth < maxDepth + deeper && queue.length && all.length < cap; depth++) {
+    if (depth >= maxDepth) queue = queue.filter((c) => sold.has(c.id));
     const next: SupplierCategory[] = [];
     for (let i = 0; i < queue.length; i += 4) {
       const replies = await Promise.all(queue.slice(i, i + 4).map(async (c) => flattenCategories(await request(`/categories/${encodeURIComponent(c.id)}`), c.id, depth)));
@@ -119,6 +123,7 @@ export async function fetchCategories(maxDepth = 3): Promise<SupplierCategory[]>
           if (seen.has(k.id)) continue;
           seen.add(k.id);
           all.push({ ...k, position: all.length });
+          if (selected.has(k.id) || (k.parentId && sold.has(k.parentId))) sold.add(k.id);
           if (k.hasChildren) next.push(k);
         }
       }
