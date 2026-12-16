@@ -5,7 +5,7 @@ import { siteBaseUrl } from "@/lib/site";
 // Public pages only. Account, partner, admin and booking pages are left out.
 const PAGES = [
   "", "/devices", "/find-repair", "/tasks", "/how-it-works", "/business", "/become-partner", "/track",
-  "/privacy", "/cookies", "/terms",
+  "/privacy", "/cookies", "/terms", "/photo-credits",
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
