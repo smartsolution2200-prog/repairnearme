@@ -4,7 +4,8 @@ import { getSiteSettings, isPartsShopPublished } from "@/lib/site-settings";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { toLocale } from "@/lib/auth/redirects";
-import { getCategories, getFeaturedPartners, getModels } from "@/lib/catalogue";
+import { getCategories, getFeaturedPartners, getModels, getReviews } from "@/lib/catalogue";
+import { FaqList } from "@/components/site/Faq";
 import { DeviceCards, getDeviceGroups } from "@/components/site/DeviceCards";
 import Icon, { type IconName } from "@/components/site/Icon";
 import { ServiceOptions } from "@/components/site/ServiceOptions";
@@ -127,9 +128,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         <ServiceOptions locale={locale} />
       </section>
 
+      <TasksPromo locale={locale} />
+
       <ProtectionPromise locale={locale} />
       <PartQuality locale={locale} />
-      <Availability locale={locale} />
 
       {/* 7 + 8. Pickup and delivery, business repairs */}
       <div className={`${section} grid gap-6 md:grid-cols-2`}>
@@ -150,34 +152,143 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       </div>
 
       {/* 9. Customer reviews: only real reviews from completed repairs. */}
-      <section aria-labelledby="reviews-heading" className={section}>
-        <h2 id="reviews-heading" className="text-3xl font-bold tracking-tight">
-          {t("reviews.heading")}
-        </h2>
-        <div className="mt-6 flex items-start gap-4 rounded-card border border-border p-6">
-          <Icon name="star" className="h-6 w-6 shrink-0 text-primary" />
-          <p className="text-muted">{t("reviews.empty")}</p>
-        </div>
-      </section>
+      <Suspense fallback={null}>
+        <LatestReviews locale={locale} />
+      </Suspense>
 
+      <Availability locale={locale} />
       <Rewards locale={locale} />
 
-      {/* 10. Become a repair partner */}
-      <section aria-labelledby="partner-heading" className={section}>
-        <div className="flex flex-col gap-4 rounded-[1.75rem] bg-ink bg-[radial-gradient(circle_at_85%_20%,rgba(36,72,216,0.55),transparent_55%)] p-8 text-white sm:p-12">
+      <FaqTeaser locale={locale} />
+
+      {/* Closing call to action + 10. Become a repair partner */}
+      <div className={`${section} grid gap-6 lg:grid-cols-2`}>
+        <section aria-labelledby="final-heading" className="flex flex-col gap-4 rounded-[1.75rem] bg-primary bg-[radial-gradient(circle_at_90%_10%,rgba(255,255,255,0.22),transparent_50%)] p-8 text-white sm:p-12">
+          <h2 id="final-heading" className="text-3xl font-bold tracking-tight">{t("finalCta.heading")}</h2>
+          <p className="max-w-xl text-lg opacity-90">{t("finalCta.body")}</p>
+          <div className="mt-auto flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <Link href="/devices" className="btn self-start bg-background text-ink hover:bg-secondary-soft">
+              {t("finalCta.primary")}
+              <Icon name="arrowRight" className="h-5 w-5" />
+            </Link>
+            <Link href="/contact" className="btn self-start border border-white/70 text-white hover:bg-white/10">
+              {t("finalCta.secondary")}
+            </Link>
+          </div>
+        </section>
+        <section aria-labelledby="partner-heading" className="flex flex-col gap-4 rounded-[1.75rem] bg-ink bg-[radial-gradient(circle_at_85%_20%,rgba(36,72,216,0.55),transparent_55%)] p-8 text-white sm:p-12">
           <h2 id="partner-heading" className="text-3xl font-bold tracking-tight">
             {t("partner.heading")}
           </h2>
           <p className="max-w-2xl text-lg opacity-90">{t("partner.body")}</p>
           <Link
             href="/become-partner"
-            className="btn self-start bg-background text-ink hover:bg-secondary-soft"
+            className="btn mt-auto self-start bg-background text-ink hover:bg-secondary-soft"
           >
             {t("partner.cta")}
           </Link>
-        </div>
-      </section>
+        </section>
+      </div>
     </div>
+  );
+}
+
+// Post a repair task: for problems without a listed price (task board).
+async function TasksPromo({ locale }: { locale: Locale }) {
+  const t = await getTranslations({ locale, namespace: "Home.tasksPromo" });
+  const points = t.raw("points") as string[];
+  return (
+    <section aria-labelledby="tasks-heading" className={section}>
+      <div className="grid gap-6 rounded-[1.75rem] border border-border bg-secondary-soft p-6 sm:p-10 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+        <div className="flex flex-col gap-3">
+          <p className="eyebrow">{t("eyebrow")}</p>
+          <h2 id="tasks-heading" className="text-3xl font-bold tracking-tight">{t("heading")}</h2>
+          <p className="max-w-2xl text-lg leading-8 text-muted">{t("body")}</p>
+          <Link href="/tasks" className="btn-primary mt-2 self-start">
+            <Icon name="pen" className="h-5 w-5" />
+            {t("cta")}
+          </Link>
+        </div>
+        <ul className="flex flex-col gap-3">
+          {points.map((p) => (
+            <li key={p} className="flex items-center gap-3 rounded-card bg-background px-4 py-3 font-semibold text-ink shadow-sm">
+              <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-success-soft text-success">
+                <Icon name="check" className="h-5 w-5" />
+              </span>
+              {p}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+// Latest written reviews of the featured shops. Real reviews only; when there
+// are none yet, an honest note is shown instead.
+async function LatestReviews({ locale }: { locale: Locale }) {
+  const t = await getTranslations({ locale, namespace: "Home" });
+  const partners = (await getFeaturedPartners()) ?? [];
+  const lists = await Promise.all(partners.map((p) => getReviews(p.id)));
+  const reviews = lists
+    .flatMap((list, i) => (list ?? []).map((r) => ({ ...r, shop: partners[i] })))
+    .filter((r) => r.comment && r.comment.trim())
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+    .slice(0, 3);
+  const date = new Intl.DateTimeFormat(locale === "da" ? "da-DK" : "en-GB", {
+    dateStyle: "medium",
+    timeZone: "Europe/Copenhagen",
+  });
+  return (
+    <section aria-labelledby="reviews-heading" className={section}>
+      <h2 id="reviews-heading" className="text-3xl font-bold tracking-tight">
+        {t("reviews.heading")}
+      </h2>
+      {reviews.length ? (
+        <>
+          <p className="mt-2 max-w-2xl text-muted">{t("reviewsLive.intro")}</p>
+          <ul className="mt-6 grid gap-4 md:grid-cols-3">
+            {reviews.map((r, i) => (
+              <li key={i} className="surface flex flex-col gap-3">
+                <p className="flex gap-0.5 text-[#b45309]" role="img" aria-label={t("reviewsLive.stars", { rating: r.rating })}>
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <Icon key={n} name="star" className={`h-5 w-5 ${n <= r.rating ? "fill-current" : "opacity-30"}`} />
+                  ))}
+                </p>
+                <blockquote className="leading-7 text-ink">&ldquo;{r.comment}&rdquo;</blockquote>
+                <p className="mt-auto text-sm text-muted">
+                  <Link href={{ pathname: "/repair-shop", query: { id: r.shop.id } }} className="link">
+                    {t("reviewsLive.shop", { name: r.shop.name })}
+                  </Link>
+                  {" · "}
+                  {date.format(new Date(r.createdAt))}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : (
+        <div className="mt-6 flex items-start gap-4 rounded-card border border-border p-6">
+          <Icon name="star" className="h-6 w-6 shrink-0 text-primary" />
+          <p className="text-muted">{t("reviews.empty")}</p>
+        </div>
+      )}
+    </section>
+  );
+}
+
+async function FaqTeaser({ locale }: { locale: Locale }) {
+  const t = await getTranslations({ locale, namespace: "Faq" });
+  return (
+    <section aria-labelledby="faq-heading" className={`${section} grid gap-8 lg:grid-cols-[1fr_1.6fr]`}>
+      <div className="flex flex-col gap-3">
+        <p className="eyebrow">{t("eyebrow")}</p>
+        <h2 id="faq-heading" className="text-3xl font-bold tracking-tight">{t("heading")}</h2>
+        <p className="text-muted">{t("intro")}</p>
+        <Link href="/faq" className="btn-outline mt-2 self-start">{t("more")}</Link>
+      </div>
+      <FaqList locale={locale} limit={5} />
+    </section>
   );
 }
 

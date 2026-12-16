@@ -198,7 +198,12 @@
     "copyright": "© RepairNearMe",
     "company": "RepairNearMe is part of {name}",
     "cvr": "CVR {cvr}",
-    "phone": "Tel. {phone}"
+    "phone": "Tel. {phone}",
+    "companyHeading": "Company",
+    "about": "About us",
+    "contact": "Contact",
+    "faq": "Questions and answers",
+    "support": "Customer service"
   },
   "Home": {
     "hero": {
@@ -390,6 +395,28 @@
     "nearby": {
       "heading": "Repair shops near you",
       "intro": "Every shop on the map has been reviewed and approved. Tap a shop to see prices and book."
+    },
+    "tasksPromo": {
+      "eyebrow": "Unusual problem?",
+      "heading": "Post a repair task and get offers",
+      "body": "Describe what is wrong, add photos and your budget. Approved shops send you their price, and you pick the offer you like.",
+      "cta": "Post a repair task",
+      "points": [
+        "Free to post",
+        "Offers from approved shops",
+        "You choose, no obligation"
+      ]
+    },
+    "reviewsLive": {
+      "intro": "Written by customers after a completed repair. We never edit or invent reviews.",
+      "shop": "about {name}",
+      "stars": "{rating} out of 5 stars"
+    },
+    "finalCta": {
+      "heading": "Ready to get your device fixed?",
+      "body": "Choose your device, see the price and book in a few minutes.",
+      "primary": "Choose your device",
+      "secondary": "Contact us"
     }
   },
   "Services": {
@@ -749,6 +776,57 @@
         }
       ],
       "back": "Back to the homepage"
+    },
+    "about": {
+      "title": "About RepairNearMe",
+      "intro": "RepairNearMe makes it easy to get electronics repaired by a good local shop in Copenhagen: compare prices, book online and follow your repair until the device is back.",
+      "sections": [
+        {
+          "heading": "Why we built it",
+          "body": [
+            "Getting a phone or computer repaired should not mean calling around for prices or guessing what happens to your device. On RepairNearMe you see the price before you book, you approve any extra work first, and you can follow each step."
+          ]
+        },
+        {
+          "heading": "Approved local shops",
+          "body": [
+            "The repairs are carried out by independent repair shops. We check every shop before it is shown, and customers can review a shop after a completed repair."
+          ]
+        },
+        {
+          "heading": "Who is behind it",
+          "body": [
+            "RepairNearMe is part of ITSMARTSOLUTIONS (CVR 39832860), Thorsgade 2 kl., 2200 København N."
+          ]
+        }
+      ],
+      "back": "Back to the front page"
+    },
+    "contact": {
+      "title": "Contact us",
+      "intro": "Questions about a booking, a shop or the website? We are happy to help.",
+      "booking": "About a booking",
+      "bookingBody": "Write to the shop from your booking page. That is the fastest way to reach the people repairing your device.",
+      "bookingCta": "My bookings",
+      "support": "Customer service",
+      "supportBody": "Open a case and we answer you here on the site. You can follow the case and reply to us.",
+      "supportCta": "Open a case",
+      "company": "Company details",
+      "email": "Email",
+      "phone": "Phone",
+      "address": "Address",
+      "cvr": "CVR",
+      "map": "Open in Google Maps",
+      "shops": "Are you a repair shop?",
+      "shopsBody": "Read how to become a partner and apply online.",
+      "shopsCta": "Become a partner",
+      "back": "Back to the front page"
+    },
+    "faq": {
+      "title": "Questions and answers",
+      "intro": "Short answers to what customers ask us most. Can't find your answer? Contact us.",
+      "contactCta": "Contact us",
+      "back": "Back to the front page"
     }
   },
   "Search": {
@@ -3002,5 +3080,66 @@
       "adminSubject": "New return request {ref}",
       "adminText": "New return request {ref} on order {order} from {name}. Handle it under Returns."
     }
+  },
+  "Faq": {
+    "eyebrow": "Questions and answers",
+    "heading": "Good to know before you book",
+    "intro": "Short answers to what customers ask us most.",
+    "more": "See all questions",
+    "items": [
+      {
+        "q": "How much does my repair cost?",
+        "a": "You see the shop's price incl. VAT for your exact model before you book. If a repair only has a \"from\" price, the shop sends you a fixed price first, and nothing happens until you approve it."
+      },
+      {
+        "q": "When do I pay?",
+        "a": "With a fixed price you can pay when you book, with MobilePay or card. The money is only reserved. It is taken when the shop marks your repair as done, and released if the shop declines or you cancel. Many shops also let you pay in the shop."
+      },
+      {
+        "q": "Who repairs my device?",
+        "a": "Independent repair shops that RepairNearMe has checked and approved before they are shown on the site. RepairNearMe runs the booking, messages and tracking."
+      },
+      {
+        "q": "How do I follow my repair?",
+        "a": "Open Track my repair or My bookings. You see each step, and you get a message when the status changes. You can also write to the shop from your booking."
+      },
+      {
+        "q": "Can I cancel?",
+        "a": "Yes. You can cancel from your booking page until the shop has your device. A reserved payment is then released."
+      },
+      {
+        "q": "Is there a warranty?",
+        "a": "Any warranty on the repair is given by the shop and shown with the shop. Your statutory rights as a consumer under Danish law always apply as well."
+      },
+      {
+        "q": "My problem is not on the list. What now?",
+        "a": "Post a repair task: describe the problem, add photos and a budget if you like. Approved shops send you offers, and you choose the one you want."
+      },
+      {
+        "q": "Do you repair for companies?",
+        "a": "Yes. With a company account your team can book repairs, keep a list of company devices and see all repairs in one place."
+      },
+      {
+        "q": "I run a repair shop. Can I join?",
+        "a": "Yes. Apply under Become a partner. We check every shop before it is shown to customers."
+      },
+      {
+        "q": "What happens to my data?",
+        "a": "Shops only see what they need for your repair. Read more in our privacy policy."
+      }
+    ]
+  },
+  "NotFound": {
+    "title": "We could not find that page",
+    "body": "The link may be old, or the page has moved. Try one of these instead.",
+    "home": "Front page",
+    "find": "Find a repair",
+    "contact": "Contact us"
+  },
+  "ErrorPage": {
+    "title": "Something went wrong",
+    "body": "Sorry, the page could not be shown right now. Please try again in a moment.",
+    "retry": "Try again",
+    "home": "Front page"
   }
 }

@@ -198,7 +198,12 @@
     "copyright": "© RepairNearMe",
     "company": "RepairNearMe er en del af {name}",
     "cvr": "CVR {cvr}",
-    "phone": "Tlf. {phone}"
+    "phone": "Tlf. {phone}",
+    "companyHeading": "Virksomhed",
+    "about": "Om os",
+    "contact": "Kontakt",
+    "faq": "Spørgsmål og svar",
+    "support": "Kundeservice"
   },
   "Home": {
     "hero": {
@@ -390,6 +395,28 @@
     "nearby": {
       "heading": "Værksteder nær dig",
       "intro": "Alle værksteder på kortet er gennemgået og godkendt. Tryk på et værksted for at se priser og booke."
+    },
+    "tasksPromo": {
+      "eyebrow": "Usædvanligt problem?",
+      "heading": "Opret en reparationsopgave og få tilbud",
+      "body": "Beskriv hvad der er galt, og tilføj billeder og dit budget. Godkendte værksteder sender dig deres pris, og du vælger det tilbud, du kan lide.",
+      "cta": "Opret en reparationsopgave",
+      "points": [
+        "Gratis at oprette",
+        "Tilbud fra godkendte værksteder",
+        "Du vælger, helt uforpligtende"
+      ]
+    },
+    "reviewsLive": {
+      "intro": "Skrevet af kunder efter en gennemført reparation. Vi retter eller opdigter aldrig anmeldelser.",
+      "shop": "om {name}",
+      "stars": "{rating} ud af 5 stjerner"
+    },
+    "finalCta": {
+      "heading": "Klar til at få din enhed fikset?",
+      "body": "Vælg din enhed, se prisen og book på få minutter.",
+      "primary": "Vælg din enhed",
+      "secondary": "Kontakt os"
     }
   },
   "Services": {
@@ -748,6 +775,57 @@
           ]
         }
       ],
+      "back": "Tilbage til forsiden"
+    },
+    "about": {
+      "title": "Om RepairNearMe",
+      "intro": "RepairNearMe gør det nemt at få repareret elektronik hos et godt lokalt værksted i København: sammenlign priser, book online og følg reparationen, til enheden er tilbage.",
+      "sections": [
+        {
+          "heading": "Hvorfor vi har lavet den",
+          "body": [
+            "Det skal ikke være nødvendigt at ringe rundt efter priser eller gætte på, hvad der sker med din telefon eller computer. På RepairNearMe ser du prisen, før du booker, du godkender ekstra arbejde først, og du kan følge hvert trin."
+          ]
+        },
+        {
+          "heading": "Godkendte lokale værksteder",
+          "body": [
+            "Reparationerne udføres af selvstændige reparationsværksteder. Vi tjekker hvert værksted, før det vises, og kunderne kan anmelde værkstedet efter en gennemført reparation."
+          ]
+        },
+        {
+          "heading": "Hvem står bag",
+          "body": [
+            "RepairNearMe er en del af ITSMARTSOLUTIONS (CVR 39832860), Thorsgade 2 kl., 2200 København N."
+          ]
+        }
+      ],
+      "back": "Tilbage til forsiden"
+    },
+    "contact": {
+      "title": "Kontakt os",
+      "intro": "Spørgsmål om en booking, et værksted eller hjemmesiden? Vi hjælper gerne.",
+      "booking": "Om en booking",
+      "bookingBody": "Skriv til værkstedet fra din bookingside. Det er den hurtigste vej til dem, der reparerer din enhed.",
+      "bookingCta": "Mine bookinger",
+      "support": "Kundeservice",
+      "supportBody": "Opret en sag, så svarer vi dig her på siden. Du kan følge sagen og skrive tilbage.",
+      "supportCta": "Opret en sag",
+      "company": "Firmaoplysninger",
+      "email": "E-mail",
+      "phone": "Telefon",
+      "address": "Adresse",
+      "cvr": "CVR",
+      "map": "Åbn i Google Maps",
+      "shops": "Har du et reparationsværksted?",
+      "shopsBody": "Læs hvordan du bliver partner, og ansøg online.",
+      "shopsCta": "Bliv partner",
+      "back": "Tilbage til forsiden"
+    },
+    "faq": {
+      "title": "Spørgsmål og svar",
+      "intro": "Korte svar på det, kunderne oftest spørger om. Finder du ikke dit svar? Kontakt os.",
+      "contactCta": "Kontakt os",
       "back": "Tilbage til forsiden"
     }
   },
@@ -3002,5 +3080,66 @@
       "adminSubject": "Ny returanmodning {ref}",
       "adminText": "Ny returanmodning {ref} på ordre {order} fra {name}. Behandl den under Returneringer."
     }
+  },
+  "Faq": {
+    "eyebrow": "Spørgsmål og svar",
+    "heading": "Godt at vide, før du booker",
+    "intro": "Korte svar på det, kunderne oftest spørger om.",
+    "more": "Se alle spørgsmål",
+    "items": [
+      {
+        "q": "Hvad koster min reparation?",
+        "a": "Du ser værkstedets pris inkl. moms for netop din model, før du booker. Har en reparation kun en \"fra\"-pris, sender værkstedet dig først en fast pris, og der sker intet, før du har godkendt den."
+      },
+      {
+        "q": "Hvornår betaler jeg?",
+        "a": "Med en fast pris kan du betale, når du booker, med MobilePay eller kort. Beløbet bliver kun reserveret. Det trækkes, når værkstedet melder reparationen færdig, og frigives, hvis værkstedet afviser, eller du afbestiller. Mange værksteder lader dig også betale i butikken."
+      },
+      {
+        "q": "Hvem reparerer min enhed?",
+        "a": "Selvstændige reparationsværksteder, som RepairNearMe har tjekket og godkendt, før de vises på siden. RepairNearMe står for booking, beskeder og sporing."
+      },
+      {
+        "q": "Hvordan følger jeg min reparation?",
+        "a": "Åbn Følg min reparation eller Mine bookinger. Du ser hvert trin og får besked, når status ændrer sig. Du kan også skrive til værkstedet fra din booking."
+      },
+      {
+        "q": "Kan jeg afbestille?",
+        "a": "Ja. Du kan afbestille fra din bookingside, indtil værkstedet har din enhed. En reserveret betaling bliver så frigivet."
+      },
+      {
+        "q": "Er der garanti?",
+        "a": "Eventuel garanti på reparationen gives af værkstedet og står hos værkstedet. Dine lovbestemte rettigheder som forbruger efter dansk lov gælder altid også."
+      },
+      {
+        "q": "Mit problem står ikke på listen. Hvad nu?",
+        "a": "Opret en reparationsopgave: beskriv problemet, tilføj gerne billeder og et budget. Godkendte værksteder sender dig tilbud, og du vælger det, du vil have."
+      },
+      {
+        "q": "Reparerer I for virksomheder?",
+        "a": "Ja. Med en virksomhedskonto kan jeres team booke reparationer, holde en liste over firmaets enheder og se alle reparationer samlet."
+      },
+      {
+        "q": "Jeg har et reparationsværksted. Kan jeg komme med?",
+        "a": "Ja. Ansøg under Bliv partner. Vi tjekker hvert værksted, før det vises for kunderne."
+      },
+      {
+        "q": "Hvad sker der med mine data?",
+        "a": "Værkstederne ser kun det, de skal bruge til din reparation. Læs mere i vores privatlivspolitik."
+      }
+    ]
+  },
+  "NotFound": {
+    "title": "Vi kunne ikke finde siden",
+    "body": "Linket er måske gammelt, eller siden er flyttet. Prøv en af disse i stedet.",
+    "home": "Forside",
+    "find": "Find en reparation",
+    "contact": "Kontakt os"
+  },
+  "ErrorPage": {
+    "title": "Noget gik galt",
+    "body": "Beklager, siden kunne ikke vises lige nu. Prøv igen om lidt.",
+    "retry": "Prøv igen",
+    "home": "Forside"
   }
 }
