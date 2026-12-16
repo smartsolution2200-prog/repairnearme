@@ -39,6 +39,7 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
   const q = typeof sp.q === "string" ? sp.q.slice(0, 100) : "";
   const cat = typeof sp.cat === "string" && /^[A-Za-z0-9_-]{1,40}$/.test(sp.cat) ? sp.cat : "";
   const page = Math.max(1, Math.min(500, Number(sp.page) || 1));
+  const type = typeof sp.type === "string" && (TYPES as readonly string[]).includes(sp.type) ? sp.type : "";
   const supabase = await createClient();
   const { data: pub } = await supabase.rpc("parts_shop_public");
   const shop = (pub as { ready: boolean }[] | null)?.[0];
@@ -54,29 +55,29 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
   const preview = own !== null && own.enabled === false;
   const info = shop as unknown as { pickup_enabled: boolean; shipping_enabled: boolean; shipping_ore: number; seller_name: string | null };
   const [counts, rows] = await Promise.all([
-    supabase.rpc("parts_category_counts"),
-    supabase.rpc("parts_catalog", { p_q: q || null, p_category: cat || null, p_limit: PER, p_offset: (page - 1) * PER }),
+    allCategoryCounts(supabase),
+    supabase.rpc("parts_catalog", { p_q: q || null, p_category: cat || null, p_limit: PER, p_offset: (page - 1) * PER, p_type: type || null }),
   ]);
-  type Cat = { id: string; name: string; parent_id: string | null; n: number };
   // Only categories that hold parts for sale, with how many (read via RPC:
-  // customers can't read untick parent/child categories directly).
-  const categories: Cat[] = ((counts.data ?? []) as { id: string; name: string; parent_id: string | null; products: number }[])
-    .map((r) => ({ id: r.id, name: r.name, parent_id: r.parent_id, n: Number(r.products) }));
+  // customers can't read unticked parent/child categories directly).
+  const categories = counts;
   const byId = new Map(categories.map((c) => [c.id, c]));
   const kids = (id: string | null) => categories.filter((c) => (id ? c.parent_id === id : !c.parent_id || !byId.has(c.parent_id)));
   const roots = kids(null);
   // Devices: the brands inside the biggest group (e.g. Replacement Parts > Apple, Samsung).
   const main = roots.reduce<Cat | undefined>((a, c) => (!a || c.n > a.n ? c : a), undefined);
-  const brands = main && kids(main.id).length ? kids(main.id) : roots;
-  const more = brands === roots ? [] : roots.filter((c) => c !== main);
+  const tabId = typeof sp.tab === "string" && roots.some((c) => c.id === sp.tab) ? sp.tab : main?.id;
+  const tabKids = tabId ? kids(tabId) : [];
   const current = cat ? byId.get(cat) : undefined;
   const children = cat ? kids(cat) : [];
+  const siblings = current ? kids(current.parent_id && byId.has(current.parent_id) ? current.parent_id : null) : [];
+  const parentCat = current?.parent_id ? byId.get(current.parent_id) : undefined;
   const trail: { id: string; name: string }[] = [];
   for (let c = current; c && trail.length < 6; c = c.parent_id ? byId.get(c.parent_id) : undefined) trail.unshift(c);
   const tools = roots.find((c) => /tool|supplie|værktøj/i.test(c.name));
   const items = (rows.data ?? []) as Row[];
   const total = items[0]?.total_count ?? 0;
-  const landing = !q && !cat && page === 1;
+  const landing = !q && !cat && !type && page === 1;
   const chip = "inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3.5 text-sm font-semibold transition hover:-translate-y-0.5 hover:shadow-sm";
   const delivery = info.shipping_enabled
     ? info.pickup_enabled ? t("land.deliveryBoth", { price: formatKr(info.shipping_ore, locale) }) : t("land.deliveryShip", { price: formatKr(info.shipping_ore, locale) })
@@ -116,36 +117,36 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
       {items[0]?.trade ? <p className="alert-info">{t("tradeNote")}</p> : null}
       <form method="get" role="search" className="flex max-w-2xl gap-2">
         {cat ? <input type="hidden" name="cat" value={cat} /> : null}
+        {type ? <input type="hidden" name="type" value={type} /> : null}
         <label className="sr-only" htmlFor="parts-q">{t("search")}</label>
         <input id="parts-q" name="q" defaultValue={q} placeholder={t("searchPlaceholder")} className="field flex-1" />
         <button type="submit" className="btn-primary">{t("search")}</button>
       </form>
-      {landing && brands.length ? (
-        <section aria-labelledby="parts-brands" className="flex flex-col gap-3">
+      {landing && roots.length ? (
+        <section id="browse" aria-labelledby="parts-brands" className="surface flex scroll-mt-24 flex-col gap-4 p-5 sm:p-6">
           <div>
             <h2 id="parts-brands" className="font-display text-2xl font-semibold">{t("land.deviceTitle")}</h2>
             <p className="mt-1 max-w-2xl text-sm text-muted">{t("land.deviceText")}</p>
           </div>
-          <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
-            {brands.map((c, i) => (
+          <nav aria-label={t("categories")} className="flex flex-wrap gap-x-6 gap-y-2 border-b border-border">
+            {roots.map((c) => (
+              <Link key={c.id} href={{ pathname: "/parts", query: { tab: c.id }, hash: "browse" }} aria-current={c.id === tabId ? "page" : undefined}
+                className={`-mb-px border-b-[3px] pb-2 text-sm font-semibold transition-colors ${c.id === tabId ? "border-primary text-ink" : "border-transparent text-muted hover:text-primary"}`}>
+                {c.name}
+              </Link>
+            ))}
+          </nav>
+          <ul className="grid grid-cols-2 gap-x-6 gap-y-1 sm:grid-cols-3 lg:grid-cols-4">
+            {tabKids.map((c, i) => (
               <li key={c.id}>
-                <Link href={{ pathname: "/parts", query: { cat: c.id } }}
-                  className={`group flex items-center justify-between gap-2 rounded-2xl bg-gradient-to-br px-4 py-3 text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${TONES[i % TONES.length]}`}>
-                  <span className="flex flex-col"><span className="font-semibold leading-tight">{c.name}</span>
-                    <span className="text-xs text-white/80">{t("count", { count: c.n })}</span></span>
-                  <Arrow />
+                <Link href={{ pathname: "/parts", query: { cat: c.id } }} className="group flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 hover:bg-primary/5 hover:text-primary">
+                  <span className="flex items-center gap-2"><span aria-hidden className={`h-2 w-2 shrink-0 rounded-full ${DOTS[i % DOTS.length]}`} />{c.name}</span>
+                  <span className="text-xs text-muted">{c.n}</span>
                 </Link>
               </li>
             ))}
           </ul>
-          {more.length ? (
-            <nav aria-label={t("land.moreTitle")} className="flex flex-wrap items-center gap-2 text-sm">
-              <span className="font-semibold">{t("land.moreTitle")}:</span>
-              {more.map((c, i) => (
-                <Link key={c.id} href={{ pathname: "/parts", query: { cat: c.id } }} className={`${chip} ${PILLS[i % PILLS.length]}`}>{c.name}</Link>
-              ))}
-            </nav>
-          ) : null}
+          {tabId ? <Link href={{ pathname: "/parts", query: { cat: tabId } }} className="link w-fit text-sm font-semibold">{t("land.viewAll")}</Link> : null}
         </section>
       ) : null}
       {landing ? (
@@ -159,42 +160,66 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
         <nav aria-label={t("categories")} className="flex flex-wrap items-center gap-2 text-sm">
           <Link href="/parts" className="link">{t("title")}</Link>
           {trail.map((c) => (
-            <span key={c.id} className="flex items-center gap-2"><span aria-hidden className="text-muted">/</span>
+            <span key={c.id} className="flex items-center gap-2"><span aria-hidden className="text-primary">›</span>
               {c.id === cat ? <span className="font-semibold">{c.name}</span> : <Link href={{ pathname: "/parts", query: { cat: c.id } }} className="link">{c.name}</Link>}
             </span>
           ))}
         </nav>
       ) : null}
-      {!landing && (children.length || !cat) ? (
+      {!landing && !cat && roots.length ? (
         <nav aria-label={t("subcategories")} className="flex flex-wrap gap-2">
-          {(cat ? children : roots).map((c, i) => (
+          {roots.map((c, i) => (
             <Link key={c.id} href={{ pathname: "/parts", query: { cat: c.id, ...(q ? { q } : {}) } }} className={`${chip} ${PILLS[i % PILLS.length]}`}>
               {c.name} <span className="text-xs opacity-70">{c.n}</span></Link>
           ))}
         </nav>
       ) : null}
-      {landing ? <h2 id="parts-latest" className="scroll-mt-24 font-display text-2xl font-semibold">{t("land.latest")}</h2> : null}
-      <p className="text-sm text-muted" role="status">{t("count", { count: total })}</p>
-      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6">
-        {items.map((p) => (
-          <li key={p.id} className="surface flex flex-col gap-2 p-3 transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md">
-            {p.image_url ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={p.image_url} alt="" loading="lazy" decoding="async" className="mx-auto h-32 w-full max-w-32 rounded-lg bg-white object-contain" />
-            ) : <div className="surface-muted mx-auto h-32 w-full max-w-32" aria-hidden />}
-            <p className="line-clamp-3 text-sm font-semibold leading-snug" title={p.name}>{p.name}</p>
-            {p.sku ? <p className="truncate text-xs text-muted">{t("sku")}: {p.sku}</p> : null}
-            <p className="mt-auto text-base font-bold text-primary">{p.trade ? <>{formatKr(p.price_ex_vat_ore, locale)} <span className="text-sm font-normal text-muted">{t("exVat")}</span></> : formatKr(p.price_ore, locale)}</p>
-            <p className={p.in_stock ? "badge-success w-fit" : "badge-neutral w-fit"}>{p.in_stock ? t("inStock") : t("outOfStock")}</p>
-            {p.in_stock ? (
-              <Link href={{ pathname: "/parts/order", query: { product: p.id } }} className="btn-primary min-h-9 py-1.5 text-sm">{t("buy")}</Link>
+      {current ? (
+        <div className="grid gap-6 lg:grid-cols-[15rem_1fr]">
+          <nav aria-label={t("subcategories")} className="sticky top-24 hidden max-h-[75vh] self-start flex-col gap-0.5 overflow-y-auto rounded-[1.25rem] bg-[#0b1530] p-3 text-white lg:flex">
+            {parentCat ? <Link href={{ pathname: "/parts", query: { cat: parentCat.id } }} className="mb-1 border-b border-white/15 px-3 pb-2 text-sm font-semibold">‹ {parentCat.name}</Link> : null}
+            {siblings.map((c) => (
+              <Link key={c.id} href={{ pathname: "/parts", query: { cat: c.id } }} aria-current={c.id === cat ? "page" : undefined}
+                className={`flex items-center gap-2 rounded-full px-3 py-1.5 text-sm transition-colors ${c.id === cat ? "bg-white/15 font-semibold" : "text-white/85 hover:bg-white/10"}`}>
+                <span aria-hidden className={`h-2.5 w-2.5 shrink-0 rounded-full border ${c.id === cat ? "border-emerald-400 bg-emerald-400" : "border-white/60"}`} />{c.name}</Link>
+            ))}
+          </nav>
+          <div className="flex min-w-0 flex-col gap-4">
+            <h2 className="font-display text-2xl font-semibold">{current.name}</h2>
+            <nav aria-label={t("types.label")} className="flex flex-wrap gap-2">
+              {(["", ...TYPES] as const).map((k, i) => (
+                <Link key={k || "all"} href={{ pathname: "/parts", query: { cat: current.id, ...(k ? { type: k } : {}), ...(q ? { q } : {}) } }} aria-current={type === k ? "page" : undefined}
+                  className={`${chip} ${type === k ? "border-primary bg-primary text-white" : PILLS[i % PILLS.length]}`}>{t(`types.${k || "all"}`)}</Link>
+              ))}
+            </nav>
+            {children.length ? (
+              <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
+                {children.map((c) => (
+                  <li key={c.id}>
+                    <Link href={{ pathname: "/parts", query: { cat: c.id } }} className="surface flex h-full flex-col items-center gap-2 p-4 text-center transition hover:border-primary hover:shadow-md">
+                      {c.image_url ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={c.image_url} alt="" loading="lazy" decoding="async" className="h-36 w-full max-w-40 object-contain" />
+                      ) : <div className="surface-muted h-36 w-full max-w-40" aria-hidden />}
+                      <span className="font-semibold leading-snug">{c.name}</span>
+                      <span className="text-xs text-muted">{t("count", { count: c.n })}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             ) : null}
-          </li>
-        ))}
-      </ul>
+            <ProductGrid items={items} total={total} locale={locale} t={t} />
+          </div>
+        </div>
+      ) : (
+        <>
+      {landing ? <h2 id="parts-latest" className="scroll-mt-24 font-display text-2xl font-semibold">{t("land.latest")}</h2> : null}
+          <ProductGrid items={items} total={total} locale={locale} t={t} />
+        </>
+      )}
       <div className="flex gap-3">
-        {page > 1 ? <Link href={{ pathname: "/parts", query: { ...(q ? { q } : {}), ...(cat ? { cat } : {}), page: String(page - 1) } }} className="btn-outline">{t("prev")}</Link> : null}
-        {page * PER < total ? <Link href={{ pathname: "/parts", query: { ...(q ? { q } : {}), ...(cat ? { cat } : {}), page: String(page + 1) } }} className="btn-outline">{t("next")}</Link> : null}
+        {page > 1 ? <Link href={{ pathname: "/parts", query: { ...(q ? { q } : {}), ...(cat ? { cat } : {}), ...(type ? { type } : {}), page: String(page - 1) } }} className="btn-outline">{t("prev")}</Link> : null}
+        {page * PER < total ? <Link href={{ pathname: "/parts", query: { ...(q ? { q } : {}), ...(cat ? { cat } : {}), ...(type ? { type } : {}), page: String(page + 1) } }} className="btn-outline">{t("next")}</Link> : null}
       </div>
       {landing ? (
         <section aria-labelledby="parts-faq" className="surface flex flex-col gap-1 p-6 sm:p-8">
@@ -216,8 +241,49 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
   );
 }
 
+const TYPES = ["screen", "battery", "back", "camera", "charging", "small"] as const;
+
+type Cat = { id: string; name: string; parent_id: string | null; n: number; image_url: string | null };
+
+/** Every category with parts for sale (the API returns at most 1,000 rows a call). */
+async function allCategoryCounts(supabase: Awaited<ReturnType<typeof createClient>>): Promise<Cat[]> {
+  const out: Cat[] = [];
+  for (let from = 0; from < 20000; from += 1000) {
+    const { data } = await supabase.rpc("parts_category_counts").range(from, from + 999);
+    const rows = (data ?? []) as { id: string; name: string; parent_id: string | null; products: number; image_url: string | null }[];
+    for (const r of rows) out.push({ id: r.id, name: r.name, parent_id: r.parent_id, n: Number(r.products), image_url: r.image_url });
+    if (rows.length < 1000) break;
+  }
+  return out;
+}
+
+function ProductGrid({ items, total, locale, t }: { items: Row[]; total: number; locale: Locale; t: Awaited<ReturnType<typeof getTranslations<"Parts">>> }) {
+  return (
+    <>
+      <p className="text-sm text-muted" role="status">{t("count", { count: total })}</p>
+      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+        {items.map((p) => (
+          <li key={p.id} className="surface flex flex-col gap-2 p-3 transition hover:border-primary hover:shadow-md">
+            {p.image_url ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={p.image_url} alt="" loading="lazy" decoding="async" className="mx-auto h-40 w-full max-w-40 rounded-lg bg-white object-contain" />
+            ) : <div className="surface-muted mx-auto h-40 w-full max-w-40" aria-hidden />}
+            <p className="line-clamp-3 text-sm font-semibold leading-snug" title={p.name}>{p.name}</p>
+            {p.sku ? <p className="truncate text-xs text-muted">{t("sku")}: {p.sku}</p> : null}
+            <p className="mt-auto text-base font-bold text-primary">{p.trade ? <>{formatKr(p.price_ex_vat_ore, locale)} <span className="text-sm font-normal text-muted">{t("exVat")}</span></> : formatKr(p.price_ore, locale)}</p>
+            <p className={p.in_stock ? "badge-success w-fit" : "badge-neutral w-fit"}>{p.in_stock ? t("inStock") : t("outOfStock")}</p>
+            {p.in_stock ? (
+              <Link href={{ pathname: "/parts/order", query: { product: p.id } }} className="btn-primary min-h-9 py-1.5 text-sm">{t("buy")}</Link>
+            ) : null}
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
 // Colours for device tiles and category chips (cycled).
-const TONES = ["from-[#2448d8] to-[#5b7bff]", "from-[#7c3aed] to-[#c026d3]", "from-[#0f9f8f] to-[#22c3a6]", "from-[#ea580c] to-[#f43f5e]", "from-[#0284c7] to-[#06b6d4]", "from-[#0b1530] to-[#334a8f]"];
+const DOTS = ["bg-blue-500", "bg-violet-500", "bg-emerald-500", "bg-orange-500", "bg-sky-500", "bg-rose-500"];
 const PILLS = ["border-blue-200 bg-blue-50 text-blue-800", "border-violet-200 bg-violet-50 text-violet-800", "border-emerald-200 bg-emerald-50 text-emerald-800", "border-orange-200 bg-orange-50 text-orange-800", "border-sky-200 bg-sky-50 text-sky-800", "border-rose-200 bg-rose-50 text-rose-800"];
 
 function Arrow() {

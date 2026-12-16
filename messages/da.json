@@ -2538,7 +2538,17 @@
         "returnsQ": "Retur og reklamation",
         "returnsA": "Ubrugte dele i original emballage kan returneres inden for 14 dage. Kontakt os, hvis en del er defekt."
       },
-      "moreTitle": "Også i butikken"
+      "viewAll": "Se alle"
+    },
+    "types": {
+      "label": "Type af del",
+      "all": "Alle dele",
+      "screen": "Skærm",
+      "battery": "Batteri",
+      "back": "Bagside og ramme",
+      "camera": "Kamera",
+      "charging": "Opladning",
+      "small": "Små dele"
     }
   },
   "AdminParts": {

@@ -106,11 +106,16 @@ export async function exchangeTokens(request: { key: string; secret: string }, o
  * (/categories, then /categories/<id> for each has_children), so we walk it
  * a few levels deep, 4 calls at a time.
  */
-export async function fetchCategories(maxDepth = 3): Promise<SupplierCategory[]> {
+export async function fetchCategories(maxDepth = 3, deepUnder: ReadonlySet<string> = new Set(), deepDepth = 6): Promise<SupplierCategory[]> {
   const all = flattenCategories(await request("/categories"));
   const seen = new Set(all.map((c) => c.id));
+  const parent = new Map(all.map((c) => [c.id, c.parentId]));
+  // Below maxDepth, only categories inside a ticked one (deepUnder) are
+  // walked further, down to deepDepth (device > series > model).
+  const inside = (id: string | null) => { for (let i = 0; id && i < 10; i++, id = parent.get(id) ?? null) if (deepUnder.has(id)) return true; return false; };
   let queue = all.filter((c) => c.hasChildren);
-  for (let depth = 1; depth < maxDepth && queue.length; depth++) {
+  for (let depth = 1; depth < deepDepth && queue.length; depth++) {
+    if (depth >= maxDepth) queue = queue.filter((c) => inside(c.id));
     const next: SupplierCategory[] = [];
     for (let i = 0; i < queue.length; i += 4) {
       const replies = await Promise.all(queue.slice(i, i + 4).map(async (c) => flattenCategories(await request(`/categories/${encodeURIComponent(c.id)}`), c.id, depth)));
@@ -118,6 +123,7 @@ export async function fetchCategories(maxDepth = 3): Promise<SupplierCategory[]>
         for (const k of kids) {
           if (seen.has(k.id)) continue;
           seen.add(k.id);
+          parent.set(k.id, k.parentId);
           all.push({ ...k, position: all.length });
           if (k.hasChildren) next.push(k);
         }

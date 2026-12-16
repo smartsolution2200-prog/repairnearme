@@ -2538,7 +2538,17 @@
         "returnsQ": "Returns and complaints",
         "returnsA": "Unused parts in their original packaging can be returned within 14 days. Contact us if a part is faulty."
       },
-      "moreTitle": "Also in the shop"
+      "viewAll": "See all"
+    },
+    "types": {
+      "label": "Part type",
+      "all": "All parts",
+      "screen": "Screen",
+      "battery": "Battery",
+      "back": "Back and frame",
+      "camera": "Camera",
+      "charging": "Charging",
+      "small": "Small parts"
     }
   },
   "AdminParts": {
