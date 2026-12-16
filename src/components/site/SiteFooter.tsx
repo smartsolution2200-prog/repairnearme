@@ -12,6 +12,13 @@ const LEGAL = [
   { href: "/terms", key: "terms" },
 ] as const;
 
+const COMPANY = [
+  { href: "/about", key: "about" },
+  { href: "/contact", key: "contact" },
+  { href: "/faq", key: "faq" },
+  { href: "/support", key: "support" },
+] as const;
+
 const linkClass = "inline-flex min-h-11 items-center text-sm text-white/80 hover:text-white hover:underline";
 
 export default async function SiteFooter({ locale }: { locale: Locale }) {
@@ -22,7 +29,7 @@ export default async function SiteFooter({ locale }: { locale: Locale }) {
   const phone = settings.support_phone || SITE.company.phone;
   return (
     <footer className="mt-8 bg-ink text-white print:hidden">
-      <div className="mx-auto grid w-full max-w-7xl gap-8 px-4 py-10 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
+      <div className="mx-auto grid w-full max-w-7xl gap-8 px-4 py-10 sm:grid-cols-2 sm:px-6 lg:grid-cols-5">
         <div>
           <p className="flex items-center gap-2 font-display text-lg font-bold">
             <span aria-hidden="true" className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-white">
@@ -39,6 +46,16 @@ export default async function SiteFooter({ locale }: { locale: Locale }) {
             {NAV_ITEMS.map(({ href, key }) => (
               <li key={key}>
                 <Link href={href} className={linkClass}>{nav(key)}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <nav aria-labelledby="footer-company-heading">
+          <h2 id="footer-company-heading" className="text-sm font-semibold text-white">{t("companyHeading")}</h2>
+          <ul className="mt-2">
+            {COMPANY.map(({ href, key }) => (
+              <li key={key}>
+                <Link href={href} className={linkClass}>{t(key)}</Link>
               </li>
             ))}
           </ul>
@@ -62,12 +79,16 @@ export default async function SiteFooter({ locale }: { locale: Locale }) {
             <br />
             {t("cvr", { cvr: SITE.company.cvr })}
           </address>
-          <a href={`mailto:${email}`} className={`${linkClass} block`}>
-            {email}
-          </a>
-          <a href={`tel:+45${phone.replace(/[^\d]/g, "").slice(-8)}`} className={`${linkClass} block`}>
-            {t("phone", { phone })}
-          </a>
+          <p>
+            <a href={`mailto:${email}`} className={`${linkClass} break-all`}>
+              {email}
+            </a>
+          </p>
+          <p>
+            <a href={`tel:+45${phone.replace(/[^\d]/g, "").slice(-8)}`} className={linkClass}>
+              {t("phone", { phone })}
+            </a>
+          </p>
         </div>
       </div>
       <p className="mx-auto w-full max-w-7xl px-4 pb-8 text-xs text-white/70 sm:px-6">
