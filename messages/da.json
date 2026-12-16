@@ -2588,7 +2588,10 @@
     },
     "tradeMarkup": "Forhandler-avance % (værksteder og erhvervskonti; tom = samme som kunder)",
     "published": "Reservedelsbutikken er publiceret og åben for kunder.",
-    "preview": "Butikken er klar, men skjult. Kun admin kan se og teste /parts. Vælg \"Publiceret\", når alt virker."
+    "preview": "Butikken er klar, men skjult. Kun admin kan se og teste /parts. Vælg \"Publiceret\", når alt virker.",
+    "working": "Arbejder…",
+    "syncRunning": "Henter…",
+    "syncRunningHelp": "Henter fra MobileSentrix. Det tager nogle minutter. Siden opdateres selv."
   },
   "Tasks": {
     "eyebrow": "Reparationsopgaver",

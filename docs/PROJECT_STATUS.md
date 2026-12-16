@@ -485,3 +485,11 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
 Minimum booking value (admin setting with enforcement in booking), then other admin settings (minimum booking value with enforcement in booking), or notifications once an email provider is chosen. Payments wait for a Stripe account, notifications for an email/SMS provider, the map for a map key.
 
 _Previous (done):_ commission on completed repairs, model pictures, SMS notices, admin commissions, company devices, admin service areas, admin catalogue. Business accounts step 1. Live updates. Admin audit log viewer. Phase 3 step 9, saved addresses. Phase 3 step 8, book again and printable booking summary. Phase 3 step 7, help and problem reports. Phase 3 step 6, admin dashboard numbers and reviews overview. Phase 3 step 5, reviews and ratings.
+
+## 2026-12-16: Clear button feedback on the parts admin page
+
+- **Completed:** All buttons show a pointer, lift on hover, press down on click, and show a spinner with "Arbejder…" and are locked while they run, so a button can't be pressed twice. While a MobileSentrix fetch runs, the fetch button reads "Henter…" and is locked, and a banner says it takes a few minutes. The page then refreshes itself every 10 seconds until the fetch is done. The base `btn` style changed, so the hover and press effect applies to buttons across the site.
+- **Files changed:** src/components/site/PendingButton.tsx (new), src/app/[locale]/admin/parts/page.tsx, src/app/globals.css, src/lib/parts/server.ts (isSyncRunning), messages/da.json, messages/en.json.
+- **Tests:** typecheck, lint, npm test 112/112 and build pass. A Playwright check against the local fake services confirmed the spinner and disabled state on click, the running banner and the locked fetch button.
+- **Remaining issues:** Real MobileSentrix products have not yet been checked on the store PC. The shop stays hidden until they have.
+- **Next task:** Check the real products and prices on the store PC, then publish.

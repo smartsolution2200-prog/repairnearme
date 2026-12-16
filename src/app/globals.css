@@ -78,7 +78,12 @@
   padding-inline: 1.5rem;
   font-weight: 600;
   text-align: center;
-  transition: background-color 150ms, border-color 150ms, color 150ms, box-shadow 150ms;
+  cursor: pointer;
+  transition: background-color 150ms, border-color 150ms, color 150ms, box-shadow 150ms, transform 100ms;
+  &:hover:not(:disabled) { transform: translateY(-1px); }
+  &:active:not(:disabled) { transform: translateY(0) scale(0.97); }
+  &:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+  &:disabled { cursor: not-allowed; opacity: 0.6; }
 }
 @utility btn-primary {
   @apply btn bg-primary text-primary-foreground shadow-[0_6px_16px_-6px_rgba(36,72,216,0.6)] hover:bg-primary-hover;

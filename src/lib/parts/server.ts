@@ -21,13 +21,19 @@ function productRow(p: SupplierProduct, now: string) {
 
 const RUNNING = "running since ";
 
+/** True while a sync note says one started less than 30 minutes ago. */
+export function isSyncRunning(note: string | null | undefined, now = Date.now()): boolean {
+  const n = String(note ?? "");
+  return n.startsWith(RUNNING) && now - Date.parse(n.slice(RUNNING.length)) < 30 * 60_000;
+}
+
 /** Marks a sync as running; false when one started less than 30 minutes ago. */
 export async function markSyncStarted(): Promise<boolean> {
   const db = createServiceClient();
   if (!db) return false;
   const { data } = await db.from("parts_shop_settings").select("last_sync_note").maybeSingle();
   const note = String(data?.last_sync_note ?? "");
-  if (note.startsWith(RUNNING) && Date.now() - Date.parse(note.slice(RUNNING.length)) < 30 * 60_000) return false;
+  if (isSyncRunning(note)) return false;
   await db.from("parts_shop_settings").update({ last_sync_note: RUNNING + new Date().toISOString() }).eq("id", true);
   return true;
 }
