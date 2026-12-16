@@ -4,7 +4,7 @@ import type { Locale } from "@/i18n/routing";
 import { formatKr } from "@/lib/partners/services";
 import { PART_TYPES, type PartType, partQuality } from "@/lib/parts/part-types";
 import { createClient } from "@/lib/supabase/server";
-import { ModelSearch } from "./ModelSearch";
+import { type ModelGroup, ModelSearch } from "./ModelSearch";
 import { type Cat, PictureTile } from "./ui";
 
 // One category of the parts shop (a brand, series or model): the brand and
@@ -32,10 +32,10 @@ export async function CategoryView({ locale, cat, q, type, page }: { locale: Loc
   const [group, brand, series] = [trail[0], trail[1], trail[2]];
   const catalog = (any: readonly string[] | null, limit: number, offset: number) =>
     supabase.rpc("parts_catalog_filtered", { p_q: q || null, p_category: cat, p_any: any ? [...any] : null, p_limit: limit, p_offset: offset });
-  const [brands, seriesList, models, children, rows, counts] = await Promise.all([
-    group && brand ? level(group.id) : Promise.resolve([] as Cat[]),
+  const [groups, brands, seriesList, children, rows, counts] = await Promise.all([
+    ((await supabase.rpc("parts_browse_level", { p_parent: null })).data ?? []) as Cat[],
+    group ? level(group.id) : Promise.resolve([] as Cat[]),
     brand ? level(brand.id) : Promise.resolve([] as Cat[]),
-    series ? level(series.id) : Promise.resolve([] as Cat[]),
     level(cat),
     catalog(type ? PART_TYPES[type] : null, PER, (page - 1) * PER),
     Promise.all(TYPES.map(async (k) => [k, ((await catalog(PART_TYPES[k], 1, 0)).data as Row[] | null)?.[0]?.total_count ?? 0] as const)),
@@ -44,27 +44,34 @@ export async function CategoryView({ locale, cat, q, type, page }: { locale: Loc
   const total = items[0]?.total_count ?? 0;
   const pages = Math.max(1, Math.ceil(total / PER));
   const typeCount = new Map(counts);
-  // Side panel: the models of the series (or the series of the brand).
-  const panel = series ? models : seriesList;
-  const panelTitle = series?.name ?? brand?.name ?? current.name;
+  // Side panel: every series of the brand with its models; a series without
+  // models stands as its own single entry.
+  const panel: ModelGroup[] = (await Promise.all(seriesList.slice(0, 40).map(async (s) => ({
+    id: s.id,
+    name: s.name,
+    items: (s.children ? await level(s.id) : [s]).map((m) => ({ id: m.id, name: m.name })),
+  })))).filter((g) => g.items.length);
   const keep = (extra: Record<string, string | undefined>) =>
     Object.fromEntries(Object.entries({ cat, q: q || undefined, type: type ?? undefined, ...extra }).filter(([, v]) => v)) as Record<string, string>;
   const path = trail.filter((c) => c.depth >= 1);
 
   return (
     <div className="grid gap-8 lg:grid-cols-[17rem_1fr]">
-      <aside className="flex flex-col gap-4">
-        {group ? (
-          <nav aria-label={t("categories")} className="flex gap-4 border-b border-border text-sm font-semibold">
-            <span className="border-b-[3px] border-primary pb-2 text-ink">{group.name}</span>
+      <aside className="flex flex-col gap-5">
+        {groups.length ? (
+          <nav aria-label={t("categories")} className="flex flex-wrap gap-x-5 gap-y-1 text-base font-semibold">
+            {groups.map((g) => (
+              <Link key={g.id} href={{ pathname: "/parts", query: { cat: g.id } }} aria-current={g.id === group?.id ? "page" : undefined}
+                className={`border-b-[3px] pb-1.5 transition-colors ${g.id === group?.id ? "border-[#3fd15c] text-ink" : "border-transparent text-ink/80 hover:text-ink"}`}>{g.name}</Link>
+            ))}
           </nav>
         ) : null}
         {brands.length ? (
           <div className="flex flex-col gap-2">
-            <p className="text-sm text-muted">{t("cat.brand")}</p>
+            <p className="text-base text-ink/80">{t("cat.brand")}</p>
             <details className="group relative">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-full bg-[#0b1530] px-5 font-semibold text-white [&::-webkit-details-marker]:hidden">
-                {brand?.name}
+              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between rounded-full bg-[#0c1c20] px-5 font-semibold text-white [&::-webkit-details-marker]:hidden">
+                {brand?.name ?? t("cat.pickBrand")}
                 <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4 transition-transform group-open:rotate-180" fill="currentColor"><path d="M6 9h12l-6 7z" /></svg>
               </summary>
               <ul className="absolute z-20 mt-1 max-h-80 w-full overflow-y-auto rounded-xl border border-border bg-background p-1 shadow-lg">
@@ -79,9 +86,13 @@ export async function CategoryView({ locale, cat, q, type, page }: { locale: Loc
         ) : null}
         {panel.length ? (
           <div className="flex flex-col gap-2">
-            <p className="text-sm text-muted">{series ? t("cat.searchModels") : t("cat.pickSeries")}</p>
-            <ModelSearch title={panelTitle} items={panel.map((c) => ({ id: c.id, name: c.name, children: c.children }))} current={cat}
-              label={t("cat.searchModels")} placeholder={t("cat.searchModels")} empty={t("cat.noMatch")} />
+            <p className="flex items-center gap-1.5 text-base text-ink/80">
+              {t("cat.searchModels")}
+              <span title={t("cat.searchHelp")} aria-label={t("cat.searchHelp")} role="img"
+                className="grid h-4 w-4 place-items-center rounded-full bg-ink text-[0.65rem] font-bold leading-none text-background">i</span>
+            </p>
+            <ModelSearch groups={panel} open={series?.id ?? null} current={cat} placeholder={t("cat.searchModels")}
+              empty={t("cat.noMatch")} expand={t("cat.expand")} collapse={t("cat.collapse")} />
           </div>
         ) : null}
       </aside>
