@@ -51,13 +51,14 @@ async function Body({ locale, searchParams }: { locale: "da" | "en"; searchParam
   const key = (keys.data as { key_hint: string | null; connected: boolean }[] | null)?.[0];
   const { data: pub } = await supabase.rpc("parts_shop_public");
   const ready = !!(pub as { ready: boolean }[] | null)?.[0]?.ready;
+  const state = ready ? (s?.enabled ? "published" : "preview") : "notReady";
   const notice = ["saved", "keys", "cats", "sync", "connect", "order"].map((k) => (typeof sp[k] === "string" ? `${k}.${sp[k]}` : null)).find(Boolean);
   const when = new Intl.DateTimeFormat(locale === "da" ? "da-DK" : "en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Copenhagen" });
   const label = "flex flex-col gap-1 text-sm font-semibold";
   return (
     <>
       {notice ? <p role="status" className="alert-info">{t.has(`notice.${notice}`) ? t(`notice.${notice}` as "notice.saved.1") : notice}</p> : null}
-      <p className={ready ? "alert-success" : "alert-warning"}>{ready ? t("ready") : t("notReady")}</p>
+      <p className={state === "published" ? "alert-success" : "alert-warning"}>{t(state)}</p>
 
       <section aria-labelledby="ms-keys" className="surface flex flex-col gap-3 p-4">
         <h2 id="ms-keys" className="text-lg font-semibold">{t("keysHeading")}</h2>
@@ -83,7 +84,7 @@ async function Body({ locale, searchParams }: { locale: "da" | "en"; searchParam
         <form action={savePartsSettings} className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <input type="hidden" name="locale" value={locale} />
           <label className={label}>{t("status")}
-            <select name="enabled" defaultValue={s?.enabled ? "true" : "false"} className="field"><option value="true">{t("on")}</option><option value="false">{t("off")}</option></select></label>
+            <select name="enabled" defaultValue={s?.enabled ? "true" : "false"} className="field"><option value="false">{t("off")}</option><option value="true">{t("on")}</option></select></label>
           <label className={label}>{t("seller")}
             <select name="seller" defaultValue={s?.seller_partner_id ?? ""} className="field">
               <option value="">—</option>

@@ -1,6 +1,7 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
+import { SETTINGS_TAG } from "@/lib/site-settings";
 import { redirect as nextRedirect } from "next/navigation";
 import { redirect } from "@/i18n/navigation";
 import { getUserAccess } from "@/lib/auth/access";
@@ -52,6 +53,7 @@ export async function savePartsSettings(formData: FormData): Promise<void> {
     p_consumer_name: String(formData.get("consumerName") ?? ""),
   });
   if (error) console.error("parts settings", error.code, error.message);
+  updateTag(SETTINGS_TAG);
   return toAdmin(locale, { saved: error ? "0" : "1" });
 }
 

@@ -50,6 +50,8 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
       </div>
     );
   }
+  const { data: own } = await supabase.from("parts_shop_settings").select("enabled").maybeSingle();
+  const preview = own !== null && own.enabled === false;
   const [cats, rows] = await Promise.all([
     supabase.from("parts_categories").select("id, name, parent_id, depth").order("position"),
     supabase.rpc("parts_catalog", { p_q: q || null, p_category: cat || null, p_limit: PER, p_offset: (page - 1) * PER }),
@@ -62,6 +64,7 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
   const chip = "inline-flex min-h-10 items-center rounded-full border px-4 text-sm font-semibold";
   return (
     <>
+      {preview ? <p role="status" className="alert-warning">{t("preview")}</p> : null}
       <p className="text-muted">{t("intro")}</p>
       {items[0]?.trade ? <p className="alert-info">{t("tradeNote")}</p> : null}
       <form method="get" role="search" className="flex max-w-xl gap-2">

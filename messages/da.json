@@ -2502,14 +2502,14 @@
     "noOrders": "Du har ingen reservedelsordrer endnu.",
     "exVat": "ekskl. moms",
     "inclVat": "{price} inkl. moms (det du betaler)",
-    "tradeNote": "Du ser forhandlerpriser ekskl. moms, fordi du er logget ind som værksted eller erhverv. Moms lægges til ved betaling."
+    "tradeNote": "Du ser forhandlerpriser ekskl. moms, fordi du er logget ind som værksted eller erhverv. Moms lægges til ved betaling.",
+    "preview": "Forhåndsvisning: butikken er skjult for kunder. Kun admin kan se den. Publicér den under Admin > Reservedelsbutik."
   },
   "AdminParts": {
     "backToAdmin": "Tilbage til admin",
     "title": "Reservedelsbutik (MobileSentrix)",
     "intro": "Sælg MobileSentrix-dele på siden. Kunden betaler den sælgende butik med MobilePay eller kort; derefter bestiller I delene hos MobileSentrix.",
-    "ready": "Reservedelsbutikken er åben for kunder.",
-    "notReady": "Reservedelsbutikken viser \"Kommer snart\". Den åbner, når MobileSentrix er forbundet, EUR-kurs og sælgende butik er sat, butikken tager MobilePay, og status er Til.",
+    "notReady": "Butikken er skjult. Den kan testes, når MobileSentrix er forbundet, EUR-kurs og sælgende butik er sat, og butikken tager MobilePay.",
     "keysHeading": "MobileSentrix API-nøgler",
     "keysHelp": "Indsæt nøglerne fra MobileSentrix' godkendelsesmail. De krypteres på serveren og kan aldrig vises igen. Tryk derefter Forbind og log ind på jeres MobileSentrix-konto.",
     "connected": "Forbundet (nøgle …{hint})",
@@ -2521,9 +2521,9 @@
     "reconnect": "Forbind igen",
     "deleteKeys": "Slet nøgler",
     "settingsHeading": "Butiksindstillinger",
-    "status": "Status",
-    "on": "Til",
-    "off": "Fra",
+    "status": "Synlighed",
+    "on": "Publiceret (kunder kan se den)",
+    "off": "Skjult (kun admin kan teste)",
     "seller": "Sælgende butik (dens MobilePay modtager pengene)",
     "markup": "Avance %",
     "rate": "EUR til DKK kurs",
@@ -2585,7 +2585,9 @@
         "pay_failed": "MobilePay kunne ikke trække eller give pengene tilbage. Intet er ændret."
       }
     },
-    "tradeMarkup": "Forhandler-avance % (værksteder og erhvervskonti; tom = samme som kunder)"
+    "tradeMarkup": "Forhandler-avance % (værksteder og erhvervskonti; tom = samme som kunder)",
+    "published": "Reservedelsbutikken er publiceret og åben for kunder.",
+    "preview": "Butikken er klar, men skjult. Kun admin kan se og teste /parts. Vælg \"Publiceret\", når alt virker."
   },
   "Tasks": {
     "eyebrow": "Reparationsopgaver",

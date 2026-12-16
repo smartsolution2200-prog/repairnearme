@@ -1,7 +1,7 @@
 -- Parts webshop (MobileSentrix): prices, catalogue visibility, ordering, payment, admin steps.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(23);
+select plan(25);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000000a1', 'admin@test.dk'),
@@ -54,6 +54,17 @@ select is((select price_ex_vat_ore from public.parts_catalog(null, null, array['
 set local request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000c1';
 select is((select trade from public.parts_catalog(null, null, array['00000000-0000-0000-0000-00000000aa01'::uuid])), false, 'normal customer is not trade');
 reset role;
+
+-- Hidden (not published): only admins see the shop.
+update public.parts_shop_settings set enabled = false where id;
+set local role anon;
+select is((select count(*) from public.parts_catalog()), 0::bigint, 'hidden shop: customers see nothing');
+reset role;
+set local role authenticated;
+set local request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000a1';
+select is((select count(*) from public.parts_catalog()), 2::bigint, 'hidden shop: admin can preview');
+reset role;
+update public.parts_shop_settings set enabled = true where id;
 
 -- Customer orders.
 set local role authenticated;
