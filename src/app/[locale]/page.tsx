@@ -8,6 +8,7 @@ import { getBrands, getCategories, getFeaturedPartners, getLatestReviews, getMod
 import { DeviceCards, getDeviceGroups } from "@/components/site/DeviceCards";
 import Icon, { type IconName } from "@/components/site/Icon";
 import { ServiceOptions } from "@/components/site/ServiceOptions";
+import { CATEGORY_ICON } from "@/components/site/categoryIcons";
 import { HowItWorksSteps } from "@/components/site/HowItWorksSteps";
 import ShopMap from "@/components/search/ShopMap";
 import { SITE } from "@/lib/site";
@@ -406,20 +407,6 @@ async function Rewards({ locale }: { locale: Locale }) {
     </section>
   );
 }
-
-const CATEGORY_ICON: Record<string, IconName> = {
-  "screen-replacement": "screen",
-  "battery-replacement": "battery",
-  "charging-port": "plug",
-  camera: "camera",
-  speaker: "speaker",
-  microphone: "mic",
-  "back-glass": "backglass",
-  "water-damage-inspection": "water",
-  "software-troubleshooting": "software",
-  "data-recovery-enquiry": "data",
-  "other-hardware-repair": "wrench",
-};
 
 /** Live map of approved shops near the city centre (OpenStreetMap, no key). */
 async function HeroMap({ locale }: { locale: Locale }) {

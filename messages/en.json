@@ -184,9 +184,12 @@
     "becomePartner": "Become a partner",
     "track": "Track my repair",
     "tasks": "Repair tasks",
-    "categories": "Categories",
+    "categories": "Repairs",
     "allDevices": "All devices",
-    "parts": "Spare parts"
+    "parts": "Spare parts",
+    "devicesHeading": "Devices",
+    "repairsHeading": "Repair types",
+    "allRepairs": "All repairs"
   },
   "Footer": {
     "tagline": "Find it. Fix it. Get it back.",

@@ -11,3 +11,5 @@ export const NAV_ITEMS = [
 
 /** One device group of the catalogue for the "Categories" menu. */
 export type NavCategory = { key: string; label: string; image: string | null };
+/** One repair category of the catalogue (screen, battery, ...). */
+export type NavRepair = { slug: string; name: string };

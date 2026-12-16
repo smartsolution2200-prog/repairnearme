@@ -184,9 +184,12 @@
     "becomePartner": "Bliv partner",
     "track": "Følg min reparation",
     "tasks": "Opgaver",
-    "categories": "Kategorier",
+    "categories": "Reparationer",
     "allDevices": "Alle enheder",
-    "parts": "Reservedele"
+    "parts": "Reservedele",
+    "devicesHeading": "Enheder",
+    "repairsHeading": "Reparationstyper",
+    "allRepairs": "Alle reparationer"
   },
   "Footer": {
     "tagline": "Find det. Fiks det. Få det tilbage.",
