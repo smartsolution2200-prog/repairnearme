@@ -493,3 +493,10 @@ _Previous (done):_ commission on completed repairs, model pictures, SMS notices,
 - **Tests:** typecheck, lint, npm test 112/112 and build pass. A Playwright check against the local fake services confirmed the spinner and disabled state on click, the running banner and the locked fetch button.
 - **Remaining issues:** Real MobileSentrix products have not yet been checked on the store PC. The shop stays hidden until they have.
 - **Next task:** Check the real products and prices on the store PC, then publish.
+
+## 2026-12-16: Spare parts shop page redesign
+
+- **Completed:** /parts gets a new front page in the site's own style, inspired by a layout the owner shared. It has a dark hero card, a trade-price card (or a tools card when a tools category is sold), search, "choose your device" tiles (ticked categories), three info cards (find the right part, delivery from the shop settings, returns), the product grid and a fold-out delivery and payment FAQ. On a category page you see a breadcrumb and subcategory chips, so you can step from series to model. Only categories that are ticked, or sit under a ticked one, are shown. No database change.
+- **Files changed:** src/app/[locale]/parts/page.tsx, messages/da.json, messages/en.json.
+- **Tests:** typecheck, lint, npm test 112/112 and build pass. Desktop and mobile screenshots were checked against the local fake data.
+- **Remaining issues:** Not yet checked with the 13,101 real products on the store PC (the fetch there finished: 687 categories, 13,101 active products). The shop stays hidden.
