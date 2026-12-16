@@ -181,3 +181,16 @@ body {
     display: none !important;
   }
 }
+
+/* Parts shop model list: a thin green scrollbar on the dark panel. */
+.parts-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #3fd15c transparent;
+}
+.parts-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.parts-scroll::-webkit-scrollbar-thumb {
+  background: #3fd15c;
+  border-radius: 999px;
+}

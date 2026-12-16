@@ -1,6 +1,8 @@
 "use server";
 
 import { after } from "next/server";
+import { cookies } from "next/headers";
+import { CART_DONE_COOKIE, decodeCart, encodeCart } from "./cart";
 import { revalidatePath, updateTag } from "next/cache";
 import { SETTINGS_TAG } from "@/lib/site-settings";
 import { redirect as nextRedirect } from "next/navigation";
@@ -132,26 +134,42 @@ export async function updatePartsOrder(formData: FormData): Promise<void> {
  */
 export async function placePartsOrder(formData: FormData): Promise<void> {
   const locale = toLocale(formData.get("locale"));
+  // Either one part (productId + qty) or the cart (items = "id:qty,id:qty").
+  // Only ids and quantities come from the browser; parts_place_order prices them.
+  const fromCart = formData.has("items");
   const productId = String(formData.get("productId") ?? "");
   const qty = Math.min(20, Math.max(1, Math.floor(Number(formData.get("qty")) || 1)));
-  if (!UUID.test(productId)) return redirect({ href: "/parts", locale });
-  const back = (error: string) => redirect({ href: { pathname: "/parts/order", query: { product: productId, qty: String(qty), error } }, locale });
-  if (!(await getUserAccess())) return redirect({ href: { pathname: "/login", query: { next: `/${locale}/parts/order?product=${productId}` } }, locale });
-  if (!(await supplierKeys()) || !(await refreshProducts([productId]))) return back("supplier");
+  const items = fromCart ? decodeCart(formData.get("items")) : UUID.test(productId) ? [{ id: productId, qty }] : [];
+  if (!items.length) return redirect({ href: "/parts", locale });
+  const page: Record<string, string> = fromCart ? { cart: encodeCart(items) } : { product: productId, qty: String(qty) };
+  const back = (error: string) => redirect({ href: { pathname: "/parts/order", query: { ...page, error } }, locale });
+  if (!(await getUserAccess())) return redirect({ href: { pathname: "/login", query: { next: `/${locale}/parts/order?${new URLSearchParams(page)}` } }, locale });
+  if (!(await supplierKeys()) || !(await refreshProducts(items.map((i) => i.id)))) return back("supplier");
   const supabase = await createClient();
+  const field = (k: string, max: number) => String(formData.get(k) ?? "").trim().slice(0, max);
+  // "Same as billing address": ship to the billing address.
+  const same = formData.get("sameAddress") === "1";
   const { data, error } = await supabase.rpc("parts_place_order", {
-    p_items: [{ id: productId, qty }],
+    p_items: items,
     p_delivery: formData.get("delivery") === "shipping" ? "shipping" : "pickup",
-    p_name: String(formData.get("name") ?? "").slice(0, 120),
-    p_phone: String(formData.get("phone") ?? "").slice(0, 30),
-    p_address: String(formData.get("address") ?? "").slice(0, 200),
-    p_postcode: String(formData.get("postcode") ?? "").trim(),
-    p_city: String(formData.get("city") ?? "").slice(0, 100),
+    p_name: field("name", 120),
+    p_phone: field("phone", 30),
+    p_address: same ? field("billAddress", 200) : field("address", 200),
+    p_postcode: same ? field("billPostcode", 4) : field("postcode", 4),
+    p_city: same ? field("billCity", 100) : field("city", 100),
+    p_email: field("email", 200) || null,
+    p_bill_address: field("billAddress", 200) || null,
+    p_bill_postcode: field("billPostcode", 4) || null,
+    p_bill_city: field("billCity", 100) || null,
+    p_company: field("company", 160) || null,
+    p_cvr: field("cvr", 20).replace(/\D/g, "").slice(0, 8) || null,
   });
   if (error || typeof data !== "string") {
     console.error("parts place", error?.code, error?.message);
     return back(error?.code === "P0003" ? "stock" : error?.code === "23514" ? "details" : "failed");
   }
+  // The order exists: let the browser empty its cart on the next parts page it shows.
+  if (fromCart) (await cookies()).set(CART_DONE_COOKIE, "1", { path: "/", maxAge: 86400, sameSite: "lax", httpOnly: false });
   const r = await beginPartsPayment(data, locale, formData.get("method") === "card" ? "card" : "wallet");
   if ("url" in r) nextRedirect(r.url);
   return redirect({ href: { pathname: "/parts/order", query: { id: data, pay: r.reason } }, locale });

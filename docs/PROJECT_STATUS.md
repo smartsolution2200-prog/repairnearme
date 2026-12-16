@@ -507,3 +507,33 @@ _Previous (done):_ commission on completed repairs, model pictures, SMS notices,
 - **Files changed:** src/app/[locale]/parts/{page,CategoryView,ModelSearch,ui}.tsx, src/lib/parts/{core,part-types,server,supplier}.ts, admin/parts/page.tsx, messages, migrations 20261218090000_parts_shop_browse and 20261219090000_parts_category_menu (both already applied on the store-PC DB).
 - **Tests:** typecheck, lint, npm test 112/112.
 - **Remaining issues:** The owner has to run the fetch again to load all models and pictures. 20261217090000_parts_shop_publish isn't recorded in the PC's schema_migrations (the change itself is applied).
+
+## 2026-12-16: Parts shop sidebar, stock quantity and cart
+
+- **Completed:** The left panel follows the owner's reference. It has group tabs with a green underline, a dark brand dropdown and "Søg model ⓘ". The dark model list shows every series of the brand as a foldable group, with radio-dot models (the current one is green) and a green scrollbar. Product cards and the one-part checkout show the stock ("5 på lager", "10+ på lager", "Ikke på lager"). There is a cart kept in the browser (localStorage, ids and quantities only):
+  - Each card has a − n + stepper with "Læg i kurv". Once a part is added the box turns green ("✓ 2 i kurven", with −/+), capped at the stock and at 20.
+  - A cart button with a live count sits by the page title.
+  - The cart page is /parts/order?cart=id:qty,…. Names, prices and stock are read again from parts_catalog, and lines can be changed or removed before the usual checkout. parts_place_order prices the order itself.
+  - After an order from the cart, the server sets a cookie so the browser empties the cart.
+  - ?product= checkout still works.
+- **Files changed:** src/app/[locale]/parts/{page,CategoryView,ModelSearch,ui,Cart}.tsx, src/app/[locale]/parts/order/page.tsx, src/lib/parts/{cart,actions}.ts, src/app/globals.css, messages/da.json, messages/en.json, tests/unit/parts-cart.test.mjs, migration 20261220090000_parts_catalog_quantity (parts_catalog and parts_catalog_filtered also return quantity; applied on the store-PC DB).
+- **Tests:** typecheck, lint, build and npm test 115/115 pass.
+- **Remaining issues:** The cart can't be checked by clicking through on the PC (no admin login there). The "New" model label from the reference is left out (the supplier gives no such flag). The shop stays hidden.
+- **Next task:** The owner checks the cart and model list in the admin preview, then publishes.
+
+## 2026-12-16: Parts checkout, order confirmation and invoice
+
+- **Completed:**
+  - **Checkout (/parts/order?cart= or ?product=):** two columns.
+    - Billing address, prefilled from the profile, saved addresses and the user's business account or partner shop. Business buyers must give company and CVR.
+    - "Leveringsadressen er den samme", a saved or new delivery address, and delivery-method cards (only pickup and shipping, from the shop settings).
+    - Payment-method cards: MobilePay, or card through MobilePay ePayment.
+    - A sticky cart with − / + / ×, subtotal ex VAT, delivery, VAT and total, and one "Betal" button.
+  - **Order placing:** parts_place_order now stores e-mail, billing address and, for business buyers only, company and CVR.
+  - **E-mails:** once MobilePay confirms the payment (return page, webhook or capture, all via syncPartsPayment), the customer gets an order confirmation and the admins get a notice. When the money is taken (order marked ready or shipped), the customer gets an HTML invoice: seller from SITE.company, invoice number from its own sequence, lines ex VAT, VAT and total, and buyer CVR. Each e-mail is claimed in the database first, so it goes out once; a failed send is retried on the next payment check.
+  - **Pages:** the order page shows "Tak for din ordre" and a link to the invoice. "My orders" links invoices. /parts/order/invoice shows a printable invoice (print or save as PDF).
+  - **Fetch:** the MobileSentrix fetch now skips a category the supplier refuses instead of failing; it then leaves parts switched on. The last fetch failed with "products: 400".
+- **Files changed:** src/app/[locale]/parts/order/{page,CheckoutForm}.tsx, src/app/[locale]/parts/order/invoice/{page,PrintButton}.tsx, src/lib/parts/{invoice,mail,actions,server,supplier}.ts, src/lib/notify/email.ts, messages, tests/unit/parts-invoice.test.mjs, migration 20261221090000_parts_checkout_invoice (applied on the store-PC DB).
+- **Tests:** typecheck, lint, build, npm test 118/118. A rolled-back DB test placed an order and checked the claims: no confirmation while unpaid, once after paid, no invoice before capture, an invoice number after capture, and no second invoice.
+- **Remaining issues:** A real MobilePay payment and e-mail delivery were not tested (that needs a real payment and an admin login). The shop stays hidden.
+- **Next task:** The owner places a small test order with MobilePay in the admin preview, then marks it ready to check the invoice e-mail.

@@ -8,9 +8,13 @@ import { toLocale } from "@/lib/auth/redirects";
 import { getUserAccess } from "@/lib/auth/access";
 import { formatKr } from "@/lib/partners/services";
 import { createClient } from "@/lib/supabase/server";
-import { cancelPartsOrder, payPartsOrder, placePartsOrder } from "@/lib/parts/actions";
+import { cancelPartsOrder, payPartsOrder } from "@/lib/parts/actions";
+import { type CartLine, MAX_LINES, MAX_QTY, decodeCart, encodeCart } from "@/lib/parts/cart";
+import { CartDone } from "../Cart";
+import { type CoAddress, type CoLabels, type CoLine, type CoPrefill, CheckoutForm } from "./CheckoutForm";
 
-// ?product=<id>: checkout for one part. ?id=<order>: the order and its payment. Neither: my parts orders.
+// ?cart=id:qty,...: checkout for the cart. ?product=<id>(&qty=n): checkout for one part.
+// ?id=<order>: the order, its payment and invoice. None: my parts orders.
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 type SP = Promise<Record<string, string | string[] | undefined>>;
@@ -24,7 +28,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[locale
   const locale = toLocale((await params).locale);
   setRequestLocale(locale);
   return (
-    <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-12 sm:px-6">
+    <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 py-10 sm:px-6 sm:py-12">
       <Suspense fallback={null}><Body locale={locale} searchParams={searchParams} /></Suspense>
     </div>
   );
@@ -34,86 +38,101 @@ async function Body({ locale, searchParams }: { locale: Locale; searchParams: SP
   const sp = await searchParams;
   const product = typeof sp.product === "string" && UUID.test(sp.product) ? sp.product : "";
   const id = typeof sp.id === "string" && UUID.test(sp.id) ? sp.id : "";
-  const back = `/${locale}/parts/order${product ? `?product=${product}` : id ? `?id=${id}` : ""}`;
+  const isCart = !product && !id && typeof sp.cart === "string";
+  const cart: CartLine[] = product ? [{ id: product, qty: Math.min(MAX_QTY, Math.max(1, Math.floor(Number(sp.qty)) || 1)) }] : isCart ? decodeCart(sp.cart) : [];
+  const back = `/${locale}/parts/order${product ? `?product=${product}` : id ? `?id=${id}` : isCart ? `?cart=${encodeURIComponent(encodeCart(cart))}` : ""}`;
   if (!(await getUserAccess())) return redirect({ href: { pathname: "/login", query: { next: back } }, locale });
-  if (product) return <Checkout locale={locale} productId={product} sp={sp} />;
-  if (id) return <Order locale={locale} id={id} sp={sp} />;
-  return <MyOrders locale={locale} />;
+  if (product || isCart) return <Checkout locale={locale} cart={cart} single={Boolean(product)} sp={sp} />;
+  const narrow = (node: React.ReactNode) => <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">{node}</div>;
+  if (id) return narrow(<Order locale={locale} id={id} sp={sp} />);
+  return narrow(<MyOrders locale={locale} />);
 }
 
 type Pub = { ready: boolean; pickup_enabled: boolean; shipping_enabled: boolean; shipping_ore: number | null; seller_name: string | null };
+type CatRow = { id: string; name: string; sku: string | null; image_url: string | null; in_stock: boolean; quantity: number | null; price_ore: number; price_ex_vat_ore: number; trade: boolean };
 
-async function Checkout({ locale, productId, sp }: { locale: Locale; productId: string; sp: Record<string, string | string[] | undefined> }) {
+const CO_KEYS = ["home", "cart", "checkout", "billing", "name", "company", "cvr", "cvrHelp", "street", "postcode", "city", "phone", "email",
+  "sameAddress", "shipTo", "useSaved", "useNew", "pickSaved", "deliveryMethod", "pickup", "pickupInfo", "shipping", "shippingInfo",
+  "free", "payMethod", "mobilepay", "mobilepayInfo", "card", "cardInfo", "yourCart", "each", "less", "more", "remove",
+  "subtotalEx", "delivery", "vat", "total", "pay", "paying", "payNote", "empty", "continue", "tradeNote"] as const;
+
+/**
+ * Checkout (cart or one part). Names, prices and stock are read again from the
+ * database; the details are filled in from the account; business buyers
+ * (partner shops, business accounts) also give company and CVR.
+ */
+async function Checkout({ locale, cart, single, sp }: { locale: Locale; cart: CartLine[]; single: boolean; sp: Record<string, string | string[] | undefined> }) {
   const t = await getTranslations({ locale, namespace: "Parts" });
+  const tc = await getTranslations({ locale, namespace: "Parts.co" });
   const supabase = await createClient();
-  const [pub, prod] = await Promise.all([
+  const me = await getUserAccess();
+  const uid = me?.user.id ?? "";
+  const [pub, prod, profile, addresses, biz, partner] = await Promise.all([
     supabase.rpc("parts_shop_public"),
-    supabase.rpc("parts_catalog", { p_ids: [productId], p_limit: 1 }),
+    cart.length ? supabase.rpc("parts_catalog", { p_ids: cart.map((l) => l.id), p_limit: MAX_LINES }) : Promise.resolve({ data: [] }),
+    supabase.from("profiles").select("full_name, phone").eq("id", uid).maybeSingle(),
+    supabase.from("addresses").select("id, label, street, postcode, city, is_default").eq("user_id", uid).order("is_default", { ascending: false }).limit(20),
+    supabase.from("business_employees").select("business_accounts(name, cvr, street, postcode, city)").eq("user_id", uid).eq("active", true).limit(1).maybeSingle(),
+    supabase.from("partner_employees").select("partners(legal_name, display_name, cvr, phone, status)").eq("user_id", uid).eq("active", true).limit(1).maybeSingle(),
   ]);
   const shop = (pub.data as Pub[] | null)?.[0];
-  const p = (prod.data as { id: string; name: string; sku: string | null; image_url: string | null; in_stock: boolean; price_ore: number; price_ex_vat_ore: number; trade: boolean }[] | null)?.[0];
-  if (!shop?.ready || !p) notFound();
+  if (!shop?.ready) notFound();
+  const found = new Map(((prod.data ?? []) as CatRow[]).map((p) => [p.id, p]));
+  // Keep the cart's order; drop parts no longer for sale or out of stock; cap at the stock.
+  const lines: CoLine[] = cart.flatMap((l) => {
+    const p = found.get(l.id);
+    if (!p?.in_stock) return [];
+    const max = Math.min(MAX_QTY, p.quantity || MAX_QTY);
+    return [{ id: p.id, name: p.name, sku: p.sku, image: p.image_url, qty: Math.min(l.qty, max), max, unitIncl: p.price_ore, unitEx: p.price_ex_vat_ore }];
+  });
+  if (single && !lines.length) notFound();
+  const trade = Boolean(found.values().next().value?.trade);
+  const one = <X,>(v: X | X[] | null | undefined): X | null => (Array.isArray(v) ? (v[0] ?? null) : (v ?? null));
+  const company = one((biz.data as { business_accounts: unknown } | null)?.business_accounts) as { name: string; cvr: string | null; street: string | null; postcode: string | null; city: string | null } | null;
+  const shopCo = one((partner.data as { partners: unknown } | null)?.partners) as { legal_name: string | null; display_name: string | null; cvr: string | null; phone: string | null } | null;
+  const saved = ((addresses.data ?? []) as { id: string; label: string | null; street: string; postcode: string; city: string }[])
+    .filter((a) => /^[0-9]{4}$/.test(a.postcode ?? ""))
+    .map((a): CoAddress => ({ id: a.id, label: a.label ?? "", street: a.street, postcode: a.postcode, city: a.city }));
+  const home = saved[0];
+  const prefill: CoPrefill = {
+    name: (profile.data?.full_name as string | null) ?? "",
+    email: me?.user.email ?? "",
+    phone: (profile.data?.phone as string | null) ?? shopCo?.phone ?? "",
+    company: company?.name ?? shopCo?.legal_name ?? shopCo?.display_name ?? "",
+    cvr: company?.cvr ?? shopCo?.cvr ?? "",
+    street: company?.street ?? home?.street ?? "",
+    postcode: company?.postcode ?? home?.postcode ?? "",
+    city: company?.city ?? home?.city ?? "",
+  };
   const error = typeof sp.error === "string" && ["supplier", "stock", "details", "failed"].includes(sp.error) ? sp.error : null;
-  const qty = Math.min(20, Math.max(1, Number(sp.qty) || 1));
+  const labels = Object.fromEntries(CO_KEYS.map((k) => [k, k === "pickupInfo" ? tc(k, { shop: shop.seller_name ?? "" }) : tc(k)])) as CoLabels;
   return (
     <>
-      <h1 className="page-title">{t("checkout")}</h1>
+      <nav aria-label={tc("crumbs")} className="text-sm text-muted">
+        <ol className="flex flex-wrap items-center gap-2">
+          <li><Link href="/" className="hover:text-primary">{tc("home")}</Link></li>
+          <li aria-hidden>→</li>
+          <li><Link href="/parts" className="hover:text-primary">{tc("cart")}</Link></li>
+          <li aria-hidden>→</li>
+          <li aria-current="page" className="font-semibold text-ink">{tc("checkout")}</li>
+        </ol>
+      </nav>
+      <h1 className="page-title">{tc("checkout")}</h1>
       {error ? <p role="alert" className="alert-danger">{t(`error.${error as "failed"}`)}</p> : null}
-      <div className="surface flex gap-4 p-4">
-        {p.image_url ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={p.image_url} alt="" className="h-24 w-24 rounded-lg bg-white object-contain" />
-        ) : null}
-        <div className="flex flex-col gap-1">
-          <p className="font-semibold">{p.name}</p>
-          {p.sku ? <p className="text-xs text-muted">{t("sku")}: {p.sku}</p> : null}
-          <p className="text-lg font-bold">{formatKr(p.trade ? p.price_ex_vat_ore : p.price_ore, locale)} <span className="text-sm font-normal text-muted">{p.trade ? t("exVat") : ""} {t("each")}</span></p>
-          {p.trade ? <p className="text-sm text-muted">{t("inclVat", { price: formatKr(p.price_ore, locale) })}</p> : null}
-        </div>
-      </div>
-      <form action={placePartsOrder} className="flex flex-col gap-4">
-        <input type="hidden" name="locale" value={locale} />
-        <input type="hidden" name="productId" value={p.id} />
-        <label className="flex flex-col gap-1 font-semibold">{t("qty")}
-          <input name="qty" type="number" min={1} max={20} defaultValue={qty} required className="field w-28" /></label>
-        <fieldset className="flex flex-col gap-2">
-          <legend className="font-semibold">{t("delivery")}</legend>
-          {shop.pickup_enabled ? (
-            <label className="flex items-center gap-2"><input type="radio" name="delivery" value="pickup" defaultChecked />{t("pickup", { shop: shop.seller_name ?? "" })}</label>
-          ) : null}
-          {shop.shipping_enabled ? (
-            <label className="flex items-center gap-2"><input type="radio" name="delivery" value="shipping" defaultChecked={!shop.pickup_enabled} />{t("shipping", { price: formatKr(shop.shipping_ore ?? 0, locale) })}</label>
-          ) : null}
-        </fieldset>
-        <label className="flex flex-col gap-1 font-semibold">{t("name")}<input name="name" required maxLength={120} autoComplete="name" className="field" /></label>
-        <label className="flex flex-col gap-1 font-semibold">{t("phone")}<input name="phone" required minLength={6} maxLength={30} autoComplete="tel" inputMode="tel" className="field" /></label>
-        {shop.shipping_enabled ? (
-          <fieldset className="flex flex-col gap-2">
-            <legend className="text-sm text-muted">{t("addressHelp")}</legend>
-            <label className="flex flex-col gap-1 font-semibold">{t("address")}<input name="address" maxLength={200} autoComplete="street-address" className="field" /></label>
-            <div className="flex gap-3">
-              <label className="flex flex-col gap-1 font-semibold">{t("postcode")}<input name="postcode" pattern="[0-9]{4}" autoComplete="postal-code" className="field w-28" /></label>
-              <label className="flex flex-1 flex-col gap-1 font-semibold">{t("city")}<input name="city" maxLength={100} autoComplete="address-level2" className="field" /></label>
-            </div>
-          </fieldset>
-        ) : null}
-        <p className="text-sm text-muted">{t("payNote")}</p>
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <button type="submit" name="method" value="wallet" className="btn-primary">{t("payMobilePay")}</button>
-          <button type="submit" name="method" value="card" className="btn-outline">{t("payCard")}</button>
-        </div>
-      </form>
+      {lines.length < cart.length ? <p role="status" className="alert-warning">{t("cartGone")}</p> : null}
+      <CheckoutForm locale={locale} lines={lines} single={single} trade={trade} saved={saved} prefill={prefill} labels={labels}
+        shop={{ pickup: shop.pickup_enabled, shipping: shop.shipping_enabled, shippingOre: shop.shipping_ore ?? 0, seller: shop.seller_name ?? "" }} />
     </>
   );
 }
 
-type OrderRow = { id: string; reference: string; status: string; delivery: string; subtotal_ore: number; shipping_ore: number; total_ore: number; tracking: string | null; created_at: string };
+type OrderRow = { id: string; reference: string; status: string; delivery: string; subtotal_ore: number; shipping_ore: number; total_ore: number; tracking: string | null; created_at: string; invoice_no: number | null };
 
 async function Order({ locale, id, sp }: { locale: Locale; id: string; sp: Record<string, string | string[] | undefined> }) {
   const t = await getTranslations({ locale, namespace: "Parts" });
   const supabase = await createClient();
   const [o, items, pays] = await Promise.all([
-    supabase.from("parts_orders").select("id, reference, status, delivery, subtotal_ore, shipping_ore, total_ore, tracking, created_at").eq("id", id).maybeSingle(),
+    supabase.from("parts_orders").select("id, reference, status, delivery, subtotal_ore, shipping_ore, total_ore, tracking, created_at, invoice_no").eq("id", id).maybeSingle(),
     supabase.from("parts_order_items").select("line, name, sku, quantity, unit_price_ore").eq("order_id", id).order("line"),
     supabase.from("parts_order_payments").select("state").eq("order_id", id).order("created_at", { ascending: false }).limit(1),
   ]);
@@ -123,10 +142,20 @@ async function Order({ locale, id, sp }: { locale: Locale; id: string; sp: Recor
   const payState = (pays.data?.[0]?.state as string | undefined) ?? null;
   return (
     <>
+      <CartDone />
       <p className="text-sm text-muted">{t("orderNumber")}</p>
       <h1 className="page-title">{order.reference}</h1>
       {pay && !pay.startsWith("state_") ? <p role="alert" className="alert-warning">{t("payProblem")}</p> : null}
       <p className="badge-info w-fit">{t(`status.${order.status as "paid"}`)}</p>
+      {order.status !== "awaiting_payment" && order.status !== "cancelled" ? (
+        <div role="status" className="flex flex-col gap-1 rounded-2xl border-2 border-[#15803d] bg-[#15803d]/10 p-5">
+          <p className="text-lg font-semibold text-[#15803d]">✓ {t("received.title")}</p>
+          <p>{t("received.text", { ref: order.reference })}</p>
+        </div>
+      ) : null}
+      {order.invoice_no ? (
+        <Link href={{ pathname: "/parts/order/invoice", query: { id: order.id } }} className="btn-outline w-fit">{t("received.invoice", { no: order.invoice_no })}</Link>
+      ) : null}
       <ul className="surface flex flex-col gap-2 p-4">
         {(items.data ?? []).map((i) => (
           <li key={i.line as number} className="flex justify-between gap-3">
@@ -165,7 +194,7 @@ async function MyOrders({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: "Parts" });
   const me = await getUserAccess();
   const supabase = await createClient();
-  const { data } = await supabase.from("parts_orders").select("id, reference, status, total_ore, created_at")
+  const { data } = await supabase.from("parts_orders").select("id, reference, status, total_ore, created_at, invoice_no")
     .eq("customer_id", me?.user.id ?? "").order("created_at", { ascending: false }).limit(50);
   return (
     <>
@@ -175,7 +204,10 @@ async function MyOrders({ locale }: { locale: Locale }) {
           {(data as OrderRow[]).map((o) => (
             <li key={o.id} className="surface flex flex-wrap justify-between gap-2 p-4">
               <Link href={{ pathname: "/parts/order", query: { id: o.id } }} className="link font-semibold">{o.reference}</Link>
-              <span>{t(`status.${o.status as "paid"}`)} · {formatKr(o.total_ore, locale)}</span>
+              <span className="flex flex-wrap items-center gap-3">
+                {t(`status.${o.status as "paid"}`)} · {formatKr(o.total_ore, locale)}
+                {o.invoice_no ? <Link href={{ pathname: "/parts/order/invoice", query: { id: o.id } }} className="link">{t("received.invoiceShort")}</Link> : null}
+              </span>
             </li>
           ))}
         </ul>

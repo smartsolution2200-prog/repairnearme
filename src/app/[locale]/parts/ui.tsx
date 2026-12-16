@@ -29,3 +29,11 @@ export function PictureTile({ c, i, href, small }: { c: Cat; i: number; href: { 
     </Link>
   );
 }
+
+/** Stock line on a part: "5 på lager", "10+ på lager", or the plain in/out-of-stock text. */
+export function stockLabel(p: { in_stock: boolean; quantity?: number | null }, t: (key: "inStock" | "outOfStock" | "stockMany" | "stockQty", values?: { count: number }) => string) {
+  if (!p.in_stock) return t("outOfStock");
+  const n = p.quantity ?? 0;
+  if (n > 10) return t("stockMany");
+  return n > 0 ? t("stockQty", { count: n }) : t("inStock");
+}
