@@ -183,7 +183,10 @@
     "business": "Erhvervsreparationer",
     "becomePartner": "Bliv partner",
     "track": "Følg min reparation",
-    "tasks": "Opgaver"
+    "tasks": "Opgaver",
+    "categories": "Kategorier",
+    "allDevices": "Alle enheder",
+    "parts": "Reservedele"
   },
   "Footer": {
     "tagline": "Find det. Fiks det. Få det tilbage.",

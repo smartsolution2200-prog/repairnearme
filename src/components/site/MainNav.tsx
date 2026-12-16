@@ -1,34 +1,137 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import Icon from "./Icon";
-import { NAV_ITEMS } from "./nav";
+import { NAV_ITEMS, type NavCategory } from "./nav";
 
+const HEADER_ITEMS = NAV_ITEMS.filter((i) => !("footerOnly" in i && i.footerOnly));
+
+const linkBase =
+  "inline-flex min-h-11 w-full items-center whitespace-nowrap rounded-full px-3 text-[0.95rem] font-semibold hover:bg-card hover:text-primary";
+
+function CategoryLinks({ categories, parts, onPick }: { categories: NavCategory[]; parts: boolean; onPick?: () => void }) {
+  const t = useTranslations("Nav");
+  const item = "flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold text-ink hover:bg-card hover:text-primary";
+  return (
+    <ul className="flex flex-col gap-0.5">
+      {categories.map((c) => (
+        <li key={c.key}>
+          <Link href={{ pathname: "/devices", query: { group: c.key } }} className={item} onClick={onPick}>
+            <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-card">
+              {c.image ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={c.image} alt="" width={28} height={28} loading="lazy" className="h-7 w-7 object-contain" />
+              ) : (
+                <Icon name="phone" className="h-5 w-5 text-primary" />
+              )}
+            </span>
+            {c.label}
+          </Link>
+        </li>
+      ))}
+      <li>
+        <Link href="/devices" className={`${item} text-primary`} onClick={onPick}>
+          <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-secondary-soft">
+            <Icon name="grid" className="h-5 w-5 text-primary" />
+          </span>
+          {t("allDevices")}
+        </Link>
+      </li>
+      {parts ? (
+        <li className="mt-1 border-t border-border pt-1">
+          <Link href="/parts" className={item} onClick={onPick}>
+            <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-card">
+              <Icon name="cart" className="h-5 w-5 text-primary" />
+            </span>
+            {t("parts")}
+          </Link>
+        </li>
+      ) : null}
+    </ul>
+  );
+}
+
+/** Desktop "Categories" dropdown: button with aria-expanded, Esc and outside click close it. */
+function CategoriesMenu({ categories, parts }: { categories: NavCategory[]; parts: boolean }) {
+  const t = useTranslations("Nav");
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        button.current?.focus();
+      }
+    };
+    const onDown = (e: MouseEvent) => {
+      if (box.current && !box.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("mousedown", onDown);
+    };
+  }, [open]);
+
+  const active = pathname.startsWith("/devices") || pathname.startsWith("/parts");
+  return (
+    <div ref={box} className="relative">
+      <button
+        ref={button}
+        type="button"
+        aria-expanded={open}
+        aria-controls="nav-categories"
+        onClick={() => setOpen((o) => !o)}
+        className={`${linkBase} gap-1 ${active || open ? "bg-secondary-soft text-primary" : "text-ink"}`}
+      >
+        {t("categories")}
+        <svg aria-hidden="true" viewBox="0 0 24 24" className={`h-4 w-4 transition ${open ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+      <div
+        id="nav-categories"
+        hidden={!open}
+        className="absolute left-0 top-full z-50 mt-2 max-h-[70vh] w-72 overflow-y-auto rounded-card border border-border bg-background p-2 shadow-xl"
+      >
+        <CategoryLinks categories={categories} parts={parts} onPick={() => setOpen(false)} />
+      </div>
+    </div>
+  );
+}
 
 function NavLinks({ onDark = false }: { onDark?: boolean }) {
   const t = useTranslations("Nav");
   const pathname = usePathname();
   return (
-    <ul className={onDark ? "flex flex-col gap-1" : "flex items-center gap-1"}>
-      {NAV_ITEMS.map(({ href, key }) => {
+    <>
+      {HEADER_ITEMS.map(({ href, key }) => {
         const active = pathname.startsWith(href);
         return (
           <li key={key}>
             <Link
               href={href}
               aria-current={active ? "page" : undefined}
-              className={`inline-flex min-h-11 w-full items-center whitespace-nowrap rounded-full px-3 text-[0.95rem] font-semibold hover:bg-card hover:text-primary ${
-                active ? "bg-secondary-soft text-primary" : "text-ink"
-              }`}
+              className={`${linkBase} ${active ? "bg-secondary-soft text-primary" : "text-ink"}`}
             >
               {t(key)}
             </Link>
           </li>
         );
       })}
-    </ul>
+      {onDark ? (
+        <li>
+          <Link href="/how-it-works" className={`${linkBase} text-ink`}>{t("howItWorks")}</Link>
+        </li>
+      ) : null}
+    </>
   );
 }
 
@@ -36,7 +139,7 @@ function NavLinks({ onDark = false }: { onDark?: boolean }) {
  * Main navigation. Wide screens show the links inline; small screens get a
  * disclosure ("Menu") built on <details>, so it also works without JavaScript.
  */
-export default function MainNav() {
+export default function MainNav({ categories, parts }: { categories: NavCategory[]; parts: boolean }) {
   const t = useTranslations("Nav");
   const pathname = usePathname();
   const details = useRef<HTMLDetailsElement>(null);
@@ -46,18 +149,41 @@ export default function MainNav() {
     if (details.current) details.current.open = false;
   }, [pathname]);
 
+  const hasCategories = categories.length > 0 || parts;
   return (
     <nav aria-label={t("label")} className="order-last xl:order-none xl:flex xl:flex-1 xl:justify-center">
-      <div className="hidden xl:block">
+      <ul className="hidden items-center gap-0.5 xl:flex">
+        {hasCategories ? (
+          <li>
+            <CategoriesMenu categories={categories} parts={parts} />
+          </li>
+        ) : null}
         <NavLinks />
-      </div>
+      </ul>
       <details ref={details} className="group xl:hidden">
         <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-full border border-border px-3 text-sm font-semibold text-ink [&::-webkit-details-marker]:hidden">
           <Icon name="menu" className="h-5 w-5" />
           <span className="sr-only sm:not-sr-only">{t("menu")}</span>
         </summary>
-        <div className="absolute inset-x-4 top-full z-50 mt-1 rounded-card border border-border bg-background p-2 shadow-xl sm:left-auto sm:right-6 sm:w-80">
-          <NavLinks onDark />
+        <div className="absolute inset-x-4 top-full z-50 mt-1 max-h-[80vh] overflow-y-auto rounded-card border border-border bg-background p-2 shadow-xl sm:left-auto sm:right-6 sm:w-80">
+          <ul className="flex flex-col gap-1">
+            {hasCategories ? (
+              <li>
+                <details className="group/cat">
+                  <summary className={`${linkBase} cursor-pointer list-none justify-between text-ink [&::-webkit-details-marker]:hidden`}>
+                    {t("categories")}
+                    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 transition group-open/cat:rotate-180" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </summary>
+                  <div className="pb-1 pl-2">
+                    <CategoryLinks categories={categories} parts={parts} />
+                  </div>
+                </details>
+              </li>
+            ) : null}
+            <NavLinks onDark />
+          </ul>
         </div>
       </details>
     </nav>
