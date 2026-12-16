@@ -53,26 +53,32 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
   const { data: own } = await supabase.from("parts_shop_settings").select("enabled").maybeSingle();
   const preview = own !== null && own.enabled === false;
   const info = shop as unknown as { pickup_enabled: boolean; shipping_enabled: boolean; shipping_ore: number; seller_name: string | null };
-  const [cats, rows] = await Promise.all([
-    supabase.from("parts_categories").select("id, name, parent_id, depth, selected").order("position"),
+  const [cats, counts, rows] = await Promise.all([
+    supabase.from("parts_categories").select("id, name, parent_id, depth").order("position"),
+    supabase.rpc("parts_category_counts"),
     supabase.rpc("parts_catalog", { p_q: q || null, p_category: cat || null, p_limit: PER, p_offset: (page - 1) * PER }),
   ]);
-  type Cat = { id: string; name: string; parent_id: string | null; depth: number; selected: boolean };
-  const all = (cats.data ?? []) as Cat[];
+  type Cat = { id: string; name: string; parent_id: string | null; depth: number; n: number };
+  // Only categories that hold parts for sale, with how many.
+  const n = new Map(((counts.data ?? []) as { id: string; products: number }[]).map((r) => [r.id, Number(r.products)]));
+  const all = ((cats.data ?? []) as Omit<Cat, "n">[]).map((c) => ({ ...c, n: n.get(c.id) ?? 0 }));
   const byId = new Map(all.map((c) => [c.id, c]));
-  // Only categories the shop sells: a ticked category and everything under it.
-  const sold = (c: Cat | undefined, n = 0): boolean => !!c && n < 8 && (c.selected || sold(c.parent_id ? byId.get(c.parent_id) : undefined, n + 1));
-  const categories = all.filter((c) => sold(c));
-  const top = categories.filter((c) => c.selected && !sold(c.parent_id ? byId.get(c.parent_id) : undefined));
+  const categories = all.filter((c) => c.n > 0);
+  const kids = (id: string | null) => categories.filter((c) => (id ? c.parent_id === id : !c.parent_id || !byId.has(c.parent_id)));
+  const roots = kids(null);
+  // Devices: the brands inside the biggest group (e.g. Replacement Parts > Apple, Samsung).
+  const main = roots.reduce<Cat | undefined>((a, c) => (!a || c.n > a.n ? c : a), undefined);
+  const brands = main && kids(main.id).length ? kids(main.id) : roots;
+  const more = brands === roots ? [] : roots.filter((c) => c !== main);
   const current = cat ? byId.get(cat) : undefined;
-  const children = categories.filter((c) => c.parent_id === cat);
+  const children = cat ? kids(cat) : [];
   const trail: { id: string; name: string }[] = [];
   for (let c = current; c && trail.length < 6; c = c.parent_id ? byId.get(c.parent_id) : undefined) trail.unshift(c);
-  const tools = categories.find((c) => /tool|supplie|værktøj/i.test(c.name));
+  const tools = roots.find((c) => /tool|supplie|værktøj/i.test(c.name));
   const items = (rows.data ?? []) as Row[];
   const total = items[0]?.total_count ?? 0;
   const landing = !q && !cat && page === 1;
-  const chip = "inline-flex min-h-10 items-center rounded-full border px-4 text-sm font-semibold transition-colors hover:border-primary hover:text-primary";
+  const chip = "inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3.5 text-sm font-semibold transition hover:-translate-y-0.5 hover:shadow-sm";
   const delivery = info.shipping_enabled
     ? info.pickup_enabled ? t("land.deliveryBoth", { price: formatKr(info.shipping_ore, locale) }) : t("land.deliveryShip", { price: formatKr(info.shipping_ore, locale) })
     : t("land.deliveryPickup", { shop: info.seller_name ?? "" });
@@ -83,25 +89,25 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
       {landing ? (
         <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
           <a href="#parts-latest"
-            className="group relative overflow-hidden rounded-[1.25rem] bg-gradient-to-br from-[#0b1530] via-[#1d3aa8] to-[#3b5cf0] p-8 text-white shadow-sm transition hover:shadow-lg sm:p-10">
+            className="group relative overflow-hidden rounded-[1.25rem] bg-gradient-to-br from-[#0b1530] via-[#1d3aa8] to-[#3b5cf0] p-6 text-white shadow-sm transition hover:shadow-lg sm:p-8">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/60">{t("land.newEyebrow")}</p>
-            <p className="mt-3 max-w-md font-display text-3xl font-semibold sm:text-4xl">{t("land.newTitle")}</p>
+            <p className="mt-3 max-w-md font-display text-2xl font-semibold sm:text-3xl">{t("land.newTitle")}</p>
             <p className="mt-3 max-w-md text-white/85">{t("intro")}</p>
             <span className={`${cardLink} mt-6`}>{t("land.newCta")} <Arrow /></span>
             <Sparkle />
           </a>
           {tools ? (
             <Link href={{ pathname: "/parts", query: { cat: tools.id } }}
-              className="group relative overflow-hidden rounded-[1.25rem] bg-gradient-to-br from-[#eef3ff] to-[#d9e5ff] p-8 text-[#0b1530] shadow-sm transition hover:shadow-lg sm:p-10">
+              className="group relative overflow-hidden rounded-[1.25rem] bg-gradient-to-br from-[#eef3ff] to-[#d9e5ff] p-6 text-[#0b1530] shadow-sm transition hover:shadow-lg sm:p-8">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0b1530]/60">{t("land.toolsEyebrow")}</p>
-              <p className="mt-3 font-display text-3xl font-semibold">{t("land.toolsTitle")}</p>
+              <p className="mt-3 font-display text-2xl font-semibold">{t("land.toolsTitle")}</p>
               <p className="mt-3">{t("land.toolsText")}</p>
               <span className={`${cardLink} mt-6`}>{t("land.toolsCta")} <Arrow /></span>
             </Link>
           ) : (
-            <div className="rounded-[1.25rem] bg-gradient-to-br from-[#eef3ff] to-[#d9e5ff] p-8 text-[#0b1530] shadow-sm sm:p-10">
+            <div className="rounded-[1.25rem] bg-gradient-to-br from-[#eef3ff] to-[#d9e5ff] p-6 text-[#0b1530] shadow-sm sm:p-8">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0b1530]/60">{t("land.tradeEyebrow")}</p>
-              <p className="mt-3 font-display text-3xl font-semibold">{t("land.tradeTitle")}</p>
+              <p className="mt-3 font-display text-2xl font-semibold">{t("land.tradeTitle")}</p>
               <p className="mt-3">{t("land.tradeText")}</p>
               <Link href="/become-partner" className={`${cardLink} mt-6`}>{t("land.tradeCta")} <Arrow /></Link>
             </div>
@@ -115,22 +121,32 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
         <input id="parts-q" name="q" defaultValue={q} placeholder={t("searchPlaceholder")} className="field flex-1" />
         <button type="submit" className="btn-primary">{t("search")}</button>
       </form>
-      {landing && top.length ? (
-        <section aria-labelledby="parts-brands" className="flex flex-col gap-4">
+      {landing && brands.length ? (
+        <section aria-labelledby="parts-brands" className="flex flex-col gap-3">
           <div>
             <h2 id="parts-brands" className="font-display text-2xl font-semibold">{t("land.deviceTitle")}</h2>
-            <p className="mt-1 max-w-2xl text-muted">{t("land.deviceText")}</p>
+            <p className="mt-1 max-w-2xl text-sm text-muted">{t("land.deviceText")}</p>
           </div>
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-            {top.map((c) => (
+          <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
+            {brands.map((c, i) => (
               <li key={c.id}>
                 <Link href={{ pathname: "/parts", query: { cat: c.id } }}
-                  className="surface flex min-h-20 items-center justify-between gap-2 p-5 font-semibold transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md">
-                  {c.name} <Arrow />
+                  className={`group flex items-center justify-between gap-2 rounded-2xl bg-gradient-to-br px-4 py-3 text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${TONES[i % TONES.length]}`}>
+                  <span className="flex flex-col"><span className="font-semibold leading-tight">{c.name}</span>
+                    <span className="text-xs text-white/80">{t("count", { count: c.n })}</span></span>
+                  <Arrow />
                 </Link>
               </li>
             ))}
           </ul>
+          {more.length ? (
+            <nav aria-label={t("land.moreTitle")} className="flex flex-wrap items-center gap-2 text-sm">
+              <span className="font-semibold">{t("land.moreTitle")}:</span>
+              {more.map((c, i) => (
+                <Link key={c.id} href={{ pathname: "/parts", query: { cat: c.id } }} className={`${chip} ${PILLS[i % PILLS.length]}`}>{c.name}</Link>
+              ))}
+            </nav>
+          ) : null}
         </section>
       ) : null}
       {landing ? (
@@ -152,26 +168,27 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
       ) : null}
       {!landing && (children.length || !cat) ? (
         <nav aria-label={t("subcategories")} className="flex flex-wrap gap-2">
-          {(cat ? children : top).map((c) => (
-            <Link key={c.id} href={{ pathname: "/parts", query: { cat: c.id, ...(q ? { q } : {}) } }} className={`${chip} border-border`}>{c.name}</Link>
+          {(cat ? children : roots).map((c, i) => (
+            <Link key={c.id} href={{ pathname: "/parts", query: { cat: c.id, ...(q ? { q } : {}) } }} className={`${chip} ${PILLS[i % PILLS.length]}`}>
+              {c.name} <span className="text-xs opacity-70">{c.n}</span></Link>
           ))}
         </nav>
       ) : null}
       {landing ? <h2 id="parts-latest" className="scroll-mt-24 font-display text-2xl font-semibold">{t("land.latest")}</h2> : null}
       <p className="text-sm text-muted" role="status">{t("count", { count: total })}</p>
-      <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6">
         {items.map((p) => (
-          <li key={p.id} className="surface flex flex-col gap-3 p-4 transition hover:-translate-y-0.5 hover:shadow-md">
+          <li key={p.id} className="surface flex flex-col gap-2 p-3 transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md">
             {p.image_url ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={p.image_url} alt="" loading="lazy" className="aspect-square w-full rounded-lg bg-white object-contain" />
-            ) : <div className="surface-muted aspect-square w-full" aria-hidden />}
-            <p className="font-semibold">{p.name}</p>
-            {p.sku ? <p className="text-xs text-muted">{t("sku")}: {p.sku}</p> : null}
-            <p className="mt-auto text-lg font-bold">{p.trade ? <>{formatKr(p.price_ex_vat_ore, locale)} <span className="text-sm font-normal text-muted">{t("exVat")}</span></> : formatKr(p.price_ore, locale)}</p>
+              <img src={p.image_url} alt="" loading="lazy" decoding="async" className="mx-auto h-32 w-full max-w-32 rounded-lg bg-white object-contain" />
+            ) : <div className="surface-muted mx-auto h-32 w-full max-w-32" aria-hidden />}
+            <p className="line-clamp-3 text-sm font-semibold leading-snug" title={p.name}>{p.name}</p>
+            {p.sku ? <p className="truncate text-xs text-muted">{t("sku")}: {p.sku}</p> : null}
+            <p className="mt-auto text-base font-bold text-primary">{p.trade ? <>{formatKr(p.price_ex_vat_ore, locale)} <span className="text-sm font-normal text-muted">{t("exVat")}</span></> : formatKr(p.price_ore, locale)}</p>
             <p className={p.in_stock ? "badge-success w-fit" : "badge-neutral w-fit"}>{p.in_stock ? t("inStock") : t("outOfStock")}</p>
             {p.in_stock ? (
-              <Link href={{ pathname: "/parts/order", query: { product: p.id } }} className="btn-primary">{t("buy")}</Link>
+              <Link href={{ pathname: "/parts/order", query: { product: p.id } }} className="btn-primary min-h-9 py-1.5 text-sm">{t("buy")}</Link>
             ) : null}
           </li>
         ))}
@@ -199,6 +216,10 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
     </>
   );
 }
+
+// Colours for device tiles and category chips (cycled).
+const TONES = ["from-[#2448d8] to-[#5b7bff]", "from-[#7c3aed] to-[#c026d3]", "from-[#0f9f8f] to-[#22c3a6]", "from-[#ea580c] to-[#f43f5e]", "from-[#0284c7] to-[#06b6d4]", "from-[#0b1530] to-[#334a8f]"];
+const PILLS = ["border-blue-200 bg-blue-50 text-blue-800", "border-violet-200 bg-violet-50 text-violet-800", "border-emerald-200 bg-emerald-50 text-emerald-800", "border-orange-200 bg-orange-50 text-orange-800", "border-sky-200 bg-sky-50 text-sky-800", "border-rose-200 bg-rose-50 text-rose-800"];
 
 function Arrow() {
   return <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5 shrink-0 transition group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M13 6l6 6-6 6" /></svg>;

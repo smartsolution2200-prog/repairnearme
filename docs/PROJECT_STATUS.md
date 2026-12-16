@@ -500,3 +500,9 @@ _Previous (done):_ commission on completed repairs, model pictures, SMS notices,
 - **Files changed:** src/app/[locale]/parts/page.tsx, messages/da.json, messages/en.json.
 - **Tests:** typecheck, lint, npm test 112/112 and build pass. Desktop and mobile screenshots were checked against the local fake data.
 - **Remaining issues:** Not yet checked with the 13,101 real products on the store PC (the fetch there finished: 687 categories, 13,101 active products). The shop stays hidden.
+
+## 2026-12-16: Parts shop: coloured device tiles, smaller cards
+
+- **Completed:** Device tiles now show the brands that hold parts for sale (for example Replacement Parts > Apple, Samsung), in colour and smaller, with a part count. Other groups with parts (for example Tools & Supplies) appear as coloured chips. Subcategory chips show their count. Product cards are smaller, with up to 6 per row; pictures show at most 128 px, so they're never stretched or blurry. The hero cards are smaller too. New read-only RPC `parts_category_counts` (migration 20261218090000) follows the same rules as parts_catalog.
+- **Files changed:** src/app/[locale]/parts/page.tsx, messages/da.json, messages/en.json, supabase/migrations/20261218090000_parts_category_counts.sql.
+- **Tests:** typecheck, lint, npm test 112/112 and build pass. Screenshot checked with local data shaped like the real tree.
