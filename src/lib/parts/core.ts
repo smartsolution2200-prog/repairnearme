@@ -1,10 +1,13 @@
+import { createHmac } from "node:crypto";
+
 /**
  * MobileSentrix helpers without server dependencies (unit-tested).
  *
  * MobileSentrix runs a Magento 1 style REST API at <base>/api/rest/... with
- * OAuth 1.0a (PLAINTEXT signature). The consumer key/secret come with the API
- * account; the access token/secret come from their sign-in flow, which sends
- * the admin back to our callback URL with oauth_token + oauth_verifier.
+ * OAuth 1.0a. The consumer key/secret come with the API account; the access
+ * token/secret come from the standard 3-step sign-in: /oauth/initiate (request
+ * token), /oauth/authorize (the admin signs in at MobileSentrix and is sent
+ * back to our callback with oauth_verifier), /oauth/token (access token).
  * Some accounts also get an "ms-token" header value for their Cloudflare.
  * Their documentation is only given to approved accounts, so the field names
  * below follow the shapes seen in practice and are read defensively.
@@ -51,15 +54,45 @@ export function oauthHeader(k: SupplierKeys, nonce: string, now: number = Date.n
   return "OAuth " + Object.entries(params).map(([a, b]) => `${oauthEncode(a)}="${oauthEncode(b)}"`).join(", ");
 }
 
-/** MobileSentrix sign-in page that sends the admin back to our callback. */
-export function authorizeUrl(base: string, consumerName: string, consumerKey: string, callback: string): string {
-  const u = new URL("/oauth/authorize/identifier", base);
-  u.searchParams.set("consumer", consumerName);
-  u.searchParams.set("authtype", "1");
-  u.searchParams.set("flowentry", "SignIn");
-  u.searchParams.set("consumer_key", consumerKey);
-  u.searchParams.set("callback", callback);
-  return u.toString();
+/**
+ * Standard OAuth 1.0a HMAC-SHA1 header (RFC 5849), used for the sign-in steps
+ * /oauth/initiate and /oauth/token. `extra` holds oauth_callback / oauth_verifier.
+ */
+export function signedHeader(
+  method: string, url: string, consumerKey: string, consumerSecret: string,
+  token: { key: string; secret: string } | null, extra: Record<string, string>, nonce: string, now: number = Date.now(),
+): string {
+  const oauth: Record<string, string> = {
+    oauth_consumer_key: consumerKey,
+    oauth_nonce: nonce,
+    oauth_signature_method: "HMAC-SHA1",
+    oauth_timestamp: Math.floor(now / 1000).toString(),
+    oauth_version: "1.0",
+    ...(token ? { oauth_token: token.key } : {}),
+    ...extra,
+  };
+  const u = new URL(url);
+  const params: [string, string][] = [...Object.entries(oauth), ...u.searchParams.entries()];
+  const norm = params.map(([k, v]) => [oauthEncode(k), oauthEncode(v)]).sort((a, b) => (a[0] === b[0] ? (a[1] < b[1] ? -1 : 1) : a[0] < b[0] ? -1 : 1))
+    .map(([k, v]) => `${k}=${v}`).join("&");
+  const baseUrl = `${u.protocol}//${u.host}${u.pathname}`;
+  const base = [method.toUpperCase(), oauthEncode(baseUrl), oauthEncode(norm)].join("&");
+  const key = `${oauthEncode(consumerSecret)}&${oauthEncode(token?.secret ?? "")}`;
+  oauth.oauth_signature = createHmac("sha1", key).update(base).digest("base64");
+  return "OAuth " + Object.entries(oauth).map(([a, b]) => `${oauthEncode(a)}="${oauthEncode(b)}"`).join(", ");
+}
+
+/** oauth_token=...&oauth_token_secret=... (form encoded, sometimes JSON). */
+export function parseTokenReply(body: string): { key: string; secret: string } | null {
+  let o: Record<string, unknown> = {};
+  try {
+    o = JSON.parse(body) as Record<string, unknown>;
+  } catch {
+    o = Object.fromEntries(new URLSearchParams(body.trim()));
+  }
+  const key = typeof o.oauth_token === "string" ? o.oauth_token : "";
+  const secret = typeof o.oauth_token_secret === "string" ? o.oauth_token_secret : "";
+  return key && secret ? { key, secret } : null;
 }
 
 const rec = (v: unknown): Record<string, unknown> => (v && typeof v === "object" && !Array.isArray(v) ? (v as Record<string, unknown>) : {});

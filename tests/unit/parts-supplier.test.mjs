@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mapProduct, productRows, flattenCategories, oauthHeader, authorizeUrl, safeImageUrl } from "../../src/lib/parts/core.ts";
+import { mapProduct, productRows, flattenCategories, oauthHeader, signedHeader, parseTokenReply, safeImageUrl } from "../../src/lib/parts/core.ts";
 
 test("maps a MobileSentrix product", () => {
   const p = mapProduct({ entity_id: "501", sku: "IP13-LCD", name: "iPhone 13 LCD", price: "39.95", qty: "4", category_ids: ["12", "13"], image_url: "https://static.mobilesentrix.eu/a.jpg" });
@@ -42,7 +42,16 @@ test("OAuth PLAINTEXT header and sign-in URL", () => {
   assert.match(h, /^OAuth /);
   assert.match(h, /oauth_signature="c%2526s%26as"/);
   assert.match(h, /oauth_timestamp="1700000000"/);
-  const u = new URL(authorizeUrl("https://www.mobilesentrix.eu", "ITSMARTSOLUTIONS", "ck", "https://repairnearme.dk/api/mobilesentrix/callback"));
-  assert.equal(u.pathname, "/oauth/authorize/identifier");
-  assert.equal(u.searchParams.get("callback"), "https://repairnearme.dk/api/mobilesentrix/callback");
+});
+
+test("HMAC-SHA1 matches the OAuth 1.0 spec example (appendix A.5)", () => {
+  const h = signedHeader("GET", "http://photos.example.net/photos?file=vacation.jpg&size=original", "dpf43f3p2l4k3l03", "kd94hf93k423kf44",
+    { key: "nnch734d00sl2jdk", secret: "pfkkdhi9sl3r4s00" }, {}, "kllo9940pd9333jh", 1191242096000);
+  assert.match(h, /oauth_signature="tR3%2BTy81lMeYAr%2FFid0kMTYa%2FWM%3D"/);
+});
+
+test("token replies", () => {
+  assert.deepEqual(parseTokenReply("oauth_token=a1&oauth_token_secret=b2&oauth_callback_confirmed=true"), { key: "a1", secret: "b2" });
+  assert.deepEqual(parseTokenReply('{"oauth_token":"a","oauth_token_secret":"b"}'), { key: "a", secret: "b" });
+  assert.equal(parseTokenReply("oauth_problem=signature_invalid"), null);
 });
