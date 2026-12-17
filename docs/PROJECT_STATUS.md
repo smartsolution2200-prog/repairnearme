@@ -692,3 +692,11 @@ _Previous (done):_ commission on completed repairs, model pictures, SMS notices,
 - Tests: checked in the browser at 1366, 768 and 375 px. eslint OK. npm test 142/142. Deployed with rollback image repairnearme-web-rollback:7b16ee5.
 - Outstanding: none.
 - Next: owner review of the strip on a real phone.
+
+## 2026-12-17: No pink behind device and part pictures
+
+- Completed: picture boxes now use plain white instead of the category tint. This covers the /devices model tiles, the home page device cards (white with a thin line under the photo), the device thumbnails in the menu, and the parts shop picture tiles (neutral border, primary on hover, no tinted hover fill). Icon-only tiles (repair types, account shortcuts) and the letter tiles without a picture keep their colours.
+- Files: src/app/[locale]/devices/page.tsx, src/components/site/DeviceCards.tsx, src/components/site/MainNav.tsx, src/app/[locale]/parts/ui.tsx.
+- Tests: checked /devices?group=iphone at 1366 px and the home page at 375 px in the browser. eslint OK. npm test 142/142. Deployed with rollback image repairnearme-web-rollback:528b459.
+- Outstanding: none.
+- Next: owner review.
