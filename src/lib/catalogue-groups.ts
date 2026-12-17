@@ -36,6 +36,8 @@ function groupOf(m: GroupModel, brandNames: ReadonlyMap<string, string>, typeNam
   if (m.brand === "apple" && APPLE_LABELS[m.deviceType]) return APPLE_LABELS[m.deviceType];
   const brand = brandNames.get(m.brand) ?? m.brand;
   if (m.deviceType === "smartphone") return { key: m.brand, label: brand };
+  // "Other brands" groups are named by the device type alone, e.g. "Laptops".
+  if (m.brand === "other") return { key: `${m.brand}-${m.deviceType}`, label: typeNames.get(m.deviceType) ?? m.deviceType };
   return { key: `${m.brand}-${m.deviceType}`, label: `${brand} ${(typeNames.get(m.deviceType) ?? m.deviceType).toLowerCase()}` };
 }
 

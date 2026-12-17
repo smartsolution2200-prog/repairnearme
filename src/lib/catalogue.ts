@@ -430,3 +430,27 @@ export async function getModelImages(): Promise<Map<string, string>> {
   }
   return out;
 }
+
+export type LatestReview = { rating: number; comment: string; createdAt: string; shopName: string; shopId: string };
+
+/** Latest real reviews (with a comment) of approved shops, for the homepage. Null on error. */
+export async function getLatestReviews(): Promise<LatestReview[] | null> {
+  "use cache";
+  cacheLife("minutes");
+  try {
+    const { data, error } = await createPublicClient().rpc("partner_reviews_latest", { p_limit: 6 });
+    if (error || !data) return null;
+    return (data as { rating: number; comment: string; created_at: string; shop_name: string; shop_id: string }[])
+      .map((r) => ({ rating: r.rating, comment: r.comment, createdAt: r.created_at, shopName: r.shop_name, shopId: r.shop_id }));
+  } catch {
+    return null;
+  }
+}
+
+/** Active device types (smartphones, tablets, laptops, ...). Null when unavailable. */
+export async function getDeviceTypes(locale: Locale): Promise<CatalogueItem[] | null> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(CATALOGUE_TAG);
+  return readCatalogue("device_types", locale);
+}

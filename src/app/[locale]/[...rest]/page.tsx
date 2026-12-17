@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 
-// Any unknown address under a language shows the site's own "not found" page.
+// Unknown addresses under a language show the site's own 404 page.
 export default function CatchAll() {
   notFound();
 }

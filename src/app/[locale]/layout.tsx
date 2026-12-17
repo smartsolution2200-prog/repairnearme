@@ -3,7 +3,9 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Poppins } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getSiteSettings } from "@/lib/site-settings";
+import { getSiteSettings, isPartsShopPublished } from "@/lib/site-settings";
+import { getDeviceGroups } from "@/components/site/DeviceCards";
+import { getCategories } from "@/lib/catalogue";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
@@ -68,6 +70,14 @@ export default async function LocaleLayout({
   // Send only the texts that client components use. Everything else
   // (e.g. the admin area's texts) stays on the server.
   const allMessages = await getMessages();
+  // Device groups for the header "Categories" menu (same as the device cards).
+  const [groups, repairCats, partsPublished] = await Promise.all([
+    getDeviceGroups(locale).catch(() => []),
+    getCategories(locale).catch(() => null),
+    isPartsShopPublished().catch(() => false),
+  ]);
+  const navCategories = groups.map((g) => ({ key: g.key, label: g.label, image: g.image }));
+  const navRepairs = (repairCats ?? []).map((c) => ({ slug: c.slug, name: c.name }));
   const clientMessages = {
     Auth: allMessages.Auth,
     LanguageSwitcher: allMessages.LanguageSwitcher,
@@ -118,7 +128,7 @@ export default async function LocaleLayout({
                   })}
                 </span>
               </Link>
-              <MainNav />
+              <MainNav categories={navCategories} repairs={navRepairs} parts={partsPublished} />
               <div className="flex items-center gap-1">
                 <Link
                   href="/find-repair"

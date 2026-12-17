@@ -12,11 +12,11 @@ export type InfoKey =
   | "privacy"
   | "cookies"
   | "terms"
-  | "about"
-  | "contact"
-  | "faq";
+  | "faq"
+  | "about";
 
-const CTA_CLASS = "btn-primary";
+const CTA_CLASS =
+  "inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-6 font-semibold text-primary-foreground hover:bg-primary-hover";
 
 type Section = { heading: string; body: string[] };
 
@@ -42,7 +42,7 @@ export async function InfoPage({
   params: Promise<{ locale: string }>;
   pageKey: InfoKey;
   /** A page on the site for the call to action; otherwise it opens an email. */
-  ctaHref?: "/partner/apply" | "/bookings" | "/company" | "/contact";
+  ctaHref?: "/partner/apply" | "/bookings" | "/company";
   children?: React.ReactNode;
 }) {
   const locale = toLocale((await params).locale);
@@ -52,13 +52,12 @@ export async function InfoPage({
   const email = SITE.contactEmail;
 
   return (
-    <article className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-4 pb-12 pt-6 sm:px-6 sm:pt-8">
-      <header className="flex flex-col gap-3 rounded-[1.75rem] bg-card px-6 py-8 sm:px-10 sm:py-10">
-        <p className="eyebrow">RepairNearMe</p>
+    <article className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-4 py-12 sm:px-6">
+      <header className="flex flex-col gap-3">
         <h1 className="hyphens-auto break-words page-title">{t("title")}</h1>
-        <p className="text-lg leading-8 text-muted">{t("intro")}</p>
+        <p className="text-lg leading-8 text-muted">{t("intro", { email })}</p>
         {t.has("notice") ? (
-          <p className="rounded-card border border-border bg-background p-4 text-sm font-semibold">
+          <p className="rounded-card border border-border bg-card p-4 text-sm font-semibold">
             {t("notice", { email })}
           </p>
         ) : null}
@@ -91,7 +90,7 @@ export async function InfoPage({
         </p>
       ) : null}
       <p className="text-sm text-muted">
-        <Link href="/" className="link">
+        <Link href="/" className="underline hover:text-foreground">
           {t.has("back") ? t("back") : "RepairNearMe"}
         </Link>
       </p>

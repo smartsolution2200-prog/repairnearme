@@ -27,3 +27,10 @@ test("groupModels groups by brand and type, iPhone/Samsung/iPad first", () => {
 test("groupModels returns nothing for an empty catalogue", () => {
   assert.deepEqual(groupModels([], new Map()), []);
 });
+
+test("groupModels names other-brand groups by device type only", () => {
+  const models = [m("1", "other", "laptop", "x")];
+  const groups = groupModels(models, new Map(), new Map([["other", "Andre mærker"]]), new Map([["laptop", "Bærbare computere"]]));
+  assert.equal(groups[0].key, "other-laptop");
+  assert.equal(groups[0].label, "Bærbare computere");
+});

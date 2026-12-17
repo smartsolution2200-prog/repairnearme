@@ -183,7 +183,13 @@
     "business": "Business repairs",
     "becomePartner": "Become a partner",
     "track": "Track my repair",
-    "tasks": "Repair tasks"
+    "tasks": "Repair tasks",
+    "categories": "Repairs",
+    "allDevices": "All devices",
+    "parts": "Spare parts",
+    "devicesHeading": "Devices",
+    "repairsHeading": "Repair types",
+    "allRepairs": "All repairs"
   },
   "Footer": {
     "tagline": "Find it. Fix it. Get it back.",
@@ -199,11 +205,13 @@
     "company": "RepairNearMe is part of {name}",
     "cvr": "CVR {cvr}",
     "phone": "Tel. {phone}",
+    "helpHeading": "Help",
+    "faq": "Frequently asked questions",
+    "about": "About and contact",
+    "support": "Customer service",
+    "parts": "Spare parts",
     "companyHeading": "Company",
-    "about": "About us",
-    "contact": "Contact",
-    "faq": "Questions and answers",
-    "support": "Customer service"
+    "contact": "Contact"
   },
   "Home": {
     "hero": {
@@ -269,7 +277,8 @@
     },
     "reviews": {
       "heading": "Customer reviews",
-      "empty": "Reviews will appear here once customers have completed repairs through RepairNearMe. We only show reviews from real, completed repairs."
+      "empty": "Reviews will appear here once customers have completed repairs through RepairNearMe. We only show reviews from real, completed repairs.",
+      "stars": "{rating} out of 5 stars"
     },
     "partner": {
       "heading": "Become a repair partner",
@@ -395,6 +404,10 @@
     "nearby": {
       "heading": "Repair shops near you",
       "intro": "Every shop on the map has been reviewed and approved. Tap a shop to see prices and book."
+    },
+    "brands": {
+      "heading": "Popular brands",
+      "intro": "Pick your brand and see nearby shops that repair it."
     },
     "tasksPromo": {
       "eyebrow": "Unusual problem?",
@@ -777,30 +790,98 @@
       ],
       "back": "Back to the homepage"
     },
-    "about": {
-      "title": "About RepairNearMe",
-      "intro": "RepairNearMe makes it easy to get electronics repaired by a good local shop in Copenhagen: compare prices, book online and follow your repair until the device is back.",
+    "faq": {
+      "title": "Frequently asked questions",
+      "intro": "Answers to what customers ask most. If you can't find your answer, write to us at {email}.",
+      "back": "Go to the homepage",
       "sections": [
         {
-          "heading": "Why we built it",
+          "heading": "What is RepairNearMe?",
           "body": [
-            "Getting a phone or computer repaired should not mean calling around for prices or guessing what happens to your device. On RepairNearMe you see the price before you book, you approve any extra work first, and you can follow each step."
+            "RepairNearMe is a marketplace where you find approved repair shops nearby, compare prices and book a repair. The repair itself is done by the shop."
           ]
         },
         {
-          "heading": "Approved local shops",
+          "heading": "How do I find a shop?",
           "body": [
-            "The repairs are carried out by independent repair shops. We check every shop before it is shown, and customers can review a shop after a completed repair."
+            "Choose your device or search by model, repair or postcode. You see nearby shops with prices incl. VAT, distance and the ways they can help you."
           ]
         },
         {
-          "heading": "Who is behind it",
+          "heading": "What does a repair cost?",
           "body": [
-            "RepairNearMe is part of ITSMARTSOLUTIONS (CVR 39832860), Thorsgade 2 kl., 2200 København N."
+            "Each shop sets its own prices, and you see the price incl. VAT before you book. If the price changes once the shop has seen your device, the repair only continues after you approve the new price."
+          ]
+        },
+        {
+          "heading": "How do I pay?",
+          "body": [
+            "At shops that offer it, you can pay online with MobilePay. The amount is only reserved until the repair is done, and released if the booking is declined or cancelled. Otherwise you pay the shop directly."
+          ]
+        },
+        {
+          "heading": "How do I track my repair?",
+          "body": [
+            "Log in and open your booking, or use \"Track my repair\". You see the status, price, messages and photos from the shop."
+          ]
+        },
+        {
+          "heading": "Can I cancel?",
+          "body": [
+            "Yes. You can cancel from your booking page until the shop has your device. Read more in the terms."
+          ]
+        },
+        {
+          "heading": "Is there a warranty?",
+          "body": [
+            "Any warranty on the repair is given by the shop. Your statutory consumer rights under Danish law always apply."
+          ]
+        },
+        {
+          "heading": "Can you collect my device, or can I post it?",
+          "body": [
+            "Some shops come to you or collect and return themselves. RepairNearMe's own courier pickup and sending by parcel are coming later."
+          ]
+        },
+        {
+          "heading": "Do you repair for businesses?",
+          "body": [
+            "Yes. Businesses can create an account with employees and a list of devices. See Business repairs."
+          ]
+        },
+        {
+          "heading": "I own a repair shop. Can I become a partner?",
+          "body": [
+            "Yes. Apply under \"Become a partner\". We review every shop before it is shown to customers."
           ]
         }
       ],
-      "back": "Back to the front page"
+      "contactCta": "Contact us"
+    },
+    "about": {
+      "title": "About RepairNearMe and contact",
+      "intro": "RepairNearMe makes it easy to get phones, tablets and other electronics repaired at an approved shop near you. We start in Copenhagen.",
+      "back": "Go to the homepage",
+      "sections": [
+        {
+          "heading": "Our aim",
+          "body": [
+            "Getting your device fixed should be easier than buying a new one: clear prices incl. VAT, approved shops and a repair you can follow all the way."
+          ]
+        },
+        {
+          "heading": "Who is behind it?",
+          "body": [
+            "RepairNearMe is run by ITSMARTSOLUTIONS in Copenhagen. Repairs are done by independent repair partners that we have approved."
+          ]
+        },
+        {
+          "heading": "Help with a booking",
+          "body": [
+            "If you have a booking, report the problem from the booking. Then we have all the details and follow up with the shop."
+          ]
+        }
+      ]
     },
     "contact": {
       "title": "Contact us",
@@ -820,12 +901,6 @@
       "shops": "Are you a repair shop?",
       "shopsBody": "Read how to become a partner and apply online.",
       "shopsCta": "Become a partner",
-      "back": "Back to the front page"
-    },
-    "faq": {
-      "title": "Questions and answers",
-      "intro": "Short answers to what customers ask us most. Can't find your answer? Contact us.",
-      "contactCta": "Contact us",
       "back": "Back to the front page"
     }
   },
@@ -3081,6 +3156,14 @@
       "adminText": "New return request {ref} on order {order} from {name}. Handle it under Returns."
     }
   },
+  "NotFound": {
+    "title": "Page not found",
+    "body": "The page may have moved, or the address may be mistyped.",
+    "home": "Go to the homepage",
+    "find": "Find a repair",
+    "track": "Track my repair",
+    "contact": "Contact us"
+  },
   "Faq": {
     "eyebrow": "Questions and answers",
     "heading": "Good to know before you book",
@@ -3128,13 +3211,6 @@
         "a": "Shops only see what they need for your repair. Read more in our privacy policy."
       }
     ]
-  },
-  "NotFound": {
-    "title": "We could not find that page",
-    "body": "The link may be old, or the page has moved. Try one of these instead.",
-    "home": "Front page",
-    "find": "Find a repair",
-    "contact": "Contact us"
   },
   "ErrorPage": {
     "title": "Something went wrong",

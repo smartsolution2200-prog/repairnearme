@@ -1,14 +1,19 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import { getBrands, getModelImages, getModels } from "@/lib/catalogue";
+import { getBrands, getDeviceTypes, getModelImages, getModels } from "@/lib/catalogue";
 import { groupModels, type DeviceGroup } from "@/lib/catalogue-groups";
 import Icon from "./Icon";
 
 /** All device groups, in catalogue order (shared with the home page). */
 export async function getDeviceGroups(locale: Locale): Promise<DeviceGroup[]> {
-  const [models, images, brands] = await Promise.all([getModels(), getModelImages(), getBrands(locale)]);
-  return groupModels(models ?? [], images, new Map((brands ?? []).map((b) => [b.slug, b.name])));
+  const [models, images, brands, types] = await Promise.all([getModels(), getModelImages(), getBrands(locale), getDeviceTypes(locale)]);
+  return groupModels(
+    models ?? [],
+    images,
+    new Map((brands ?? []).map((b) => [b.slug, b.name])),
+    new Map((types ?? []).map((d) => [d.slug, d.name])),
+  );
 }
 
 /** Big device cards with picture and arrow (also used on the home page). */

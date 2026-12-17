@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { getSiteSettings } from "@/lib/site-settings";
+import { getSiteSettings, isPartsShopPublished } from "@/lib/site-settings";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { SITE } from "@/lib/site";
@@ -12,10 +12,9 @@ const LEGAL = [
   { href: "/terms", key: "terms" },
 ] as const;
 
-const COMPANY = [
-  { href: "/about", key: "about" },
-  { href: "/contact", key: "contact" },
+const HELP = [
   { href: "/faq", key: "faq" },
+  { href: "/about", key: "about" },
   { href: "/support", key: "support" },
 ] as const;
 
@@ -27,6 +26,7 @@ export default async function SiteFooter({ locale }: { locale: Locale }) {
   const settings = await getSiteSettings();
   const email = settings.support_email || SITE.contactEmail;
   const phone = settings.support_phone || SITE.company.phone;
+  const partsPublished = await isPartsShopPublished();
   return (
     <footer className="mt-8 bg-ink text-white print:hidden">
       <div className="mx-auto grid w-full max-w-7xl gap-8 px-4 py-10 sm:grid-cols-2 sm:px-6 lg:grid-cols-5">
@@ -50,14 +50,19 @@ export default async function SiteFooter({ locale }: { locale: Locale }) {
             ))}
           </ul>
         </nav>
-        <nav aria-labelledby="footer-company-heading">
-          <h2 id="footer-company-heading" className="text-sm font-semibold text-white">{t("companyHeading")}</h2>
+        <nav aria-labelledby="footer-help-heading">
+          <h2 id="footer-help-heading" className="text-sm font-semibold text-white">{t("helpHeading")}</h2>
           <ul className="mt-2">
-            {COMPANY.map(({ href, key }) => (
+            {HELP.map(({ href, key }) => (
               <li key={key}>
                 <Link href={href} className={linkClass}>{t(key)}</Link>
               </li>
             ))}
+            {partsPublished ? (
+              <li>
+                <Link href="/parts" className={linkClass}>{t("parts")}</Link>
+              </li>
+            ) : null}
           </ul>
         </nav>
         <nav aria-labelledby="footer-legal-heading">
@@ -79,16 +84,12 @@ export default async function SiteFooter({ locale }: { locale: Locale }) {
             <br />
             {t("cvr", { cvr: SITE.company.cvr })}
           </address>
-          <p>
-            <a href={`mailto:${email}`} className={`${linkClass} break-all`}>
-              {email}
-            </a>
-          </p>
-          <p>
-            <a href={`tel:+45${phone.replace(/[^\d]/g, "").slice(-8)}`} className={linkClass}>
-              {t("phone", { phone })}
-            </a>
-          </p>
+          <a href={`mailto:${email}`} className={`${linkClass} block`}>
+            {email}
+          </a>
+          <a href={`tel:+45${phone.replace(/[^\d]/g, "").slice(-8)}`} className={`${linkClass} block`}>
+            {t("phone", { phone })}
+          </a>
         </div>
       </div>
       <p className="mx-auto w-full max-w-7xl px-4 pb-8 text-xs text-white/70 sm:px-6">
