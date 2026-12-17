@@ -35,7 +35,7 @@ export default async function SiteFooter({ locale }: { locale: Locale }) {
             <span aria-hidden="true" className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-white">
               <Icon name="wrench" className="h-5 w-5" />
             </span>
-            <span>Repair<span className="text-[#a9b8ff]">NearMe</span></span>
+            <span>Repair<span className="text-[#ff8db3]">NearMe</span></span>
           </p>
           <p className="mt-2 text-sm text-white/80">{t("tagline")}</p>
           <p className="mt-2 text-sm text-white/80">{t("role")}</p>

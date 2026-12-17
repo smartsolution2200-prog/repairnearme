@@ -22,8 +22,8 @@ export function toPartType(v: unknown): PartType | null {
 
 /** Quality label read from the product name (MobileSentrix puts it in brackets). */
 const QUALITY: { label: string; words: string[]; cls: string }[] = [
-  { label: "Original", words: ["genuine oem", "service pack", "(genuine"], cls: "bg-[#0b1530] text-white" },
-  { label: "Pulled", words: ["used oem pull", "pulled"], cls: "bg-[#2448d8] text-white" },
+  { label: "Original", words: ["genuine oem", "service pack", "(genuine"], cls: "bg-ink text-white" },
+  { label: "Pulled", words: ["used oem pull", "pulled"], cls: "bg-[#0a6680] text-white" },
   { label: "Refurbished", words: ["refurbished"], cls: "bg-[#15803d] text-white" },
   { label: "Soft OLED", words: ["soft oled", "soft)"], cls: "bg-[#a16207] text-white" },
   { label: "Hard OLED", words: ["hard oled"], cls: "bg-[#c2410c] text-white" },

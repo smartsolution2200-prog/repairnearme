@@ -75,7 +75,7 @@ export function renderInvoice(d: InvoiceData, l: InvoiceLabels, locale: string):
   const closing = d.credit ? (l.refunded ?? "") : d.invoiceNo ? l.paid : "";
   const td = 'style="padding:6px 8px;border-bottom:1px solid #e5e7eb"';
   const num = 'style="padding:6px 8px;border-bottom:1px solid #e5e7eb;text-align:right;white-space:nowrap"';
-  const html = `<!doctype html><html><body style="margin:0;background:#f5f7fb;font-family:Arial,Helvetica,sans-serif;color:#0b1530">
+  const html = `<!doctype html><html><body style="margin:0;background:#f5f1ee;font-family:Arial,Helvetica,sans-serif;color:#2d2a2a">
 <div style="max-width:680px;margin:0 auto;padding:24px;background:#ffffff">
 <h1 style="font-size:22px;margin:0 0 4px">${esc(title)}</h1>
 <p style="margin:0 0 16px;color:#4b5563">${esc(head)}${esc(l.date)}: ${esc(d.date)} · ${esc(l.order)}: ${esc(d.orderRef)}</p>
@@ -84,7 +84,7 @@ export function renderInvoice(d: InvoiceData, l: InvoiceLabels, locale: string):
 <td style="vertical-align:top;width:50%"><strong>${esc(l.buyer)}</strong><br>${partyLines(d.buyer, l).map(esc).join("<br>")}</td>
 </tr></table>
 <table style="width:100%;border-collapse:collapse;font-size:14px">
-<thead><tr style="background:#0b1530;color:#ffffff"><th ${td} align="left">${esc(l.item)}</th><th ${num}>${esc(l.qty)}</th><th ${num}>${esc(l.unitEx)}</th><th ${num}>${esc(l.amountEx)}</th></tr></thead>
+<thead><tr style="background:#2d2a2a;color:#ffffff"><th ${td} align="left">${esc(l.item)}</th><th ${num}>${esc(l.qty)}</th><th ${num}>${esc(l.unitEx)}</th><th ${num}>${esc(l.amountEx)}</th></tr></thead>
 <tbody>${t.rows.map((r) => `<tr><td ${td}>${esc(r.name)}${r.sku ? `<br><span style="color:#6b7280;font-size:12px">${esc(r.sku)}</span>` : ""}</td><td ${num}>${r.qty}</td><td ${num}>${esc(kr(r.unitExOre))}</td><td ${num}>${esc(kr(r.amountExOre))}</td></tr>`).join("")}
 ${shipRow ? `<tr><td ${td}>${esc(shipRow)}</td><td ${num}></td><td ${num}></td><td ${num}>${esc(kr(t.shippingExOre))}</td></tr>` : ""}</tbody>
 <tfoot>

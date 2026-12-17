@@ -44,7 +44,14 @@
       "haveAccount": "Har du allerede en konto?",
       "loginLink": "Log ind",
       "successTitle": "Tjek din e-mail",
-      "successBody": "Hvis {email} kan bruges til en ny konto, har vi sendt et link dertil. Åbn linket for at bekræfte din e-mailadresse, og log derefter ind."
+      "successBody": "Hvis {email} kan bruges til en ny konto, har vi sendt et link dertil. Åbn linket for at bekræfte din e-mailadresse, og log derefter ind.",
+      "choice": {
+        "label": "Kontotype",
+        "private": "Privat",
+        "privateText": "Til dig selv. Gratis.",
+        "business": "Erhverv",
+        "businessText": "Opret først din egen konto, og tilføj så virksomheden."
+      }
     },
     "forgot": {
       "title": "Nulstil din adgangskode",
@@ -67,8 +74,39 @@
       "loading": "Henter din konto…",
       "detailsHeading": "Dine oplysninger",
       "noName": "Ikke tilføjet",
-      "comingSoon": "Gemte adresser og indstillinger vises her, efterhånden som de bliver tilføjet platformen.",
-      "passwordUpdated": "Din adgangskode er ændret."
+      "passwordUpdated": "Din adgangskode er ændret.",
+      "typePrivate": "Privatkunde",
+      "typeBusiness": "Erhvervskunde",
+      "privateHelp": "Du handler som privatkunde. Arbejder du for en virksomhed, kan virksomheden invitere dig, eller du kan oprette en virksomhedskonto.",
+      "businessHelp": "Du er tilknyttet en virksomhedskonto. Dine private bookinger ligger stadig her under din egen konto.",
+      "changePassword": "Skift adgangskode",
+      "shortcutsHeading": "Genveje",
+      "tiles": {
+        "bookings": {
+          "title": "Mine bookinger",
+          "text": "Status, pris, beskeder og billeder fra værkstedet."
+        },
+        "parts": {
+          "title": "Mine reservedelsordrer",
+          "text": "Ordrer, fakturaer og returneringer."
+        },
+        "addresses": {
+          "title": "Gemte adresser",
+          "text": "Hjemme, arbejde og andre adresser til afhentning."
+        },
+        "support": {
+          "title": "Hjælp og support",
+          "text": "Meld et problem, eller skriv til os."
+        },
+        "company": {
+          "title": "Virksomhedskonto",
+          "text": "Erhverv: medarbejdere, enheder og invitationer."
+        },
+        "newRepair": {
+          "title": "Ny reparation",
+          "text": "Find et godkendt værksted tæt på dig."
+        }
+      }
     },
     "errors": {
       "emailInvalid": "Indtast en gyldig e-mailadresse.",
@@ -2932,6 +2970,10 @@
         "amount": "Beløbet er for højt eller mangler.",
         "no_payment": "Der er ingen trukket betaling at refundere på ordren.",
         "refunded": "Pengene er betalt tilbage, og kreditnotaen er sendt."
+      },
+      "shop": {
+        "0": "Kunne ikke ændre webshoppens synlighed. Prøv igen.",
+        "1": "Webshoppens synlighed er gemt."
       }
     },
     "tradeMarkup": "Forhandler-avance % (værksteder og erhvervskonti; tom = samme som kunder)",
@@ -2949,7 +2991,19 @@
     "reverseCharge": "Sælg til firmaer i andre EU-lande uden moms (omvendt betalingspligt, tjekkes i VIES)",
     "returnDays": "Returret (dage fra afhentning/levering)",
     "reverseChargeOrder": "Omvendt betalingspligt · momsnr. {vat} (tjekket i VIES)",
-    "orderLabel": "ordre"
+    "orderLabel": "ordre",
+    "webshop": {
+      "title": "Webshop:",
+      "visible": "Synlig",
+      "hidden": "Skjult",
+      "visibleHelp": "Reservedelsbutikken er åben for alle kunder – private og erhverv – under /parts og i menuen.",
+      "hiddenHelp": "Kunder kan ikke se reservedelsbutikken. Du kan stadig se og teste den som admin.",
+      "notReady": "Butikken er ikke klar endnu (MobileSentrix, EUR-kurs, sælgende butik og MobilePay skal være sat op). Indtil da ser kunderne den ikke, selv om den står som synlig.",
+      "show": "Vis webshop",
+      "hide": "Skjul webshop",
+      "open": "Åbn webshoppen",
+      "working": "Gemmer …"
+    }
   },
   "Tasks": {
     "eyebrow": "Reparationsopgaver",

@@ -318,3 +318,17 @@ export async function updatePartsReturn(formData: FormData): Promise<void> {
   if (action === "approve" || action === "reject") after(() => sendReturnMails(returnId));
   return toAdmin(locale, { ret: "saved" });
 }
+
+/** Admin: show or hide the parts webshop for customers (one button). */
+export async function setPartsShopVisible(formData: FormData): Promise<void> {
+  const locale = toLocale(formData.get("locale"));
+  const back = formData.get("back") === "dashboard" ? "/admin" : "/admin/parts";
+  if (!(await isAdmin())) return redirect({ href: "/login", locale });
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("admin_set_parts_shop_enabled", { p_enabled: formData.get("visible") === "true" });
+  if (error) console.error("parts visibility", error.code);
+  updateTag(SETTINGS_TAG);
+  revalidatePath(`/${locale}${back}`);
+  revalidatePath(`/${locale}/parts`);
+  return redirect({ href: { pathname: back, query: { shop: error ? "0" : "1" } }, locale });
+}

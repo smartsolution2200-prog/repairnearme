@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { addJobMedia, setJobPaid } from "@/lib/jobs/media-actions";
 import { JOB_MEDIA_STAGES } from "@/lib/jobs/media";
 
-const CARD = "flex flex-col gap-4 rounded-card border border-border bg-card p-5";
+const CARD = "flex flex-col gap-4 rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-5";
 const INPUT = "min-h-11 w-full rounded-lg border border-muted bg-background px-3 text-base text-foreground";
 const BTN = "inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 font-semibold text-primary-foreground hover:bg-primary-hover";
 const OUTLINE = "inline-flex min-h-11 items-center justify-center rounded-full border border-border px-4 font-semibold hover:bg-background";

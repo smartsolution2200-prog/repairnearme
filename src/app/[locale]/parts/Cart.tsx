@@ -32,12 +32,12 @@ export function CartLink({ label }: { label: string }) {
   const count = lines.reduce((n, l) => n + l.qty, 0);
   return (
     <Link href={{ pathname: "/parts/order", query: { cart: encodeCart(lines) } }} aria-label={`${label}: ${count}`}
-      className="relative inline-flex min-h-11 items-center gap-2 rounded-full bg-[#0c1c20] px-4 font-semibold text-white transition-colors hover:bg-[#1d3aa8]">
+      className="relative inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-4 font-semibold text-white transition-colors hover:bg-primary">
       <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6" /><circle cx="10" cy="20" r="1.3" /><circle cx="17" cy="20" r="1.3" />
       </svg>
       <span className="hidden sm:inline">{label}</span>
-      <span className={`grid h-6 min-w-6 place-items-center rounded-full px-1.5 text-xs font-bold ${count ? "bg-[#3fd15c] text-[#0c1c20]" : "bg-white/20"}`}>{count}</span>
+      <span className={`grid h-6 min-w-6 place-items-center rounded-full px-1.5 text-xs font-bold ${count ? "bg-[#3fd15c] text-ink" : "bg-white/20"}`}>{count}</span>
     </Link>
   );
 }

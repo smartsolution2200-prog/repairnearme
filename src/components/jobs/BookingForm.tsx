@@ -46,7 +46,7 @@ type Props = {
 
 const INPUT =
   "min-h-11 w-full rounded-lg border border-muted bg-background px-3 text-base text-foreground aria-invalid:border-danger";
-const CARD = "flex flex-col gap-4 rounded-card border border-border bg-card p-5";
+const CARD = "flex flex-col gap-4 rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-5";
 
 export default function BookingForm({ partnerId, categories, brands, models, serviceTypes, initial, minTime, hours, savedAddresses = [], companies = [], devices = [], payOnline = false }: Props) {
   const t = useTranslations("Booking");

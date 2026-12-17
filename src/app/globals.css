@@ -10,21 +10,21 @@
  * semantic text colours are >= 4.5:1 on their soft backgrounds. All pass AA.
  */
 :root {
-  --background: #ffffff;
-  --foreground: #1f2933; /* charcoal body text */
-  --ink: #0b1530; /* headings, footer */
-  --muted: #4b5563; /* secondary text */
-  --primary: #2448d8; /* vivid repair blue: buttons, accents */
-  --primary-hover: #1b38b3;
+  --background: #ffffff; /* cards, header, fields */
+  --foreground: #3a3434; /* warm dark grey body text */
+  --ink: #2d2a2a; /* headings, footer */
+  --muted: #5f5656; /* secondary text: 6:1 on the page */
+  --primary: #e5195f; /* raspberry: buttons, accents (4.5:1 with white) */
+  --primary-hover: #c40f4f;
   --primary-foreground: #ffffff;
-  --secondary: #1f3fc4; /* links, highlights */
-  --secondary-hover: #1b38b3;
-  --secondary-soft: #eef2fe;
-  --accent: #0f766e; /* restrained teal */
-  --accent-soft: #edf7f6;
-  --card: #f3f6fc; /* light blue-grey surface */
-  --border: #e1e7f0;
-  --focus-ring: #2448d8;
+  --secondary: #c40f4f; /* links and small pink text (5.8:1 on white) */
+  --secondary-hover: #9e0b3f;
+  --secondary-soft: #fde8ef;
+  --accent: #0a6680; /* deep sky blue for text (5.9:1) */
+  --accent-soft: #e2f5fb;
+  --card: #f8f4f1; /* warm light surface */
+  --border: #e8e0da;
+  --focus-ring: #e5195f;
   --danger: #b42318; /* 6.0:1 on danger-soft */
   --danger-soft: #fef3f2;
   --success: #067647; /* 5.3:1 on success-soft */
@@ -33,6 +33,9 @@
   --warning-soft: #fffaeb;
   --star: #b54708; /* amber stars: 5:1 on white */
   --radius-card: 1.25rem;
+  --page: #f5f1ee; /* warm off-white page background */
+  --sky: #5ec8e5; /* sky blue fills and badges only (not text) */
+  --sky-soft: #e2f5fb;
 }
 
 @theme inline {
@@ -49,6 +52,9 @@
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-card: var(--card);
+  --color-page: var(--page);
+  --color-sky: var(--sky);
+  --color-sky-soft: var(--sky-soft);
   --color-border: var(--border);
   --color-focus-ring: var(--focus-ring);
   --color-danger: var(--danger);
@@ -86,7 +92,7 @@
   &:disabled { cursor: not-allowed; opacity: 0.6; }
 }
 @utility btn-primary {
-  @apply btn bg-primary text-primary-foreground shadow-[0_6px_16px_-6px_rgba(36,72,216,0.6)] hover:bg-primary-hover;
+  @apply btn bg-primary text-primary-foreground shadow-[0_6px_16px_-6px_rgba(229,25,95,0.45)] hover:bg-primary-hover;
 }
 @utility btn-secondary {
   @apply btn bg-secondary text-white hover:bg-secondary-hover;
@@ -95,7 +101,7 @@
   @apply btn border-2 border-border bg-background text-ink hover:border-primary hover:text-primary;
 }
 @utility surface {
-  @apply rounded-card border border-border bg-background p-5 shadow-[0_1px_2px_rgba(11,21,48,0.04)] sm:p-6;
+  @apply rounded-card border border-border bg-background p-5 shadow-[0_1px_2px_rgba(45,42,42,0.05)] sm:p-6;
 }
 @utility surface-muted {
   @apply rounded-card border border-border bg-card p-5 sm:p-6;
@@ -138,14 +144,14 @@
   @apply text-3xl font-extrabold tracking-tight text-ink sm:text-4xl;
 }
 @utility eyebrow {
-  @apply text-xs font-bold uppercase tracking-[0.18em] text-primary;
+  @apply text-xs font-bold uppercase tracking-[0.18em] text-secondary;
 }
 @utility link {
   @apply font-semibold text-secondary underline underline-offset-2 hover:text-secondary-hover;
 }
 
 body {
-  background: var(--background);
+  background: var(--page);
   color: var(--foreground);
 }
 
@@ -185,12 +191,12 @@ body {
 /* Parts shop model list: a thin green scrollbar on the dark panel. */
 .parts-scroll {
   scrollbar-width: thin;
-  scrollbar-color: #3fd15c transparent;
+  scrollbar-color: #e5195f transparent;
 }
 .parts-scroll::-webkit-scrollbar {
   width: 6px;
 }
 .parts-scroll::-webkit-scrollbar-thumb {
-  background: #3fd15c;
+  background: #e5195f;
   border-radius: 999px;
 }

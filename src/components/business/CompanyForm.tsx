@@ -39,7 +39,7 @@ export default function CompanyForm({ company }: { company?: CompanyInput & { id
 
   return (
     <form ref={ref} action={action} noValidate key={state.status === "idle" ? "init" : JSON.stringify(state.values)}
-      className="flex flex-col gap-4 rounded-card border border-border bg-card p-5" aria-labelledby="company-form-heading">
+      className="flex flex-col gap-4 rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-5" aria-labelledby="company-form-heading">
       <h2 id="company-form-heading" className="text-lg font-semibold">{t(edit ? "editHeading" : "registerHeading")}</h2>
       <input type="hidden" name="locale" value={locale} />
       {company ? <input type="hidden" name="businessId" value={company.id} /> : null}

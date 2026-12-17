@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { toneFor } from "@/lib/category-colors";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -82,12 +83,12 @@ async function Content({ locale, searchParams }: { locale: Locale; searchParams:
                     href={{ pathname: "/find-repair", query: { device: m.name } }}
                     className="group flex h-full flex-col items-center gap-2 rounded-card border border-border bg-background p-3 text-center text-sm font-semibold text-ink transition hover:-translate-y-0.5 hover:border-primary hover:shadow-lg"
                   >
-                    <span className="flex h-28 w-full items-center justify-center rounded-xl bg-card">
+                    <span className={`flex h-28 w-full items-center justify-center rounded-xl ${toneFor(group.key).soft}`}>
                       {img ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={img} alt="" width={96} height={96} loading="lazy" className="h-24 w-24 object-contain" />
                       ) : (
-                        <Icon name="phone" className="h-10 w-10 text-primary/60" />
+                        <Icon name="phone" className={`h-10 w-10 ${toneFor(group.key).icon}`} />
                       )}
                     </span>
                     <span className="group-hover:text-primary">{m.name}</span>

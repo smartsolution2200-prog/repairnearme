@@ -96,7 +96,7 @@ export function AuthCard({
         <h1 className="page-title">{title}</h1>
         {intro ? <p className="text-muted">{intro}</p> : null}
       </div>
-      <div className="rounded-card border border-border bg-card p-6">
+      <div className="surface">
         {children}
       </div>
     </div>

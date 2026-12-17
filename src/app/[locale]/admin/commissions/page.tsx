@@ -148,7 +148,7 @@ async function AdminCommissions({ locale, searchParams }: { locale: Locale; sear
       <p><Link href="/admin" className="text-sm font-semibold text-primary underline">{t("backToAdmin")}</Link></p>
       <h1 className="page-title">{t("title")}</h1>
       <p className="text-muted">{t("intro")}</p>
-      <p className="rounded-card border border-border bg-card p-4 text-sm">{t("noPayments")}</p>
+      <p className="rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-4 text-sm">{t("noPayments")}</p>
       <p><Link href="/admin/commissions/statements" className="font-semibold text-primary underline">{t("statementsLink")}</Link></p>
       {notice ? <FormMessage tone="success">{t(`notices.${notice}`)}</FormMessage> : null}
       {problem ? <FormMessage tone="error">{t(`errors.${problem}`)}</FormMessage> : null}
@@ -192,7 +192,7 @@ async function AdminCommissions({ locale, searchParams }: { locale: Locale; sear
         <p className="text-sm text-muted">{t("order")}</p>
       </section>
 
-      <section aria-labelledby="rule-add" className="flex flex-col gap-3 rounded-card border border-border bg-card p-5">
+      <section aria-labelledby="rule-add" className="flex flex-col gap-3 rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-5">
         <h2 id="rule-add" className="text-lg font-semibold">{t("addHeading")}</h2>
         {ruleForm()}
       </section>

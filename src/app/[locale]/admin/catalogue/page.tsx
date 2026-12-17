@@ -145,7 +145,7 @@ async function AdminCatalogue({ locale, searchParams }: { locale: Locale; search
         <p className="rounded-card border border-border p-4 text-muted">{t("empty")}</p>
       )}
 
-      <section aria-labelledby="catalogue-add" className="flex flex-col gap-3 rounded-card border border-border bg-card p-5">
+      <section aria-labelledby="catalogue-add" className="flex flex-col gap-3 rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-5">
         <h2 id="catalogue-add" className="text-lg font-semibold">{t(`addHeading.${kind}`)}</h2>
         {fields()}
       </section>

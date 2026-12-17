@@ -18,7 +18,7 @@ type Props = {
   chosenBrands: string[];
 };
 
-const CARD = "flex flex-col gap-4 rounded-card border border-border bg-card p-5";
+const CARD = "flex flex-col gap-4 rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-5";
 
 export default function ServicesForm(props: Props) {
   const { partnerId, canEdit, categories, brands } = props;

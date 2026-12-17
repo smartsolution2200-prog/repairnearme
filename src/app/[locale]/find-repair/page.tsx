@@ -81,7 +81,7 @@ async function Search({ locale, searchParams }: { locale: Locale; searchParams: 
         method="get"
         role="search"
         aria-label={t("formLabel")}
-        className="flex flex-col gap-4 rounded-card border border-border bg-card p-4 sm:p-6"
+        className="flex flex-col gap-4 rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-4 sm:p-6"
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
           <div className="flex flex-1 flex-col gap-1">

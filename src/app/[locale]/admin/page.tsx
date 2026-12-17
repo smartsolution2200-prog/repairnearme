@@ -7,6 +7,7 @@ import { areaPageMetadata, initAuthPage } from "@/lib/auth/page";
 import { createClient } from "@/lib/supabase/server";
 import { formatKr } from "@/lib/partners/services";
 import Icon, { type IconName } from "@/components/site/Icon";
+import WebshopToggle from "@/components/admin/WebshopToggle";
 
 export function generateMetadata({ params }: PageProps<"/[locale]/admin">) {
   return areaPageMetadata(params, "admin");
@@ -141,11 +142,12 @@ async function AdminDetails({ locale }: { locale: Locale }) {
     <>
       <h1 className="page-title">{t("admin.title")}</h1>
       <p>
-        <Link href="/partner/board" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-gradient-to-r from-teal-600 to-slate-800 px-5 font-bold text-white shadow">
+        <Link href="/partner/board" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-ink px-5 font-bold text-white shadow transition-colors hover:bg-primary">
           🛠️ {t("admin.trackerBoard")}
         </Link>
       </p>
       <p className="text-muted">{t("admin.intro")}</p>
+      <WebshopToggle locale={locale === "en" ? "en" : "da"} back="dashboard" />
       <AdminStats locale={locale} />
       <section aria-labelledby="admin-sections-heading">
         <h2 id="admin-sections-heading" className="text-lg font-semibold">
@@ -218,7 +220,7 @@ async function AdminStats({ locale }: { locale: Locale }) {
       {s ? (
         <dl className="grid grid-cols-1 gap-3 min-[400px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
           {tiles.map(({ key, value, href }) => (
-            <div key={key} className="flex min-w-0 flex-col-reverse justify-end gap-1 break-words rounded-card border border-border bg-card px-4 py-3">
+            <div key={key} className="flex min-w-0 flex-col-reverse justify-end gap-1 break-words rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] px-4 py-3">
               <dt className="text-sm text-muted">
                 {href ? <Link href={href} className="underline">{t(`admin.stats.${key}`)}</Link> : t(`admin.stats.${key}`)}
               </dt>

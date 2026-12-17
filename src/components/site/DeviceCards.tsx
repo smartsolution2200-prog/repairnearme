@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { toneFor } from "@/lib/category-colors";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { getBrands, getDeviceTypes, getModelImages, getModels } from "@/lib/catalogue";
@@ -27,12 +28,12 @@ export async function DeviceCards({ groups, locale, limit }: { groups: DeviceGro
             href={{ pathname: "/devices", query: { group: g.key } }}
             className="group flex h-full flex-col overflow-hidden rounded-card border border-border bg-background transition hover:-translate-y-0.5 hover:border-primary hover:shadow-xl"
           >
-            <span className="flex h-36 items-center justify-center bg-gradient-to-b from-card to-background sm:h-48">
+            <span className={`flex h-36 items-center justify-center sm:h-48 ${toneFor(g.key).soft}`}>
               {g.image ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={g.image} alt="" width={160} height={160} loading="lazy" className="h-28 w-28 object-contain transition group-hover:scale-105 sm:h-40 sm:w-40" />
               ) : (
-                <Icon name="phone" className="h-14 w-14 text-primary/60" />
+                <Icon name="phone" className={`h-14 w-14 ${toneFor(g.key).icon}`} />
               )}
             </span>
             <span className="flex items-end justify-between gap-2 p-4 sm:p-5">

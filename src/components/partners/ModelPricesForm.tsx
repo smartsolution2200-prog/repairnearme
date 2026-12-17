@@ -30,7 +30,7 @@ export default function ModelPricesForm({ partnerId, canEdit, initialText }: Pro
           {state.more ? <li>{t("moreErrors", { count: state.more })}</li> : null}
         </ul>
       ) : null}
-      <div className="flex flex-col gap-2 rounded-card border border-border bg-card p-5">
+      <div className="flex flex-col gap-2 rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-5">
         <label htmlFor="prices" className="text-lg font-semibold">
           {t("label")}
         </label>

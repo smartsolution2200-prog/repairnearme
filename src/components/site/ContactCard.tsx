@@ -12,7 +12,7 @@ export async function ContactCard() {
   const phone = settings.support_phone || SITE.company.phone;
   const item = "flex min-h-11 items-center gap-3 font-semibold text-ink hover:text-primary";
   return (
-    <div className="grid gap-4 rounded-card border border-border bg-card p-6 sm:grid-cols-2">
+    <div className="grid gap-4 rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-6 sm:grid-cols-2">
       <a href={`mailto:${email}`} className={item}>
         <Icon name="chat" className="h-5 w-5 text-primary" />
         {email}

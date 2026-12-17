@@ -15,7 +15,7 @@ import Icon from "@/components/site/Icon";
 import { createPublicClient } from "@/lib/supabase/public";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
-const CARD = "flex flex-col gap-3 rounded-card border border-border bg-card p-5";
+const CARD = "flex flex-col gap-3 rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-5";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/repair-shop">): Promise<Metadata> {
   const locale = toLocale((await params).locale);

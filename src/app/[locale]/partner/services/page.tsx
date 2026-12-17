@@ -122,7 +122,7 @@ async function Services({
   return (
     <>
       {header}
-      {!canEdit ? <p className="rounded-card border border-border bg-card p-4">{t("readOnly")}</p> : null}
+      {!canEdit ? <p className="rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-4">{t("readOnly")}</p> : null}
       {membership.status !== "approved" ? <p className="text-sm text-muted">{t("notPublicYet")}</p> : null}
       <ServicesForm
         partnerId={partnerId}
