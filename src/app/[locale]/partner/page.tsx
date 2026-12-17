@@ -7,6 +7,7 @@ import { requireArea } from "@/lib/auth/access";
 import { areaPageMetadata, initAuthPage } from "@/lib/auth/page";
 import { createClient } from "@/lib/supabase/server";
 import { AcceptInvite } from "@/components/partners/TeamForms";
+import Icon from "@/components/site/Icon";
 
 export function generateMetadata({ params }: PageProps<"/[locale]/partner">) {
   return areaPageMetadata(params, "partner");
@@ -102,7 +103,8 @@ async function PartnerDetails({
                 href={{ pathname: "/partner/board", query: { id: p.partnerId } }}
                 className="mb-2 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-ink transition-colors hover:bg-primary px-5 font-bold text-white shadow sm:w-auto sm:inline-flex"
               >
-                🛠️ {tb("board")}
+                <Icon name="board" className="h-5 w-5" />
+                {tb("board")}
               </Link>
               <Link
                 href={{ pathname: "/partner/settings", query: { id: p.partnerId } }}

@@ -143,7 +143,8 @@ async function AdminDetails({ locale }: { locale: Locale }) {
       <h1 className="page-title">{t("admin.title")}</h1>
       <p>
         <Link href="/partner/board" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-ink px-5 font-bold text-white shadow transition-colors hover:bg-primary">
-          🛠️ {t("admin.trackerBoard")}
+          <Icon name="board" className="h-5 w-5" />
+          {t("admin.trackerBoard")}
         </Link>
       </p>
       <p className="text-muted">{t("admin.intro")}</p>

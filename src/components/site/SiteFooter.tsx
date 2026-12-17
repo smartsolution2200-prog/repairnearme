@@ -28,8 +28,8 @@ export default async function SiteFooter({ locale }: { locale: Locale }) {
   const phone = settings.support_phone || SITE.company.phone;
   const partsPublished = await isPartsShopPublished();
   return (
-    <footer className="mt-8 bg-ink text-white print:hidden">
-      <div className="mx-auto grid w-full max-w-7xl gap-8 px-4 py-10 sm:grid-cols-2 sm:px-6 lg:grid-cols-5">
+    <footer className="mt-16 bg-ink text-white print:hidden">
+      <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-5">
         <div>
           <p className="flex items-center gap-2 font-display text-lg font-bold">
             <span aria-hidden="true" className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-white">
@@ -39,6 +39,10 @@ export default async function SiteFooter({ locale }: { locale: Locale }) {
           </p>
           <p className="mt-2 text-sm text-white/80">{t("tagline")}</p>
           <p className="mt-2 text-sm text-white/80">{t("role")}</p>
+          <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-sm font-semibold text-white">
+            <Icon name="card" className="h-4 w-4" />
+            {t("mobilepay")}
+          </p>
         </div>
         <nav aria-labelledby="footer-site-heading">
           <h2 id="footer-site-heading" className="text-sm font-semibold text-white">{t("siteHeading")}</h2>
@@ -78,23 +82,26 @@ export default async function SiteFooter({ locale }: { locale: Locale }) {
         <div>
           <h2 className="text-sm font-semibold text-white">{t("contactHeading")}</h2>
           <address className="mt-2 text-sm not-italic leading-6 text-white/80">
+            <span className="font-semibold text-white">{t("shop")}</span>
+            <br />
             {t("company", { name: SITE.company.name })}
             <br />
             {SITE.company.street}, {SITE.company.postcode} {SITE.company.city}
             <br />
             {t("cvr", { cvr: SITE.company.cvr })}
           </address>
-          <a href={`mailto:${email}`} className={`${linkClass} block`}>
+          <a href={`mailto:${email}`} className={`${linkClass} flex`}>
             {email}
           </a>
-          <a href={`tel:+45${phone.replace(/[^\d]/g, "").slice(-8)}`} className={`${linkClass} block`}>
+          <a href={`tel:+45${phone.replace(/[^\d]/g, "").slice(-8)}`} className={`${linkClass} flex`}>
             {t("phone", { phone })}
           </a>
         </div>
       </div>
-      <p className="mx-auto w-full max-w-7xl px-4 pb-8 text-xs text-white/70 sm:px-6">
-        {t("copyright")}
-      </p>
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-2 border-t border-white/15 px-4 py-6 text-xs text-white/70 sm:flex-row sm:justify-between sm:px-6">
+        <p>{t("copyright")}</p>
+        <p>{t("cvr", { cvr: SITE.company.cvr })} · {SITE.company.city}</p>
+      </div>
     </footer>
   );
 }

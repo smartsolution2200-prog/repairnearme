@@ -249,7 +249,9 @@
     "support": "Customer service",
     "parts": "Spare parts",
     "companyHeading": "Company",
-    "contact": "Contact"
+    "contact": "Contact",
+    "mobilepay": "Pay with MobilePay",
+    "shop": "Physical shop"
   },
   "Home": {
     "hero": {
@@ -280,7 +282,8 @@
       "chipShopsNone": "Approved local shops",
       "chipPrice": "See the price before you book",
       "chipPriceSub": "Incl. VAT",
-      "ctaParts": "Find spare parts"
+      "ctaParts": "Find spare parts",
+      "mapHeadingPlain": "Approved shops on the map"
     },
     "categories": {
       "heading": "What's wrong?",
@@ -300,8 +303,22 @@
       "emptyCta": "Are you a repair shop?"
     },
     "how": {
-      "heading": "Your repair in seven steps",
-      "more": "Read more about how it works"
+      "heading": "How it works – 3 steps",
+      "more": "Read more about how it works",
+      "steps": [
+        {
+          "title": "Choose device and repair",
+          "body": "Find your model and see approved shops and prices incl. VAT."
+        },
+        {
+          "title": "Book and approve the price",
+          "body": "Pick a time and a shop. No extra work without your OK."
+        },
+        {
+          "title": "Track and collect",
+          "body": "Follow the status in your booking and collect your device when it is ready."
+        }
+      ]
     },
     "pickup": {
       "heading": "Pickup and delivery",
@@ -416,21 +433,24 @@
     },
     "trust": {
       "label": "Why RepairNearMe",
-      "approved": {
-        "title": "Approved shops",
-        "body": "Every shop is reviewed before it is shown."
-      },
       "prices": {
         "title": "Prices incl. VAT",
-        "body": "See the shop's price before you book."
+        "body": "See the price before you book."
       },
       "approval": {
         "title": "Your approval first",
         "body": "No extra work without your OK."
       },
-      "tracking": {
-        "title": "Follow every step",
-        "body": "Status updates with date and time."
+      "company": {
+        "title": "CVR {cvr}",
+        "body": "{name} – a registered Danish company."
+      },
+      "shop": {
+        "title": "Physical shop in {city}"
+      },
+      "mobilepay": {
+        "title": "MobilePay",
+        "body": "Pay online where the shop offers it, or in the shop."
       }
     },
     "devices": {
@@ -468,6 +488,10 @@
       "body": "Choose your device, see the price and book in a few minutes.",
       "primary": "Choose your device",
       "secondary": "Contact us"
+    },
+    "faqTeaser": {
+      "heading": "Frequently asked questions",
+      "all": "See all questions"
     }
   },
   "Services": {
@@ -624,7 +648,8 @@
           "heading": "Coming later",
           "body": [
             "Approval rules for repairs, several company locations, booking many devices at once and monthly invoices. We will show them here when they are available."
-          ]
+          ],
+          "later": true
         },
         {
           "heading": "Support",
@@ -878,7 +903,7 @@
         {
           "heading": "Can you collect my device, or can I post it?",
           "body": [
-            "Some shops come to you or collect and return themselves. RepairNearMe's own courier pickup and sending by parcel are coming later."
+            "Some shops come to you or collect and return themselves."
           ]
         },
         {

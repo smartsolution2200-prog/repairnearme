@@ -14,6 +14,7 @@ import AuthNav from "@/components/auth/AuthNav";
 import MainNav from "@/components/site/MainNav";
 import Icon from "@/components/site/Icon";
 import SiteFooter from "@/components/site/SiteFooter";
+import MobileBookBar from "@/components/site/MobileBookBar";
 import ShopAlert from "@/components/live/ShopAlert";
 import { Suspense } from "react";
 import "../globals.css";
@@ -67,6 +68,7 @@ export default async function LocaleLayout({
   }
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "Layout" });
+  const tHome = await getTranslations({ locale, namespace: "Home" });
   // Send only the texts that client components use. Everything else
   // (e.g. the admin area's texts) stays on the server.
   const allMessages = await getMessages();
@@ -158,6 +160,7 @@ export default async function LocaleLayout({
             {children}
           </main>
           <SiteFooter locale={locale} />
+          <MobileBookBar label={tHome("hero.ctaPrimary")} />
         </NextIntlClientProvider>
       </body>
     </html>

@@ -10,6 +10,7 @@ import { toPartType } from "@/lib/parts/part-types";
 import { AddToCart, CartLink } from "./Cart";
 import { CategoryView } from "./CategoryView";
 import { type Cat, PictureTile, stockLabel } from "./ui";
+import Icon from "@/components/site/Icon";
 
 // Spare parts shop: MobileSentrix parts copied by the admin's sync, priced by
 // the database (supplier price x rate x markup x VAT). "Coming soon" until
@@ -97,7 +98,7 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
       {landing ? (
         <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
           <a href="#parts-latest"
-            className="group relative overflow-hidden rounded-[1.25rem] bg-gradient-to-br from-ink via-[#6b1f3f] to-primary p-6 text-white transition-colors hover:from-[#1f1c1c] sm:p-7">
+            className="group relative overflow-hidden rounded-card bg-gradient-to-br from-ink via-[#6b1f3f] to-primary p-6 text-white transition-colors hover:from-[#1f1c1c] sm:p-7">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/60">{t("land.newEyebrow")}</p>
             <p className="mt-3 max-w-md font-display text-2xl font-semibold sm:text-3xl">{t("land.newTitle")}</p>
             <p className="mt-3 max-w-md text-white/85">{t("intro")}</p>
@@ -106,14 +107,14 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
           </a>
           {tools ? (
             <Link href={{ pathname: "/parts", query: { cat: tools.id } }}
-              className="group relative overflow-hidden rounded-[1.25rem] bg-gradient-to-br from-sky-soft to-[#c7ebf6] p-6 text-ink transition-colors hover:to-[#a9e1f1] sm:p-7">
+              className="group relative overflow-hidden rounded-card bg-gradient-to-br from-sky-soft to-[#c7ebf6] p-6 text-ink transition-colors hover:to-[#a9e1f1] sm:p-7">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink/60">{t("land.toolsEyebrow")}</p>
               <p className="mt-2 font-display text-2xl font-semibold">{t("land.toolsTitle")}</p>
               <p className="mt-3">{t("land.toolsText")}</p>
               <span className={`${cardLink} mt-6`}>{t("land.toolsCta")} <Arrow /></span>
             </Link>
           ) : (
-            <div className="rounded-[1.25rem] bg-gradient-to-br from-sky-soft to-[#c7ebf6] p-6 text-ink sm:p-7">
+            <div className="rounded-card bg-gradient-to-br from-sky-soft to-[#c7ebf6] p-6 text-ink sm:p-7">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink/60">{t("land.tradeEyebrow")}</p>
               <p className="mt-2 font-display text-2xl font-semibold">{t("land.tradeTitle")}</p>
               <p className="mt-3">{t("land.tradeText")}</p>
@@ -240,7 +241,7 @@ function Header({ title, cart, free }: { title: string; cart: string; free: stri
     <div className="flex flex-wrap items-center justify-between gap-3">
       <h1 className="page-title">{title}</h1>
       <div className="flex flex-wrap items-center gap-3">
-        {free ? <p className="rounded-full bg-[#15803d]/10 px-3 py-1 text-sm font-semibold text-[#15803d]"><span aria-hidden>🚚 </span>{free}</p> : null}
+        {free ? <p className="inline-flex items-center gap-1.5 rounded-full bg-[#15803d]/10 px-3 py-1 text-sm font-semibold text-[#15803d]"><Icon name="truck" className="h-4 w-4" />{free}</p> : null}
         <CartLink label={cart} />
       </div>
     </div>
