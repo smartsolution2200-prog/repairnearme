@@ -1,7 +1,7 @@
 {
   "Metadata": {
-    "title": "RepairNearMe – elektronikreparation i nærheden",
-    "description": "RepairNearMe forbinder dig med reparatører af elektronik i nærheden. Platformen er under opbygning."
+    "title": "RepairNearMe – Ét netværk. Mange eksperter. Din reparation.",
+    "description": "Elektronikreparation i København hos godkendte værksteder og teknikere. Se prisen inkl. moms, og book din reparation hos RepairNearMe."
   },
   "Layout": {
     "skipToContent": "Gå til hovedindhold",
@@ -230,7 +230,7 @@
     "allRepairs": "Alle reparationer"
   },
   "Footer": {
-    "tagline": "Find det. Fiks det. Få det tilbage.",
+    "tagline": "Ét netværk. Mange eksperter. Din reparation.",
     "role": "RepairNearMe er en markedsplads. Reparationerne udføres af selvstændige reparationspartnere.",
     "siteHeading": "RepairNearMe",
     "legalHeading": "Juridisk",
@@ -271,9 +271,9 @@
       "mapCentre": "Københavns centrum",
       "mapNote": "Direkte fra vores liste over godkendte værksteder. Tryk på en nål for at åbne værkstedet og dets priser.",
       "mapEmpty": "Godkendte værksteder vises her, så snart de er godkendt.",
-      "titleLead": "Din enhed fikset",
-      "titleAccent": "tæt på dig.",
-      "lead": "Sammenlign godkendte værksteder i København, se prisen inkl. moms, og book på få minutter.",
+      "titleLead": "Ét netværk. Mange eksperter.",
+      "titleAccent": "Din reparation.",
+      "lead": "Ét sted at finde godkendte værksteder og teknikere i København. Se prisen inkl. moms, og book på få minutter.",
       "ctaPrimary": "Vælg din enhed",
       "ctaSecondary": "Find værksted nær dig",
       "quickLabel": "Søg model, reparation eller postnummer",

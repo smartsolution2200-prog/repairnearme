@@ -1,7 +1,7 @@
 {
   "Metadata": {
-    "title": "RepairNearMe – electronics repair near you",
-    "description": "RepairNearMe connects you with electronics repair partners near you. The platform is under construction."
+    "title": "RepairNearMe – One network. Many experts. Your repair.",
+    "description": "Electronics repair in Copenhagen by approved repair shops and technicians. See the price incl. VAT and book your repair with RepairNearMe."
   },
   "Layout": {
     "skipToContent": "Skip to main content",
@@ -230,7 +230,7 @@
     "allRepairs": "All repairs"
   },
   "Footer": {
-    "tagline": "Find it. Fix it. Get it back.",
+    "tagline": "One network. Many experts. Your repair.",
     "role": "RepairNearMe is a marketplace. Repairs are carried out by independent repair partners.",
     "siteHeading": "RepairNearMe",
     "legalHeading": "Legal",
@@ -271,9 +271,9 @@
       "mapCentre": "Copenhagen city centre",
       "mapNote": "Live from our list of approved shops. Tap a pin to open the shop and its prices.",
       "mapEmpty": "Approved shops appear here as soon as they are approved.",
-      "titleLead": "Your device fixed,",
-      "titleAccent": "close to you.",
-      "lead": "Compare approved repair shops in Copenhagen, see the price incl. VAT and book in minutes.",
+      "titleLead": "One network. Many experts.",
+      "titleAccent": "Your repair.",
+      "lead": "One place to find approved repair shops and technicians in Copenhagen. See the price incl. VAT and book in minutes.",
       "ctaPrimary": "Choose your device",
       "ctaSecondary": "Find a shop near you",
       "quickLabel": "Search model, repair or postcode",

@@ -614,3 +614,9 @@ _Previous (done):_ commission on completed repairs, model pictures, SMS notices,
 - Page audit (preview build): 17 public pages in Danish at 375px and English at 1280px: no horizontal overflow, no raw text keys, one main heading each, and no "coming later" text left (one FAQ sentence removed). The sticky button shows on the home, info, business, partner sign-up and shop pages, and is hidden in devices/booking, search, tracking, login/sign-up and the parts shop. Long repair-type names on the home page now wrap on phones (they caused a 13px overflow).
 - Not checked by eye: admin, partner and signed-in customer pages (no test login on the store PC).
 - Next: real shop photos for the hero and trust strip when the owner sends them.
+
+## 2026-12-17: Slogan "Ét netværk. Mange eksperter. Din reparation."
+
+- Completed: the owner's slogan is in the home hero ("Din reparation." / "Your repair." in raspberry), the default page title and SEO title, and the footer tagline. The hero subtitle and meta description now mention approved repair shops and technicians in Copenhagen; the "under construction" description is gone. Admin > Website content can still override the hero title and subtitle.
+- Files changed: `messages/da.json`, `messages/en.json`.
+- Tests: build with type check OK, eslint OK, npm test 126/126; home page checked in Danish at 1280px and English at 375px (no overflow).
