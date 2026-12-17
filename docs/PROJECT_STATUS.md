@@ -684,3 +684,11 @@ _Previous (done):_ commission on completed repairs, model pictures, SMS notices,
 - Tests: build with type check OK (230 pages); eslint OK; npm test 142/142 (4 new). Database test on the live database in a rolled-back transaction: default ticks; all-direct skips received/packed and its timeline is paid > ordered > shipped > completed; sending before ordered, ordered → received on an all-direct order, a mixed order without the supplier's tracking number, a bad supplier tracking number, changing ticks after sending and pickup orders ticked were all blocked; tracker shows both tracking links; default off gives unticked lines; a customer cannot change ticks, the supplier shipment or the default (42501) nor see another order; audit rows written.
 - Outstanding: not clicked through signed in (no test login). Check with MobileSentrix that drop-ship is on for the account and that no supplier prices go in the box. If they ship from outside the EU, the customer may meet import VAT/fees on delivery.
 - Next: one real drop-ship order end to end.
+
+## 2026-12-17: Home page trust strip, standard layout with divider lines
+
+- Completed: the trust strip under the hero now uses equal columns with thin 1px dividers. Desktop has five columns with vertical lines. Tablet has two columns with lines between rows, and the last item spans both. Phone is a stacked list with lines between rows. Icons and text are aligned and centred. Texts are shortened (same facts, no new claims): "Butik i {city}", "{name}, dansk virksomhed.", MobilePay "Online, hvor det tilbydes, eller i butikken." (da and en).
+- Files: src/app/[locale]/page.tsx (TrustBar), messages/da.json, messages/en.json.
+- Tests: checked in the browser at 1366, 768 and 375 px. eslint OK. npm test 142/142. Deployed with rollback image repairnearme-web-rollback:7b16ee5.
+- Outstanding: none.
+- Next: owner review of the strip on a real phone.

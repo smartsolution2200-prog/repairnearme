@@ -444,14 +444,14 @@
       },
       "company": {
         "title": "CVR {cvr}",
-        "body": "{name} – registreret dansk virksomhed."
+        "body": "{name}, dansk virksomhed."
       },
       "shop": {
-        "title": "Fysisk butik i {city}"
+        "title": "Butik i {city}"
       },
       "mobilepay": {
         "title": "MobilePay",
-        "body": "Betal online, hvor værkstedet tilbyder det, eller i butikken."
+        "body": "Online, hvor det tilbydes, eller i butikken."
       }
     },
     "devices": {
