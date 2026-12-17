@@ -590,6 +590,7 @@ _Previous (done):_ commission on completed repairs, model pictures, SMS notices,
 ## 2026-12-17: Combined the two whole-site finish versions
 - The store-PC version (live) is the base. From PR 62, the conflicting pages, home, footer, InfoPage and sitemap were replaced by the live version. Kept from PR 62: `[locale]/error.tsx`, and message keys that the live version lacks. `/contact` now redirects to `/about` (the combined "About us and contact" page). The unused `Faq.tsx` was removed. The PR 62 entry above describes things that are no longer in main: TasksPromo, FaqTeaser, finalCta and the PR 62 LatestReviews.
 - Tests: typecheck, lint, npm test 123/123. Not deployed: the only new things for the live site at the next deploy are `error.tsx` and the `/contact` redirect.
+
 ## 2026-12-17: Header "Categories" menu
 
 - Completed: a "Kategorier / Categories" dropdown first in the header nav (button with aria-expanded, Esc and outside click close it, focus returns to the button) listing the catalogue's device groups (same as the device cards, with the newest model picture as icon) plus "All devices", and "Spare parts" only when the parts shop is published; on mobile it is an expandable section in the Menu. "Log in / My account" stays on one line; "How it works" is in the footer and the mobile menu only, and nav spacing is tighter below 1536px so the header fits at 1280px in Danish and English. "Other brands" groups are now named by the catalogue's device type ("Laptops", "Other electronics") instead of the raw slug.
