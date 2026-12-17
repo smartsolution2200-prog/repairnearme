@@ -104,6 +104,8 @@ async function Team({
   }
 
   const members = (team.data ?? []) as Member[];
+  const vettedRes = members.length ? await supabase.rpc("vetted_technicians", { p_users: members.map((m) => m.user_id) }) : { data: [] };
+  const vetted = new Set(((vettedRes.data ?? []) as string[]).map(String));
   const open = (invites.data ?? []) as Invite[];
   const date = new Intl.DateTimeFormat(locale === "da" ? "da-DK" : "en-GB", { dateStyle: "medium" });
 
@@ -164,6 +166,7 @@ async function Team({
                   <p className="text-sm">
                     {t(`roles.${m.role}`)}
                     {m.active ? null : <span className="text-muted"> · {t("inactive")}</span>}
+                    {vetted.has(m.user_id) ? <span className="ml-2 inline-flex rounded-full bg-ink px-2 text-xs font-semibold text-white">{t("vetted")}</span> : null}
                   </p>
                 </div>
                 {isOwner ? (

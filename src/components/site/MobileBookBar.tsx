@@ -8,7 +8,7 @@ import Icon from "./Icon";
 const HIDDEN = [
   "/admin", "/partner", "/devices", "/book", "/booking", "/order", "/parts", "/account",
   "/bookings", "/addresses", "/company", "/login", "/signup", "/forgot-password",
-  "/reset-password", "/support", "/track", "/find-repair",
+  "/reset-password", "/support", "/track", "/find-repair", "/become-technician",
 ];
 
 /** Sticky "Choose your device" button at the bottom of the screen on phones. */

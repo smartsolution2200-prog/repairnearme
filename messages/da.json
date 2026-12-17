@@ -251,7 +251,8 @@
     "companyHeading": "Virksomhed",
     "contact": "Kontakt",
     "mobilepay": "Betal med MobilePay",
-    "shop": "Fysisk butik"
+    "shop": "Fysisk butik",
+    "becomeTechnician": "Bliv tekniker"
   },
   "Home": {
     "hero": {
@@ -1264,7 +1265,8 @@
         "lastOwner": "Så ville butikken stå uden ejer. Gør en anden til ejer først.",
         "notFound": "Invitationen er ikke længere åben. Den kan være trukket tilbage eller allerede brugt.",
         "generic": "Noget gik galt. Intet blev ændret. Prøv igen."
-      }
+      },
+      "vetted": "RepairNearMe-tekniker"
     },
     "modelPrices": {
       "title": "Priser pr. model",
@@ -2288,7 +2290,9 @@
       "owner": "Ejer",
       "manager": "Leder",
       "technician": "Tekniker"
-    }
+    },
+    "vetted": "RepairNearMe-tekniker",
+    "applicationsLink": "Teknikeransøgninger"
   },
   "AdminNotifications": {
     "title": "Notifikationer",
@@ -3296,5 +3300,316 @@
     "body": "Beklager, siden kunne ikke vises lige nu. Prøv igen om lidt.",
     "retry": "Prøv igen",
     "home": "Forside"
+  },
+  "TechnicianApply": {
+    "title": "Bliv RepairNearMe-tekniker",
+    "intro": "Er du selvstændig tekniker? Arbejd under RepairNearMe. Vi står inde for arbejdet over for kunden, så vi tjekker dine kvalifikationer og din erfaring, før du bliver godkendt.",
+    "checksHeading": "Det tjekker vi",
+    "checks": {
+      "skills": "Hvilke enheder og reparationer du kan klare",
+      "experience": "Din erfaring og dine certifikater eller kurser",
+      "test": "En prøvereparation, som vi ser dig lave",
+      "record": "Din private straffeattest, som du viser os til samtalen (vi gemmer den ikke)",
+      "references": "To referencer, som vi kan ringe til",
+      "contract": "En underskrevet aftale, før du får dit første job"
+    },
+    "stepsHeading": "Sådan foregår det",
+    "steps": {
+      "apply": {
+        "title": "Ansøg",
+        "body": "Udfyld formularen herunder. Det tager cirka ti minutter."
+      },
+      "interview": {
+        "title": "Samtale og prøve",
+        "body": "Vi ringer til dig, holder en samtale og ser dig lave en prøvereparation."
+      },
+      "trial": {
+        "title": "Prøveperiode",
+        "body": "Du tager dine første opgaver, mens vi følger med."
+      },
+      "approved": {
+        "title": "Godkendt",
+        "body": "Du får mærket RepairNearMe-tekniker og kan få tildelt opgaver."
+      }
+    },
+    "applyHeading": "Din ansøgning",
+    "loading": "Henter …",
+    "signInFirst": "Log ind eller opret en konto for at sende en ansøgning. Så kan du også følge den bagefter.",
+    "signIn": "Log ind",
+    "signUp": "Opret konto",
+    "sent": "Tak! Vi har modtaget din ansøgning og vender tilbage hurtigst muligt.",
+    "filesFailed": "Din ansøgning er sendt, men en eller flere filer kunne ikke gemmes. Send dem til os på e-mail, eller tag dem med til samtalen.",
+    "yourApplication": "Ansøgning sendt {date}",
+    "badge": "RepairNearMe-tekniker",
+    "status": {
+      "applied": "Modtaget – vi kigger på den",
+      "interview": "Samtale og prøvereparation",
+      "trial": "Prøveperiode",
+      "approved": "Godkendt",
+      "rejected": "Ikke godkendt"
+    },
+    "statusHelp": {
+      "applied": "Vi gennemgår din ansøgning og ringer til dig for at aftale en samtale.",
+      "interview": "Vi aftaler en samtale og en prøvereparation med dig. Husk din private straffeattest.",
+      "trial": "Du er i prøveperiode. Vi følger dine første opgaver.",
+      "approved": "Du er godkendt og knyttet til et værksted. Du finder dine opgaver i partnerområdet.",
+      "rejected": "Vi kan desværre ikke godkende dig lige nu. Kontakt os, hvis du har spørgsmål."
+    },
+    "groups": {
+      "contact": "Kontakt og område",
+      "references": "Referencer",
+      "deviceTypes": "Enheder du kan reparere",
+      "repairTypes": "Reparationer du kan lave",
+      "experience": "Erfaring",
+      "equipment": "Værktøj og transport",
+      "consent": "Samtykke"
+    },
+    "fields": {
+      "fullName": "Fulde navn",
+      "phone": "Telefon",
+      "email": "E-mail",
+      "area": "Postnummer eller område, du kan dække",
+      "cvr": "CVR-nummer",
+      "ref1Name": "Reference 1 – navn",
+      "ref1Phone": "Reference 1 – telefon",
+      "ref2Name": "Reference 2 – navn",
+      "ref2Phone": "Reference 2 – telefon",
+      "yearsExperience": "År med erfaring",
+      "experience": "Beskriv din erfaring",
+      "files": "Certifikater eller kursusbeviser",
+      "ownTools": "Har du dit eget værktøj?",
+      "transport": "Hvordan kommer du rundt?"
+    },
+    "hints": {
+      "cvr": "Du skal have et CVR-nummer, før du får dit første betalte job.",
+      "area": "For eksempel 2200 eller Nørrebro og Østerbro.",
+      "references": "For eksempel en tidligere arbejdsgiver eller kunde. Spørg dem først.",
+      "deviceTypes": "Vælg alle, du er tryg ved.",
+      "repairTypes": "Vælg alle, du er tryg ved.",
+      "experience": "Hvor har du arbejdet, og hvad har du repareret? Mindst 20 tegn.",
+      "files": "Højst 3 filer på op til 10 MB: PDF, JPG eller PNG. Kun vi kan se dem."
+    },
+    "ownTools": {
+      "yes": "Ja",
+      "no": "Nej"
+    },
+    "transport": {
+      "car": "Bil",
+      "bike": "Cykel",
+      "public": "Offentlig transport"
+    },
+    "consent": {
+      "consentRecord": "Jeg vil vise min private straffeattest til samtalen.",
+      "consentTest": "Jeg vil lave en prøvereparation.",
+      "consentGdpr": "Jeg giver samtykke til, at RepairNearMe gemmer min ansøgning, mine filer og mine referencer for at vurdere mig."
+    },
+    "privacyText": "Kun RepairNearMe's administratorer kan se din ansøgning. Din straffeattest gemmes ikke; vi noterer kun, at vi har set den. Du kan altid bede os slette din ansøgning.",
+    "privacyLink": "Læs privatlivspolitikken",
+    "optional": "valgfrit",
+    "review": "Vi gennemgår ansøgningen og kontakter dig. Du får en e-mail, når den er modtaget, og hver gang den går videre.",
+    "pending": "Sender …",
+    "submit": "Send ansøgning",
+    "errors": {
+      "fixFields": "Ret de markerede felter.",
+      "exists": "Du har allerede sendt en ansøgning.",
+      "skills": "Vælg enheder og reparationer fra listerne.",
+      "files": "Filerne kunne ikke bruges.",
+      "generic": "Noget gik galt. Prøv igen om lidt."
+    },
+    "fieldErrors": {
+      "fullName": {
+        "required": "Skriv dit fulde navn.",
+        "tooLong": "Navnet er for langt."
+      },
+      "phone": {
+        "required": "Skriv dit telefonnummer.",
+        "invalid": "Skriv et gyldigt telefonnummer (8–15 cifre)."
+      },
+      "email": {
+        "required": "Skriv din e-mail.",
+        "invalid": "Skriv en gyldig e-mail."
+      },
+      "area": {
+        "required": "Skriv det område, du kan dække.",
+        "tooLong": "Teksten er for lang."
+      },
+      "cvr": {
+        "invalid": "Et CVR-nummer har 8 cifre."
+      },
+      "ref1Name": {
+        "required": "Skriv referencens navn.",
+        "tooLong": "Navnet er for langt."
+      },
+      "ref1Phone": {
+        "required": "Skriv referencens telefon.",
+        "invalid": "Skriv et gyldigt telefonnummer."
+      },
+      "ref2Name": {
+        "required": "Skriv referencens navn.",
+        "tooLong": "Navnet er for langt."
+      },
+      "ref2Phone": {
+        "required": "Skriv referencens telefon.",
+        "invalid": "Skriv et gyldigt telefonnummer."
+      },
+      "yearsExperience": {
+        "required": "Skriv antal år.",
+        "invalid": "Skriv et tal fra 0 til 60."
+      },
+      "experience": {
+        "required": "Beskriv din erfaring (mindst 20 tegn).",
+        "tooLong": "Højst 2000 tegn."
+      },
+      "deviceTypes": {
+        "required": "Vælg mindst én enhed.",
+        "tooMany": "Vælg færre."
+      },
+      "repairTypes": {
+        "required": "Vælg mindst én reparation.",
+        "tooMany": "Vælg færre."
+      },
+      "ownTools": {
+        "required": "Vælg ja eller nej."
+      },
+      "transport": {
+        "required": "Vælg hvordan du kommer rundt."
+      },
+      "consentRecord": {
+        "required": "Det skal du sige ja til for at blive godkendt."
+      },
+      "consentTest": {
+        "required": "Det skal du sige ja til for at blive godkendt."
+      },
+      "consentGdpr": {
+        "required": "Vi skal have dit samtykke for at behandle ansøgningen."
+      },
+      "files": {
+        "tooMany": "Højst 3 filer.",
+        "invalid": "Kun PDF, JPG eller PNG på højst 10 MB."
+      }
+    },
+    "partnerCard": {
+      "heading": "Selvstændig tekniker uden værksted?",
+      "body": "Arbejd under RepairNearMe. Vi tjekker din erfaring, ser dig lave en prøvereparation og godkender dig, før du får opgaver.",
+      "cta": "Bliv tekniker"
+    }
+  },
+  "TechnicianMail": {
+    "receivedSubject": "Vi har modtaget din ansøgning som tekniker",
+    "receivedBody": "Hej {name}\n\nTak for din ansøgning om at blive RepairNearMe-tekniker. Vi gennemgår den og ringer til dig for at aftale en samtale og en prøvereparation.\n\nDu kan følge din ansøgning her: {url}\n\nVenlig hilsen\nRepairNearMe",
+    "adminSubject": "Ny teknikeransøgning: {name}",
+    "adminBody": "{name} ({area}) har søgt om at blive RepairNearMe-tekniker.\n\nSe ansøgningen: {url}",
+    "status": {
+      "interview": {
+        "subject": "Din ansøgning: samtale og prøvereparation",
+        "body": "Hej {name}\n\nDin ansøgning er gået videre. Vi kontakter dig for at aftale en samtale og en prøvereparation. Tag din private straffeattest med til samtalen.\n\n{url}\n\nVenlig hilsen\nRepairNearMe"
+      },
+      "trial": {
+        "subject": "Din ansøgning: prøveperiode",
+        "body": "Hej {name}\n\nTillykke, du er nu i prøveperiode som RepairNearMe-tekniker. Vi følger dine første opgaver.\n\n{url}\n\nVenlig hilsen\nRepairNearMe"
+      },
+      "approved": {
+        "subject": "Du er godkendt som RepairNearMe-tekniker",
+        "body": "Hej {name}\n\nDu er godkendt som RepairNearMe-tekniker og knyttet til et værksted. Du finder dine opgaver i partnerområdet, når du logger ind.\n\n{url}\n\nVenlig hilsen\nRepairNearMe"
+      },
+      "rejected": {
+        "subject": "Din ansøgning som tekniker",
+        "body": "Hej {name}\n\nTak for din interesse. Vi kan desværre ikke godkende dig som RepairNearMe-tekniker lige nu. Skriv til os, hvis du har spørgsmål.\n\nVenlig hilsen\nRepairNearMe"
+      }
+    }
+  },
+  "AdminTechApps": {
+    "backToAdmin": "Tilbage til administration",
+    "title": "Teknikeransøgninger",
+    "intro": "Selvstændige teknikere, der vil arbejde under RepairNearMe. Godkend først, når prøven er bestået, straffeattesten er set og aftalen er underskrevet.",
+    "toTeams": "Alle teams og teknikere",
+    "loadError": "Ansøgningerne kunne ikke hentes.",
+    "empty": "Ingen ansøgninger her.",
+    "filterLabel": "Vis ansøgninger",
+    "filters": {
+      "open": "Åbne",
+      "applied": "Modtaget",
+      "interview": "Samtale/prøve",
+      "trial": "Prøveperiode",
+      "approved": "Godkendt",
+      "rejected": "Afvist"
+    },
+    "statuses": {
+      "applied": "Modtaget",
+      "interview": "Samtale/prøve",
+      "trial": "Prøveperiode",
+      "approved": "Godkendt",
+      "rejected": "Afvist"
+    },
+    "f": {
+      "contact": "Kontakt",
+      "cvr": "CVR",
+      "devices": "Enheder",
+      "repairs": "Reparationer",
+      "years": "År med erfaring",
+      "equipment": "Værktøj og transport",
+      "experience": "Erfaring",
+      "references": "Referencer",
+      "files": "Filer (links virker i 10 minutter)",
+      "consents": "Samtykke"
+    },
+    "none": "Ingen",
+    "ownToolsYes": "Eget værktøj",
+    "ownToolsNo": "Intet eget værktøj",
+    "transport": {
+      "car": "bil",
+      "bike": "cykel",
+      "public": "offentlig transport"
+    },
+    "file": "Fil {n}",
+    "consentsGiven": "Straffeattest til samtalen, prøvereparation og behandling af data: alle givet.",
+    "notes": "Interne noter",
+    "saveNotes": "Gem noter",
+    "save": "Gem",
+    "test": "Prøvereparation",
+    "testResult": {
+      "passed": "Bestået",
+      "failed": "Ikke bestået"
+    },
+    "testNote": "Hvad blev testet?",
+    "record": {
+      "label": "Privat straffeattest",
+      "done": "Set {date}",
+      "notYet": "Ikke set endnu",
+      "mark": "Markér som set i dag",
+      "undo": "Fjern markering",
+      "privacy": "Gem aldrig selve attesten. Kun markering og dato."
+    },
+    "contract": {
+      "label": "Aftale",
+      "done": "Underskrevet {date}",
+      "notYet": "Ikke underskrevet endnu",
+      "mark": "Markér som underskrevet i dag",
+      "undo": "Fjern markering"
+    },
+    "nextStep": "Næste trin",
+    "joinShop": "Knyt til værksted",
+    "approve": "Godkend som tekniker",
+    "moveTo": {
+      "interview": "Til samtale/prøve",
+      "trial": "Til prøveperiode",
+      "rejected": "Afvis"
+    },
+    "missing": "Mangler før godkendelse: {items}.",
+    "missingItems": {
+      "test": "bestået prøve",
+      "record": "straffeattest set",
+      "contract": "underskrevet aftale"
+    },
+    "mailNote": "Ansøgeren får en e-mail, når trinnet skifter.",
+    "decided": "Afgjort {date}",
+    "results": {
+      "saved": "Gemt.",
+      "requirements": "Kan ikke godkendes endnu: prøve, straffeattest og aftale skal være på plads.",
+      "partner": "Vælg et godkendt værksted.",
+      "transition": "Det trin er ikke muligt herfra.",
+      "closed": "Ansøgningen er afsluttet.",
+      "failed": "Det lykkedes ikke. Prøv igen."
+    }
   }
 }

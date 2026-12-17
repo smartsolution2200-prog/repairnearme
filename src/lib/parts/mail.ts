@@ -71,7 +71,7 @@ async function customerContact(db: Db, order: OrderRow): Promise<{ email: string
   return { email: order.contact_email ?? user.user?.email ?? null, locale: profile?.preferred_locale === "en" ? "en" : "da" };
 }
 
-async function adminEmails(db: Db): Promise<string[]> {
+export async function adminEmails(db: Db): Promise<string[]> {
   const { data } = await db.from("user_roles").select("user_id").eq("role_code", "admin");
   const users = await Promise.all((data ?? []).map((r) => db.auth.admin.getUserById(String(r.user_id))));
   return [...new Set(users.map((u) => u.data.user?.email).filter((e): e is string => Boolean(e)))];
