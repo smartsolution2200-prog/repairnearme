@@ -72,8 +72,9 @@ async function Checkout({ locale, cart, single, sp }: { locale: Locale; cart: Ca
   const supabase = await createClient();
   const me = await getUserAccess();
   const uid = me?.user.id ?? "";
-  const [pub, prod, profile, addresses, biz, partner] = await Promise.all([
+  const [pub, carriers, prod, profile, addresses, biz, partner] = await Promise.all([
     supabase.rpc("parts_shop_public"),
+    supabase.rpc("parts_shop_carriers"),
     cart.length ? supabase.rpc("parts_catalog", { p_ids: cart.map((l) => l.id), p_limit: MAX_LINES }) : Promise.resolve({ data: [] }),
     supabase.from("profiles").select("full_name, phone").eq("id", uid).maybeSingle(),
     supabase.from("addresses").select("id, label, street, postcode, city, is_default").eq("user_id", uid).order("is_default", { ascending: false }).limit(20),
@@ -132,8 +133,9 @@ async function Checkout({ locale, cart, single, sp }: { locale: Locale; cart: Ca
       {error ? <p role="alert" className="alert-danger">{t(`error.${error as "failed"}`)}</p> : null}
       {lines.length < cart.length ? <p role="status" className="alert-warning">{t("cartGone")}</p> : null}
       <CheckoutForm locale={locale} lines={lines} single={single} trade={trade} saved={saved} prefill={prefill} labels={labels} countries={countries}
-        shop={{ pickup: shop.pickup_enabled, shipping: shop.shipping_enabled, shippingOre: shop.shipping_ore ?? 0, seller: shop.seller_name ?? "",
-          carrier: shop.shipping_carrier, freeFromOre: shop.free_shipping_from_ore, eu: shop.eu_enabled, euShippingOre: shop.eu_shipping_ore ?? 0 }} />
+        shop={{ pickup: shop.pickup_enabled, shipping: shop.shipping_enabled, seller: shop.seller_name ?? "", eu: shop.eu_enabled,
+          carriers: ((carriers.data ?? []) as { code: string; name: string; price_dk_ore: number | null; price_eu_ore: number | null; free_from_ore: number | null }[])
+            .map((c) => ({ code: c.code, name: c.name, dkOre: c.price_dk_ore, euOre: c.price_eu_ore, freeFromOre: c.free_from_ore })) }} />
     </>
   );
 }
@@ -166,9 +168,15 @@ async function Order({ locale, id, sp }: { locale: Locale; id: string; sp: Recor
           <p>{t("received.text", { ref: order.reference })}</p>
         </div>
       ) : null}
-      {order.invoice_no ? (
-        <Link href={{ pathname: "/parts/order/invoice", query: { id: order.id } }} className="btn-outline w-fit">{t("received.invoice", { no: order.invoice_no })}</Link>
-      ) : null}
+      <div className="flex flex-wrap gap-3">
+        {order.status !== "awaiting_payment" ? <Link href={`/parts/orders/${encodeURIComponent(order.reference)}`} className="btn-primary">{t("track")}</Link> : null}
+        {order.invoice_no ? (
+          <>
+            <a href={`/api/parts/invoice?ref=${encodeURIComponent(order.reference)}&lang=${locale}`} className="btn-outline" download>{t("downloadPdf")}</a>
+            <Link href={{ pathname: "/parts/order/invoice", query: { id: order.id } }} className="btn-outline">{t("received.invoice", { no: order.invoice_no })}</Link>
+          </>
+        ) : null}
+      </div>
       <ul className="surface flex flex-col gap-2 p-4">
         {(items.data ?? []).map((i) => (
           <li key={i.line as number} className="flex justify-between gap-3">
@@ -224,7 +232,8 @@ async function MyOrders({ locale }: { locale: Locale }) {
               <Link href={{ pathname: "/parts/order", query: { id: o.id } }} className="link font-semibold">{o.reference}</Link>
               <span className="flex flex-wrap items-center gap-3">
                 {t(`status.${o.status as "paid"}`)} · {formatKr(o.total_ore, locale)}
-                {o.invoice_no ? <Link href={{ pathname: "/parts/order/invoice", query: { id: o.id } }} className="link">{t("received.invoiceShort")}</Link> : null}
+                {o.status !== "awaiting_payment" && o.status !== "cancelled" ? <Link href={`/parts/orders/${encodeURIComponent(o.reference)}`} className="link">{t("trackShort")}</Link> : null}
+                {o.invoice_no ? <a href={`/api/parts/invoice?ref=${encodeURIComponent(o.reference)}&lang=${locale}`} className="link" download>{t("downloadPdfShort")}</a> : null}
               </span>
             </li>
           ))}

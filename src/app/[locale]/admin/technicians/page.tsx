@@ -5,7 +5,7 @@ import { AdminShell } from "@/lib/admin/page-shell";
 import { createClient } from "@/lib/supabase/server";
 import { Link } from "@/i18n/navigation";
 
-type Member = { member_id: string; full_name: string | null; email: string | null; role: "owner" | "manager" | "technician"; active: boolean };
+type Member = { member_id: string; user_id: string; full_name: string | null; email: string | null; role: "owner" | "manager" | "technician"; active: boolean };
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/admin/technicians">): Promise<Metadata> {
   const t = await getTranslations({ locale: toLocale((await params).locale), namespace: "AdminTechnicians" });
@@ -30,7 +30,15 @@ async function Body({ locale }: { locale: "da" | "en" }) {
     const { data } = await supabase.rpc("partner_team", { p_partner_id: s.id });
     return { shop: s as { id: string; display_name: string; status: string }, members: (data ?? []) as Member[] };
   }));
+  const ids = teams.flatMap((x) => x.members.map((m) => m.user_id));
+  const { data: vettedRows } = ids.length ? await supabase.rpc("vetted_technicians", { p_users: ids }) : { data: [] };
+  const vetted = new Set(((vettedRows ?? []) as string[]).map(String));
+  const appsLink = (
+    <p><Link href="/admin/technicians/applications" className="btn btn-secondary">{t("applicationsLink")}</Link></p>
+  );
   return teams.length ? (
+    <>
+    {appsLink}
     <ul className="flex flex-col gap-4">
       {teams.map(({ shop, members }) => (
         <li key={shop.id} className="flex flex-col gap-2 rounded-card border border-border p-4">
@@ -41,7 +49,7 @@ async function Body({ locale }: { locale: "da" | "en" }) {
           <ul className="flex flex-col divide-y divide-border">
             {members.map((m) => (
               <li key={m.member_id} className="flex flex-wrap justify-between gap-2 py-2">
-                <span className="break-words">{m.full_name ?? m.email ?? "—"}{m.email && m.full_name ? ` · ${m.email}` : ""}</span>
+                <span className="break-words">{m.full_name ?? m.email ?? "—"}{m.email && m.full_name ? ` · ${m.email}` : ""}{vetted.has(m.user_id) ? <span className="ml-2 inline-flex rounded-full bg-ink px-2 text-xs font-semibold text-white">{t("vetted")}</span> : null}</span>
                 <span className="text-sm text-muted">{t(`roles.${m.role}`)}{m.active ? "" : ` · ${t("inactive")}`}</span>
               </li>
             ))}
@@ -49,5 +57,6 @@ async function Body({ locale }: { locale: "da" | "en" }) {
         </li>
       ))}
     </ul>
-  ) : <p className="text-muted">{t("empty")}</p>;
+    </>
+  ) : <>{appsLink}<p className="text-muted">{t("empty")}</p></>;
 }

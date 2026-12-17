@@ -17,7 +17,8 @@ import { cleanKey } from "@/lib/payments/key-box";
 import { keySecret } from "@/lib/payments/mobilepay";
 import { sealSupplierKeys, supplierKeys } from "./supplier";
 import { beginPartsPayment, markSyncStarted, refreshProducts, refundPartsReturn, settlePartsPayment, syncCatalogue } from "./server";
-import { sendReturnMails } from "./mail";
+import { resendPartsInvoice, sendPartsMails, sendPartsStepMails, sendReturnMails } from "./mail";
+import { TRACKING_RE, capturesAt } from "./steps";
 import { TASK_PHOTO_MAX, TASK_PHOTO_TYPES, TASK_PHOTOS, looksLikeImage } from "@/lib/tasks/tasks";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -125,21 +126,72 @@ export async function updatePartsOrder(formData: FormData): Promise<void> {
   const locale = toLocale(formData.get("locale"));
   const id = String(formData.get("orderId") ?? "");
   const status = String(formData.get("status") ?? "");
-  if (!UUID.test(id) || !["ordered", "ready", "shipped", "completed", "cancelled"].includes(status)) return toAdmin(locale, {});
+  const STATUSES = ["paid", "ordered", "supplier_received", "packed", "ready", "shipped", "completed", "cancelled"];
+  if (!UUID.test(id) || !STATUSES.includes(status)) return toAdmin(locale, {});
   if (!(await isAdmin())) return redirect({ href: "/", locale });
-  if (status === "ready" || status === "shipped" || status === "cancelled") {
+  const supabase = await createClient();
+  const { data: cur } = await supabase.from("parts_orders").select("status, delivery").eq("id", id).maybeSingle();
+  if (!cur) return toAdmin(locale, { order: "failed" });
+  const delivery = cur.delivery === "shipping" ? "shipping" : "pickup";
+  const tracking = String(formData.get("tracking") ?? "").trim().slice(0, 60);
+  if (tracking && !TRACKING_RE.test(tracking)) return toAdmin(locale, { order: "tracking" });
+  const carrier = String(formData.get("carrier") ?? "").trim().slice(0, 20);
+  if (status === "shipped" && cur.status !== "shipped" && !carrier) return toAdmin(locale, { order: "carrier" });
+  // The money is taken when the parts leave (sent, or picked up) and given back on cancel.
+  if (status !== cur.status && (capturesAt(status, delivery) || status === "cancelled")) {
     const ok = await settlePartsPayment(id, status === "cancelled" ? "release" : "capture");
     if (!ok) return toAdmin(locale, { order: "pay_failed" });
   }
-  const supabase = await createClient();
   const { error } = await supabase.rpc("admin_update_parts_order", {
     p_order_id: id, p_status: status,
     p_supplier_ref: String(formData.get("supplierRef") ?? "").slice(0, 100),
-    p_tracking: String(formData.get("tracking") ?? "").slice(0, 200),
+    p_tracking: tracking,
     p_note: null,
+    p_carrier: carrier || null,
   });
   if (error) console.error("parts order", error.code, error.message);
-  return toAdmin(locale, { order: error ? "failed" : "saved" });
+  else after(async () => {
+    await sendPartsMails(id);
+    await sendPartsStepMails(id);
+  });
+  return toAdmin(locale, { order: error ? (error.hint === "carrier" || error.hint === "tracking" ? error.hint : "failed") : "saved" });
+}
+
+/** Admin: send the invoice (with the PDF) to the customer again. */
+export async function resendPartsInvoiceAction(formData: FormData): Promise<void> {
+  const locale = toLocale(formData.get("locale"));
+  const id = String(formData.get("orderId") ?? "");
+  if (!(await isAdmin())) return redirect({ href: "/", locale });
+  if (!UUID.test(id)) return toAdmin(locale, {});
+  const ok = await resendPartsInvoice(id);
+  return toAdmin(locale, { order: ok ? "resent" : "resend_failed" });
+}
+
+/** Admin: add or change a shipping carrier (prices in kr, free-shipping limit in EUR). */
+export async function savePartsCarrier(formData: FormData): Promise<void> {
+  const locale = toLocale(formData.get("locale"));
+  if (!(await isAdmin())) return redirect({ href: "/", locale });
+  const code = String(formData.get("code") ?? "").trim().toLowerCase();
+  const name = String(formData.get("name") ?? "").trim().slice(0, 40);
+  const kr = (k: string) => {
+    const n = num(formData.get(k));
+    return n === null || n < 0 || n > 10000 ? null : Math.round(n * 100);
+  };
+  const free = num(formData.get("freeFromEur"));
+  const url = (k: string) => {
+    const v = String(formData.get(k) ?? "").trim();
+    return /^https:\/\/\S{3,290}$/.test(v) ? v : null;
+  };
+  if (!/^[a-z0-9_-]{2,20}$/.test(code) || !name) return toAdmin(locale, { carrier: "failed" });
+  const tracking = url("trackingUrl");
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("admin_save_parts_carrier", {
+    p_code: code, p_name: name, p_price_dk_ore: kr("priceDk"), p_price_eu_ore: kr("priceEu"),
+    p_free_from_eur: free !== null && free > 0 ? free : null, p_active: formData.get("active") === "on",
+    p_tracking_url: tracking && tracking.includes("{tracking}") ? tracking : null, p_booking_url: url("bookingUrl"),
+  });
+  if (error) console.error("parts carrier", error.code, error.message);
+  return toAdmin(locale, { carrier: error ? (error.hint === "price" ? "price" : "failed") : "saved" });
 }
 
 /**
@@ -197,6 +249,7 @@ export async function placePartsOrder(formData: FormData): Promise<void> {
     p_cvr: field("cvr", 20).replace(/\D/g, "").slice(0, 8) || null,
     p_country: country,
     p_vat_no: vatNo,
+    p_carrier: String(formData.get("carrier") ?? "").trim().slice(0, 20) || null,
   });
   if (error || typeof data !== "string") {
     console.error("parts place", error?.code, error?.message);

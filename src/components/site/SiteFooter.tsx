@@ -16,6 +16,7 @@ const HELP = [
   { href: "/faq", key: "faq" },
   { href: "/about", key: "about" },
   { href: "/support", key: "support" },
+  { href: "/become-technician", key: "becomeTechnician" },
 ] as const;
 
 const linkClass = "inline-flex min-h-11 items-center text-sm text-white/80 hover:text-white hover:underline";

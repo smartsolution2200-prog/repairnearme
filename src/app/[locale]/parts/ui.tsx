@@ -16,7 +16,7 @@ export function PictureTile({ c, i, href, small }: { c: Cat; i: number; href: { 
       <span className={`grid w-full place-items-center ${small ? "h-16" : "h-24"}`}>
         {c.image_url ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={c.image_url} alt="" loading="lazy" decoding="async" className={`max-w-full object-contain ${small ? "max-h-16" : "max-h-24"}`} />
+          <img src={c.image_url} alt="" loading="lazy" decoding="async" width={96} height={96} className={`max-w-full object-contain ${small ? "max-h-16" : "max-h-24"}`} />
         ) : (
           <span aria-hidden className={`grid h-14 w-14 place-items-center rounded-xl text-2xl font-bold text-white ${tone(i, c.name).dot}`}>{c.name.slice(0, 1)}</span>
         )}

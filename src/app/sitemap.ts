@@ -4,7 +4,7 @@ import { siteBaseUrl } from "@/lib/site";
 
 // Public pages only. Account, partner, admin and booking pages are left out.
 const PAGES = [
-  "", "/devices", "/find-repair", "/tasks", "/how-it-works", "/business", "/become-partner", "/track",
+  "", "/devices", "/find-repair", "/tasks", "/how-it-works", "/business", "/become-partner", "/become-technician", "/track",
   "/faq", "/about", "/privacy", "/cookies", "/terms",
 ] as const;
 

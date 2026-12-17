@@ -51,7 +51,7 @@ export function invoiceTotals(lines: InvoiceLine[], shippingInclOre: number, vat
 const esc = (s: string | number | null | undefined) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] as string);
 
-function partyLines(p: Party, l: InvoiceLabels): string[] {
+export function partyLines(p: Party, l: InvoiceLabels): string[] {
   return [p.company ?? "", p.company ? p.name : p.name, p.cvr ? `${l.cvr} ${p.cvr}` : "", p.street ?? "",
     [p.postcode, p.city].filter(Boolean).join(" "), p.email ?? "", p.phone ?? ""].filter((x, i, a) => x && a.indexOf(x) === i);
 }
@@ -112,4 +112,142 @@ ${closing ? `<p style="margin-top:16px;color:#15803d"><strong>${esc(closing)}</s
     ...(closing ? ["", closing] : []),
   ].join("\n");
   return { html, text, title };
+}
+
+// ---------------------------------------------------------------------------
+// The same invoice as a PDF (attached to the invoice e-mail and downloadable
+// from the order). pdf-lib draws it with the built-in Helvetica font, which
+// covers Danish letters; any other character is replaced so drawing never fails.
+// ---------------------------------------------------------------------------
+
+/** Text the built-in PDF font can draw (Windows-1252 letters; others become "?"). */
+export function pdfSafe(s: string, supported: Set<number>): string {
+  return Array.from(s.replace(/[   ]/g, " ").replace(/[‐-‒]/g, "-"))
+    .map((ch) => (supported.has(ch.codePointAt(0) as number) ? ch : "?")).join("");
+}
+
+export async function invoicePdf(d: InvoiceData, l: InvoiceLabels, locale: string): Promise<Uint8Array> {
+  const { PDFDocument, StandardFonts, rgb } = await import("pdf-lib");
+  const doc = await PDFDocument.create();
+  const font = await doc.embedFont(StandardFonts.Helvetica);
+  const bold = await doc.embedFont(StandardFonts.HelveticaBold);
+  const supported = new Set(font.getCharacterSet());
+  const safe = (s: string) => pdfSafe(s, supported);
+  const t = invoiceTotals(d.lines, d.shippingInclOre, d.vatBp);
+  const kr = (o: number) => formatKr(o, locale);
+  const title = d.credit ? `${l.creditNote ?? "Credit note"} ${d.credit.no}` : d.invoiceNo ? `${l.invoice} ${d.invoiceNo}` : `${l.orderConfirmation} ${d.orderRef}`;
+  doc.setTitle(safe(title));
+  doc.setAuthor(safe(d.seller.name));
+  const ink = rgb(0.18, 0.16, 0.16);
+  const muted = rgb(0.42, 0.45, 0.5);
+  const W = 595.28;
+  const H = 841.89;
+  const M = 48;
+  let page = doc.addPage([W, H]);
+  let y = H - M;
+  const text = (s: string, x: number, size = 10, f = font, color = ink) => page.drawText(safe(s), { x, y, size, font: f, color });
+  const right = (s: string, xr: number, size = 10, f = font) => text(s, xr - f.widthOfTextAtSize(safe(s), size), size, f);
+  /** Cuts a line to fit the width (long part names). */
+  const fit = (s: string, width: number, size = 10) => {
+    const v = safe(s);
+    if (font.widthOfTextAtSize(v, size) <= width) return v;
+    const dots = supported.has(0x2026) ? "\u2026" : "...";
+    let n = v.length;
+    while (n > 1 && font.widthOfTextAtSize(v.slice(0, n) + dots, size) > width) n -= 1;
+    return v.slice(0, n) + dots;
+  };
+  const room = (h: number) => {
+    if (y - h < M + 40) {
+      page = doc.addPage([W, H]);
+      y = H - M;
+    }
+  };
+
+  text(title, M, 20, bold);
+  y -= 18;
+  const head = d.credit ? `${l.creditNoteNo ?? "Credit note no."}: ${d.credit.no} · ` : d.invoiceNo ? `${l.invoiceNo}: ${d.invoiceNo} · ` : "";
+  text(`${head}${l.date}: ${d.date} · ${l.order}: ${d.orderRef}`, M, 10, font, muted);
+  y -= 28;
+  const top = y;
+  const col = (label: string, lines: string[], x: number) => {
+    y = top;
+    text(label, x, 11, bold);
+    for (const line of lines) {
+      y -= 14;
+      text(fit(line, W / 2 - M - 10), x, 10);
+    }
+    return y;
+  };
+  const yl = col(l.seller, partyLines(d.seller, l), M);
+  const yr = col(l.buyer, partyLines(d.buyer, l), W / 2 + 5);
+  y = Math.min(yl, yr) - 28;
+
+  // Table: item | qty | unit ex VAT | amount ex VAT.
+  const xQty = W - M - 230;
+  const xUnit = W - M - 100;
+  const xAmt = W - M;
+  page.drawRectangle({ x: M - 4, y: y - 6, width: W - 2 * M + 8, height: 20, color: ink });
+  const white = rgb(1, 1, 1);
+  text(l.item, M, 10, bold, white);
+  page.drawText(safe(l.qty), { x: xQty - bold.widthOfTextAtSize(safe(l.qty), 10), y, size: 10, font: bold, color: white });
+  page.drawText(safe(l.unitEx), { x: xUnit - bold.widthOfTextAtSize(safe(l.unitEx), 10), y, size: 10, font: bold, color: white });
+  page.drawText(safe(l.amountEx), { x: xAmt - bold.widthOfTextAtSize(safe(l.amountEx), 10), y, size: 10, font: bold, color: white });
+  y -= 24;
+  const line = () => page.drawLine({ start: { x: M - 4, y: y - 6 }, end: { x: W - M + 4, y: y - 6 }, thickness: 0.5, color: rgb(0.9, 0.91, 0.92) });
+  for (const r of t.rows) {
+    room(r.sku ? 32 : 20);
+    text(fit(r.name, xQty - M - 40), M);
+    right(String(r.qty), xQty);
+    right(kr(r.unitExOre), xUnit);
+    right(kr(r.amountExOre), xAmt);
+    if (r.sku) {
+      y -= 12;
+      text(fit(r.sku, xQty - M - 40), M, 8, font, muted);
+    }
+    line();
+    y -= 20;
+  }
+  const delivery = d.delivery === "shipping" ? (d.carrier ? `${l.shipping} (${d.carrier})` : l.shipping) : l.pickup;
+  if (!(d.credit && !d.shippingInclOre)) {
+    room(20);
+    text(fit(delivery, xQty - M - 40), M);
+    right(kr(t.shippingExOre), xAmt);
+    line();
+    y -= 20;
+  }
+  const pct = `${d.vatBp / 100}%`;
+  const rc = d.reverseCharge ? (l.reverseCharge ?? "Reverse charge") : "";
+  const sum = (label: string, value: string, f = font) => {
+    room(18);
+    right(label, xUnit, 10, f);
+    right(value, xAmt, 10, f);
+    y -= 16;
+  };
+  y -= 4;
+  sum(l.subtotalEx, kr(t.totalExOre));
+  sum(d.reverseCharge ? `${l.vat} ${pct} (${rc})` : `${l.vat} ${pct}`, kr(t.vatOre));
+  sum(l.total, kr(t.totalOre), bold);
+  const notes = [
+    ...(d.reverseCharge ? [rc, `${l.vatNo ?? "VAT no."} ${l.seller}: ${d.reverseCharge.sellerVatNo}`, `${l.vatNo ?? "VAT no."} ${l.buyer}: ${d.reverseCharge.buyerVatNo}`] : []),
+    ...(d.credit ? [`${(l.creditFor ?? "Credits invoice {no}").replace("{no}", String(d.credit.invoiceNo ?? "-"))} · ${d.credit.returnRef}`] : []),
+  ];
+  if (notes.length) y -= 10;
+  for (const n of notes) {
+    room(14);
+    text(fit(n, W - 2 * M), M);
+    y -= 14;
+  }
+  const closing = d.credit ? (l.refunded ?? "") : d.invoiceNo ? l.paid : "";
+  if (closing) {
+    y -= 10;
+    room(16);
+    text(closing, M, 11, bold, rgb(0.08, 0.5, 0.24));
+  }
+  // Footer on every page: the seller.
+  const foot = safe([d.seller.name, d.seller.cvr ? `${l.cvr} ${d.seller.cvr}` : "", d.seller.street, [d.seller.postcode, d.seller.city].filter(Boolean).join(" "), d.seller.phone]
+    .filter(Boolean).join(" · "));
+  for (const p of doc.getPages()) {
+    p.drawText(foot, { x: M, y: M - 20, size: 8, font, color: muted });
+  }
+  return doc.save();
 }
