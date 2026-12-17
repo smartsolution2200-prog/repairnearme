@@ -40,12 +40,12 @@ export default function ShopMap({
       }).addTo(map);
       const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
       const points: [number, number][] = [[origin.lat, origin.lng]];
-      L.circleMarker([origin.lat, origin.lng], { radius: 7, color: "#13294b", fillColor: "#13294b", fillOpacity: 0.9 })
+      L.circleMarker([origin.lat, origin.lng], { radius: 7, color: "#2d2a2a", fillColor: "#2d2a2a", fillOpacity: 0.9 })
         .bindTooltip(esc(originLabel))
         .addTo(map);
       for (const s of shops) {
         points.push([s.lat, s.lng]);
-        L.circleMarker([s.lat, s.lng], { radius: 10, color: "#ffffff", weight: 2, fillColor: "#0f766e", fillOpacity: 1 })
+        L.circleMarker([s.lat, s.lng], { radius: 10, color: "#ffffff", weight: 2, fillColor: "#e5195f", fillOpacity: 1 })
           .bindPopup(
             `<strong><a href="${esc(s.href)}">${esc(s.name)}</a></strong><br>` +
               `<a href="${esc(s.googleHref)}" target="_blank" rel="noopener noreferrer">${esc(googleLabel)}</a>`,

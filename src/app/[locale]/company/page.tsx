@@ -217,7 +217,7 @@ async function CompanySection({ company: c, locale }: { company: Company; locale
       </section>
 
       {manage ? (
-        <section aria-labelledby={`${headingId}-invite`} className="flex flex-col gap-3 rounded-card border border-border bg-card p-5">
+        <section aria-labelledby={`${headingId}-invite`} className="flex flex-col gap-3 rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-5">
           <h3 id={`${headingId}-invite`} className="text-xl font-semibold">{t("inviteHeading")}</h3>
           <p className="text-sm text-muted">{t("inviteHint")}</p>
           <form action={inviteCompanyMember} className="flex flex-col gap-3 sm:flex-row sm:items-end">
@@ -369,7 +369,7 @@ async function Devices({ company: c, devices, jobs, brands, manage, locale }: {
         <p className="rounded-card border border-border p-4 text-muted">{t("device.empty")}</p>
       )}
       {manage ? (
-        <div className="flex flex-col gap-3 rounded-card border border-border bg-card p-5">
+        <div className="flex flex-col gap-3 rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-5">
           <h4 className="text-lg font-semibold">{t("device.addHeading")}</h4>
           {form()}
         </div>

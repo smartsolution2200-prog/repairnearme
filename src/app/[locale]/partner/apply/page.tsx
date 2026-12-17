@@ -44,7 +44,7 @@ async function Gate({ locale }: { locale: Locale }) {
   const pending = result.access.partners.find((p) => p.status === "pending" && p.role === "owner");
   if (pending) {
     return (
-      <div className="flex flex-col gap-3 rounded-card border border-border bg-card p-6">
+      <div className="flex flex-col gap-3 rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-6">
         <p>{t("alreadyPending", { name: pending.displayName })}</p>
         <Link href="/partner" className="self-start font-semibold text-primary underline">
           {t("toPartnerArea")}

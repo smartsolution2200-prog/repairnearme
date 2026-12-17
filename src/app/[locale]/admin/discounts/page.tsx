@@ -56,7 +56,7 @@ async function Body({ locale, searchParams }: { locale: "da" | "en"; searchParam
   return (
     <>
       {saved ? <p role="status" className="rounded-card border border-border p-3 font-semibold">{saved === "1" ? t("saved") : t("failed")}</p> : null}
-      <p className="rounded-card border border-border bg-card p-4 text-sm">{t("how")}</p>
+      <p className="rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-4 text-sm">{t("how")}</p>
       <section className="flex flex-col gap-3 rounded-card border border-border p-4">
         <h2 className="font-semibold">{t("new")}</h2>
         {form()}

@@ -5,7 +5,7 @@ import { CAPTURE_STATUSES, paymentActions, type PaymentState } from "@/lib/payme
 import type { OnlinePayment } from "@/lib/payments/load";
 import { formatKr } from "@/lib/partners/services";
 
-const CARD = "flex flex-col gap-4 rounded-card border border-border bg-card p-5";
+const CARD = "flex flex-col gap-4 rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-5";
 const BTN = "inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-6 font-semibold text-primary-foreground hover:bg-primary-hover";
 const OUTLINE = "inline-flex min-h-11 items-center justify-center rounded-full border border-border px-4 font-semibold hover:bg-background";
 const DANGER = "inline-flex min-h-11 items-center justify-center rounded-full border border-danger px-4 font-semibold text-danger hover:bg-danger-soft";

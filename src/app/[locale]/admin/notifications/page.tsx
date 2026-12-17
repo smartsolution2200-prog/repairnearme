@@ -31,7 +31,7 @@ async function Body({ locale }: { locale: "da" | "en" }) {
   const when = new Intl.DateTimeFormat(locale === "da" ? "da-DK" : "en-GB", { dateStyle: "short", timeStyle: "short", timeZone: "Europe/Copenhagen" });
   return (
     <>
-      <p className="rounded-card border border-border bg-card p-4 text-sm">{t("setup")}</p>
+      <p className="rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-4 text-sm">{t("setup")}</p>
       {rows.length ? (
         <ul className="flex flex-col divide-y divide-border rounded-card border border-border">
           {rows.map((r) => (

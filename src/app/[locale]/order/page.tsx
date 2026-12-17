@@ -54,7 +54,7 @@ async function Order({ locale, searchParams }: { locale: Locale; searchParams: P
   return (
     <>
       {sp.partial ? <p role="alert" className="rounded-card bg-danger-soft p-4 font-semibold text-danger">{t("partial")}</p> : null}
-      <div className="rounded-card border border-border bg-card p-6">
+      <div className="rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-6">
         <p className="text-sm text-muted">{t("orderNumber")}</p>
         <h1 className="page-title">{order.order_number}</h1>
         <p className="mt-2">{t("thanks")}</p>

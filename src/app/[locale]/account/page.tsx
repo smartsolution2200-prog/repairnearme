@@ -7,6 +7,10 @@ import { getTranslations } from "next-intl/server";
 import LogoutButton from "@/components/auth/LogoutButton";
 import { FormMessage } from "@/components/auth/FormParts";
 import AreaLinks from "@/components/auth/AreaLinks";
+import Icon, { type IconName } from "@/components/site/Icon";
+import { createClient } from "@/lib/supabase/server";
+import { myCompanies } from "@/lib/business/load";
+import { isPartsShopPublished } from "@/lib/site-settings";
 
 export function generateMetadata({ params }: PageProps<"/[locale]/account">) {
   return authPageMetadata(params, "account");
@@ -47,48 +51,76 @@ async function AccountDetails({
   }
   const { user, access } = result;
   const t = await getTranslations({ locale, namespace: "Auth" });
-  const tj = await getTranslations({ locale, namespace: "Jobs" });
   const { passwordUpdated } = await searchParams;
+  const supabase = await createClient();
+  const [companies, shopOpen, partsOrders] = await Promise.all([
+    myCompanies(user.id),
+    isPartsShopPublished(),
+    // RLS: a customer sees only their own parts orders.
+    supabase.from("parts_orders").select("id", { count: "exact", head: true }),
+  ]);
+  const business = (companies ?? []).length > 0;
+  const showParts = shopOpen || (partsOrders.count ?? 0) > 0;
+
+  const tiles: { href: "/bookings" | "/parts/order" | "/addresses" | "/support" | "/company" | "/find-repair"; icon: IconName; key: string; tone: string }[] = [
+    { href: "/bookings", icon: "list", key: "bookings", tone: "bg-[#fde8ef] text-[#c40f4f]" },
+    ...(showParts ? [{ href: "/parts/order" as const, icon: "cart" as IconName, key: "parts", tone: "bg-[#e2f5fb] text-[#0a6680]" }] : []),
+    { href: "/addresses", icon: "pin", key: "addresses", tone: "bg-[#e1f5e9] text-[#0f7040]" },
+    { href: "/support", icon: "chat", key: "support", tone: "bg-[#fff3d1] text-[#8a5300]" },
+    { href: "/company", icon: "building", key: "company", tone: "bg-[#eee8fd] text-[#5b2fc4]" },
+    { href: "/find-repair", icon: "search", key: "newRepair", tone: "bg-[#eeeae6] text-[#4a4343]" },
+  ];
 
   return (
     <div className="flex flex-col gap-6">
       {passwordUpdated === "1" ? (
         <FormMessage tone="success">{t("account.passwordUpdated")}</FormMessage>
       ) : null}
-      <section
-        aria-labelledby="account-details-heading"
-        className="rounded-card border border-border bg-card p-6"
-      >
-        <h2 id="account-details-heading" className="text-lg font-semibold">
-          {t("account.detailsHeading")}
-        </h2>
-        <dl className="mt-4 grid gap-3 sm:grid-cols-[10rem_1fr]">
+      <section aria-labelledby="account-details-heading" className="surface flex flex-col gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 id="account-details-heading" className="text-lg font-semibold">
+            {t("account.detailsHeading")}
+          </h2>
+          <span className={business ? "badge-accent" : "badge-info"}>
+            {business ? t("account.typeBusiness") : t("account.typePrivate")}
+          </span>
+        </div>
+        <dl className="grid gap-3 sm:grid-cols-[10rem_1fr]">
           <dt className="font-semibold">{t("fullName")}</dt>
           <dd className="text-muted">{user.fullName ?? t("account.noName")}</dd>
           <dt className="font-semibold">{t("email")}</dt>
           <dd className="break-all text-muted">{user.email}</dd>
         </dl>
+        <p className="text-sm text-muted">{business ? t("account.businessHelp") : t("account.privateHelp")}</p>
+        <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+          <Link href="/forgot-password" className="link">{t("account.changePassword")}</Link>
+        </p>
       </section>
-      <Link
-        href="/bookings"
-        className="inline-flex min-h-11 items-center justify-center self-start rounded-full bg-primary px-6 font-semibold text-primary-foreground hover:bg-primary-hover"
-      >
-        {tj("myBookings")}
-      </Link>
-      <Link href="/addresses" className="self-start font-semibold text-primary underline">
-        {tj("addressesLink")}
-      </Link>
-      <Link href="/support" className="self-start font-semibold text-primary underline">
-        {tj("helpLink")}
-      </Link>
-      <Link href="/company" className="self-start font-semibold text-primary underline">
-        {tj("companyLink")}
-      </Link>
+      <nav aria-labelledby="account-shortcuts-heading">
+        <h2 id="account-shortcuts-heading" className="text-lg font-semibold">{t("account.shortcutsHeading")}</h2>
+        <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+          {tiles.map((x) => (
+            <li key={x.key}>
+              <Link
+                href={x.href}
+                className="group flex h-full items-center gap-4 rounded-card border border-border bg-background p-4 transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md"
+              >
+                <span aria-hidden="true" className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${x.tone}`}>
+                  <Icon name={x.icon} className="h-6 w-6" />
+                </span>
+                <span className="flex min-w-0 flex-col">
+                  <span className="font-semibold text-ink group-hover:text-primary">{t(`account.tiles.${x.key}.title` as "account.tiles.bookings.title")}</span>
+                  <span className="text-sm text-muted">{t(`account.tiles.${x.key}.text` as "account.tiles.bookings.text")}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
       <AreaLinks locale={locale} access={access} />
-      <p className="text-muted">{t("account.comingSoon")}</p>
       <LogoutButton
         locale={locale}
-        className="inline-flex min-h-11 items-center justify-center self-start rounded-full border border-foreground px-6 font-semibold hover:bg-card"
+        className="btn-outline self-start"
       />
     </div>
   );

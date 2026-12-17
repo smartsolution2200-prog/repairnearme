@@ -7,6 +7,7 @@ import { formatKr } from "@/lib/partners/services";
 import { AutoRefresh, PendingButton } from "@/components/site/PendingButton";
 import { deletePartsKeys, savePartsCategories, savePartsKeys, savePartsSettings, syncPartsNow, updatePartsOrder, updatePartsReturn } from "@/lib/parts/actions";
 import { isSyncRunning } from "@/lib/parts/server";
+import WebshopToggle from "@/components/admin/WebshopToggle";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/admin/parts">): Promise<Metadata> {
   const t = await getTranslations({ locale: toLocale((await params).locale), namespace: "AdminParts" });
@@ -54,17 +55,14 @@ async function Body({ locale, searchParams }: { locale: "da" | "en"; searchParam
   ]);
   const s = st.data as Settings | null;
   const key = (keys.data as { key_hint: string | null; connected: boolean }[] | null)?.[0];
-  const { data: pub } = await supabase.rpc("parts_shop_public");
-  const ready = !!(pub as { ready: boolean }[] | null)?.[0]?.ready;
   const syncing = isSyncRunning(s?.last_sync_note);
-  const state = ready ? (s?.enabled ? "published" : "preview") : "notReady";
-  const notice = ["saved", "keys", "cats", "sync", "connect", "order", "ret"].map((k) => (typeof sp[k] === "string" ? `${k}.${sp[k]}` : null)).find(Boolean);
+  const notice = ["saved", "keys", "cats", "sync", "connect", "order", "ret", "shop"].map((k) => (typeof sp[k] === "string" ? `${k}.${sp[k]}` : null)).find(Boolean);
   const when = new Intl.DateTimeFormat(locale === "da" ? "da-DK" : "en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Copenhagen" });
   const label = "flex flex-col gap-1 text-sm font-semibold";
   return (
     <>
       {notice ? <p role="status" className="alert-info">{t.has(`notice.${notice}`) ? t(`notice.${notice}` as "notice.saved.1") : notice}</p> : null}
-      <p className={state === "published" ? "alert-success" : "alert-warning"}>{t(state)}</p>
+      <WebshopToggle locale={locale} back="parts" />
 
       <section aria-labelledby="ms-keys" className="surface flex flex-col gap-3 p-4">
         <h2 id="ms-keys" className="text-lg font-semibold">{t("keysHeading")}</h2>

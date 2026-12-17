@@ -22,7 +22,7 @@ import { FormMessage } from "@/components/auth/FormParts";
 import { JobDetails, QuoteList, RepairRecord, StatusBadge, Tracker } from "@/components/jobs/JobParts";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
-const CARD = "flex flex-col gap-4 rounded-card border border-border bg-card p-5";
+const CARD = "flex flex-col gap-4 rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-5";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/booking">): Promise<Metadata> {
   const locale = toLocale((await params).locale);

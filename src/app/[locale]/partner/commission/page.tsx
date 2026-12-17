@@ -92,7 +92,7 @@ async function PartnerCommission({ locale, searchParams }: { locale: Locale; sea
       {back}
       <h1 className="page-title">{t("shopTitle")}</h1>
       <p className="text-muted">{t("shopIntro", { shop: membership.displayName })}</p>
-      <p className="rounded-card border border-border bg-card p-4">
+      <p className="rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-4">
         {rule ? t("currentRate", { rate: formatCommission(rule.kind, rule.percent_bp, rule.fixed_ore, locale) }) : t("noRate")}
       </p>
       <p className="text-sm text-muted">{t("howToPay")}</p>

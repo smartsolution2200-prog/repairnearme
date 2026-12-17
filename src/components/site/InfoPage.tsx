@@ -57,7 +57,7 @@ export async function InfoPage({
         <h1 className="hyphens-auto break-words page-title">{t("title")}</h1>
         <p className="text-lg leading-8 text-muted">{t("intro", { email })}</p>
         {t.has("notice") ? (
-          <p className="rounded-card border border-border bg-card p-4 text-sm font-semibold">
+          <p className="rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-4 text-sm font-semibold">
             {t("notice", { email })}
           </p>
         ) : null}

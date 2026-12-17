@@ -106,7 +106,7 @@ async function AdminStatements({ locale, searchParams }: { locale: Locale; searc
         <a href={`/api/admin/commission-export?m=${month}`} className="font-semibold text-primary underline" download>{t("export")}</a>
       </nav>
 
-      <p className="rounded-card border border-border bg-card p-4">
+      <p className="rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-4">
         {t("totalLine", { jobs: total.jobs, value: kr(total.baseOre), commission: kr(total.commissionOre) })}
       </p>
 

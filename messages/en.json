@@ -44,7 +44,14 @@
       "haveAccount": "Already have an account?",
       "loginLink": "Log in",
       "successTitle": "Check your email",
-      "successBody": "If {email} can be used for a new account, we have sent a link to it. Open the link to confirm your email address, then log in."
+      "successBody": "If {email} can be used for a new account, we have sent a link to it. Open the link to confirm your email address, then log in.",
+      "choice": {
+        "label": "Account type",
+        "private": "Private",
+        "privateText": "For yourself. Free.",
+        "business": "Business",
+        "businessText": "Create your own account first, then add the company."
+      }
     },
     "forgot": {
       "title": "Reset your password",
@@ -67,8 +74,39 @@
       "loading": "Loading your account…",
       "detailsHeading": "Your details",
       "noName": "Not added",
-      "comingSoon": "Saved addresses and settings will appear here as they are added to the platform.",
-      "passwordUpdated": "Your password has been changed."
+      "passwordUpdated": "Your password has been changed.",
+      "typePrivate": "Private customer",
+      "typeBusiness": "Business customer",
+      "privateHelp": "You shop as a private customer. If you work for a company, it can invite you, or you can set up a business account.",
+      "businessHelp": "You belong to a business account. Your private bookings are still here under your own account.",
+      "changePassword": "Change password",
+      "shortcutsHeading": "Shortcuts",
+      "tiles": {
+        "bookings": {
+          "title": "My bookings",
+          "text": "Status, price, messages and photos from the shop."
+        },
+        "parts": {
+          "title": "My parts orders",
+          "text": "Orders, invoices and returns."
+        },
+        "addresses": {
+          "title": "Saved addresses",
+          "text": "Home, work and other pickup addresses."
+        },
+        "support": {
+          "title": "Help and support",
+          "text": "Report a problem or write to us."
+        },
+        "company": {
+          "title": "Business account",
+          "text": "Business: employees, devices and invitations."
+        },
+        "newRepair": {
+          "title": "New repair",
+          "text": "Find an approved shop near you."
+        }
+      }
     },
     "errors": {
       "emailInvalid": "Enter a valid email address.",
@@ -2932,6 +2970,10 @@
         "amount": "The amount is missing or too high.",
         "no_payment": "There is no captured payment to refund on this order.",
         "refunded": "The money was paid back and the credit note was sent."
+      },
+      "shop": {
+        "0": "Could not change the webshop visibility. Please try again.",
+        "1": "The webshop visibility is saved."
       }
     },
     "tradeMarkup": "Trade markup % (repair shops and business accounts; empty = same as customers)",
@@ -2949,7 +2991,19 @@
     "reverseCharge": "Sell to companies in other EU countries without VAT (reverse charge, checked in VIES)",
     "returnDays": "Return window (days from pickup/delivery)",
     "reverseChargeOrder": "Reverse charge · VAT no. {vat} (checked in VIES)",
-    "orderLabel": "order"
+    "orderLabel": "order",
+    "webshop": {
+      "title": "Webshop:",
+      "visible": "Visible",
+      "hidden": "Hidden",
+      "visibleHelp": "The parts shop is open to all customers – private and business – at /parts and in the menu.",
+      "hiddenHelp": "Customers cannot see the parts shop. You can still see and test it as an admin.",
+      "notReady": "The shop is not ready yet (MobileSentrix, EUR rate, selling shop and MobilePay must be set up). Until then customers will not see it, even when it is set to visible.",
+      "show": "Show webshop",
+      "hide": "Hide webshop",
+      "open": "Open the webshop",
+      "working": "Saving …"
+    }
   },
   "Tasks": {
     "eyebrow": "Repair tasks",

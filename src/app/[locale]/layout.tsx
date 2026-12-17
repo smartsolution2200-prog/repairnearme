@@ -102,7 +102,7 @@ export default async function LocaleLayout({
       lang={locale}
       className={`${geistSans.variable} ${geistMono.variable} ${display.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
+      <body className="flex min-h-full flex-col bg-page font-sans text-foreground">
         <NextIntlClientProvider messages={clientMessages}>
           <a
             href="#main"
@@ -117,7 +117,7 @@ export default async function LocaleLayout({
                 aria-label={t("homeLink")}
                 className="mr-auto flex min-h-11 items-center gap-2 font-display text-lg font-bold sm:text-xl tracking-tight text-ink xl:mr-0"
               >
-                <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-white shadow-[0_6px_14px_-6px_rgba(36,72,216,0.7)]">
+                <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-white shadow-[0_6px_14px_-6px_rgba(229,25,95,0.55)]">
                   <Icon name="wrench" className="h-5 w-5" />
                 </span>
                 <span>

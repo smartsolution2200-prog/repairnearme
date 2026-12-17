@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { toneFor } from "@/lib/category-colors";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getSiteSettings, isPartsShopPublished } from "@/lib/site-settings";
 import { Link } from "@/i18n/navigation";
@@ -31,7 +32,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
     <div className="flex flex-col gap-16 pb-16 sm:gap-20">
       {/* 1. Hero card: headline, two actions, quick search, device visual */}
       <section aria-labelledby="hero-heading" className={`${section} pt-4 sm:pt-6`}>
-        <div className="relative grid grid-cols-1 gap-10 overflow-hidden rounded-[1.75rem] bg-card px-5 py-10 [&>*]:min-w-0 sm:px-10 sm:py-14 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-12 lg:px-14">
+        <div className="relative grid grid-cols-1 gap-10 overflow-hidden rounded-[1.75rem] bg-background px-5 py-10 [&>*]:min-w-0 sm:px-10 sm:py-14 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-12 lg:px-14">
           <div className="relative z-10 flex flex-col gap-6">
             <p className="eyebrow">{t("hero.eyebrow")}</p>
             <h1 id="hero-heading" className="text-[2.25rem] font-extrabold leading-[1.05] break-words tracking-tight text-ink sm:text-6xl">
@@ -163,7 +164,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
       {/* 10. Become a repair partner */}
       <section aria-labelledby="partner-heading" className={section}>
-        <div className="flex flex-col gap-4 rounded-[1.75rem] bg-ink bg-[radial-gradient(circle_at_85%_20%,rgba(36,72,216,0.55),transparent_55%)] p-8 text-white sm:p-12">
+        <div className="flex flex-col gap-4 rounded-[1.75rem] bg-ink bg-[radial-gradient(circle_at_85%_20%,rgba(229,25,95,0.55),transparent_55%)] p-8 text-white sm:p-12">
           <h2 id="partner-heading" className="text-3xl font-bold tracking-tight">
             {t("partner.heading")}
           </h2>
@@ -198,7 +199,7 @@ function FeatureCard({
   return (
     <section
       aria-labelledby={`${id}-heading`}
-      className="flex flex-col gap-3 rounded-card border border-border bg-card p-6"
+      className="flex flex-col gap-3 rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-6"
     >
       <Icon name={icon} className="h-8 w-8 text-primary" />
       <h2 id={`${id}-heading`} className="text-2xl font-bold tracking-tight">
@@ -231,9 +232,9 @@ async function Categories({ locale }: { locale: Locale }) {
           <li key={c.slug}>
             <Link
               href={{ pathname: "/find-repair", query: { category: c.slug } }}
-              className="group flex h-full min-h-20 items-center gap-3 rounded-card border border-border bg-background p-4 font-semibold transition-colors hover:border-primary hover:bg-secondary-soft"
+              className="group flex h-full min-h-20 items-center gap-3 rounded-card border border-border bg-background p-4 font-semibold transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md"
             >
-              <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-secondary-soft text-primary group-hover:bg-primary group-hover:text-white">
+              <span aria-hidden="true" className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${toneFor(c.slug).soft} ${toneFor(c.slug).icon}`}>
                 <Icon name={CATEGORY_ICON[c.slug] ?? "wrench"} className="h-6 w-6" />
               </span>
               <span className="text-sm leading-5 text-ink">{c.name}</span>
@@ -422,7 +423,7 @@ async function HeroMap({ locale }: { locale: Locale }) {
       : [],
   );
   return (
-    <div className="flex flex-col gap-3 rounded-card border border-border bg-card p-3">
+    <div className="flex flex-col gap-3 rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-3">
       <div className="flex flex-wrap items-center justify-between gap-2 px-1">
         <p className="flex items-center gap-2 font-semibold text-ink">
           <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-success" />
@@ -452,7 +453,7 @@ async function TrustBar({ locale }: { locale: Locale }) {
   ];
   return (
     <section aria-label={t("label")} className={`${section} -mt-8 sm:-mt-12`}>
-      <ul className="grid gap-x-6 gap-y-4 rounded-card border border-border bg-background px-5 py-5 shadow-[0_10px_30px_-18px_rgba(11,21,48,0.35)] sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
+      <ul className="grid gap-x-6 gap-y-4 rounded-card border border-border bg-background px-5 py-5 shadow-[0_10px_30px_-18px_rgba(45,42,42,0.35)] sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
         {items.map((i) => (
           <li key={i.key} className="flex items-center gap-3">
             <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary-soft text-primary">
@@ -485,7 +486,7 @@ async function HeroVisual({ locale }: { locale: Locale }) {
   const main = pics.length === 3 ? 1 : 0;
   const count = partners?.length ?? 0;
   return (
-    <div aria-hidden="true" className="relative flex h-80 flex-col justify-between gap-3 overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-[#dfe6ff] via-[#eef2fe] to-background p-4 sm:h-[26rem] sm:p-6">
+    <div aria-hidden="true" className="relative flex h-80 flex-col justify-between gap-3 overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-secondary-soft via-background to-sky-soft p-4 sm:h-[26rem] sm:p-6">
       <div className="pointer-events-none absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/15 blur-3xl" />
       <div className="relative z-10 flex items-center gap-3 self-start rounded-full bg-background py-1.5 pl-1.5 pr-4 text-ink shadow-lg ring-1 ring-black/5">
         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-white">
@@ -498,7 +499,7 @@ async function HeroVisual({ locale }: { locale: Locale }) {
           {pics.map((p, i) => (
             <div
               key={p.src}
-              className={`flex flex-col items-center rounded-2xl bg-white p-2.5 shadow-[0_18px_40px_-18px_rgba(11,21,48,0.45)] ring-1 ring-black/5 sm:p-3 ${
+              className={`flex flex-col items-center rounded-2xl bg-white p-2.5 shadow-[0_18px_40px_-18px_rgba(45,42,42,0.45)] ring-1 ring-black/5 sm:p-3 ${
                 i === main ? "w-[36%] max-w-44" : "w-[28%] max-w-36 translate-y-3"
               }`}
             >
@@ -585,7 +586,7 @@ async function Brands({ locale }: { locale: Locale }) {
           <li key={b.slug}>
             <Link
               href={{ pathname: "/find-repair", query: { brand: b.slug } }}
-              className="flex min-h-16 items-center justify-center rounded-card border border-border bg-background px-4 text-center font-display text-lg font-bold text-ink transition hover:-translate-y-0.5 hover:border-primary hover:text-primary hover:shadow-sm"
+              className={`flex min-h-16 items-center justify-center gap-2 rounded-card border bg-background px-4 text-center font-display text-lg font-bold text-ink transition hover:-translate-y-0.5 hover:shadow-sm ${toneFor(b.slug).edge}`}
             >
               {b.name}
             </Link>

@@ -26,7 +26,7 @@ export default async function PartsPage({ params, searchParams }: PageProps<"/[l
   const t = await getTranslations({ locale, namespace: "Parts" });
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 py-10 sm:px-6 sm:py-12">
-      <Suspense fallback={<><h1 className="page-title">{t("title")}</h1><p className="text-muted">{t("loading")}</p></>}>
+      <Suspense fallback={<p className="text-muted">{t("loading")}</p>}>
         <Shop locale={locale} searchParams={searchParams} />
       </Suspense>
     </div>
@@ -97,7 +97,7 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
       {landing ? (
         <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
           <a href="#parts-latest"
-            className="group relative overflow-hidden rounded-[1.25rem] bg-gradient-to-br from-[#0b1530] via-[#1d3aa8] to-[#3b5cf0] p-6 text-white transition-colors hover:from-[#0f1d42] sm:p-7">
+            className="group relative overflow-hidden rounded-[1.25rem] bg-gradient-to-br from-ink via-[#6b1f3f] to-primary p-6 text-white transition-colors hover:from-[#1f1c1c] sm:p-7">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/60">{t("land.newEyebrow")}</p>
             <p className="mt-3 max-w-md font-display text-2xl font-semibold sm:text-3xl">{t("land.newTitle")}</p>
             <p className="mt-3 max-w-md text-white/85">{t("intro")}</p>
@@ -106,15 +106,15 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
           </a>
           {tools ? (
             <Link href={{ pathname: "/parts", query: { cat: tools.id } }}
-              className="group relative overflow-hidden rounded-[1.25rem] bg-gradient-to-br from-[#eef3ff] to-[#d9e5ff] p-6 text-[#0b1530] transition-colors hover:to-[#c9daff] sm:p-7">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0b1530]/60">{t("land.toolsEyebrow")}</p>
+              className="group relative overflow-hidden rounded-[1.25rem] bg-gradient-to-br from-sky-soft to-[#c7ebf6] p-6 text-ink transition-colors hover:to-[#a9e1f1] sm:p-7">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink/60">{t("land.toolsEyebrow")}</p>
               <p className="mt-2 font-display text-2xl font-semibold">{t("land.toolsTitle")}</p>
               <p className="mt-3">{t("land.toolsText")}</p>
               <span className={`${cardLink} mt-6`}>{t("land.toolsCta")} <Arrow /></span>
             </Link>
           ) : (
-            <div className="rounded-[1.25rem] bg-gradient-to-br from-[#eef3ff] to-[#d9e5ff] p-6 text-[#0b1530] sm:p-7">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0b1530]/60">{t("land.tradeEyebrow")}</p>
+            <div className="rounded-[1.25rem] bg-gradient-to-br from-sky-soft to-[#c7ebf6] p-6 text-ink sm:p-7">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink/60">{t("land.tradeEyebrow")}</p>
               <p className="mt-2 font-display text-2xl font-semibold">{t("land.tradeTitle")}</p>
               <p className="mt-3">{t("land.tradeText")}</p>
               <Link href="/become-partner" className={`${cardLink} mt-6`}>{t("land.tradeCta")} <Arrow /></Link>

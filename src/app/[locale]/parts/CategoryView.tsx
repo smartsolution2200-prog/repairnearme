@@ -63,7 +63,7 @@ export async function CategoryView({ locale, cat, q, type, page }: { locale: Loc
           <nav aria-label={t("categories")} className="flex flex-wrap gap-x-5 gap-y-1 text-base font-semibold">
             {groups.map((g) => (
               <Link key={g.id} href={{ pathname: "/parts", query: { cat: g.id } }} aria-current={g.id === group?.id ? "page" : undefined}
-                className={`border-b-[3px] pb-1.5 transition-colors ${g.id === group?.id ? "border-[#3fd15c] text-ink" : "border-transparent text-ink/80 hover:text-ink"}`}>{g.name}</Link>
+                className={`border-b-[3px] pb-1.5 transition-colors ${g.id === group?.id ? "border-primary text-ink" : "border-transparent text-ink/80 hover:text-ink"}`}>{g.name}</Link>
             ))}
           </nav>
         ) : null}
@@ -71,7 +71,7 @@ export async function CategoryView({ locale, cat, q, type, page }: { locale: Loc
           <div className="flex flex-col gap-2">
             <p className="text-base text-ink/80">{t("cat.brand")}</p>
             <details className="group relative">
-              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between rounded-full bg-[#0c1c20] px-5 font-semibold text-white [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between rounded-full bg-ink px-5 font-semibold text-white [&::-webkit-details-marker]:hidden">
                 {brand?.name ?? t("cat.pickBrand")}
                 <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4 transition-transform group-open:rotate-180" fill="currentColor"><path d="M6 9h12l-6 7z" /></svg>
               </summary>
@@ -116,7 +116,7 @@ export async function CategoryView({ locale, cat, q, type, page }: { locale: Loc
               </span>
             );
           })}
-          <Link href="/parts" className="ml-auto inline-flex min-h-9 items-center gap-2 rounded-full bg-[#0b1530] px-4 text-sm font-semibold text-white hover:bg-[#1d3aa8]">{t("cat.reset")} ×</Link>
+          <Link href="/parts" className="ml-auto inline-flex min-h-9 items-center gap-2 rounded-full bg-ink px-4 text-sm font-semibold text-white hover:bg-primary">{t("cat.reset")} ×</Link>
         </div>
 
         {children.length ? (
@@ -129,10 +129,10 @@ export async function CategoryView({ locale, cat, q, type, page }: { locale: Loc
           <p className="text-sm text-muted">↓ {t("cat.typesHelp")}</p>
           <nav aria-label={t("cat.types")} className="flex flex-wrap gap-2">
             <Link href={{ pathname: "/parts", query: keep({ type: undefined, page: undefined }) }} aria-current={!type ? "true" : undefined}
-              className={`inline-flex min-h-10 items-center rounded-full px-4 text-sm font-semibold transition-colors ${!type ? "bg-[#ea7a1a] text-white" : "border border-border bg-background hover:border-[#ea7a1a]"}`}>{t("cat.allTypes")}</Link>
+              className={`inline-flex min-h-10 items-center rounded-full px-4 text-sm font-semibold transition-colors ${!type ? "bg-primary text-white" : "border border-border bg-background hover:border-primary"}`}>{t("cat.allTypes")}</Link>
             {TYPES.filter((k) => (typeCount.get(k) ?? 0) > 0 || k === type).map((k) => (
               <Link key={k} href={{ pathname: "/parts", query: keep({ type: k, page: undefined }) }} aria-current={type === k ? "true" : undefined}
-                className={`inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-colors ${type === k ? "bg-[#ea7a1a] text-white" : "border border-border bg-background hover:border-[#ea7a1a]"}`}>
+                className={`inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-colors ${type === k ? "bg-primary text-white" : "border border-border bg-background hover:border-primary"}`}>
                 {t(`type.${k}`)} <span className={type === k ? "text-white/85" : "text-muted"}>({typeCount.get(k) ?? 0})</span>
               </Link>
             ))}
@@ -143,7 +143,7 @@ export async function CategoryView({ locale, cat, q, type, page }: { locale: Loc
           <input type="hidden" name="cat" value={cat} />
           {type ? <input type="hidden" name="type" value={type} /> : null}
           <label className="sr-only" htmlFor="parts-q-in">{t("cat.searchIn")}</label>
-          <input id="parts-q-in" name="q" type="search" defaultValue={q} placeholder={t("cat.searchIn")} className="field flex-1 rounded-full border-[#ea7a1a]/60" />
+          <input id="parts-q-in" name="q" type="search" defaultValue={q} placeholder={t("cat.searchIn")} className="field flex-1 rounded-full border-primary/60" />
           <button type="submit" className="btn-primary">{t("search")}</button>
         </form>
 

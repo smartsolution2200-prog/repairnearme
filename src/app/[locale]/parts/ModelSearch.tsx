@@ -28,7 +28,7 @@ export function ModelSearch({ groups, open, current, placeholder, empty, expand,
   });
 
   return (
-    <div className="overflow-hidden rounded-[1.25rem] bg-[#0c1c20] text-white">
+    <div className="overflow-hidden rounded-[1.25rem] bg-ink text-white">
       <label className="mx-3 mt-2 flex items-center gap-2 border-b border-white/70 px-1 py-2">
         <span className="sr-only">{placeholder}</span>
         <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={placeholder}
@@ -53,7 +53,7 @@ export function ModelSearch({ groups, open, current, placeholder, empty, expand,
                       <li key={i.id}>
                         <Link href={{ pathname: "/parts", query: { cat: i.id } }} aria-current={on ? "page" : undefined}
                           className="flex min-h-8 items-center gap-2.5 rounded-md px-1 text-[0.95rem] text-white transition-colors hover:bg-white/10">
-                          <span aria-hidden className={`h-[1.05rem] w-[1.05rem] shrink-0 rounded-full ${on ? "bg-[#3fd15c]" : "bg-white"}`} />
+                          <span aria-hidden className={`h-[1.05rem] w-[1.05rem] shrink-0 rounded-full ${on ? "bg-sky" : "bg-white"}`} />
                           <span className={on ? "font-semibold" : ""}>{i.name}</span>
                         </Link>
                       </li>

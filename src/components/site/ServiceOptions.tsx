@@ -20,7 +20,7 @@ export async function ServiceOptions({ locale }: { locale: Locale }) {
   return (
     <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {OPTIONS.map(({ key, icon, status }) => (
-        <li key={key} className="flex flex-col gap-3 rounded-card border border-border bg-card p-6">
+        <li key={key} className="flex flex-col gap-3 rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-6">
           <div className="flex items-start justify-between gap-2">
             <Icon name={icon} className="h-8 w-8 text-accent" />
             <span className={BADGE[status]}>{t(`status.${status}`)}</span>

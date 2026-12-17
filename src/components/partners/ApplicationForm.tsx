@@ -82,7 +82,7 @@ export default function ApplicationForm() {
       ) : null}
 
       {GROUPS.map((g) => (
-        <fieldset key={g.key} className="flex flex-col gap-4 rounded-card border border-border bg-card p-5">
+        <fieldset key={g.key} className="flex flex-col gap-4 rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-5">
           <legend className="px-1 text-lg font-semibold">{t(`groups.${g.key}`)}</legend>
           {g.fields.map((f) => (
             <div key={f.name} className="flex flex-col gap-1">
@@ -133,7 +133,7 @@ export default function ApplicationForm() {
       ))}
 
       <fieldset
-        className="flex flex-col gap-3 rounded-card border border-border bg-card p-5"
+        className="flex flex-col gap-3 rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-5"
         aria-describedby={fe.services ? "services-error" : "services-hint"}
       >
         <legend className="px-1 text-lg font-semibold">{t("groups.services")}</legend>

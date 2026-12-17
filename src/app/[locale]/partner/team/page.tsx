@@ -11,7 +11,7 @@ import { InviteForm, MemberControls, RevokeInvite } from "@/components/partners/
 import { leavesNoOwner } from "@/lib/partners/team";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
-const CARD = "flex flex-col gap-4 rounded-card border border-border bg-card p-5";
+const CARD = "flex flex-col gap-4 rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-5";
 
 type Member = {
   member_id: string;
@@ -110,7 +110,7 @@ async function Team({
   return (
     <>
       {header}
-      {!isOwner ? <p className="rounded-card border border-border bg-card p-4">{t("readOnly")}</p> : null}
+      {!isOwner ? <p className="rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-4">{t("readOnly")}</p> : null}
 
       {isOwner ? (
         <section aria-labelledby="invite-heading" className={CARD}>

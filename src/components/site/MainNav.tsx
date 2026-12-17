@@ -6,6 +6,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 import Icon from "./Icon";
 import { NAV_ITEMS, type NavCategory, type NavRepair } from "./nav";
 import { CATEGORY_ICON } from "./categoryIcons";
+import { toneFor } from "@/lib/category-colors";
 
 const HEADER_ITEMS = NAV_ITEMS.filter((i) => !("footerOnly" in i && i.footerOnly));
 
@@ -22,7 +23,7 @@ function RepairLinks({ repairs, onPick }: { repairs: NavRepair[]; onPick?: () =>
       {repairs.map((r) => (
         <li key={r.slug}>
           <Link href={{ pathname: "/find-repair", query: { category: r.slug } }} className={menuItem} onClick={onPick}>
-            <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-secondary-soft text-primary">
+            <span aria-hidden="true" className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${toneFor(r.slug).soft} ${toneFor(r.slug).icon}`}>
               <Icon name={CATEGORY_ICON[r.slug] ?? "wrench"} className="h-5 w-5" />
             </span>
             {r.name}
@@ -49,12 +50,12 @@ function CategoryLinks({ categories, parts, onPick }: { categories: NavCategory[
       {categories.map((c) => (
         <li key={c.key}>
           <Link href={{ pathname: "/devices", query: { group: c.key } }} className={item} onClick={onPick}>
-            <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-card">
+            <span aria-hidden="true" className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${toneFor(c.key).soft}`}>
               {c.image ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={c.image} alt="" width={28} height={28} loading="lazy" className="h-7 w-7 object-contain" />
               ) : (
-                <Icon name="phone" className="h-5 w-5 text-primary" />
+                <Icon name="phone" className={`h-5 w-5 ${toneFor(c.key).icon}`} />
               )}
             </span>
             {c.label}

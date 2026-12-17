@@ -65,7 +65,7 @@ async function PartnerDetails({
         {invites}
         <section
           aria-labelledby="partner-no-access-heading"
-          className="rounded-card border border-border bg-card p-6"
+          className="rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-6"
         >
           <h2 id="partner-no-access-heading" className="text-lg font-semibold">
             {t("partner.noAccessTitle")}
@@ -83,7 +83,7 @@ async function PartnerDetails({
       {invites}
       <section
         aria-labelledby="partner-businesses-heading"
-        className="rounded-card border border-border bg-card p-6"
+        className="rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-6"
       >
         <h2 id="partner-businesses-heading" className="text-lg font-semibold">
           {t("partner.businessesHeading")}
@@ -100,7 +100,7 @@ async function PartnerDetails({
               </dl>
               <Link
                 href={{ pathname: "/partner/board", query: { id: p.partnerId } }}
-                className="mb-2 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-teal-600 to-slate-800 px-5 font-bold text-white shadow sm:w-auto sm:inline-flex"
+                className="mb-2 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-ink transition-colors hover:bg-primary px-5 font-bold text-white shadow sm:w-auto sm:inline-flex"
               >
                 🛠️ {tb("board")}
               </Link>

@@ -33,7 +33,7 @@ export default function AddressForm() {
 
   return (
     <form ref={ref} action={action} noValidate key={state.status === "idle" ? "init" : JSON.stringify(v)}
-      className="flex flex-col gap-4 rounded-card border border-border bg-card p-5" aria-labelledby="add-address-heading">
+      className="flex flex-col gap-4 rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-5" aria-labelledby="add-address-heading">
       <h2 id="add-address-heading" className="text-lg font-semibold">{t("addHeading")}</h2>
       <input type="hidden" name="locale" value={locale} />
       {state.status === "error" ? <FormMessage tone="error">{t(`formErrors.${state.error ?? "generic"}`)}</FormMessage> : null}
