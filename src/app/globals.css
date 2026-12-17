@@ -95,7 +95,7 @@
   @apply btn bg-primary text-primary-foreground shadow-[0_6px_16px_-6px_rgba(229,25,95,0.45)] hover:bg-primary-hover;
 }
 @utility btn-secondary {
-  @apply btn bg-secondary text-white hover:bg-secondary-hover;
+  @apply btn border-2 border-ink bg-background text-ink hover:bg-ink hover:text-white;
 }
 @utility btn-outline {
   @apply btn border-2 border-border bg-background text-ink hover:border-primary hover:text-primary;
@@ -142,6 +142,13 @@
 /* Page title block used at the top of inner pages. */
 @utility page-title {
   @apply text-3xl font-extrabold tracking-tight text-ink sm:text-4xl;
+}
+/* Section heading and its short intro, the same on every page. */
+@utility section-title {
+  @apply text-2xl font-bold tracking-tight text-ink sm:text-3xl;
+}
+@utility section-lead {
+  @apply mt-2 max-w-2xl text-base leading-7 text-muted;
 }
 @utility eyebrow {
   @apply text-xs font-bold uppercase tracking-[0.18em] text-secondary;

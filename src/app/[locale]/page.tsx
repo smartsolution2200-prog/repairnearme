@@ -5,14 +5,12 @@ import { getSiteSettings, isPartsShopPublished } from "@/lib/site-settings";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { toLocale } from "@/lib/auth/redirects";
-import { getBrands, getCategories, getFeaturedPartners, getLatestReviews, getModels } from "@/lib/catalogue";
+import { getCategories, getFeaturedPartners, getLatestReviews, getModels } from "@/lib/catalogue";
 import { DeviceCards, getDeviceGroups } from "@/components/site/DeviceCards";
 import Icon, { type IconName } from "@/components/site/Icon";
-import { ServiceOptions } from "@/components/site/ServiceOptions";
 import { CATEGORY_ICON } from "@/components/site/categoryIcons";
-import { HowItWorksSteps } from "@/components/site/HowItWorksSteps";
 import ShopMap from "@/components/search/ShopMap";
-import { SITE } from "@/lib/site";
+import { SITE, showShopCount } from "@/lib/site";
 
 // Homepage (spec section 10). Only real data is shown: brands, categories
 // and partners come from the database. No invented providers, prices,
@@ -29,10 +27,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const partsPublished = await isPartsShopPublished();
 
   return (
-    <div className="flex flex-col gap-16 pb-16 sm:gap-20">
+    <div className="flex flex-col gap-20 pb-20 sm:gap-28">
       {/* 1. Hero card: headline, two actions, quick search, device visual */}
       <section aria-labelledby="hero-heading" className={`${section} pt-4 sm:pt-6`}>
-        <div className="relative grid grid-cols-1 gap-10 overflow-hidden rounded-[1.75rem] bg-background px-5 py-10 [&>*]:min-w-0 sm:px-10 sm:py-14 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-12 lg:px-14">
+        <div className="relative grid grid-cols-1 gap-10 overflow-hidden rounded-card bg-background px-5 py-10 [&>*]:min-w-0 sm:px-10 sm:py-14 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-12 lg:px-14">
           <div className="relative z-10 flex flex-col gap-6">
             <p className="eyebrow">{t("hero.eyebrow")}</p>
             <h1 id="hero-heading" className="text-[2.25rem] font-extrabold leading-[1.05] break-words tracking-tight text-ink sm:text-6xl">
@@ -85,136 +83,72 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
       <TrustBar locale={locale} />
 
-      {/* 2. What should we repair? Device cards with pictures */}
       <Suspense fallback={null}>
         <Devices locale={locale} />
-      </Suspense>
-
-      <Suspense fallback={null}>
-        <Brands locale={locale} />
       </Suspense>
 
       <Suspense fallback={null}>
         <Categories locale={locale} />
       </Suspense>
 
-      {/* 6. How it works */}
+      {/* How it works in three steps; the full journey is on /how-it-works. */}
       <section aria-labelledby="how-heading" className={section}>
-        <h2 id="how-heading" className="text-3xl font-bold tracking-tight">
-          {t("how.heading")}
-        </h2>
-        <HowItWorksSteps locale={locale} />
+        <h2 id="how-heading" className="section-title">{t("how.heading")}</h2>
+        <ol className="mt-8 grid gap-4 md:grid-cols-3">
+          {(t.raw("how.steps") as { title: string; body: string }[]).map((s, i) => (
+            <li key={s.title} className="surface flex flex-col gap-3">
+              <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-full bg-ink font-bold text-white">{i + 1}</span>
+              <h3 className="text-lg font-semibold text-ink">{s.title}</h3>
+              <p className="text-sm leading-6 text-muted">{s.body}</p>
+            </li>
+          ))}
+        </ol>
         <Link href="/how-it-works" className={`${ctaSecondary} mt-6`}>
           {t("how.more")}
         </Link>
       </section>
 
-      {/* Shops near you: live map and approved partners */}
+      {/* Shops near you: live map of approved partners */}
       <section aria-labelledby="nearby-heading" className={section}>
-        <h2 id="nearby-heading" className="text-3xl font-bold tracking-tight">{t("nearby.heading")}</h2>
-        <p className="mt-2 max-w-2xl text-muted">{t("nearby.intro")}</p>
-        <div className="mt-6">
+        <h2 id="nearby-heading" className="section-title">{t("nearby.heading")}</h2>
+        <p className="section-lead">{t("nearby.intro")}</p>
+        <div className="mt-8">
           <Suspense fallback={<div className="h-80 rounded-card bg-card" />}>
             <HeroMap locale={locale} />
           </Suspense>
         </div>
       </section>
 
-      <Suspense fallback={null}>
-        <FeaturedPartners locale={locale} />
-      </Suspense>
-
-      {/* Four service options */}
-      <section aria-labelledby="services-heading" className={section}>
-        <h2 id="services-heading" className="text-3xl font-bold tracking-tight">
-          {t("services.heading")}
-        </h2>
-        <p className="mt-2 max-w-2xl text-muted">{t("services.intro")}</p>
-        <ServiceOptions locale={locale} />
-      </section>
-
-      <ProtectionPromise locale={locale} />
-      <PartQuality locale={locale} />
-      <Availability locale={locale} />
-
-      {/* 7 + 8. Pickup and delivery, business repairs */}
-      <div className={`${section} grid gap-6 md:grid-cols-2`}>
-        <FeatureCard
-          id="pickup"
-          icon="truck"
-          title={t("pickup.heading")}
-          body={t("pickup.body")}
-          note={t("pickup.note")}
-        />
-        <FeatureCard
-          id="business"
-          icon="building"
-          title={t("business.heading")}
-          body={t("business.body")}
-          link={{ href: "/business", label: t("business.cta") }}
-        />
-      </div>
-
-      {/* 9. Customer reviews: only real reviews from completed repairs. */}
+      {/* Real reviews only; nothing is shown until there are some. */}
       <Suspense fallback={null}>
         <Reviews locale={locale} />
       </Suspense>
 
-      <Rewards locale={locale} />
+      {/* Not built yet: kept in code, shown only when the config allows it. */}
+      {SITE.publicDisplay.showComingLater ? (
+        <>
+          <Availability locale={locale} />
+          <Rewards locale={locale} />
+        </>
+      ) : null}
 
-      {/* 10. Become a repair partner */}
-      <section aria-labelledby="partner-heading" className={section}>
-        <div className="flex flex-col gap-4 rounded-[1.75rem] bg-ink bg-[radial-gradient(circle_at_85%_20%,rgba(229,25,95,0.55),transparent_55%)] p-8 text-white sm:p-12">
-          <h2 id="partner-heading" className="text-3xl font-bold tracking-tight">
+      {/* Become a partner, and a short FAQ teaser */}
+      <div className={`${section} grid gap-6 lg:grid-cols-[1.2fr_1fr]`}>
+        <section aria-labelledby="partner-heading" className="flex flex-col gap-4 rounded-card bg-ink p-8 text-white sm:p-10">
+          <h2 id="partner-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">
             {t("partner.heading")}
           </h2>
-          <p className="max-w-2xl text-lg opacity-90">{t("partner.body")}</p>
-          <Link
-            href="/become-partner"
-            className="btn self-start bg-background text-ink hover:bg-secondary-soft"
-          >
+          <p className="max-w-2xl text-white/85">{t("partner.body")}</p>
+          <Link href="/become-partner" className="btn mt-auto self-start bg-primary text-white hover:bg-primary-hover">
             {t("partner.cta")}
           </Link>
-        </div>
-      </section>
+        </section>
+        <FaqTeaser locale={locale} />
+      </div>
     </div>
   );
 }
 
-function FeatureCard({
-  id,
-  icon,
-  title,
-  body,
-  note,
-  link,
-}: {
-  id: string;
-  icon: IconName;
-  title: string;
-  body: string;
-  note?: string;
-  link?: { href: "/business"; label: string };
-}) {
-  return (
-    <section
-      aria-labelledby={`${id}-heading`}
-      className="flex flex-col gap-3 rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-6"
-    >
-      <Icon name={icon} className="h-8 w-8 text-primary" />
-      <h2 id={`${id}-heading`} className="text-2xl font-bold tracking-tight">
-        {title}
-      </h2>
-      <p className="text-muted">{body}</p>
-      {note ? <p className="text-sm font-semibold">{note}</p> : null}
-      {link ? (
-        <Link href={link.href} className={`${ctaSecondary} self-start`}>
-          {link.label}
-        </Link>
-      ) : null}
-    </section>
-  );
-}
 
 // 2. Find repair near me: real repair categories, each starts a search.
 async function Categories({ locale }: { locale: Locale }) {
@@ -223,11 +157,11 @@ async function Categories({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: "Home" });
   return (
     <section aria-labelledby="categories-heading" className={section}>
-      <h2 id="categories-heading" className="text-3xl font-bold tracking-tight">
+      <h2 id="categories-heading" className="section-title">
         {t("categories.heading")}
       </h2>
-      <p className="mt-2 max-w-2xl text-muted">{t("categories.intro")}</p>
-      <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+      <p className="section-lead">{t("categories.intro")}</p>
+      <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         {categories.map((c) => (
           <li key={c.slug}>
             <Link
@@ -237,7 +171,7 @@ async function Categories({ locale }: { locale: Locale }) {
               <span aria-hidden="true" className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${toneFor(c.slug).soft} ${toneFor(c.slug).icon}`}>
                 <Icon name={CATEGORY_ICON[c.slug] ?? "wrench"} className="h-6 w-6" />
               </span>
-              <span className="text-sm leading-5 text-ink">{c.name}</span>
+              <span className="min-w-0 hyphens-auto break-words text-sm leading-5 text-ink">{c.name}</span>
             </Link>
           </li>
         ))}
@@ -257,107 +191,10 @@ async function ModelOptions() {
   );
 }
 
-// 5. Featured local repair providers: approved partners only.
-async function FeaturedPartners({ locale }: { locale: Locale }) {
-  const partners = await getFeaturedPartners();
-  const t = await getTranslations({ locale, namespace: "Home" });
-  const km = new Intl.NumberFormat(locale === "da" ? "da-DK" : "en-DK", {
-    maximumFractionDigits: 1,
-  });
-  return (
-    <section aria-labelledby="featured-heading" className={section}>
-      <h2 id="featured-heading" className="text-3xl font-bold tracking-tight">
-        {t("featured.heading")}
-      </h2>
-      {partners && partners.length > 0 ? (
-        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {partners.map((p) => (
-            <li key={p.id} className="flex flex-col gap-2 rounded-card border border-border p-5">
-              <p className="flex items-center gap-2 text-lg font-semibold">
-                <Icon name="store" className="h-5 w-5 shrink-0 text-primary" />
-                <Link href={{ pathname: "/repair-shop", query: { id: p.id } }} className="text-primary underline">
-                  {p.name}
-                </Link>
-              </p>
-              <p className="text-sm text-muted">
-                {[p.city, t("featured.distance", { km: km.format(p.distanceKm) })]
-                  .filter(Boolean)
-                  .join(" · ")}
-              </p>
-              <ul className="flex flex-wrap gap-2 text-xs font-semibold">
-                {p.offersDropoff ? <Badge>{t("featured.dropoff")}</Badge> : null}
-                {p.offersPickup ? <Badge>{t("featured.pickup")}</Badge> : null}
-                {p.offersHomeVisit ? <Badge>{t("featured.homeVisit")}</Badge> : null}
-              </ul>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <div className="mt-6 flex flex-col gap-3 rounded-card border border-border p-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-muted">{t("featured.empty")}</p>
-          <Link href="/become-partner" className={ctaSecondary}>
-            {t("featured.emptyCta")}
-          </Link>
-        </div>
-      )}
-    </section>
-  );
-}
 
-function Badge({ children }: { children: React.ReactNode }) {
-  return <li className="rounded-full bg-card px-3 py-1">{children}</li>;
-}
 
-type Item = { title: string; body: string };
 
-// Trust: only promises the platform keeps today (approval gate, price list,
-// status history, support cases). Payment and warranty are stated as they are.
-async function ProtectionPromise({ locale }: { locale: Locale }) {
-  const t = await getTranslations({ locale, namespace: "Home.protection" });
-  const items = t.raw("items") as Item[];
-  return (
-    <section aria-labelledby="protection-heading" className={section}>
-      <h2 id="protection-heading" className="text-3xl font-bold tracking-tight">{t("heading")}</h2>
-      <p className="mt-2 max-w-2xl text-muted">{t("intro")}</p>
-      <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {items.map((i) => (
-          <li key={i.title} className="surface flex gap-3">
-            <Icon name="check" className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
-            <div>
-              <h3 className="font-semibold">{i.title}</h3>
-              <p className="mt-1 text-sm leading-6 text-muted">{i.body}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
-      <div className="mt-4 grid gap-3 md:grid-cols-2">
-        <p className="alert-info">{t("payment")}</p>
-        <p className="alert-info">{t("warranty")}</p>
-      </div>
-    </section>
-  );
-}
 
-async function PartQuality({ locale }: { locale: Locale }) {
-  const t = await getTranslations({ locale, namespace: "Home.parts" });
-  const tiers = t.raw("tiers") as { name: string; parts: string; body: string }[];
-  return (
-    <section aria-labelledby="parts-heading" className={section}>
-      <h2 id="parts-heading" className="text-3xl font-bold tracking-tight">{t("heading")}</h2>
-      <p className="mt-2 max-w-2xl text-muted">{t("intro")}</p>
-      <ul className="mt-6 grid gap-4 md:grid-cols-3">
-        {tiers.map((tier) => (
-          <li key={tier.name} className="surface-muted flex flex-col gap-2">
-            <h3 className="text-xl font-bold">{tier.name}</h3>
-            <p className="text-sm font-semibold text-accent">{tier.parts}</p>
-            <p className="text-sm leading-6 text-muted">{tier.body}</p>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-4 max-w-3xl text-sm text-muted">{t("note")}</p>
-    </section>
-  );
-}
 
 async function Availability({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: "Home.availability" });
@@ -365,7 +202,7 @@ async function Availability({ locale }: { locale: Locale }) {
   const later = t.raw("laterItems") as string[];
   return (
     <section aria-labelledby="availability-heading" className={section}>
-      <h2 id="availability-heading" className="text-3xl font-bold tracking-tight">{t("heading")}</h2>
+      <h2 id="availability-heading" className="section-title">{t("heading")}</h2>
       <div className="mt-6 grid gap-4 md:grid-cols-2">
         <div className="surface">
           <h3 className="flex items-center gap-2 font-semibold"><span className="badge-success">{t("now")}</span></h3>
@@ -392,7 +229,7 @@ async function Rewards({ locale }: { locale: Locale }) {
   return (
     <section aria-labelledby="rewards-heading" className={section}>
       <div className="surface-muted flex flex-col gap-4">
-        <h2 id="rewards-heading" className="flex flex-wrap items-center gap-3 text-3xl font-bold tracking-tight">
+        <h2 id="rewards-heading" className="section-title flex flex-wrap items-center gap-3">
           {t("heading")} <span className="badge-warning text-sm">{t("badge")}</span>
         </h2>
         <p className="max-w-3xl text-muted">{t("body")}</p>
@@ -427,7 +264,7 @@ async function HeroMap({ locale }: { locale: Locale }) {
       <div className="flex flex-wrap items-center justify-between gap-2 px-1">
         <p className="flex items-center gap-2 font-semibold text-ink">
           <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-success" />
-          {t("mapHeading", { count: shops.length })}
+          {showShopCount(shops.length) ? t("mapHeading", { count: shops.length }) : t("mapHeadingPlain")}
         </p>
         <Link href="/find-repair" className="link text-sm">
           {t("mapCta")}
@@ -442,30 +279,60 @@ async function HeroMap({ locale }: { locale: Locale }) {
   );
 }
 
-/** Short trust strip under the hero: only things the platform does today. */
+/** Trust strip under the hero: real facts only (company data from SITE). */
 async function TrustBar({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: "Home.trust" });
-  const items: { icon: IconName; key: "approved" | "prices" | "approval" | "tracking" }[] = [
-    { icon: "shield", key: "approved" },
-    { icon: "tag", key: "prices" },
-    { icon: "check", key: "approval" },
-    { icon: "track", key: "tracking" },
+  const c = SITE.company;
+  const items: { icon: IconName; title: string; body: string }[] = [
+    { icon: "shield", title: t("company.title", { cvr: c.cvr }), body: t("company.body", { name: c.name }) },
+    { icon: "store", title: t("shop.title", { city: c.city }), body: `${c.street}, ${c.postcode} ${c.city}` },
+    { icon: "tag", title: t("prices.title"), body: t("prices.body") },
+    { icon: "card", title: t("mobilepay.title"), body: t("mobilepay.body") },
+    { icon: "check", title: t("approval.title"), body: t("approval.body") },
   ];
   return (
-    <section aria-label={t("label")} className={`${section} -mt-8 sm:-mt-12`}>
-      <ul className="grid gap-x-6 gap-y-4 rounded-card border border-border bg-background px-5 py-5 shadow-[0_10px_30px_-18px_rgba(45,42,42,0.35)] sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
+    <section aria-label={t("label")} className={`${section} -mt-10 sm:-mt-16`}>
+      <ul className="grid gap-x-6 gap-y-5 rounded-card border border-border bg-background px-5 py-6 shadow-[0_10px_30px_-18px_rgba(45,42,42,0.35)] sm:grid-cols-2 sm:px-8 lg:grid-cols-5">
         {items.map((i) => (
-          <li key={i.key} className="flex items-center gap-3">
-            <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary-soft text-primary">
+          <li key={i.icon} className="flex items-start gap-3">
+            <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-card text-ink">
               <Icon name={i.icon} className="h-5 w-5" />
             </span>
-            <span>
-              <span className="block font-semibold text-ink">{t(`${i.key}.title`)}</span>
-              <span className="block text-sm text-muted">{t(`${i.key}.body`)}</span>
+            <span className="min-w-0">
+              <span className="block font-semibold leading-6 text-ink">{i.title}</span>
+              <span className="block text-sm leading-5 text-muted">{i.body}</span>
             </span>
           </li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+/** Three common questions from the FAQ page, linking to the full list. */
+async function FaqTeaser({ locale }: { locale: Locale }) {
+  const [t, tf] = await Promise.all([
+    getTranslations({ locale, namespace: "Home.faqTeaser" }),
+    getTranslations({ locale, namespace: "Pages.faq" }),
+  ]);
+  const qs = (tf.raw("sections") as { heading: string; body: string[] }[]).slice(0, 3);
+  return (
+    <section aria-labelledby="faq-teaser-heading" className="surface flex flex-col gap-4">
+      <h2 id="faq-teaser-heading" className="text-2xl font-bold tracking-tight text-ink">{t("heading")}</h2>
+      <ul className="flex flex-col divide-y divide-border">
+        {qs.map((q) => (
+          <li key={q.heading} className="py-3">
+            <details className="group">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-semibold text-ink">
+                {q.heading}
+                <Icon name="arrowRight" className="h-5 w-5 shrink-0 text-muted transition group-open:rotate-90" />
+              </summary>
+              <p className="mt-2 text-sm leading-6 text-muted">{q.body[0]}</p>
+            </details>
+          </li>
+        ))}
+      </ul>
+      <Link href="/faq" className="link mt-auto self-start">{t("all")}</Link>
     </section>
   );
 }
@@ -485,14 +352,14 @@ async function HeroVisual({ locale }: { locale: Locale }) {
   const pics = found.length === 3 ? [found[1], found[0], found[2]] : found;
   const main = pics.length === 3 ? 1 : 0;
   const count = partners?.length ?? 0;
+  const showCount = showShopCount(count);
   return (
-    <div aria-hidden="true" className="relative flex h-80 flex-col justify-between gap-3 overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-secondary-soft via-background to-sky-soft p-4 sm:h-[26rem] sm:p-6">
-      <div className="pointer-events-none absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/15 blur-3xl" />
+    <div aria-hidden="true" className="relative flex h-80 flex-col justify-between gap-3 overflow-hidden rounded-card bg-gradient-to-br from-card via-background to-sky-soft p-4 sm:h-[26rem] sm:p-6">
       <div className="relative z-10 flex items-center gap-3 self-start rounded-full bg-background py-1.5 pl-1.5 pr-4 text-ink shadow-lg ring-1 ring-black/5">
-        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-white">
+        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ink text-white">
           <Icon name="shield" className="h-4 w-4" />
         </span>
-        <span className="text-sm font-bold">{count ? t("chipShops", { count }) : t("chipShopsNone")}</span>
+        <span className="text-sm font-bold">{showCount ? t("chipShops", { count }) : t("chipShopsNone")}</span>
       </div>
       {pics.length ? (
         <div className="relative z-10 flex flex-1 items-center justify-center gap-3 sm:gap-4">
@@ -537,15 +404,15 @@ async function Devices({ locale }: { locale: Locale }) {
     getTranslations({ locale, namespace: "Home.devices" }),
   ]);
   if (!groups.length) return null;
-  const wanted = ["screen-replacement", "battery-replacement", "charging-port", "back-glass"];
+  const wanted = ["screen-replacement", "battery-replacement", "charging-port"];
   const cats = wanted.flatMap((slug) => categories?.find((c) => c.slug === slug) ?? []);
-  const popular = groups.slice(0, 3).flatMap((g) =>
+  const popular = groups.slice(0, 2).flatMap((g) =>
     cats.map((c) => ({ key: `${g.key}-${c.slug}`, label: t("popularItem", { repair: c.name, device: g.label }), brand: g.brand, category: c.slug })),
   );
   return (
     <section aria-labelledby="devices-heading" className={section}>
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <h2 id="devices-heading" className="text-3xl font-bold tracking-tight sm:text-4xl">{t("heading")}</h2>
+        <h2 id="devices-heading" className="section-title">{t("heading")}</h2>
         <Link href="/devices" className="link">{t("all")}</Link>
       </div>
       <div className="mt-6">
@@ -572,60 +439,30 @@ async function Devices({ locale }: { locale: Locale }) {
   );
 }
 
-// 4. Popular phone brands (spec section 10): the catalogue's active brands.
-async function Brands({ locale }: { locale: Locale }) {
-  const [brands, t] = await Promise.all([getBrands(locale), getTranslations({ locale, namespace: "Home.brands" })]);
-  const list = (brands ?? []).filter((b) => b.slug !== "other");
-  if (!list.length) return null;
-  return (
-    <section aria-labelledby="brands-heading" className={section}>
-      <h2 id="brands-heading" className="text-3xl font-bold tracking-tight">{t("heading")}</h2>
-      <p className="mt-2 max-w-2xl text-muted">{t("intro")}</p>
-      <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-        {list.map((b) => (
-          <li key={b.slug}>
-            <Link
-              href={{ pathname: "/find-repair", query: { brand: b.slug } }}
-              className={`flex min-h-16 items-center justify-center gap-2 rounded-card border bg-background px-4 text-center font-display text-lg font-bold text-ink transition hover:-translate-y-0.5 hover:shadow-sm ${toneFor(b.slug).edge}`}
-            >
-              {b.name}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
 
 // 9. Customer reviews: only real reviews from completed repairs (none are invented).
 async function Reviews({ locale }: { locale: Locale }) {
   const [reviews, t] = await Promise.all([getLatestReviews(), getTranslations({ locale, namespace: "Home.reviews" })]);
   const day = new Intl.DateTimeFormat(locale === "da" ? "da-DK" : "en-GB", { dateStyle: "medium", timeZone: "Europe/Copenhagen" });
+  if (!reviews?.length) return null;
   return (
     <section aria-labelledby="reviews-heading" className={section}>
-      <h2 id="reviews-heading" className="text-3xl font-bold tracking-tight">{t("heading")}</h2>
-      {reviews?.length ? (
-        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {reviews.map((r, i) => (
-            <li key={i} className="flex flex-col gap-3 rounded-card border border-border bg-background p-6">
-              <p className="flex gap-0.5 text-[#f59e0b]" aria-label={t("stars", { rating: r.rating })}>
-                {Array.from({ length: 5 }, (_, n) => (
-                  <Icon key={n} name="star" className={`h-5 w-5 ${n < r.rating ? "" : "opacity-25"}`} />
-                ))}
-              </p>
-              <blockquote className="leading-7 text-ink">“{r.comment}”</blockquote>
-              <p className="mt-auto text-sm text-muted">
-                <Link href={{ pathname: "/repair-shop", query: { id: r.shopId } }} className="link">{r.shopName}</Link> · {day.format(new Date(r.createdAt))}
-              </p>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <div className="mt-6 flex items-start gap-4 rounded-card border border-border p-6">
-          <Icon name="star" className="h-6 w-6 shrink-0 text-primary" />
-          <p className="text-muted">{t("empty")}</p>
-        </div>
-      )}
+      <h2 id="reviews-heading" className="section-title">{t("heading")}</h2>
+      <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {reviews.map((r, i) => (
+          <li key={i} className="flex flex-col gap-3 rounded-card border border-border bg-background p-6">
+            <p className="flex gap-0.5 text-[#f59e0b]" aria-label={t("stars", { rating: r.rating })}>
+              {Array.from({ length: 5 }, (_, n) => (
+                <Icon key={n} name="star" className={`h-5 w-5 ${n < r.rating ? "" : "opacity-25"}`} />
+              ))}
+            </p>
+            <blockquote className="leading-7 text-ink">“{r.comment}”</blockquote>
+            <p className="mt-auto text-sm text-muted">
+              <Link href={{ pathname: "/repair-shop", query: { id: r.shopId } }} className="link">{r.shopName}</Link> · {day.format(new Date(r.createdAt))}
+            </p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

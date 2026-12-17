@@ -18,7 +18,8 @@ export type InfoKey =
 const CTA_CLASS =
   "inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-6 font-semibold text-primary-foreground hover:bg-primary-hover";
 
-type Section = { heading: string; body: string[] };
+/** later: a feature that is not built yet; hidden unless SITE.publicDisplay.showComingLater. */
+type Section = { heading: string; body: string[]; later?: boolean };
 
 export async function infoPageMetadata(
   params: Promise<{ locale: string }>,
@@ -48,7 +49,8 @@ export async function InfoPage({
   const locale = toLocale((await params).locale);
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: `Pages.${pageKey}` });
-  const sections = (t.has("sections") ? t.raw("sections") : []) as Section[];
+  const sections = ((t.has("sections") ? t.raw("sections") : []) as Section[])
+    .filter((s) => !s.later || SITE.publicDisplay.showComingLater);
   const email = SITE.contactEmail;
 
   return (
@@ -65,7 +67,7 @@ export async function InfoPage({
       {children}
       {sections.map((s) => (
         <section key={s.heading} className="flex flex-col gap-3">
-          <h2 className="text-2xl font-bold tracking-tight">{s.heading}</h2>
+          <h2 className="section-title">{s.heading}</h2>
           {s.body.map((p) => (
             <p key={p} className="leading-7 text-muted">
               {p.replaceAll("{email}", email)}

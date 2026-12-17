@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import Icon, { type IconName } from "./Icon";
+import { SITE } from "@/lib/site";
 
 // The four service options from spec section 4.
 // Availability reflects what the booking system supports today: drop-off at
@@ -19,10 +20,10 @@ export async function ServiceOptions({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: "Services" });
   return (
     <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {OPTIONS.map(({ key, icon, status }) => (
+      {OPTIONS.filter((o) => o.status !== "later" || SITE.publicDisplay.showComingLater).map(({ key, icon, status }) => (
         <li key={key} className="flex flex-col gap-3 rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-6">
           <div className="flex items-start justify-between gap-2">
-            <Icon name={icon} className="h-8 w-8 text-accent" />
+            <Icon name={icon} className="h-8 w-8 text-ink" />
             <span className={BADGE[status]}>{t(`status.${status}`)}</span>
           </div>
           <h3 className="text-lg font-semibold">{t(`${key}.title`)}</h3>

@@ -1,7 +1,7 @@
 {
   "Metadata": {
-    "title": "RepairNearMe – elektronikreparation i nærheden",
-    "description": "RepairNearMe forbinder dig med reparatører af elektronik i nærheden. Platformen er under opbygning."
+    "title": "RepairNearMe – Ét netværk. Mange eksperter. Din reparation.",
+    "description": "Elektronikreparation i København hos godkendte værksteder og teknikere. Se prisen inkl. moms, og book din reparation hos RepairNearMe."
   },
   "Layout": {
     "skipToContent": "Gå til hovedindhold",
@@ -230,7 +230,7 @@
     "allRepairs": "Alle reparationer"
   },
   "Footer": {
-    "tagline": "Find det. Fiks det. Få det tilbage.",
+    "tagline": "Ét netværk. Mange eksperter. Din reparation.",
     "role": "RepairNearMe er en markedsplads. Reparationerne udføres af selvstændige reparationspartnere.",
     "siteHeading": "RepairNearMe",
     "legalHeading": "Juridisk",
@@ -249,7 +249,9 @@
     "support": "Kundeservice",
     "parts": "Reservedele",
     "companyHeading": "Virksomhed",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "mobilepay": "Betal med MobilePay",
+    "shop": "Fysisk butik"
   },
   "Home": {
     "hero": {
@@ -269,9 +271,9 @@
       "mapCentre": "Københavns centrum",
       "mapNote": "Direkte fra vores liste over godkendte værksteder. Tryk på en nål for at åbne værkstedet og dets priser.",
       "mapEmpty": "Godkendte værksteder vises her, så snart de er godkendt.",
-      "titleLead": "Din enhed fikset",
-      "titleAccent": "tæt på dig.",
-      "lead": "Sammenlign godkendte værksteder i København, se prisen inkl. moms, og book på få minutter.",
+      "titleLead": "Ét netværk. Mange eksperter.",
+      "titleAccent": "Din reparation.",
+      "lead": "Ét sted at finde godkendte værksteder og teknikere i København. Se prisen inkl. moms, og book på få minutter.",
       "ctaPrimary": "Vælg din enhed",
       "ctaSecondary": "Find værksted nær dig",
       "quickLabel": "Søg model, reparation eller postnummer",
@@ -280,7 +282,8 @@
       "chipShopsNone": "Godkendte lokale værksteder",
       "chipPrice": "Se prisen, før du booker",
       "chipPriceSub": "Inkl. moms",
-      "ctaParts": "Find reservedele"
+      "ctaParts": "Find reservedele",
+      "mapHeadingPlain": "Godkendte værksteder på kortet"
     },
     "categories": {
       "heading": "Hvad er der galt?",
@@ -300,8 +303,22 @@
       "emptyCta": "Har du et værksted?"
     },
     "how": {
-      "heading": "Din reparation i syv trin",
-      "more": "Læs mere om, hvordan det virker"
+      "heading": "Sådan virker det – 3 trin",
+      "more": "Læs mere om, hvordan det virker",
+      "steps": [
+        {
+          "title": "Vælg enhed og reparation",
+          "body": "Find din model, og se godkendte værksteder og priser inkl. moms."
+        },
+        {
+          "title": "Book og godkend prisen",
+          "body": "Vælg tid og værksted. Intet ekstra arbejde uden dit OK."
+        },
+        {
+          "title": "Følg og hent",
+          "body": "Følg status i din booking, og hent din enhed, når den er klar."
+        }
+      ]
     },
     "pickup": {
       "heading": "Afhentning og levering",
@@ -416,21 +433,24 @@
     },
     "trust": {
       "label": "Derfor RepairNearMe",
-      "approved": {
-        "title": "Godkendte værksteder",
-        "body": "Alle værksteder gennemgås, før de vises."
-      },
       "prices": {
         "title": "Priser inkl. moms",
-        "body": "Se værkstedets pris, før du booker."
+        "body": "Se prisen, før du booker."
       },
       "approval": {
         "title": "Din godkendelse først",
         "body": "Intet ekstra arbejde uden dit OK."
       },
-      "tracking": {
-        "title": "Følg hvert trin",
-        "body": "Statusopdateringer med dato og tid."
+      "company": {
+        "title": "CVR {cvr}",
+        "body": "{name} – registreret dansk virksomhed."
+      },
+      "shop": {
+        "title": "Fysisk butik i {city}"
+      },
+      "mobilepay": {
+        "title": "MobilePay",
+        "body": "Betal online, hvor værkstedet tilbyder det, eller i butikken."
       }
     },
     "devices": {
@@ -468,6 +488,10 @@
       "body": "Vælg din enhed, se prisen og book på få minutter.",
       "primary": "Vælg din enhed",
       "secondary": "Kontakt os"
+    },
+    "faqTeaser": {
+      "heading": "Ofte stillede spørgsmål",
+      "all": "Se alle spørgsmål"
     }
   },
   "Services": {
@@ -624,7 +648,8 @@
           "heading": "Kommer senere",
           "body": [
             "Godkendelsesregler for reparationer, flere adresser, booking af mange enheder på én gang og månedlige fakturaer. Vi viser dem her, når de er klar."
-          ]
+          ],
+          "later": true
         },
         {
           "heading": "Support",
@@ -878,7 +903,7 @@
         {
           "heading": "Kan I hente min enhed eller kan jeg sende den?",
           "body": [
-            "Nogle værksteder kommer ud til dig eller henter og bringer selv. RepairNearMes egen budafhentning og forsendelse som pakke kommer senere."
+            "Nogle værksteder kommer ud til dig eller henter og bringer selv."
           ]
         },
         {

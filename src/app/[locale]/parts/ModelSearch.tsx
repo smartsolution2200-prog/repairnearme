@@ -28,7 +28,7 @@ export function ModelSearch({ groups, open, current, placeholder, empty, expand,
   });
 
   return (
-    <div className="overflow-hidden rounded-[1.25rem] bg-ink text-white">
+    <div className="overflow-hidden rounded-card bg-ink text-white">
       <label className="mx-3 mt-2 flex items-center gap-2 border-b border-white/70 px-1 py-2">
         <span className="sr-only">{placeholder}</span>
         <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={placeholder}

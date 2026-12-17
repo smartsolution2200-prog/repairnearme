@@ -14,6 +14,15 @@ export const SITE = {
     city: "København N",
     phone: "52 52 95 93",
   },
+  /**
+   * What public pages show. Features that are not built yet ("coming later")
+   * stay in the code but are hidden while showComingLater is false. Shop
+   * counts are only shown once there are at least minShopsForCount shops.
+   */
+  publicDisplay: {
+    showComingLater: false,
+    minShopsForCount: 5,
+  },
   /** Launch city centre (Copenhagen City Hall), used for "featured near you". */
   launchCity: { lat: 55.6761, lng: 12.5683 },
   /** Radius and count for the homepage "featured local repair providers". */
@@ -37,4 +46,9 @@ export const SITE = {
 export function siteBaseUrl(): string {
   const configured = process.env.NEXT_PUBLIC_SITE_URL;
   return configured && /^https?:\/\//.test(configured) ? configured.replace(/\/+$/, "") : "https://repairnearme.dk";
+}
+
+/** True when a shop count is large enough to show on public pages. */
+export function showShopCount(count: number | null | undefined): count is number {
+  return typeof count === "number" && count >= SITE.publicDisplay.minShopsForCount;
 }
