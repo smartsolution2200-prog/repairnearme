@@ -2757,12 +2757,14 @@
     "payment": "Betaling",
     "status": {
       "awaiting_payment": "Afventer betaling",
-      "paid": "Betalt (beløb reserveret)",
+      "paid": "Betalt/reserveret",
       "ordered": "Bestilt hos leverandør",
       "ready": "Klar til afhentning",
       "shipped": "Sendt",
-      "completed": "Afsluttet",
-      "cancelled": "Annulleret"
+      "completed": "Leveret/Afhentet",
+      "cancelled": "Annulleret",
+      "supplier_received": "Modtaget fra leverandør",
+      "packed": "Pakket"
     },
     "shippingLine": "Fragt",
     "total": "I alt",
@@ -2911,7 +2913,11 @@
     },
     "freeShippingOver": "Gratis fragt ved køb over {amount}",
     "freeShipping": "Gratis",
-    "reverseChargeLine": "Omvendt betalingspligt: ingen dansk moms (momsnr. {vat})."
+    "reverseChargeLine": "Omvendt betalingspligt: ingen dansk moms (momsnr. {vat}).",
+    "track": "Følg din ordre",
+    "trackShort": "Følg ordren",
+    "downloadPdf": "Download faktura (PDF)",
+    "downloadPdfShort": "Faktura (PDF)"
   },
   "AdminParts": {
     "backToAdmin": "Tilbage til admin",
@@ -2956,11 +2962,13 @@
     "tracking": "Sporing",
     "noOrders": "Ingen åbne ordrer.",
     "to": {
-      "ordered": "Bestilt hos MobileSentrix",
+      "ordered": "Bestilt hos leverandør",
       "ready": "Klar til afhentning",
-      "shipped": "Sendt",
-      "completed": "Afsluttet",
-      "cancelled": "Annullér og refundér"
+      "shipped": "Markér som sendt",
+      "completed": "Leveret / afhentet",
+      "cancelled": "Annullér og refundér",
+      "supplier_received": "Modtaget fra leverandør",
+      "packed": "Pakket"
     },
     "notice": {
       "saved": {
@@ -2991,7 +2999,11 @@
       "order": {
         "saved": "Ordre opdateret.",
         "failed": "Det trin er ikke tilladt for denne ordre.",
-        "pay_failed": "MobilePay kunne ikke trække eller give pengene tilbage. Intet er ændret."
+        "pay_failed": "MobilePay kunne ikke trække eller give pengene tilbage. Intet er ændret.",
+        "tracking": "Sporingsnummeret ser forkert ud (3-60 tegn: bogstaver, tal, mellemrum og bindestreg).",
+        "carrier": "Vælg fragtfirma, før ordren markeres som sendt.",
+        "resent": "Fakturaen er sendt igen til kunden.",
+        "resend_failed": "Fakturaen kunne ikke sendes igen. Tjek e-mail-opsætningen."
       },
       "ret": {
         "saved": "Returen er opdateret.",
@@ -3003,6 +3015,11 @@
       "shop": {
         "0": "Kunne ikke ændre webshoppens synlighed. Prøv igen.",
         "1": "Webshoppens synlighed er gemt."
+      },
+      "carrier": {
+        "saved": "Fragtfirma gemt.",
+        "failed": "Kunne ikke gemme fragtfirmaet. Tjek felterne.",
+        "price": "Et aktivt fragtfirma skal have en pris for Danmark."
       }
     },
     "tradeMarkup": "Forhandler-avance % (værksteder og erhvervskonti; tom = samme som kunder)",
@@ -3032,7 +3049,36 @@
       "hide": "Skjul webshop",
       "open": "Åbn webshoppen",
       "working": "Gemmer …"
-    }
+    },
+    "carrierLabel": "Fragtfirma",
+    "saveTracking": "Gem sporing",
+    "packingSlip": "Pakkeseddel",
+    "bookLabel": "Book label hos fragtfirmaet",
+    "trackerLink": "Kundens ordreside",
+    "resendInvoice": "Send faktura {no} igen",
+    "carriersHeading": "Fragtfirmaer",
+    "carriersHelp": "Priser i kr. inkl. moms. Fri fragt-grænsen er i EUR (omregnes med kursen ovenfor). Kun aktive fragtfirmaer vises i kassen; er ingen aktive, kan kunden kun hente i butikken. Labels bookes manuelt hos fragtfirmaet for nu.",
+    "carrierCode": "Kode (fx postnord)",
+    "carrierName": "Navn",
+    "carrierPriceDk": "Pris Danmark (kr.)",
+    "carrierPriceEu": "Pris EU (kr., uden moms)",
+    "carrierFree": "Fri fragt fra (EUR)",
+    "carrierTrackingUrl": "Sporingslink (med '{tracking}')",
+    "carrierBookingUrl": "Link til at booke label",
+    "carrierActive": "Aktiv i kassen",
+    "carrierSave": "Gem",
+    "carrierAdd": "Tilføj fragtfirma",
+    "carrierOn": "Aktiv",
+    "carrierOff": "Slået fra",
+    "carrierNew": "Tilføj et andet fragtfirma",
+    "carriersLink": "Fragtpriser: se Fragtfirmaer",
+    "print": "Udskriv",
+    "slipShipTo": "Send til",
+    "slipPickupBy": "Hentes af",
+    "slipDelivery": "Levering",
+    "slipItem": "Reservedel",
+    "slipQty": "Antal",
+    "slipTotal": "{count, plural, one {# del i alt} other {# dele i alt}}"
   },
   "Tasks": {
     "eyebrow": "Reparationsopgaver",
@@ -3610,6 +3656,53 @@
       "transition": "Det trin er ikke muligt herfra.",
       "closed": "Ansøgningen er afsluttet.",
       "failed": "Det lykkedes ikke. Prøv igen."
+    }
+  },
+  "PartsTrack": {
+    "metaTitle": "Ordre {ref}",
+    "eyebrow": "Ordrestatus",
+    "title": "Ordre {ref}",
+    "placed": "Bestilt {date}",
+    "timeline": "Hvor er din ordre?",
+    "steps": {
+      "awaiting_payment": "Ordre modtaget",
+      "paid": "Betalt/reserveret",
+      "ordered": "Bestilt hos leverandør",
+      "supplier_received": "Modtaget fra leverandør",
+      "packed": "Pakket",
+      "shipped": "Sendt",
+      "ready": "Klar til afhentning",
+      "delivered": "Leveret",
+      "pickedUp": "Afhentet"
+    },
+    "done": "udført",
+    "notYet": "ikke endnu",
+    "tracking": "Sporingsnummer",
+    "followParcel": "Følg pakken",
+    "pickupAt": "Hent den hos {shop}. Husk ordrenummeret.",
+    "cancelledText": "Ordren er annulleret. Har du betalt, er pengene givet tilbage til din MobilePay eller dit kort.",
+    "items": "Din ordre",
+    "shipping": "Fragt",
+    "pickup": "Afhentning i butikken",
+    "free": "Gratis",
+    "total": "I alt",
+    "downloadInvoice": "Download faktura {no} (PDF)",
+    "invoiceLater": "Fakturaen kommer, når delene er sendt eller hentet.",
+    "orderPage": "Ordre og returnering",
+    "myOrders": "Mine ordrer",
+    "help": "Spørgsmål til ordren?",
+    "contact": "Kontakt os",
+    "mail": {
+      "seeOrder": "Følg din ordre",
+      "followParcel": "Følg pakken",
+      "shippedSubject": "Din ordre {ref} er sendt",
+      "shippedText": "Hej {name}\n\nDin ordre {ref} er sendt med {carrier}. Sporingsnummer: {tracking}.\nFakturaen kommer i en separat e-mail.",
+      "readySubject": "Din ordre {ref} er klar til afhentning",
+      "readyText": "Hej {name}\n\nDin ordre {ref} er klar til afhentning hos {shop}.\nHusk ordrenummeret. Pengene trækkes, når du henter delene.",
+      "completedSubject": "Ordre {ref} er afsluttet",
+      "completedText": "Hej {name}\n\nDin ordre {ref} er leveret/afhentet. Tak for handlen.\nEr der noget galt med en del, kan du bede om en returnering på ordresiden.",
+      "cancelledSubject": "Ordre {ref} er annulleret",
+      "cancelledText": "Hej {name}\n\nDin ordre {ref} er annulleret. Har du betalt, er pengene givet tilbage til din MobilePay eller dit kort."
     }
   }
 }

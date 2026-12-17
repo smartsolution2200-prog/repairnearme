@@ -9,7 +9,8 @@ import { placePartsOrder } from "@/lib/parts/actions";
 export type CoLine = { id: string; name: string; sku: string | null; image: string | null; qty: number; max: number; unitIncl: number; unitEx: number };
 export type CoAddress = { id: string; label: string; street: string; postcode: string; city: string };
 export type CoPrefill = { name: string; email: string; phone: string; company: string; cvr: string; street: string; postcode: string; city: string };
-export type CoShop = { pickup: boolean; shipping: boolean; shippingOre: number; seller: string; carrier: string; freeFromOre: number | null; eu: boolean; euShippingOre: number };
+export type CoCarrier = { code: string; name: string; dkOre: number | null; euOre: number | null; freeFromOre: number | null };
+export type CoShop = { pickup: boolean; shipping: boolean; seller: string; eu: boolean; carriers: CoCarrier[] };
 export type CoCountry = { code: string; name: string };
 export type CoLabels = Record<
   | "home" | "cart" | "checkout" | "billing" | "name" | "company" | "cvr" | "cvrHelp" | "street" | "postcode" | "city" | "phone" | "email"
@@ -57,7 +58,8 @@ export function CheckoutForm({ locale, lines, single, trade, shop, prefill, save
   locale: string; lines: CoLine[]; single: boolean; trade: boolean; shop: CoShop; prefill: CoPrefill; saved: CoAddress[]; countries: CoCountry[]; labels: CoLabels;
 }) {
   const router = useRouter();
-  const [delivery, setDelivery] = useState<"pickup" | "shipping">(shop.pickup ? "pickup" : "shipping");
+  // "pickup" or a carrier code.
+  const [choice, setChoice] = useState<string>(shop.pickup ? "pickup" : (shop.carriers[0]?.code ?? "pickup"));
   const [method, setMethod] = useState<"wallet" | "card">("wallet");
   const [same, setSame] = useState(true);
   const [useSaved, setUseSaved] = useState(saved.length > 0);
@@ -65,7 +67,10 @@ export function CheckoutForm({ locale, lines, single, trade, shop, prefill, save
   const [country, setCountry] = useState("DK");
   // A company in another EU country: reverse charge (no Danish VAT), sent by the carrier only.
   const rc = shop.eu && country !== "DK";
-  const how = rc ? "shipping" : delivery;
+  // Carriers with a price for the destination (Denmark, or another EU country).
+  const options = shop.carriers.filter((c) => (rc ? c.euOre !== null : c.dkOre !== null));
+  const picked = options.find((c) => c.code === choice) ?? (rc || !shop.pickup ? options[0] : undefined);
+  const how: "pickup" | "shipping" = picked ? "shipping" : "pickup";
   const ship = rc ? undefined : saved.find((a) => a.id === savedId);
   const postcodePattern = rc ? "[A-Za-z0-9][A-Za-z0-9 \-]{1,9}" : "[0-9]{4}";
 
@@ -83,15 +88,16 @@ export function CheckoutForm({ locale, lines, single, trade, shop, prefill, save
   // Shown here only; the database prices the order again.
   const subIncl = lines.reduce((n, x) => n + x.unitIncl * x.qty, 0);
   const subEx = lines.reduce((n, x) => n + x.unitEx * x.qty, 0);
-  // Free shipping once the goods incl. VAT reach the limit (set on /admin/parts).
-  const freeShip = shop.freeFromOre !== null && subIncl >= shop.freeFromOre;
-  const shipPrice = rc ? shop.euShippingOre : shop.shippingOre;
+  // Free shipping once the goods incl. VAT reach the carrier's limit (set on /admin/parts).
+  const freeFrom = picked?.freeFromOre ?? null;
+  const freeShip = freeFrom !== null && subIncl >= freeFrom;
+  const shipPrice = picked ? ((rc ? picked.euOre : picked.dkOre) ?? 0) : 0;
   const shipCharged = how === "shipping" && !freeShip ? shipPrice : 0;
   // VAT share taken from the parts' own prices (the database sets them), so no rate is hardcoded here.
   const shipEx = rc ? shipCharged : subIncl ? Math.round((shipCharged * subEx) / subIncl) : shipCharged;
   const total = rc ? subEx + shipCharged : subIncl + shipCharged;
   const vat = rc ? 0 : total - (subEx + shipEx);
-  const freeLeft = shop.freeFromOre !== null && !freeShip ? shop.freeFromOre - subIncl : 0;
+  const freeLeft = freeFrom !== null && !freeShip ? freeFrom - subIncl : 0;
 
   if (!lines.length) {
     return (
@@ -152,18 +158,24 @@ export function CheckoutForm({ locale, lines, single, trade, shop, prefill, save
         <section className={card} aria-labelledby="co-delivery">
           <h2 id="co-delivery" className={h2}>2. {l.deliveryMethod}</h2>
           <div className="flex flex-col gap-3">
+            <input type="hidden" name="delivery" value={how} />
+            <input type="hidden" name="carrier" value={picked?.code ?? ""} />
             {shop.pickup && !rc ? (
-              <Choice name="delivery" value="pickup" checked={how === "pickup"} onChange={() => setDelivery("pickup")} title={l.pickup} price={l.free}>
+              <Choice name="deliveryChoice" value="pickup" checked={how === "pickup"} onChange={() => setChoice("pickup")} title={l.pickup} price={l.free}>
                 {l.pickupInfo}
               </Choice>
             ) : null}
-            {shop.shipping ? (
-              <Choice name="delivery" value="shipping" checked={how === "shipping"} onChange={() => setDelivery("shipping")} title={shop.carrier}
-                price={freeShip ? l.free : kr(shipPrice, locale)}>
-                {rc ? l.shippingEu : l.shippingInfo}
-                {shop.freeFromOre !== null ? <><br />{l.freeOver.replace("{amount}", kr(shop.freeFromOre, locale))}</> : null}
-              </Choice>
-            ) : null}
+            {options.map((c) => {
+              const price = (rc ? c.euOre : c.dkOre) ?? 0;
+              const free = c.freeFromOre !== null && subIncl >= c.freeFromOre;
+              return (
+                <Choice key={c.code} name="deliveryChoice" value={c.code} checked={picked?.code === c.code} onChange={() => setChoice(c.code)} title={c.name}
+                  price={free || price === 0 ? l.free : kr(price, locale)}>
+                  {rc ? l.shippingEu : l.shippingInfo}
+                  {c.freeFromOre !== null ? <><br />{l.freeOver.replace("{amount}", kr(c.freeFromOre, locale))}</> : null}
+                </Choice>
+              );
+            })}
           </div>
           {how === "shipping" && !same ? (
             <div className="flex flex-col gap-3 border-t border-border pt-4">
@@ -240,7 +252,7 @@ export function CheckoutForm({ locale, lines, single, trade, shop, prefill, save
           <dl className="flex flex-col gap-1.5 border-t border-border pt-4 text-sm">
             <div className="flex justify-between"><dt>{l.subtotalEx}</dt><dd>{kr(subEx, locale)}</dd></div>
             <div className="flex justify-between"><dt>{l.delivery}</dt><dd>{shipCharged ? kr(shipEx, locale) : l.free}</dd></div>
-            {how === "shipping" && shop.freeFromOre !== null ? (
+            {how === "shipping" && freeFrom !== null ? (
               <p className={`text-xs ${freeShip ? "font-semibold text-[#15803d]" : "text-muted"}`}>
                 {freeShip ? l.freeReached : l.freeLeft.replace("{amount}", kr(freeLeft, locale))}
               </p>

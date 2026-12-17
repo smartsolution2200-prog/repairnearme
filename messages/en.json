@@ -2757,12 +2757,14 @@
     "payment": "Payment",
     "status": {
       "awaiting_payment": "Waiting for payment",
-      "paid": "Paid (money reserved)",
+      "paid": "Paid/reserved",
       "ordered": "Ordered from supplier",
       "ready": "Ready for pickup",
       "shipped": "Sent",
-      "completed": "Completed",
-      "cancelled": "Cancelled"
+      "completed": "Delivered/Picked up",
+      "cancelled": "Cancelled",
+      "supplier_received": "Received from supplier",
+      "packed": "Packed"
     },
     "shippingLine": "Shipping",
     "total": "Total",
@@ -2911,7 +2913,11 @@
     },
     "freeShippingOver": "Free shipping on orders over {amount}",
     "freeShipping": "Free",
-    "reverseChargeLine": "Reverse charge: no Danish VAT (VAT no. {vat})."
+    "reverseChargeLine": "Reverse charge: no Danish VAT (VAT no. {vat}).",
+    "track": "Track your order",
+    "trackShort": "Track order",
+    "downloadPdf": "Download invoice (PDF)",
+    "downloadPdfShort": "Invoice (PDF)"
   },
   "AdminParts": {
     "backToAdmin": "Back to admin",
@@ -2956,11 +2962,13 @@
     "tracking": "Tracking",
     "noOrders": "No open orders.",
     "to": {
-      "ordered": "Ordered at MobileSentrix",
+      "ordered": "Ordered from supplier",
       "ready": "Ready for pickup",
-      "shipped": "Sent",
-      "completed": "Completed",
-      "cancelled": "Cancel and refund"
+      "shipped": "Mark as sent",
+      "completed": "Delivered / picked up",
+      "cancelled": "Cancel and refund",
+      "supplier_received": "Received from supplier",
+      "packed": "Packed"
     },
     "notice": {
       "saved": {
@@ -2991,7 +2999,11 @@
       "order": {
         "saved": "Order updated.",
         "failed": "That step is not allowed for this order.",
-        "pay_failed": "MobilePay could not take or return the money. Nothing was changed."
+        "pay_failed": "MobilePay could not take or return the money. Nothing was changed.",
+        "tracking": "The tracking number looks wrong (3-60 characters: letters, digits, spaces and hyphens).",
+        "carrier": "Choose a carrier before marking the order as sent.",
+        "resent": "The invoice was sent to the customer again.",
+        "resend_failed": "The invoice could not be sent again. Check the e-mail setup."
       },
       "ret": {
         "saved": "Return updated.",
@@ -3003,6 +3015,11 @@
       "shop": {
         "0": "Could not change the webshop visibility. Please try again.",
         "1": "The webshop visibility is saved."
+      },
+      "carrier": {
+        "saved": "Carrier saved.",
+        "failed": "Could not save the carrier. Check the fields.",
+        "price": "An active carrier needs a price for Denmark."
       }
     },
     "tradeMarkup": "Trade markup % (repair shops and business accounts; empty = same as customers)",
@@ -3032,7 +3049,36 @@
       "hide": "Hide webshop",
       "open": "Open the webshop",
       "working": "Saving …"
-    }
+    },
+    "carrierLabel": "Carrier",
+    "saveTracking": "Save tracking",
+    "packingSlip": "Packing slip",
+    "bookLabel": "Book a label with the carrier",
+    "trackerLink": "Customer's order page",
+    "resendInvoice": "Send invoice {no} again",
+    "carriersHeading": "Shipping carriers",
+    "carriersHelp": "Prices in DKK incl. VAT. The free-shipping limit is in EUR (converted with the rate above). Only active carriers show at checkout; with none active, customers can only pick up in the shop. Labels are booked by hand with the carrier for now.",
+    "carrierCode": "Code (e.g. postnord)",
+    "carrierName": "Name",
+    "carrierPriceDk": "Price Denmark (DKK)",
+    "carrierPriceEu": "Price EU (DKK, no VAT)",
+    "carrierFree": "Free shipping from (EUR)",
+    "carrierTrackingUrl": "Tracking link (with '{tracking}')",
+    "carrierBookingUrl": "Link to book a label",
+    "carrierActive": "Active at checkout",
+    "carrierSave": "Save",
+    "carrierAdd": "Add carrier",
+    "carrierOn": "Active",
+    "carrierOff": "Off",
+    "carrierNew": "Add another carrier",
+    "carriersLink": "Shipping prices: see Shipping carriers",
+    "print": "Print",
+    "slipShipTo": "Ship to",
+    "slipPickupBy": "Picked up by",
+    "slipDelivery": "Delivery",
+    "slipItem": "Part",
+    "slipQty": "Qty",
+    "slipTotal": "{count, plural, one {# part in total} other {# parts in total}}"
   },
   "Tasks": {
     "eyebrow": "Repair tasks",
@@ -3610,6 +3656,53 @@
       "transition": "That step is not possible from here.",
       "closed": "The application is closed.",
       "failed": "That did not work. Please try again."
+    }
+  },
+  "PartsTrack": {
+    "metaTitle": "Order {ref}",
+    "eyebrow": "Order status",
+    "title": "Order {ref}",
+    "placed": "Ordered {date}",
+    "timeline": "Where is your order?",
+    "steps": {
+      "awaiting_payment": "Order received",
+      "paid": "Paid/reserved",
+      "ordered": "Ordered from supplier",
+      "supplier_received": "Received from supplier",
+      "packed": "Packed",
+      "shipped": "Sent",
+      "ready": "Ready for pickup",
+      "delivered": "Delivered",
+      "pickedUp": "Picked up"
+    },
+    "done": "done",
+    "notYet": "not yet",
+    "tracking": "Tracking number",
+    "followParcel": "Track the parcel",
+    "pickupAt": "Pick it up at {shop}. Bring the order number.",
+    "cancelledText": "The order is cancelled. If you paid, the money has been returned to your MobilePay or card.",
+    "items": "Your order",
+    "shipping": "Shipping",
+    "pickup": "Pickup in the shop",
+    "free": "Free",
+    "total": "Total",
+    "downloadInvoice": "Download invoice {no} (PDF)",
+    "invoiceLater": "The invoice comes once the parts are sent or picked up.",
+    "orderPage": "Order and returns",
+    "myOrders": "My orders",
+    "help": "Questions about the order?",
+    "contact": "Contact us",
+    "mail": {
+      "seeOrder": "Track your order",
+      "followParcel": "Track the parcel",
+      "shippedSubject": "Your order {ref} has been sent",
+      "shippedText": "Hi {name}\n\nYour order {ref} has been sent with {carrier}. Tracking number: {tracking}.\nThe invoice comes in a separate e-mail.",
+      "readySubject": "Your order {ref} is ready for pickup",
+      "readyText": "Hi {name}\n\nYour order {ref} is ready for pickup at {shop}.\nBring the order number. The money is taken when you pick up the parts.",
+      "completedSubject": "Order {ref} is complete",
+      "completedText": "Hi {name}\n\nYour order {ref} has been delivered/picked up. Thank you for your order.\nIf something is wrong with a part, you can ask for a return on the order page.",
+      "cancelledSubject": "Order {ref} is cancelled",
+      "cancelledText": "Hi {name}\n\nYour order {ref} is cancelled. If you paid, the money has been returned to your MobilePay or card."
     }
   }
 }

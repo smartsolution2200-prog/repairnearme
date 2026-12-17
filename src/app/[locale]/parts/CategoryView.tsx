@@ -6,6 +6,7 @@ import { PART_TYPES, type PartType, partQuality } from "@/lib/parts/part-types";
 import { createClient } from "@/lib/supabase/server";
 import { AddToCart } from "./Cart";
 import { type ModelGroup, ModelSearch } from "./ModelSearch";
+import { InstantSearch } from "./InstantSearch";
 import { type Cat, PictureTile, stockLabel } from "./ui";
 
 // One category of the parts shop (a brand, series or model): the brand and
@@ -34,7 +35,7 @@ export async function CategoryView({ locale, cat, q, type, page }: { locale: Loc
   const catalog = (any: readonly string[] | null, limit: number, offset: number) =>
     supabase.rpc("parts_catalog_filtered", { p_q: q || null, p_category: cat, p_any: any ? [...any] : null, p_limit: limit, p_offset: offset });
   const [groups, brands, seriesList, children, rows, counts] = await Promise.all([
-    ((await supabase.rpc("parts_browse_level", { p_parent: null })).data ?? []) as Cat[],
+    supabase.rpc("parts_browse_level", { p_parent: null }).then((r) => (r.data ?? []) as Cat[]),
     group ? level(group.id) : Promise.resolve([] as Cat[]),
     brand ? level(brand.id) : Promise.resolve([] as Cat[]),
     level(cat),
@@ -139,13 +140,8 @@ export async function CategoryView({ locale, cat, q, type, page }: { locale: Loc
           </nav>
         </div>
 
-        <form method="get" role="search" className="flex max-w-xl gap-2">
-          <input type="hidden" name="cat" value={cat} />
-          {type ? <input type="hidden" name="type" value={type} /> : null}
-          <label className="sr-only" htmlFor="parts-q-in">{t("cat.searchIn")}</label>
-          <input id="parts-q-in" name="q" type="search" defaultValue={q} placeholder={t("cat.searchIn")} className="field flex-1 rounded-full border-primary/60" />
-          <button type="submit" className="btn-primary">{t("search")}</button>
-        </form>
+        <InstantSearch id="parts-q-in" defaultValue={q} placeholder={t("cat.searchIn")} label={t("cat.searchIn")} button={t("search")}
+          hidden={{ cat, ...(type ? { type } : {}) }} className="max-w-xl" />
 
         {items[0]?.trade ? <p className="alert-info">{t("tradeNote")}</p> : null}
         <p className="border-b border-border pb-3 text-sm text-muted" role="status">

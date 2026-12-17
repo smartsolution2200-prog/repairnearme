@@ -1,9 +1,9 @@
 import "server-only";
 import { getTranslations } from "next-intl/server";
 import { SITE } from "@/lib/site";
-import { sendEmail } from "@/lib/notify/email";
+import { type EmailAttachment, sendEmail } from "@/lib/notify/email";
 import { createServiceClient } from "@/lib/supabase/service";
-import { type InvoiceData, type InvoiceLabels, renderInvoice } from "./invoice";
+import { type InvoiceData, type InvoiceLabels, invoicePdf, renderInvoice } from "./invoice";
 
 // E-mails for parts orders, sent after MobilePay has confirmed the payment:
 // an order confirmation (customer and admins) once the money is reserved,
@@ -17,12 +17,21 @@ type OrderRow = {
   buyer_company: string | null; buyer_cvr: string | null; ship_address: string | null; ship_postcode: string | null; ship_city: string | null;
   shipping_ore: number; total_ore: number; invoice_no: number | null; invoiced_at: string | null; created_at: string;
   vat_bp: number | null; shipping_carrier: string | null; reverse_charge: boolean; buyer_vat_no: string | null;
+  track_token: string; tracking: string | null;
 };
-const ORDER_COLS = "id, reference, customer_id, delivery, contact_name, contact_phone, contact_email, bill_address, bill_postcode, bill_city, buyer_company, buyer_cvr, ship_address, ship_postcode, ship_city, shipping_ore, total_ore, invoice_no, invoiced_at, created_at, vat_bp, shipping_carrier, reverse_charge, buyer_vat_no";
+const ORDER_COLS = "id, reference, customer_id, delivery, contact_name, contact_phone, contact_email, bill_address, bill_postcode, bill_city, buyer_company, buyer_cvr, ship_address, ship_postcode, ship_city, shipping_ore, total_ore, invoice_no, invoiced_at, created_at, vat_bp, shipping_carrier, reverse_charge, buyer_vat_no, track_token, tracking";
 
 function siteUrl(): string {
   return (process.env.NEXT_PUBLIC_SITE_URL || "https://repairnearme.dk").replace(/\/$/, "");
 }
+
+/** The order tracker, opened from an e-mail without signing in (reference + secret token). */
+export function trackerUrl(order: { reference: string; track_token: string }, locale: "da" | "en"): string {
+  return `${siteUrl()}/${locale}/parts/orders/${encodeURIComponent(order.reference)}?t=${order.track_token}`;
+}
+
+/** File name of an invoice PDF. */
+export const invoiceFileName = (no: number | string) => `faktura-${no}.pdf`;
 
 export async function invoiceLabels(locale: "da" | "en"): Promise<InvoiceLabels> {
   const t = await getTranslations({ locale, namespace: "PartsInvoice" });
@@ -93,14 +102,18 @@ async function send(db: Db, orderId: string, kind: "confirmation" | "invoice"): 
   }
   const t = await getTranslations({ locale: who.locale, namespace: "PartsInvoice" });
   const doc = renderInvoice(loaded.data, await invoiceLabels(who.locale), who.locale);
-  const link = `${siteUrl()}/${who.locale}/parts/order?id=${orderId}`;
+  const link = trackerUrl(loaded.order, who.locale);
   const intro = kind === "invoice" ? t("invoiceIntro", { name: loaded.order.contact_name }) : t("confirmIntro", { name: loaded.order.contact_name });
   const outro = `${t("seeOrder")}: ${link}`;
   const subject = kind === "invoice" ? t("invoiceSubject", { no: String(loaded.order.invoice_no ?? claimed) }) : t("confirmSubject", { ref: loaded.order.reference });
   const html = doc.html.replace('<div style="max-width:680px;margin:0 auto;padding:24px;background:#ffffff">',
     `<div style="max-width:680px;margin:0 auto;padding:24px;background:#ffffff"><p>${escapeHtml(intro)}</p>`)
     .replace("</div></body>", `<p><a href="${link}">${escapeHtml(t("seeOrder"))}</a></p></div></body>`);
-  const result = await sendEmail(who.email, subject, `${intro}\n\n${doc.text}\n\n${outro}`, html);
+  // The invoice also goes as a PDF file.
+  const files: EmailAttachment[] = kind === "invoice" && loaded.data.invoiceNo
+    ? [{ filename: invoiceFileName(loaded.data.invoiceNo), content: await invoicePdf(loaded.data, await invoiceLabels(who.locale), who.locale), contentType: "application/pdf" }]
+    : [];
+  const result = await sendEmail(who.email, subject, `${intro}\n\n${doc.text}\n\n${outro}`, html, files);
   if (result.status !== "sent") {
     console.error("parts mail", kind, result.status, result.error);
     await db.rpc("parts_mail_unclaim", { p_order: orderId, p_kind: kind });
@@ -186,7 +199,7 @@ async function sendReturn(db: Db, returnId: string, kind: "request" | "decision"
     return;
   }
   const t = await getTranslations({ locale: who.locale, namespace: "PartsReturns" });
-  const link = `${siteUrl()}/${who.locale}/parts/order?id=${order.id}`;
+  const link = trackerUrl(order, who.locale);
   const c = SITE.company;
   const vars = { ref: ret.reference, order: order.reference, name: order.contact_name };
   let subject: string;
@@ -240,4 +253,89 @@ export async function sendReturnMails(returnId: string): Promise<void> {
   } catch (e) {
     console.error("parts return mail", e instanceof Error ? e.message : "error");
   }
+}
+
+// ---------------------------------------------------------------------------
+// Order steps: one e-mail at each main step (sent, ready for pickup,
+// delivered/picked up, cancelled), each claimed once in the database.
+// ---------------------------------------------------------------------------
+
+type EventRow = { id: number; status: string };
+const STEP_MAILS = ["shipped", "ready", "completed", "cancelled"] as const;
+type StepMail = (typeof STEP_MAILS)[number];
+
+/** Sends the e-mail for every step of the order not yet e-mailed. Safe to call again and again. */
+export async function sendPartsStepMails(orderId: string): Promise<void> {
+  const db = createServiceClient();
+  if (!db) return;
+  try {
+    const { data } = await db.from("parts_order_events").select("id, status").eq("order_id", orderId).is("mailed_at", null).order("id");
+    for (const ev of (data ?? []) as EventRow[]) {
+      if (!(STEP_MAILS as readonly string[]).includes(ev.status)) continue;
+      const { data: claimed, error } = await db.rpc("parts_event_mail_claim", { p_event: ev.id });
+      if (error || claimed !== true) continue;
+      const ok = await sendStep(db, orderId, ev.status as StepMail);
+      if (!ok) await db.rpc("parts_event_mail_unclaim", { p_event: ev.id });
+    }
+  } catch (e) {
+    console.error("parts step mail", e instanceof Error ? e.message : "error");
+  }
+}
+
+async function sendStep(db: Db, orderId: string, step: StepMail): Promise<boolean> {
+  const { data: o } = await db.from("parts_orders").select(`${ORDER_COLS}, shipping_carrier_code`).eq("id", orderId).maybeSingle();
+  const order = o as (OrderRow & { shipping_carrier_code: string | null }) | null;
+  if (!order) return true;
+  const who = await customerContact(db, order);
+  if (!who.email) {
+    console.error("parts step mail", "no customer e-mail");
+    return true;
+  }
+  const t = await getTranslations({ locale: who.locale, namespace: "PartsTrack" });
+  let trackLink = "";
+  if (step === "shipped" && order.tracking && order.shipping_carrier_code) {
+    const { data: c } = await db.from("parts_carriers").select("tracking_url").eq("code", order.shipping_carrier_code).maybeSingle();
+    const tpl = (c as { tracking_url: string | null } | null)?.tracking_url;
+    if (tpl) trackLink = tpl.replace("{tracking}", encodeURIComponent(order.tracking.replace(/\s+/g, "")));
+  }
+  const c = SITE.company;
+  const vars = {
+    ref: order.reference, name: order.contact_name, carrier: order.shipping_carrier ?? "", tracking: order.tracking ?? "—",
+    shop: `${c.name}, ${c.street}, ${c.postcode} ${c.city}`,
+  };
+  const subject = t(`mail.${step}Subject`, vars);
+  const lines = [t(`mail.${step}Text`, vars)];
+  if (trackLink) lines.push(`${t("mail.followParcel")}: ${trackLink}`);
+  lines.push("", `${t("mail.seeOrder")}: ${trackerUrl(order, who.locale)}`);
+  const result = await sendEmail(who.email, subject, lines.join("\n"));
+  if (result.status !== "sent") {
+    console.error("parts step mail", step, result.status, result.error);
+    return result.status === "skipped";
+  }
+  return true;
+}
+
+/** Admin: send the invoice e-mail (with the PDF) again. Only once there is an invoice. */
+export async function resendPartsInvoice(orderId: string): Promise<boolean> {
+  const db = createServiceClient();
+  if (!db) return false;
+  const base = await db.from("parts_orders").select(ORDER_COLS).eq("id", orderId).maybeSingle();
+  const order = base.data as OrderRow | null;
+  if (!order?.invoice_no) return false;
+  const who = await customerContact(db, order);
+  const loaded = await loadInvoiceData(db, orderId, who.locale);
+  if (!loaded || !who.email) return false;
+  const labels = await invoiceLabels(who.locale);
+  const t = await getTranslations({ locale: who.locale, namespace: "PartsInvoice" });
+  const doc = renderInvoice(loaded.data, labels, who.locale);
+  const link = trackerUrl(order, who.locale);
+  const intro = t("invoiceIntro", { name: order.contact_name });
+  const html = doc.html.replace('<div style="max-width:680px;margin:0 auto;padding:24px;background:#ffffff">',
+    `<div style="max-width:680px;margin:0 auto;padding:24px;background:#ffffff"><p>${escapeHtml(intro)}</p>`)
+    .replace("</div></body>", `<p><a href="${link}">${escapeHtml(t("seeOrder"))}</a></p></div></body>`);
+  const pdf = await invoicePdf(loaded.data, labels, who.locale);
+  const r = await sendEmail(who.email, t("invoiceSubject", { no: String(order.invoice_no) }), `${intro}\n\n${doc.text}\n\n${t("seeOrder")}: ${link}`, html,
+    [{ filename: invoiceFileName(order.invoice_no), content: pdf, contentType: "application/pdf" }]);
+  if (r.status !== "sent") console.error("parts invoice resend", r.status, r.error);
+  return r.status === "sent";
 }

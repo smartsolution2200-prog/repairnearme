@@ -9,6 +9,7 @@ import { createClient } from "@/lib/supabase/server";
 import { toPartType } from "@/lib/parts/part-types";
 import { AddToCart, CartLink } from "./Cart";
 import { CategoryView } from "./CategoryView";
+import { InstantSearch } from "./InstantSearch";
 import { type Cat, PictureTile, stockLabel } from "./ui";
 import Icon from "@/components/site/Icon";
 
@@ -44,7 +45,10 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
   const cat = typeof sp.cat === "string" && /^[A-Za-z0-9_-]{1,40}$/.test(sp.cat) ? sp.cat : "";
   const page = Math.max(1, Math.min(500, Number(sp.page) || 1));
   const supabase = await createClient();
-  const { data: pub } = await supabase.rpc("parts_shop_public");
+  const [{ data: pub }, { data: own }] = await Promise.all([
+    supabase.rpc("parts_shop_public"),
+    supabase.from("parts_shop_settings").select("enabled").maybeSingle(),
+  ]);
   const shop = (pub as { ready: boolean }[] | null)?.[0];
   if (!shop?.ready) {
     return (
@@ -57,7 +61,6 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
       </>
     );
   }
-  const { data: own } = await supabase.from("parts_shop_settings").select("enabled").maybeSingle();
   const preview = own !== null && own.enabled === false;
   const info = shop as unknown as { pickup_enabled: boolean; shipping_enabled: boolean; shipping_ore: number; seller_name: string | null; free_shipping_from_ore: number | null };
   // "Free shipping over X kr" (the limit is set in EUR on /admin/parts; the database gives it in kr).
@@ -124,12 +127,7 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
         </div>
       ) : null}
       {items[0]?.trade ? <p className="alert-info">{t("tradeNote")}</p> : null}
-      <form method="get" role="search" className="flex max-w-2xl gap-2">
-        {cat ? <input type="hidden" name="cat" value={cat} /> : null}
-        <label className="sr-only" htmlFor="parts-q">{t("search")}</label>
-        <input id="parts-q" name="q" defaultValue={q} placeholder={t("searchPlaceholder")} className="field flex-1" />
-        <button type="submit" className="btn-primary">{t("search")}</button>
-      </form>
+      <InstantSearch id="parts-q" defaultValue={q} placeholder={t("searchPlaceholder")} label={t("search")} button={t("search")} />
       {landing && tabs.length ? (
         <section aria-labelledby="parts-brands" className="flex flex-col gap-4">
           <div>

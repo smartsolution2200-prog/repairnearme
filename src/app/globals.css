@@ -179,6 +179,50 @@ body {
   border-radius: 4px;
 }
 
+/*
+ * Everything clickable looks clickable: a hand cursor, a visible change on
+ * hover, and the focus ring above for the keyboard. In the base layer, so a
+ * component's own hover classes still win.
+ */
+@layer base {
+  a[href],
+  button:not(:disabled),
+  [role="button"],
+  [role="tab"],
+  summary,
+  label[for],
+  select:not(:disabled),
+  input:is([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="file"]):not(:disabled) {
+    cursor: pointer;
+  }
+  /* Plain text links (no button, card or tile look): underline on hover. */
+  a[href]:not([class*="btn"], [class*="rounded"], [class*="surface"], [class*="border"], .group, [role="tab"]):hover {
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+  /* Cards and tiles that are links: lift a little with a soft shadow. */
+  a[href]:is(.surface, .rounded-card, .rounded-xl, .rounded-2xl):not([class*="btn"]) {
+    transition-property: color, background-color, border-color, box-shadow, transform;
+    transition-duration: 150ms;
+  }
+  a[href]:is(.surface, .rounded-card, .rounded-xl, .rounded-2xl):not([class*="btn"]):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -12px rgb(32 28 28 / 0.35);
+  }
+  /* Table rows (admin lists): a light band under the pointer. */
+  tbody tr:hover {
+    background-color: rgb(229 25 95 / 0.05);
+  }
+  /* Form fields: a clear border on hover and focus. */
+  :is(input:not([type="checkbox"], [type="radio"], [type="hidden"]), select, textarea):hover:not(:disabled, :focus) {
+    border-color: rgb(45 42 42 / 0.45);
+  }
+  :is(input, select, textarea):focus-visible {
+    border-color: var(--color-primary);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

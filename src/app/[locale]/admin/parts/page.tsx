@@ -5,7 +5,8 @@ import { AdminShell } from "@/lib/admin/page-shell";
 import { createClient } from "@/lib/supabase/server";
 import { formatKr } from "@/lib/partners/services";
 import { AutoRefresh, PendingButton } from "@/components/site/PendingButton";
-import { deletePartsKeys, savePartsCategories, savePartsKeys, savePartsSettings, syncPartsNow, updatePartsOrder, updatePartsReturn } from "@/lib/parts/actions";
+import { deletePartsKeys, savePartsCategories, savePartsKeys, savePartsSettings, syncPartsNow, resendPartsInvoiceAction, savePartsCarrier, updatePartsOrder, updatePartsReturn } from "@/lib/parts/actions";
+import { nextOrderSteps } from "@/lib/parts/steps";
 import { isSyncRunning } from "@/lib/parts/server";
 import WebshopToggle from "@/components/admin/WebshopToggle";
 
@@ -34,29 +35,31 @@ type Settings = {
 type Order = { id: string; reference: string; status: string; delivery: string; total_ore: number; contact_name: string; contact_phone: string;
   ship_address: string | null; ship_postcode: string | null; ship_city: string | null; supplier_order_ref: string | null; created_at: string;
   ship_country: string; shipping_carrier: string | null; reverse_charge: boolean; buyer_vat_no: string | null; buyer_company: string | null;
+  shipping_carrier_code: string | null; tracking: string | null; invoice_no: number | null;
   items: { name: string; sku: string | null; supplier_id: string; quantity: number }[] };
 
-const NEXT: Record<string, string[]> = { paid: ["ordered", "cancelled"], ordered: ["ready", "shipped", "cancelled"], ready: ["completed", "cancelled"], shipped: ["completed", "cancelled"], awaiting_payment: ["cancelled"] };
 
 async function Body({ locale, searchParams }: { locale: "da" | "en"; searchParams: SP }) {
   const t = await getTranslations({ locale, namespace: "AdminParts" });
   const tp = await getTranslations({ locale, namespace: "Parts" });
   const sp = await searchParams;
   const supabase = await createClient();
-  const [st, keys, shops, cats, orders, count] = await Promise.all([
+  const [st, keys, shops, cats, orders, count, carriers] = await Promise.all([
     supabase.from("parts_shop_settings").select("*").maybeSingle(),
     supabase.rpc("admin_parts_credentials_status"),
     supabase.from("partners").select("id, display_name").eq("status", "approved").order("display_name"),
     // Models (depth 3) are left out: ticking a series sells all its models.
     supabase.from("parts_categories").select("id, name, depth, selected").lte("depth", 2).order("position").limit(3000),
-    supabase.from("parts_orders").select("id, reference, status, delivery, total_ore, contact_name, contact_phone, ship_address, ship_postcode, ship_city, supplier_order_ref, created_at, ship_country, shipping_carrier, reverse_charge, buyer_vat_no, buyer_company, items:parts_order_items(name, sku, supplier_id, quantity)")
+    supabase.from("parts_orders").select("id, reference, status, delivery, total_ore, contact_name, contact_phone, ship_address, ship_postcode, ship_city, supplier_order_ref, created_at, ship_country, shipping_carrier, reverse_charge, buyer_vat_no, buyer_company, shipping_carrier_code, tracking, invoice_no, items:parts_order_items(name, sku, supplier_id, quantity)")
       .neq("status", "completed").neq("status", "cancelled").order("created_at", { ascending: false }).limit(50),
     supabase.from("parts_products").select("id", { count: "exact", head: true }).eq("active", true),
+    supabase.from("parts_carriers").select("code, name, booking_url").order("position"),
   ]);
   const s = st.data as Settings | null;
+  const carrierList = (carriers.data ?? []) as { code: string; name: string; booking_url: string | null }[];
   const key = (keys.data as { key_hint: string | null; connected: boolean }[] | null)?.[0];
   const syncing = isSyncRunning(s?.last_sync_note);
-  const notice = ["saved", "keys", "cats", "sync", "connect", "order", "ret", "shop"].map((k) => (typeof sp[k] === "string" ? `${k}.${sp[k]}` : null)).find(Boolean);
+  const notice = ["saved", "keys", "cats", "sync", "connect", "order", "ret", "shop", "carrier"].map((k) => (typeof sp[k] === "string" ? `${k}.${sp[k]}` : null)).find(Boolean);
   const when = new Intl.DateTimeFormat(locale === "da" ? "da-DK" : "en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Copenhagen" });
   const label = "flex flex-col gap-1 text-sm font-semibold";
   return (
@@ -99,18 +102,17 @@ async function Body({ locale, searchParams }: { locale: "da" | "en"; searchParam
           <label className={label}>{t("rate")}<input name="rate" inputMode="decimal" defaultValue={s?.eur_dkk ?? ""} className="field" /></label>
           <label className={label}>{t("vat")}<input name="vat" inputMode="decimal" defaultValue={s ? s.vat_bp / 100 : 25} className="field" /></label>
           <span className="hidden sm:block" />
-          <label className={label}>{t("shippingKr")}<input name="shippingKr" inputMode="decimal" defaultValue={s?.shipping_ore != null ? s.shipping_ore / 100 : ""} className="field" /></label>
-          <label className={label}>{t("carrier")}<input name="carrier" maxLength={40} defaultValue={s?.shipping_carrier ?? "UPS"} className="field" /></label>
-          <label className={label}>{t("freeShippingEur")}<input name="freeShippingEur" inputMode="decimal" defaultValue={s?.free_shipping_from_eur ?? ""} className="field" />
-            <span className="text-xs font-normal text-muted">{s?.free_shipping_from_eur && s.eur_dkk ? t("freeShippingKr", { kr: formatKr(Math.ceil(s.free_shipping_from_eur * s.eur_dkk * 100), locale) }) : t("freeShippingHelp")}</span></label>
-          <label className={label}>{t("euShippingKr")}<input name="euShippingKr" inputMode="decimal" defaultValue={s?.eu_shipping_ore != null ? s.eu_shipping_ore / 100 : ""} className="field" />
-            <span className="text-xs font-normal text-muted">{t("euShippingHelp")}</span></label>
+          {/* Shipping prices now live per carrier (below); the old single values are kept as they are. */}
+          <input type="hidden" name="shippingKr" value={s?.shipping_ore != null ? s.shipping_ore / 100 : ""} />
+          <input type="hidden" name="carrier" value={s?.shipping_carrier ?? ""} />
+          <input type="hidden" name="freeShippingEur" value={s?.free_shipping_from_eur ?? ""} />
+          <input type="hidden" name="euShippingKr" value={s?.eu_shipping_ore != null ? s.eu_shipping_ore / 100 : ""} />
+          {s?.shipping_enabled ? <input type="hidden" name="shipping" value="on" /> : null}
           <label className="flex items-center gap-2"><input type="checkbox" name="reverseCharge" defaultChecked={s?.reverse_charge_enabled} />{t("reverseCharge")}</label>
           <label className={label}>{t("returnDays")}<input name="returnDays" inputMode="numeric" defaultValue={s?.return_days ?? 14} className="field" /></label>
           <label className="flex items-center gap-2"><input type="checkbox" name="ending9" defaultChecked={s?.price_ending_9} />{t("ending9")}</label>
           <label className="flex items-center gap-2"><input type="checkbox" name="pickup" defaultChecked={s?.pickup_enabled ?? true} />{t("pickup")}</label>
-          <label className="flex items-center gap-2"><input type="checkbox" name="shipping" defaultChecked={s?.shipping_enabled} />{t("shipping")}</label>
-          <span />
+          <a href="#ms-carriers" className="link self-center text-sm">{t("carriersLink")}</a>
           <label className={label}>{t("consumerName")}<input name="consumerName" defaultValue={s?.consumer_name ?? ""} className="field" /></label>
           <label className={label}>{t("baseUrl")}<input name="baseUrl" type="url" defaultValue={s?.supplier_base_url ?? ""} className="field" /></label>
           <p className="text-sm text-muted sm:col-span-2">{t("priceHelp")}</p>
@@ -141,36 +143,115 @@ async function Body({ locale, searchParams }: { locale: "da" | "en"; searchParam
 
       <ReturnsAdmin locale={locale} />
 
+      <Carriers locale={locale} />
+
       <section aria-labelledby="ms-orders" className="flex flex-col gap-3">
         <h2 id="ms-orders" className="text-lg font-semibold">{t("ordersHeading")}</h2>
         <p className="text-sm text-muted">{t("ordersHelp")}</p>
         {((orders.data ?? []) as Order[]).length ? (
           <ul className="flex flex-col gap-3">
-            {((orders.data ?? []) as Order[]).map((o) => (
-              <li key={o.id} className="surface flex flex-col gap-2 p-4">
-                <p className="font-semibold">{o.reference} · {tp(`status.${o.status as "paid"}`)} · {formatKr(o.total_ore, locale)}</p>
-                <p className="text-sm">{o.buyer_company ? `${o.buyer_company} · ` : ""}{o.contact_name} · {o.contact_phone} · {o.delivery === "shipping" ? `${o.shipping_carrier ?? t("shipping")}: ${o.ship_address}, ${o.ship_postcode} ${o.ship_city}${o.ship_country !== "DK" ? `, ${o.ship_country}` : ""}` : t("pickup")}</p>
-                {o.reverse_charge ? <p className="text-sm font-semibold">{t("reverseChargeOrder", { vat: o.buyer_vat_no ?? "" })}</p> : null}
-                <ul className="text-sm">
-                  {o.items.map((i) => <li key={i.supplier_id}>{i.quantity} × {i.name} {i.sku ? `(SKU ${i.sku})` : ""}</li>)}
-                </ul>
-                {o.supplier_order_ref ? <p className="text-sm">{t("supplierRef")}: {o.supplier_order_ref}</p> : null}
-                {(NEXT[o.status] ?? []).length ? (
-                  <form action={updatePartsOrder} className="flex flex-wrap items-end gap-2">
-                    <input type="hidden" name="locale" value={locale} /><input type="hidden" name="orderId" value={o.id} />
-                    {o.status === "paid" ? <label className={label}>{t("supplierRef")}<input name="supplierRef" className="field" /></label> : null}
-                    {o.status === "ordered" && o.delivery === "shipping" ? <label className={label}>{t("tracking")}<input name="tracking" className="field" /></label> : null}
-                    {(NEXT[o.status] ?? []).map((n) => (
-                      <PendingButton key={n} name="status" value={n} pendingLabel={t("working")} className={n === "cancelled" ? "btn-outline" : "btn-primary"}>{t(`to.${n as "ordered"}`)}</PendingButton>
-                    ))}
-                  </form>
-                ) : null}
-              </li>
-            ))}
+            {((orders.data ?? []) as Order[]).map((o) => {
+              const delivery = o.delivery === "shipping" ? "shipping" : "pickup";
+              const next = nextOrderSteps(o.status, delivery);
+              const shipStep = delivery === "shipping" && (o.status === "packed" || o.status === "shipped");
+              const booking = carrierList.find((c) => c.code === o.shipping_carrier_code)?.booking_url;
+              return (
+                <li key={o.id} className="surface flex flex-col gap-2 p-4">
+                  <p className="font-semibold">{o.reference} · {tp(`status.${o.status as "paid"}`)} · {formatKr(o.total_ore, locale)}</p>
+                  <p className="text-sm">{o.buyer_company ? `${o.buyer_company} · ` : ""}{o.contact_name} · {o.contact_phone} · {o.delivery === "shipping" ? `${o.shipping_carrier ?? t("shipping")}: ${o.ship_address}, ${o.ship_postcode} ${o.ship_city}${o.ship_country !== "DK" ? `, ${o.ship_country}` : ""}` : t("pickup")}</p>
+                  {o.reverse_charge ? <p className="text-sm font-semibold">{t("reverseChargeOrder", { vat: o.buyer_vat_no ?? "" })}</p> : null}
+                  <ul className="text-sm">
+                    {o.items.map((i) => <li key={i.supplier_id}>{i.quantity} × {i.name} {i.sku ? `(SKU ${i.sku})` : ""}</li>)}
+                  </ul>
+                  {o.supplier_order_ref ? <p className="text-sm">{t("supplierRef")}: {o.supplier_order_ref}</p> : null}
+                  {o.tracking ? <p className="text-sm">{t("tracking")}: {o.tracking}</p> : null}
+                  {next.length || shipStep ? (
+                    <form action={updatePartsOrder} className="flex flex-wrap items-end gap-2">
+                      <input type="hidden" name="locale" value={locale} /><input type="hidden" name="orderId" value={o.id} />
+                      {o.status === "paid" || o.status === "ordered" ? <label className={label}>{t("supplierRef")}<input name="supplierRef" maxLength={100} defaultValue={o.supplier_order_ref ?? ""} className="field" /></label> : null}
+                      {shipStep ? (
+                        <>
+                          <label className={label}>{t("carrierLabel")}
+                            <select name="carrier" defaultValue={o.shipping_carrier_code ?? ""} className="field" required={o.status === "packed"}>
+                              <option value="">—</option>
+                              {carrierList.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}
+                            </select></label>
+                          <label className={label}>{t("tracking")}<input name="tracking" maxLength={60} pattern="[A-Za-z0-9][A-Za-z0-9 \-]{2,59}" defaultValue={o.tracking ?? ""} className="field" /></label>
+                        </>
+                      ) : null}
+                      {next.map((n, i) => (
+                        <PendingButton key={n} name="status" value={n} pendingLabel={t("working")} className={n === "cancelled" ? "btn-outline" : i === 0 ? "btn-primary" : "btn-secondary"}>{t(`to.${n as "ordered"}`)}</PendingButton>
+                      ))}
+                      {o.status === "shipped" ? <PendingButton name="status" value="shipped" pendingLabel={t("working")} className="btn-outline">{t("saveTracking")}</PendingButton> : null}
+                    </form>
+                  ) : null}
+                  <div className="flex flex-wrap items-center gap-3 text-sm">
+                    <a href={`/${locale}/admin/parts/slip?id=${o.id}`} target="_blank" rel="noopener" className="link">{t("packingSlip")}</a>
+                    {shipStep && booking ? <a href={booking} target="_blank" rel="noopener noreferrer" className="link">{t("bookLabel")}</a> : null}
+                    <a href={`/${locale}/parts/orders/${encodeURIComponent(o.reference)}`} className="link">{t("trackerLink")}</a>
+                    {o.invoice_no ? (
+                      <form action={resendPartsInvoiceAction}>
+                        <input type="hidden" name="locale" value={locale} /><input type="hidden" name="orderId" value={o.id} />
+                        <PendingButton className="link" pendingLabel={t("working")}>{t("resendInvoice", { no: o.invoice_no })}</PendingButton>
+                      </form>
+                    ) : null}
+                  </div>
+                </li>
+              );
+            })}
           </ul>
         ) : <p className="text-muted">{t("noOrders")}</p>}
       </section>
     </>
+  );
+}
+
+type Carrier = { code: string; name: string; price_dk_ore: number | null; price_eu_ore: number | null; free_from_eur: number | null; active: boolean;
+  tracking_url: string | null; booking_url: string | null };
+
+/** Shipping carriers: prices for Denmark and the EU, free-shipping limit, on/off. */
+async function Carriers({ locale }: { locale: "da" | "en" }) {
+  const t = await getTranslations({ locale, namespace: "AdminParts" });
+  const supabase = await createClient();
+  const { data } = await supabase.from("parts_carriers").select("code, name, price_dk_ore, price_eu_ore, free_from_eur, active, tracking_url, booking_url").order("position");
+  const list = (data ?? []) as Carrier[];
+  const label = "flex flex-col gap-1 text-sm font-semibold";
+  const kr = (o: number | null) => (o === null ? "" : String(o / 100));
+  const row = (c: Carrier | null) => (
+    <form action={savePartsCarrier} className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <input type="hidden" name="locale" value={locale} />
+      {c ? <input type="hidden" name="code" value={c.code} /> : (
+        <label className={label}>{t("carrierCode")}<input name="code" required pattern="[a-z0-9_\-]{2,20}" maxLength={20} className="field" /></label>
+      )}
+      <label className={label}>{t("carrierName")}<input name="name" required maxLength={40} defaultValue={c?.name ?? ""} className="field" /></label>
+      <label className={label}>{t("carrierPriceDk")}<input name="priceDk" inputMode="decimal" defaultValue={kr(c?.price_dk_ore ?? null)} className="field" /></label>
+      <label className={label}>{t("carrierPriceEu")}<input name="priceEu" inputMode="decimal" defaultValue={kr(c?.price_eu_ore ?? null)} className="field" /></label>
+      <label className={label}>{t("carrierFree")}<input name="freeFromEur" inputMode="decimal" defaultValue={c?.free_from_eur ?? ""} className="field" /></label>
+      <label className={`${label} col-span-2`}>{t("carrierTrackingUrl")}<input name="trackingUrl" type="url" maxLength={300} defaultValue={c?.tracking_url ?? ""} className="field" /></label>
+      <label className={`${label} col-span-2`}>{t("carrierBookingUrl")}<input name="bookingUrl" type="url" maxLength={300} defaultValue={c?.booking_url ?? ""} className="field" /></label>
+      <label className="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" name="active" defaultChecked={c?.active ?? false} />{t("carrierActive")}</label>
+      <div className="col-span-2 flex flex-wrap items-center gap-3 sm:col-span-3">
+        <PendingButton className="btn-primary" pendingLabel={t("working")}>{c ? t("carrierSave") : t("carrierAdd")}</PendingButton>
+        {c?.booking_url ? <a href={c.booking_url} target="_blank" rel="noopener noreferrer" className="link text-sm">{t("bookLabel")}</a> : null}
+      </div>
+    </form>
+  );
+  return (
+    <section aria-labelledby="ms-carriers" className="surface flex flex-col gap-4 p-4">
+      <h2 id="ms-carriers" className="text-lg font-semibold">{t("carriersHeading")}</h2>
+      <p className="text-sm text-muted">{t("carriersHelp")}</p>
+      {list.map((c) => (
+        <div key={c.code} className="flex flex-col gap-2 border-t border-border pt-4">
+          <p className="flex items-center gap-2 font-semibold">{c.name}
+            <span className={c.active ? "badge-success" : "badge-neutral"}>{c.active ? t("carrierOn") : t("carrierOff")}</span></p>
+          {row(c)}
+        </div>
+      ))}
+      <details className="border-t border-border pt-4">
+        <summary className="font-semibold">{t("carrierNew")}</summary>
+        <div className="pt-3">{row(null)}</div>
+      </details>
+    </section>
   );
 }
 
