@@ -292,14 +292,19 @@ async function TrustBar({ locale }: { locale: Locale }) {
   ];
   return (
     <section aria-label={t("label")} className={`${section} -mt-10 sm:-mt-16`}>
-      <ul className="grid gap-x-6 gap-y-5 rounded-card border border-border bg-background px-5 py-6 shadow-[0_10px_30px_-18px_rgba(45,42,42,0.35)] sm:grid-cols-2 sm:px-8 lg:grid-cols-5">
-        {items.map((i) => (
-          <li key={i.icon} className="flex items-start gap-3">
+      {/* Phone: one list with lines between rows. Tablet: two columns with lines
+          between rows. Desktop: five equal columns with thin vertical lines. */}
+      <ul className="grid rounded-card border border-border bg-background px-5 shadow-[0_10px_30px_-18px_rgba(45,42,42,0.35)] sm:grid-cols-2 sm:gap-x-8 sm:px-6 lg:grid-cols-5 lg:gap-x-0 lg:px-2 lg:py-5">
+        {items.map((i, n) => (
+          <li
+            key={i.icon}
+            className={`flex items-center gap-3 py-4 ${n > 0 ? "border-t border-border" : ""} ${n === 1 ? "sm:border-t-0" : ""} ${n === items.length - 1 ? "sm:col-span-2 lg:col-span-1" : ""} lg:border-t-0 lg:px-5 lg:py-1 ${n > 0 ? "lg:border-l" : ""}`}
+          >
             <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-card text-ink">
               <Icon name={i.icon} className="h-5 w-5" />
             </span>
             <span className="min-w-0">
-              <span className="block font-semibold leading-6 text-ink">{i.title}</span>
+              <span className="block text-[0.95rem] font-semibold leading-6 text-ink">{i.title}</span>
               <span className="block text-sm leading-5 text-muted">{i.body}</span>
             </span>
           </li>
