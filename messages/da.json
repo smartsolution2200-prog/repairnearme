@@ -3003,7 +3003,10 @@
         "tracking": "Sporingsnummeret ser forkert ud (3-60 tegn: bogstaver, tal, mellemrum og bindestreg).",
         "carrier": "Vælg fragtfirma, før ordren markeres som sendt.",
         "resent": "Fakturaen er sendt igen til kunden.",
-        "resend_failed": "Fakturaen kunne ikke sendes igen. Tjek e-mail-opsætningen."
+        "resend_failed": "Fakturaen kunne ikke sendes igen. Tjek e-mail-opsætningen.",
+        "direct_tracking": "Skriv leverandørens fragtfirma og sporingsnummer, før ordren markeres som sendt.",
+        "direct_saved": "Direkte forsendelse er gemt.",
+        "direct_failed": "Direkte forsendelse kunne ikke gemmes. Den kan kun ændres, før delene er modtaget eller pakket."
       },
       "ret": {
         "saved": "Returen er opdateret.",
@@ -3054,6 +3057,21 @@
     "saveTracking": "Gem sporing",
     "packingSlip": "Pakkeseddel",
     "bookLabel": "Book label hos fragtfirmaet",
+    "directDefault": "Nye ordrer: send direkte fra MobileSentrix til kunden",
+    "directDefaultHelp": "Hver linje i en ordre med forsendelse er sat til direkte forsendelse fra start. Fjern fluebenet ved en linje, der kommer fra en anden leverandør eller vores eget lager – den sender vi selv. Afhentningsordrer sendes aldrig direkte.",
+    "directLegend": "Linjer, der sendes direkte fra MobileSentrix",
+    "directTick": "Send direkte fra MobileSentrix",
+    "directSave": "Gem valg af direkte forsendelse",
+    "directBadge": "sendes direkte fra MobileSentrix",
+    "toSupplier": "Til MobileSentrix ({mode})",
+    "directAll": "hele ordren sendes direkte",
+    "directSome": "kun disse linjer – resten sender vi selv",
+    "shipTo": "Leveringsadresse (kundens)",
+    "copy": "Kopiér",
+    "copyAll": "Kopiér hele adressen",
+    "copied": "Kopieret",
+    "directCarrier": "Leverandørens fragtfirma",
+    "directTracking": "Leverandørens sporingsnummer",
     "trackerLink": "Kundens ordreside",
     "resendInvoice": "Send faktura {no} igen",
     "carriersHeading": "Fragtfirmaer",
@@ -3078,7 +3096,8 @@
     "slipDelivery": "Levering",
     "slipItem": "Reservedel",
     "slipQty": "Antal",
-    "slipTotal": "{count, plural, one {# del i alt} other {# dele i alt}}"
+    "slipTotal": "{count, plural, one {# del i alt} other {# dele i alt}}",
+    "slipDirect": "{count, plural, one {# linje sendes direkte fra MobileSentrix og skal ikke pakkes her.} other {# linjer sendes direkte fra MobileSentrix og skal ikke pakkes her.}}"
   },
   "Tasks": {
     "eyebrow": "Reparationsopgaver",
@@ -3679,6 +3698,10 @@
     "notYet": "ikke endnu",
     "tracking": "Sporingsnummer",
     "followParcel": "Følg pakken",
+    "directAllNote": "Delene sendes direkte fra vores leverandør til dig. Det kan tage lidt længere end fra vores eget lager.",
+    "directSomeNote": "Nogle af delene sendes direkte fra vores leverandør i en separat pakke. Det kan tage lidt længere.",
+    "directParcel": "Pakke fra leverandøren",
+    "directItem": "Sendes direkte fra leverandøren",
     "pickupAt": "Hent den hos {shop}. Husk ordrenummeret.",
     "cancelledText": "Ordren er annulleret. Har du betalt, er pengene givet tilbage til din MobilePay eller dit kort.",
     "items": "Din ordre",
@@ -3702,7 +3725,9 @@
       "completedSubject": "Ordre {ref} er afsluttet",
       "completedText": "Hej {name}\n\nDin ordre {ref} er leveret/afhentet. Tak for handlen.\nEr der noget galt med en del, kan du bede om en returnering på ordresiden.",
       "cancelledSubject": "Ordre {ref} er annulleret",
-      "cancelledText": "Hej {name}\n\nDin ordre {ref} er annulleret. Har du betalt, er pengene givet tilbage til din MobilePay eller dit kort."
+      "cancelledText": "Hej {name}\n\nDin ordre {ref} er annulleret. Har du betalt, er pengene givet tilbage til din MobilePay eller dit kort.",
+      "directAll": "Delene sendes direkte fra vores leverandør til dig.",
+      "directSome": "Nogle af delene kommer i en separat pakke direkte fra vores leverandør: {carrier}, sporingsnummer {tracking}."
     }
   }
 }

@@ -3003,7 +3003,10 @@
         "tracking": "The tracking number looks wrong (3-60 characters: letters, digits, spaces and hyphens).",
         "carrier": "Choose a carrier before marking the order as sent.",
         "resent": "The invoice was sent to the customer again.",
-        "resend_failed": "The invoice could not be sent again. Check the e-mail setup."
+        "resend_failed": "The invoice could not be sent again. Check the e-mail setup.",
+        "direct_tracking": "Enter the supplier's carrier and tracking number before marking the order as sent.",
+        "direct_saved": "Direct shipping saved.",
+        "direct_failed": "Direct shipping could not be saved. It can only change before the parts are received or packed."
       },
       "ret": {
         "saved": "Return updated.",
@@ -3054,6 +3057,21 @@
     "saveTracking": "Save tracking",
     "packingSlip": "Packing slip",
     "bookLabel": "Book a label with the carrier",
+    "directDefault": "New orders: send directly from MobileSentrix to the customer",
+    "directDefaultHelp": "Every line of a shipping order starts ticked for direct shipping. Untick a line that comes from another supplier or our own stock – we send that one ourselves. Pickup orders never ship direct.",
+    "directLegend": "Lines sent directly from MobileSentrix",
+    "directTick": "Send directly from MobileSentrix",
+    "directSave": "Save direct shipping choice",
+    "directBadge": "sent directly from MobileSentrix",
+    "toSupplier": "For MobileSentrix ({mode})",
+    "directAll": "the whole order ships direct",
+    "directSome": "only these lines – we send the rest",
+    "shipTo": "Delivery address (the customer's)",
+    "copy": "Copy",
+    "copyAll": "Copy the whole address",
+    "copied": "Copied",
+    "directCarrier": "Supplier's carrier",
+    "directTracking": "Supplier's tracking number",
     "trackerLink": "Customer's order page",
     "resendInvoice": "Send invoice {no} again",
     "carriersHeading": "Shipping carriers",
@@ -3078,7 +3096,8 @@
     "slipDelivery": "Delivery",
     "slipItem": "Part",
     "slipQty": "Qty",
-    "slipTotal": "{count, plural, one {# part in total} other {# parts in total}}"
+    "slipTotal": "{count, plural, one {# part in total} other {# parts in total}}",
+    "slipDirect": "{count, plural, one {# line ships directly from MobileSentrix and is not packed here.} other {# lines ship directly from MobileSentrix and are not packed here.}}"
   },
   "Tasks": {
     "eyebrow": "Repair tasks",
@@ -3679,6 +3698,10 @@
     "notYet": "not yet",
     "tracking": "Tracking number",
     "followParcel": "Track the parcel",
+    "directAllNote": "Your parts are sent directly from our supplier to you. This can take a little longer than from our own stock.",
+    "directSomeNote": "Some of your parts are sent directly from our supplier in a separate parcel. This can take a little longer.",
+    "directParcel": "Parcel from the supplier",
+    "directItem": "Sent directly from the supplier",
     "pickupAt": "Pick it up at {shop}. Bring the order number.",
     "cancelledText": "The order is cancelled. If you paid, the money has been returned to your MobilePay or card.",
     "items": "Your order",
@@ -3702,7 +3725,9 @@
       "completedSubject": "Order {ref} is complete",
       "completedText": "Hi {name}\n\nYour order {ref} has been delivered/picked up. Thank you for your order.\nIf something is wrong with a part, you can ask for a return on the order page.",
       "cancelledSubject": "Order {ref} is cancelled",
-      "cancelledText": "Hi {name}\n\nYour order {ref} is cancelled. If you paid, the money has been returned to your MobilePay or card."
+      "cancelledText": "Hi {name}\n\nYour order {ref} is cancelled. If you paid, the money has been returned to your MobilePay or card.",
+      "directAll": "Your parts are sent directly from our supplier to you.",
+      "directSome": "Some of your parts come in a separate parcel directly from our supplier: {carrier}, tracking number {tracking}."
     }
   }
 }

@@ -5,8 +5,9 @@ import { AdminShell } from "@/lib/admin/page-shell";
 import { createClient } from "@/lib/supabase/server";
 import { formatKr } from "@/lib/partners/services";
 import { AutoRefresh, PendingButton } from "@/components/site/PendingButton";
-import { deletePartsKeys, savePartsCategories, savePartsKeys, savePartsSettings, syncPartsNow, resendPartsInvoiceAction, savePartsCarrier, updatePartsOrder, updatePartsReturn } from "@/lib/parts/actions";
-import { nextOrderSteps } from "@/lib/parts/steps";
+import { deletePartsKeys, savePartsCategories, savePartsKeys, savePartsSettings, syncPartsNow, resendPartsInvoiceAction, savePartsCarrier, savePartsDirectDefault, savePartsDirectLines, updatePartsOrder, updatePartsReturn } from "@/lib/parts/actions";
+import { nextOrderSteps, orderDirect } from "@/lib/parts/steps";
+import CopyButton from "@/components/admin/CopyButton";
 import { isSyncRunning } from "@/lib/parts/server";
 import WebshopToggle from "@/components/admin/WebshopToggle";
 
@@ -31,12 +32,14 @@ type Settings = {
   pickup_enabled: boolean; shipping_enabled: boolean; shipping_ore: number | null; supplier_base_url: string; consumer_name: string | null;
   last_sync_at: string | null; last_sync_note: string | null;
   shipping_carrier: string; free_shipping_from_eur: number | null; eu_shipping_ore: number | null; reverse_charge_enabled: boolean; return_days: number;
+  ship_direct_default: boolean;
 };
 type Order = { id: string; reference: string; status: string; delivery: string; total_ore: number; contact_name: string; contact_phone: string;
   ship_address: string | null; ship_postcode: string | null; ship_city: string | null; supplier_order_ref: string | null; created_at: string;
   ship_country: string; shipping_carrier: string | null; reverse_charge: boolean; buyer_vat_no: string | null; buyer_company: string | null;
   shipping_carrier_code: string | null; tracking: string | null; invoice_no: number | null;
-  items: { name: string; sku: string | null; supplier_id: string; quantity: number }[] };
+  direct_carrier_code: string | null; direct_tracking: string | null;
+  items: { line: number; name: string; sku: string | null; supplier_id: string; quantity: number; direct: boolean }[] };
 
 
 async function Body({ locale, searchParams }: { locale: "da" | "en"; searchParams: SP }) {
@@ -50,7 +53,7 @@ async function Body({ locale, searchParams }: { locale: "da" | "en"; searchParam
     supabase.from("partners").select("id, display_name").eq("status", "approved").order("display_name"),
     // Models (depth 3) are left out: ticking a series sells all its models.
     supabase.from("parts_categories").select("id, name, depth, selected").lte("depth", 2).order("position").limit(3000),
-    supabase.from("parts_orders").select("id, reference, status, delivery, total_ore, contact_name, contact_phone, ship_address, ship_postcode, ship_city, supplier_order_ref, created_at, ship_country, shipping_carrier, reverse_charge, buyer_vat_no, buyer_company, shipping_carrier_code, tracking, invoice_no, items:parts_order_items(name, sku, supplier_id, quantity)")
+    supabase.from("parts_orders").select("id, reference, status, delivery, total_ore, contact_name, contact_phone, ship_address, ship_postcode, ship_city, supplier_order_ref, created_at, ship_country, shipping_carrier, reverse_charge, buyer_vat_no, buyer_company, shipping_carrier_code, tracking, invoice_no, direct_carrier_code, direct_tracking, items:parts_order_items(line, name, sku, supplier_id, quantity, direct)")
       .neq("status", "completed").neq("status", "cancelled").order("created_at", { ascending: false }).limit(50),
     supabase.from("parts_products").select("id", { count: "exact", head: true }).eq("active", true),
     supabase.from("parts_carriers").select("code, name, booking_url").order("position"),
@@ -148,21 +151,71 @@ async function Body({ locale, searchParams }: { locale: "da" | "en"; searchParam
       <section aria-labelledby="ms-orders" className="flex flex-col gap-3">
         <h2 id="ms-orders" className="text-lg font-semibold">{t("ordersHeading")}</h2>
         <p className="text-sm text-muted">{t("ordersHelp")}</p>
+        <form action={savePartsDirectDefault} className="surface flex flex-wrap items-center gap-3 p-3 text-sm">
+          <input type="hidden" name="locale" value={locale} />
+          <label className="flex items-center gap-2 font-semibold"><input type="checkbox" name="on" defaultChecked={s?.ship_direct_default ?? true} />{t("directDefault")}</label>
+          <PendingButton className="btn-secondary" pendingLabel={t("working")}>{t("save")}</PendingButton>
+          <span className="basis-full text-muted">{t("directDefaultHelp")}</span>
+        </form>
         {((orders.data ?? []) as Order[]).length ? (
           <ul className="flex flex-col gap-3">
             {((orders.data ?? []) as Order[]).map((o) => {
               const delivery = o.delivery === "shipping" ? "shipping" : "pickup";
-              const next = nextOrderSteps(o.status, delivery);
-              const shipStep = delivery === "shipping" && (o.status === "packed" || o.status === "shipped");
+              const lines = [...o.items].sort((a, b) => a.line - b.line);
+              const direct = orderDirect(delivery, lines.map((i) => i.direct));
+              const next = nextOrderSteps(o.status, delivery, direct);
+              const shipStep = delivery === "shipping" && (o.status === "packed" || o.status === "shipped" || (direct === "all" && o.status === "ordered"));
+              const canTick = delivery === "shipping" && ["awaiting_payment", "paid", "ordered"].includes(o.status);
+              const toSupplier = lines.filter((i) => i.direct);
+              const address = [o.contact_name, o.buyer_company, o.ship_address, `${o.ship_postcode ?? ""} ${o.ship_city ?? ""}`.trim(), o.ship_country, o.contact_phone].filter((v): v is string => Boolean(v));
               const booking = carrierList.find((c) => c.code === o.shipping_carrier_code)?.booking_url;
               return (
                 <li key={o.id} className="surface flex flex-col gap-2 p-4">
                   <p className="font-semibold">{o.reference} · {tp(`status.${o.status as "paid"}`)} · {formatKr(o.total_ore, locale)}</p>
                   <p className="text-sm">{o.buyer_company ? `${o.buyer_company} · ` : ""}{o.contact_name} · {o.contact_phone} · {o.delivery === "shipping" ? `${o.shipping_carrier ?? t("shipping")}: ${o.ship_address}, ${o.ship_postcode} ${o.ship_city}${o.ship_country !== "DK" ? `, ${o.ship_country}` : ""}` : t("pickup")}</p>
                   {o.reverse_charge ? <p className="text-sm font-semibold">{t("reverseChargeOrder", { vat: o.buyer_vat_no ?? "" })}</p> : null}
-                  <ul className="text-sm">
-                    {o.items.map((i) => <li key={i.supplier_id}>{i.quantity} × {i.name} {i.sku ? `(SKU ${i.sku})` : ""}</li>)}
-                  </ul>
+                  {canTick ? (
+                    <form action={savePartsDirectLines} className="flex flex-col gap-1 text-sm">
+                      <input type="hidden" name="locale" value={locale} /><input type="hidden" name="orderId" value={o.id} />
+                      <fieldset className="flex flex-col gap-1">
+                        <legend className="sr-only">{t("directLegend")}</legend>
+                        {lines.map((i) => (
+                          <label key={i.line} className="flex flex-wrap items-center gap-2">
+                            <input type="checkbox" name="direct" value={i.line} defaultChecked={i.direct} />
+                            <span>{i.quantity} × {i.name} {i.sku ? `(SKU ${i.sku})` : ""}</span>
+                            <span className="text-xs text-muted">{t("directTick")}</span>
+                          </label>
+                        ))}
+                      </fieldset>
+                      <div><PendingButton className="btn-outline" pendingLabel={t("working")}>{t("directSave")}</PendingButton></div>
+                    </form>
+                  ) : (
+                    <ul className="text-sm">
+                      {lines.map((i) => <li key={i.line}>{i.quantity} × {i.name} {i.sku ? `(SKU ${i.sku})` : ""}{delivery === "shipping" && i.direct ? <span className="text-muted"> · {t("directBadge")}</span> : null}</li>)}
+                    </ul>
+                  )}
+                  {toSupplier.length && ["awaiting_payment", "paid", "ordered"].includes(o.status) ? (
+                    <div className="flex flex-col gap-2 rounded-lg border border-border p-3 text-sm">
+                      <p className="font-semibold">{t("toSupplier", { mode: direct === "all" ? t("directAll") : t("directSome") })}</p>
+                      <ul className="flex flex-col gap-1">
+                        {toSupplier.map((i) => (
+                          <li key={i.line} className="flex flex-wrap items-center gap-2">
+                            <span>{i.quantity} × {i.sku ?? i.supplier_id}</span>
+                            <CopyButton text={i.sku ?? i.supplier_id} label={t("copy")} done={t("copied")} />
+                            <span className="text-muted">{i.name}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="font-semibold">{t("shipTo")}</p>
+                      <ul className="flex flex-col gap-1">
+                        {address.map((a, n) => (
+                          <li key={n} className="flex flex-wrap items-center gap-2"><span>{a}</span><CopyButton text={a} label={t("copy")} done={t("copied")} /></li>
+                        ))}
+                      </ul>
+                      <div><CopyButton text={address.join("\n")} label={t("copyAll")} done={t("copied")} /></div>
+                    </div>
+                  ) : null}
+                  {direct === "some" && o.direct_tracking ? <p className="text-sm">{t("directTracking")}: {carrierList.find((c) => c.code === o.direct_carrier_code)?.name ?? ""} {o.direct_tracking}</p> : null}
                   {o.supplier_order_ref ? <p className="text-sm">{t("supplierRef")}: {o.supplier_order_ref}</p> : null}
                   {o.tracking ? <p className="text-sm">{t("tracking")}: {o.tracking}</p> : null}
                   {next.length || shipStep ? (
@@ -177,6 +230,16 @@ async function Body({ locale, searchParams }: { locale: "da" | "en"; searchParam
                               {carrierList.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}
                             </select></label>
                           <label className={label}>{t("tracking")}<input name="tracking" maxLength={60} pattern="[A-Za-z0-9][A-Za-z0-9 \-]{2,59}" defaultValue={o.tracking ?? ""} className="field" /></label>
+                          {direct === "some" ? (
+                            <>
+                              <label className={label}>{t("directCarrier")}
+                                <select name="directCarrier" defaultValue={o.direct_carrier_code ?? ""} className="field" required={o.status === "packed" && !o.direct_carrier_code}>
+                                  <option value="">—</option>
+                                  {carrierList.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}
+                                </select></label>
+                              <label className={label}>{t("directTracking")}<input name="directTracking" maxLength={60} pattern="[A-Za-z0-9][A-Za-z0-9 \-]{2,59}" defaultValue={o.direct_tracking ?? ""} required={o.status === "packed" && !o.direct_tracking} className="field" /></label>
+                            </>
+                          ) : null}
                         </>
                       ) : null}
                       {next.map((n, i) => (
@@ -187,7 +250,7 @@ async function Body({ locale, searchParams }: { locale: "da" | "en"; searchParam
                   ) : null}
                   <div className="flex flex-wrap items-center gap-3 text-sm">
                     <a href={`/${locale}/admin/parts/slip?id=${o.id}`} target="_blank" rel="noopener" className="link">{t("packingSlip")}</a>
-                    {shipStep && booking ? <a href={booking} target="_blank" rel="noopener noreferrer" className="link">{t("bookLabel")}</a> : null}
+                    {shipStep && booking && direct !== "all" ? <a href={booking} target="_blank" rel="noopener noreferrer" className="link">{t("bookLabel")}</a> : null}
                     <a href={`/${locale}/parts/orders/${encodeURIComponent(o.reference)}`} className="link">{t("trackerLink")}</a>
                     {o.invoice_no ? (
                       <form action={resendPartsInvoiceAction}>

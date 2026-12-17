@@ -33,7 +33,7 @@ type SlipOrder = {
   reference: string; created_at: string; delivery: string; contact_name: string; contact_phone: string; contact_email: string | null;
   buyer_company: string | null; ship_address: string | null; ship_postcode: string | null; ship_city: string | null; ship_country: string;
   shipping_carrier: string | null; tracking: string | null; supplier_order_ref: string | null;
-  items: { line: number; name: string; sku: string | null; quantity: number }[];
+  items: { line: number; name: string; sku: string | null; quantity: number; direct: boolean }[];
 };
 
 async function Slip({ locale, searchParams }: { locale: Locale; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
@@ -43,14 +43,17 @@ async function Slip({ locale, searchParams }: { locale: Locale; searchParams: Pr
   if (!id) notFound();
   const supabase = await createClient();
   const { data } = await supabase.from("parts_orders")
-    .select("reference, created_at, delivery, contact_name, contact_phone, contact_email, buyer_company, ship_address, ship_postcode, ship_city, ship_country, shipping_carrier, tracking, supplier_order_ref, items:parts_order_items(line, name, sku, quantity)")
+    .select("reference, created_at, delivery, contact_name, contact_phone, contact_email, buyer_company, ship_address, ship_postcode, ship_city, ship_country, shipping_carrier, tracking, supplier_order_ref, items:parts_order_items(line, name, sku, quantity, direct)")
     .eq("id", id).maybeSingle();
   const o = data as SlipOrder | null;
   if (!o) notFound();
   const t = await getTranslations({ locale, namespace: "AdminParts" });
   const c = SITE.company;
   const day = new Intl.DateTimeFormat(locale === "da" ? "da-DK" : "en-GB", { dateStyle: "long", timeZone: "Europe/Copenhagen" }).format(new Date(o.created_at));
-  const items = [...o.items].sort((a, b) => a.line - b.line);
+  // Lines sent straight from the supplier are not packed here.
+  const sorted = [...o.items].sort((a, b) => a.line - b.line);
+  const items = o.delivery === "shipping" ? sorted.filter((i) => !i.direct) : sorted;
+  const direct = sorted.length - items.length;
   return (
     <>
       <PrintButton label={t("print")} />
@@ -98,6 +101,7 @@ async function Slip({ locale, searchParams }: { locale: Locale; searchParams: Pr
           </tbody>
         </table>
         <p className="text-sm text-muted">{t("slipTotal", { count: items.reduce((n, i) => n + i.quantity, 0) })}</p>
+        {direct ? <p className="text-sm font-semibold">{t("slipDirect", { count: direct })}</p> : null}
       </article>
     </>
   );

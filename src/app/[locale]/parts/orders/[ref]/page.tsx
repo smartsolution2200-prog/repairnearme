@@ -9,7 +9,7 @@ import { getUserAccess } from "@/lib/auth/access";
 import { formatKr } from "@/lib/partners/services";
 import { createClient } from "@/lib/supabase/server";
 import { SITE } from "@/lib/site";
-import { type Delivery, trackerIndex, trackerSteps } from "@/lib/parts/steps";
+import { type Delivery, type Direct, trackerIndex, trackerSteps } from "@/lib/parts/steps";
 
 // Order tracker: where a parts order is (timeline), what is in it, the
 // shipment and the invoice. Opened by the buyer (signed in), an admin, or
@@ -19,7 +19,8 @@ type Track = {
   id: string; reference: string; status: string; delivery: Delivery; created_at: string; subtotal_ore: number; shipping_ore: number;
   total_ore: number; reverse_charge: boolean; invoice_no: number | null; carrier: string | null; tracking: string | null;
   tracking_url: string | null; ship_city: string | null; token: string;
-  items: { name: string; sku: string | null; qty: number; unit_ore: number }[];
+  direct: Direct; direct_carrier: string | null; direct_tracking: string | null; direct_tracking_url: string | null;
+  items: { name: string; sku: string | null; qty: number; unit_ore: number; direct: boolean }[];
   events: { status: string; at: string }[];
 };
 
@@ -67,8 +68,9 @@ async function Body({ locale, reference, searchParams }: { locale: Locale; refer
   const when = new Intl.DateTimeFormat(locale === "da" ? "da-DK" : "en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Copenhagen" });
   // Latest time each status was reached.
   const at = new Map(o.events.map((e) => [e.status, e.at]));
-  const steps = trackerSteps(o.delivery);
-  const now = trackerIndex(o.status, o.delivery);
+  const direct: Direct = o.direct ?? "none";
+  const steps = trackerSteps(o.delivery, direct);
+  const now = trackerIndex(o.status, o.delivery, direct);
   const label = (s: string) => (s === "completed" ? t(o.delivery === "shipping" ? "steps.delivered" : "steps.pickedUp") : t(`steps.${s as "paid"}`));
   const c = SITE.company;
   const signedIn = Boolean(await getUserAccess());
@@ -86,6 +88,7 @@ async function Body({ locale, reference, searchParams }: { locale: Locale; refer
       ) : (
         <section aria-labelledby="track-steps" className="surface flex flex-col gap-4 p-5 sm:p-6">
           <h2 id="track-steps" className="text-lg font-semibold">{t("timeline")}</h2>
+          {direct !== "none" ? <p className="text-sm text-muted">{t(direct === "all" ? "directAllNote" : "directSomeNote")}</p> : null}
           <ol className="flex flex-col">
             {steps.map((s, i) => {
               const done = i <= now;
@@ -112,6 +115,10 @@ async function Body({ locale, reference, searchParams }: { locale: Locale; refer
               );
             })}
           </ol>
+          {o.direct_tracking ? (
+            <p className="text-sm">{t("directParcel")}: {o.direct_carrier ? `${o.direct_carrier} · ` : ""}{t("tracking")}: <strong>{o.direct_tracking}</strong>{" "}
+              {o.direct_tracking_url ? <a href={o.direct_tracking_url} target="_blank" rel="noopener noreferrer" className="link">{t("followParcel")}</a> : null}</p>
+          ) : null}
           {o.status !== "shipped" && o.tracking ? (
             <p className="text-sm">{o.carrier ? `${o.carrier} · ` : ""}{t("tracking")}: <strong>{o.tracking}</strong>{" "}
               {o.tracking_url ? <a href={o.tracking_url} target="_blank" rel="noopener noreferrer" className="link">{t("followParcel")}</a> : null}</p>
@@ -124,7 +131,7 @@ async function Body({ locale, reference, searchParams }: { locale: Locale; refer
         <ul className="flex flex-col gap-2">
           {o.items.map((i, n) => (
             <li key={n} className="flex justify-between gap-3">
-              <span>{i.qty} × {i.name}{i.sku ? <span className="block text-xs text-muted">{i.sku}</span> : null}</span>
+              <span>{i.qty} × {i.name}{i.sku ? <span className="block text-xs text-muted">{i.sku}</span> : null}{direct === "some" && i.direct ? <span className="block text-xs text-muted">{t("directItem")}</span> : null}</span>
               <span className="whitespace-nowrap">{formatKr(i.unit_ore * i.qty, locale)}</span>
             </li>
           ))}

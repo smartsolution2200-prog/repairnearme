@@ -18,7 +18,7 @@ import { keySecret } from "@/lib/payments/mobilepay";
 import { sealSupplierKeys, supplierKeys } from "./supplier";
 import { beginPartsPayment, markSyncStarted, refreshProducts, refundPartsReturn, settlePartsPayment, syncCatalogue } from "./server";
 import { resendPartsInvoice, sendPartsMails, sendPartsStepMails, sendReturnMails } from "./mail";
-import { TRACKING_RE, capturesAt } from "./steps";
+import { TRACKING_RE, capturesAt, orderDirect } from "./steps";
 import { TASK_PHOTO_MAX, TASK_PHOTO_TYPES, TASK_PHOTOS, looksLikeImage } from "@/lib/tasks/tasks";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -130,13 +130,27 @@ export async function updatePartsOrder(formData: FormData): Promise<void> {
   if (!UUID.test(id) || !STATUSES.includes(status)) return toAdmin(locale, {});
   if (!(await isAdmin())) return redirect({ href: "/", locale });
   const supabase = await createClient();
-  const { data: cur } = await supabase.from("parts_orders").select("status, delivery").eq("id", id).maybeSingle();
+  const { data: cur } = await supabase.from("parts_orders").select("status, delivery, direct_carrier_code, direct_tracking, items:parts_order_items(direct)").eq("id", id).maybeSingle();
   if (!cur) return toAdmin(locale, { order: "failed" });
   const delivery = cur.delivery === "shipping" ? "shipping" : "pickup";
+  const direct = orderDirect(delivery, ((cur.items ?? []) as { direct: boolean }[]).map((i) => i.direct));
   const tracking = String(formData.get("tracking") ?? "").trim().slice(0, 60);
   if (tracking && !TRACKING_RE.test(tracking)) return toAdmin(locale, { order: "tracking" });
   const carrier = String(formData.get("carrier") ?? "").trim().slice(0, 20);
   if (status === "shipped" && cur.status !== "shipped" && !carrier) return toAdmin(locale, { order: "carrier" });
+  // Some lines go straight from the supplier: their carrier and tracking number
+  // are saved first, and both shipments must be known before Sendt.
+  const directCarrier = String(formData.get("directCarrier") ?? "").trim().slice(0, 20);
+  const directTracking = String(formData.get("directTracking") ?? "").trim().slice(0, 60);
+  if (directTracking && !TRACKING_RE.test(directTracking)) return toAdmin(locale, { order: "tracking" });
+  if (direct === "some" && (directCarrier || directTracking)) {
+    const { error: dErr } = await supabase.rpc("admin_set_parts_direct_shipment", { p_order_id: id, p_carrier: directCarrier || null, p_tracking: directTracking || null });
+    if (dErr) return toAdmin(locale, { order: dErr.hint === "tracking" || dErr.hint === "carrier" ? dErr.hint : "failed" });
+  }
+  if (status === "shipped" && cur.status !== "shipped" && direct === "some"
+      && !((directCarrier || cur.direct_carrier_code) && (directTracking || cur.direct_tracking))) {
+    return toAdmin(locale, { order: "direct_tracking" });
+  }
   // The money is taken when the parts leave (sent, or picked up) and given back on cancel.
   if (status !== cur.status && (capturesAt(status, delivery) || status === "cancelled")) {
     const ok = await settlePartsPayment(id, status === "cancelled" ? "release" : "capture");
@@ -154,7 +168,30 @@ export async function updatePartsOrder(formData: FormData): Promise<void> {
     await sendPartsMails(id);
     await sendPartsStepMails(id);
   });
-  return toAdmin(locale, { order: error ? (error.hint === "carrier" || error.hint === "tracking" ? error.hint : "failed") : "saved" });
+  return toAdmin(locale, { order: error ? (error.hint === "carrier" || error.hint === "tracking" || error.hint === "direct_tracking" ? error.hint : "failed") : "saved" });
+}
+
+/** Admin: which lines go on the MobileSentrix drop-ship order (ticked = sent straight to the customer). */
+export async function savePartsDirectLines(formData: FormData): Promise<void> {
+  const locale = toLocale(formData.get("locale"));
+  const id = String(formData.get("orderId") ?? "");
+  if (!(await isAdmin())) return redirect({ href: "/", locale });
+  if (!UUID.test(id)) return toAdmin(locale, {});
+  const lines = formData.getAll("direct").map((v) => Number(v)).filter((n) => Number.isInteger(n) && n > 0 && n < 1000);
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("admin_set_parts_order_direct", { p_order_id: id, p_lines: lines });
+  if (error) console.error("parts direct", error.code, error.message);
+  return toAdmin(locale, { order: error ? "direct_failed" : "direct_saved" });
+}
+
+/** Admin: whether new shipping orders are ticked for drop-ship from MobileSentrix. */
+export async function savePartsDirectDefault(formData: FormData): Promise<void> {
+  const locale = toLocale(formData.get("locale"));
+  if (!(await isAdmin())) return redirect({ href: "/", locale });
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("admin_set_parts_ship_direct_default", { p_on: formData.get("on") === "on" });
+  if (error) console.error("parts direct default", error.code, error.message);
+  return toAdmin(locale, { order: error ? "direct_failed" : "direct_saved" });
 }
 
 /** Admin: send the invoice (with the PDF) to the customer again. */

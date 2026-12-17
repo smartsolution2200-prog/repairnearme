@@ -4,6 +4,7 @@ import { SITE } from "@/lib/site";
 import { type EmailAttachment, sendEmail } from "@/lib/notify/email";
 import { createServiceClient } from "@/lib/supabase/service";
 import { type InvoiceData, type InvoiceLabels, invoicePdf, renderInvoice } from "./invoice";
+import { orderDirect, trackingLink } from "./steps";
 
 // E-mails for parts orders, sent after MobilePay has confirmed the payment:
 // an order confirmation (customer and admins) once the money is reserved,
@@ -283,8 +284,8 @@ export async function sendPartsStepMails(orderId: string): Promise<void> {
 }
 
 async function sendStep(db: Db, orderId: string, step: StepMail): Promise<boolean> {
-  const { data: o } = await db.from("parts_orders").select(`${ORDER_COLS}, shipping_carrier_code`).eq("id", orderId).maybeSingle();
-  const order = o as (OrderRow & { shipping_carrier_code: string | null }) | null;
+  const { data: o } = await db.from("parts_orders").select(`${ORDER_COLS}, shipping_carrier_code, direct_carrier_code, direct_tracking, items:parts_order_items(direct)`).eq("id", orderId).maybeSingle();
+  const order = o as (OrderRow & { shipping_carrier_code: string | null; direct_carrier_code: string | null; direct_tracking: string | null; items: { direct: boolean }[] }) | null;
   if (!order) return true;
   const who = await customerContact(db, order);
   if (!who.email) {
@@ -306,6 +307,18 @@ async function sendStep(db: Db, orderId: string, step: StepMail): Promise<boolea
   const subject = t(`mail.${step}Subject`, vars);
   const lines = [t(`mail.${step}Text`, vars)];
   if (trackLink) lines.push(`${t("mail.followParcel")}: ${trackLink}`);
+  // Drop-ship: say the parts come from the supplier, with its parcel when some are ours.
+  const direct = orderDirect(order.delivery === "shipping" ? "shipping" : "pickup", (order.items ?? []).map((i) => i.direct));
+  if (step === "shipped" && direct === "all") lines.push("", t("mail.directAll"));
+  if (step === "shipped" && direct === "some" && order.direct_tracking) {
+    const { data: dc } = order.direct_carrier_code
+      ? await db.from("parts_carriers").select("name, tracking_url").eq("code", order.direct_carrier_code).maybeSingle()
+      : { data: null };
+    const d = dc as { name: string; tracking_url: string | null } | null;
+    lines.push("", t("mail.directSome", { carrier: d?.name ?? "", tracking: order.direct_tracking }));
+    const link = trackingLink(d?.tracking_url, order.direct_tracking);
+    if (link) lines.push(`${t("mail.followParcel")}: ${link}`);
+  }
   lines.push("", `${t("mail.seeOrder")}: ${trackerUrl(order, who.locale)}`);
   const result = await sendEmail(who.email, subject, lines.join("\n"));
   if (result.status !== "sent") {
