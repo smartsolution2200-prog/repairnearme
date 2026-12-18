@@ -21,7 +21,7 @@ export function StatusBadge({ status, label }: { status: JobStatus; label: strin
 }
 
 /** The customer tracker: the steps for this service type, done steps with their time. */
-export async function Tracker({ job, history, locale }: { job: JobRow; history: History; locale: Locale }) {
+export async function Tracker({ job, history, locale, kiosk = false }: { job: JobRow; history: History; locale: Locale; /** A kiosk card says what happens next instead. */ kiosk?: boolean }) {
   const t = await getTranslations({ locale, namespace: "Jobs" });
   const date = dateTimeFormat(locale);
   const reached = new Map<JobStatus, string>();
@@ -52,7 +52,7 @@ export async function Tracker({ job, history, locale }: { job: JobRow; history: 
                 {skipped ? <span> ({t("stepSkipped")})</span> : <span className="sr-only"> {done ? t("stepDone") : t("stepNotYet")}</span>}
               </p>
               {done && at ? <p className="text-sm text-muted">{date.format(new Date(at))}</p> : null}
-              {current && s !== "completed" ? <p className="text-sm">{nextText(job, s, t)}</p> : null}
+              {current && s !== "completed" && !(kiosk && s !== "in_repair") ? <p className="text-sm">{nextText(job, s, t)}</p> : null}
             </div>
           </li>
         );

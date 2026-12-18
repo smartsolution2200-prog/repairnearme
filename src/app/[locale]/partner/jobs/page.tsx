@@ -7,6 +7,9 @@ import type { Locale } from "@/i18n/routing";
 import { toLocale } from "@/lib/auth/redirects";
 import { getUserAccess } from "@/lib/auth/access";
 import { createClient } from "@/lib/supabase/server";
+import { ShopKioskCard } from "@/components/kiosk/KioskCards";
+import { KIOSK_STEPS } from "@/lib/kiosk/codes";
+import { loadJobKiosks } from "@/lib/kiosk/load";
 import { changeJobStatus, sendQuote } from "@/lib/jobs/actions";
 import { JOB_SELECT, toJob, type JobRow } from "@/lib/jobs/load";
 import { JOB_STATUSES, type JobStatus, canSendQuote, isOpen, latestQuote, partnerNext, repairGate } from "@/lib/jobs/status";
@@ -67,6 +70,8 @@ async function PartnerJobs({
     .limit(200);
   const jobs = (data ?? []).map((r) => toJob(r as Record<string, unknown>, locale));
   const shown = jobs.filter((j) => (show === "open" ? isOpen(j.status) : !isOpen(j.status)));
+  const kiosks = await loadJobKiosks(shown.map((j) => j.id));
+  const now = new Date().getTime();
   const openCount = jobs.filter((j) => isOpen(j.status)).length;
   const newCount = jobs.filter((j) => j.status === "requested").length;
 
@@ -129,7 +134,10 @@ async function PartnerJobs({
                   <QuoteList job={j} locale={locale} />
                 </section>
               ) : null}
-              <JobActions job={j} locale={locale} partnerId={partnerId} canDecide={canDecide} t={t} />
+              {kiosks.has(j.id) ? (
+                <ShopKioskCard k={kiosks.get(j.id)!} status={j.status} declined={latestQuote(j.quotes)?.status === "declined"} now={now} locale={locale} />
+              ) : null}
+              <JobActions job={j} locale={locale} partnerId={partnerId} canDecide={canDecide} atKiosk={kiosks.has(j.id)} t={t} />
             </li>
           ))}
         </ul>
@@ -154,16 +162,18 @@ function JobActions({
   locale,
   partnerId,
   canDecide,
+  atKiosk,
   t,
 }: {
   job: JobRow;
   locale: string;
   partnerId: string;
   canDecide: boolean;
+  atKiosk: boolean;
   t: Awaited<ReturnType<typeof getTranslations<"Jobs">>>;
 }) {
   const latest = latestQuote(job.quotes);
-  const next = partnerNext(job.status, job.serviceType, job.quotedPriceOre, latest?.status ?? null);
+  const next = partnerNext(job.status, job.serviceType, job.quotedPriceOre, latest?.status ?? null).filter((s) => !atKiosk || !KIOSK_STEPS.includes(s));
   if (canSendQuote(job.status)) {
     const gate = repairGate(job.quotedPriceOre, latest?.status ?? null);
     return (

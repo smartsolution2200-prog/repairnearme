@@ -7,6 +7,8 @@ import type { Locale } from "@/i18n/routing";
 import { toLocale } from "@/lib/auth/redirects";
 import { getUserAccess } from "@/lib/auth/access";
 import { createClient } from "@/lib/supabase/server";
+import { KIOSK_STEPS, isLate, shopStep, showCode } from "@/lib/kiosk/codes";
+import { loadJobKiosks } from "@/lib/kiosk/load";
 import { changeJobStatus } from "@/lib/jobs/actions";
 import { setJobPaid } from "@/lib/jobs/media-actions";
 import { JOB_SELECT, toJob, type JobRow } from "@/lib/jobs/load";
@@ -82,6 +84,7 @@ async function Board({ locale, searchParams }: { locale: Locale; searchParams: P
   const canDecide = membership?.role !== "technician";
   const t = await getTranslations({ locale, namespace: "Board" });
   const tj = await getTranslations({ locale, namespace: "Jobs" });
+  const tk = await getTranslations({ locale, namespace: "KioskJob" });
   const q = one(sp.q).trim().toLowerCase().slice(0, 60);
   const svc = ["dropoff", "pickup", "home_visit"].find((s) => s === sp.svc) ?? "";
 
@@ -97,6 +100,7 @@ async function Board({ locale, searchParams }: { locale: Locale; searchParams: P
   });
   if (svc) cards = cards.filter((c) => c.serviceType === svc);
   if (q) cards = cards.filter((c) => [c.reference, c.contactName, c.contactPhone, c.deviceModel ?? ""].some((v) => v.toLowerCase().includes(q)));
+  const kiosks = await loadJobKiosks(cards.map((c) => c.id));
   const by = new Map<Column, Card[]>(COLUMNS.map((c) => [c, []]));
   for (const c of cards) {
     const col = columnOf(c);
@@ -172,7 +176,9 @@ async function Board({ locale, searchParams }: { locale: Locale; searchParams: P
               <p className="text-sm text-slate-500">{t(`hint.${col}`)}</p>
             </div>
             {by.get(col)!.length ? by.get(col)!.map((c) => {
-              const next = adminView ? [] : c.status === "requested" ? (canDecide ? ["accepted" as const] : []) : partnerNext(c.status, c.serviceType, c.quotedPriceOre, latestQuote(c.quotes)?.status ?? null);
+              const next = adminView ? [] : c.status === "requested" ? (canDecide ? ["accepted" as const] : []) : partnerNext(c.status, c.serviceType, c.quotedPriceOre, latestQuote(c.quotes)?.status ?? null).filter((s) => !kiosks.has(c.id) || !KIOSK_STEPS.includes(s));
+              const kiosk = kiosks.get(c.id);
+              const late = kiosk ? isLate(kiosk.due_at, kiosk.stage, now) : false;
               const overdue = col !== "collected" && now - Date.parse(c.statusChangedAt) > OVERDUE_DAYS * 86400000;
               const price = c.approvedPriceOre ?? c.quotedPriceOre;
               const days = Math.floor((now - Date.parse(c.statusChangedAt)) / 86400000);
@@ -196,6 +202,13 @@ async function Board({ locale, searchParams }: { locale: Locale; searchParams: P
                     <a href={`tel:${c.contactPhone.replace(/[^+\d]/g, "")}`} className="text-teal-700">{c.contactPhone}</a></p>
                   {overdue ? (
                     <p className="rounded-xl bg-red-50 p-3 text-sm font-semibold text-red-700">📅 {t("overdue", { days: OVERDUE_DAYS })}</p>
+                  ) : null}
+                  {kiosk ? (
+                    <p className={`rounded-xl p-3 text-sm font-semibold ${late ? "bg-red-50 text-red-700" : "bg-teal-50 text-teal-900"}`}>
+                      {tk(`shop.${shopStep(kiosk.stage, c.status, latestQuote(c.quotes)?.status === "declined")}`, { kiosk: kiosk.name })}
+                      {kiosk.due_at && (kiosk.stage === "at_kiosk" || kiosk.stage === "with_technician") ? <span className="block">{tk(late ? "late" : "due", { date: time.format(new Date(kiosk.due_at)) })}</span> : null}
+                      {kiosk.code && (kiosk.stage === "at_kiosk" || kiosk.stage === "with_technician") ? <span className="block">{tk("shopCode", { code: showCode(kiosk.code) })}</span> : null}
+                    </p>
                   ) : null}
                   <div className="flex flex-col gap-2 rounded-xl bg-slate-50 p-3">
                     <p className="flex items-center gap-2 font-semibold"><span aria-hidden="true">📱</span>{[c.brand, c.deviceModel].filter(Boolean).join(" ") || c.category}</p>

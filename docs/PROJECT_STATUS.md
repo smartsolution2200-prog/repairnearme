@@ -715,5 +715,19 @@ _Previous (done):_ commission on completed repairs, model pictures, SMS notices,
 - Files: migration 20261229090000, src/lib/parts/price.ts, src/lib/parts/product-actions.ts, src/components/admin/PartAdminBar.tsx, parts/PartAdmin.tsx, parts/page.tsx, parts/CategoryView.tsx, admin/parts/page.tsx, messages (da, en), tests.
 - Tests: 31_parts_hide_and_price.test.sql, 19 of 19 in a scratch copy of the database. npm test 146/146. Build and eslint OK. The bar was checked at 375 and 1280 px with sample data.
 - Incident: the first SQL test was meant to be rolled back, but a broken first line swallowed its `begin`, so it ran on the live database (09:56:37 UTC). It applied the migration before a backup was taken and left the shop published for about 8 seconds. It also made a test order (RNM-P100020), a test user, a staff link and a price. No real orders came in. The shop was hidden and the rows removed at once. Audit entries 1142-1146 are explained by a note in the audit log. From now on: run SQL tests only in a scratch database restored from a dump.
-- Outstanding: not clicked through as a signed-in admin (no test login).
+- Confirmed by the owner signed in as admin (2026-12-18): the buttons work.
 - Next: the owner hides one part and changes one price, then checks them signed out once the shop is open.
+
+## 2026-12-18: Kiosk drop-off points
+
+- Completed: customers can drop off and collect a device at a kiosk. Booking and payment stay on the website; the kiosk only scans.
+  - Flow: book and choose a kiosk → show the QR code → kiosk scans (received; shop and all admins get an email, the deadline starts) → technician collects with the shop's own code → repair finished → technician brings it back with the same code (customer gets an email) → customer shows their code and gets the device, only when it is paid → commission is recorded. Cancelled or rejected bookings are handed back without commission.
+  - Kiosk app `/kiosk`: no login; opened once with a secret link/QR from the admin (only its hash is stored; a new link closes the old one). One scan button, or type the code; one clear next step. Installable on Android and iPhone (manifest and icons at `/api/kiosk/...`).
+  - Admin > Kiosks (`/admin/kiosks`): address, commission (fixed or %), deadline in hours, shops, app link, open devices with late mark, steps by hand, commission paid out. A kiosk is offered only when active, linked to a shop that takes online payment, and with an app link.
+  - For kiosk bookings the database refuses the shop's own "received", "ready" and "completed" steps: only the kiosk (or an admin by hand) registers them.
+- Files: migration `20261230090000_kiosk_collection_points`; `src/lib/kiosk/*`, `src/components/kiosk/*`, `/kiosk`, `/admin/kiosks`, `/api/kiosk/*`; booking form and page, partner jobs and board, tracker, job actions, messages da+en.
+- New dependencies (both without dependencies of their own): `jsqr` reads QR codes on iPhone, which has no built-in reader; `qrcode-generator` draws them.
+- Tests: pgTAP 32 59/59 on a copy of the live database; npm test 154/154; lint, typecheck, build. Whole route clicked through in an isolated copy (admin adds kiosk, link, booking, receive, collect, repair, return, refused while unpaid, hand out, 25 kr. commission, paid out), phone and PC width, no overflow. Drawn QR codes read back correctly with jsqr.
+- Outstanding: scanning with a real phone camera, installing the app on a phone, and the real emails are not tested. SMS is not set up, so notices go by email only. The kiosk is paid its commission by hand; the app only keeps the sum. No reminder is sent when a device is late (it is marked in red).
+- pgTAP 23 check 10 fails on a copy of the live database because that copy already holds real log rows; not caused by this change.
+- Next: the owner adds the first kiosk and runs one real device through it.

@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { FormMessage, SubmitButton } from "@/components/auth/FormParts";
 import { type BookingState, createBooking } from "@/lib/jobs/actions";
 import { type BookingField, type ServiceType, type ShopHours, openAt } from "@/lib/jobs/status";
+import type { KioskChoice } from "@/lib/kiosk/load";
 import { type SavedAddress, addressLine } from "@/lib/addresses/validation";
 
 type Item = { slug: string; name: string; price?: string };
@@ -42,13 +43,15 @@ type Props = {
   devices?: { id: string; businessId: string; label: string; brand: string | null; deviceModel: string | null }[];
   /** The shop takes MobilePay, so a fixed-price repair can be paid at checkout. */
   payOnline?: boolean;
+  /** Kiosks where the device can be dropped off for this shop. */
+  kiosks?: KioskChoice[];
 };
 
 const INPUT =
   "min-h-11 w-full rounded-lg border border-muted bg-background px-3 text-base text-foreground aria-invalid:border-danger";
 const CARD = "flex flex-col gap-4 rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-5";
 
-export default function BookingForm({ partnerId, categories, brands, models, serviceTypes, initial, minTime, hours, savedAddresses = [], companies = [], devices = [], payOnline = false }: Props) {
+export default function BookingForm({ partnerId, categories, brands, models, serviceTypes, initial, minTime, hours, savedAddresses = [], companies = [], devices = [], payOnline = false, kiosks = [] }: Props) {
   const t = useTranslations("Booking");
   const locale = useLocale();
   const [state, action] = useActionState(createBooking, { status: "idle" } as BookingState);
@@ -91,6 +94,8 @@ export default function BookingForm({ partnerId, categories, brands, models, ser
     "aria-describedby": [hint, fe[f] ? `${f}-error` : null].filter(Boolean).join(" ") || undefined,
   });
   const key = state.status === "idle" ? "init" : JSON.stringify(v);
+  const [point, setPoint] = useState<string>("");
+  const atKiosk = type === "dropoff" && point !== "";
   const needsAddress = type === "pickup" || type === "home_visit";
 
   return (
@@ -212,6 +217,22 @@ export default function BookingForm({ partnerId, categories, brands, models, ser
           ))}
         </div>
         {err("serviceType")}
+        {type === "dropoff" && kiosks.length ? (
+          <fieldset className="flex flex-col gap-2 rounded-lg border border-border p-3">
+            <legend className="px-1 text-sm font-semibold">{t("dropWhere")}</legend>
+            {[null, ...kiosks].map((k) => (
+              <label key={k?.id ?? "shop"} className="inline-flex min-h-11 items-center gap-3">
+                <input type="radio" name="kioskId" value={k?.id ?? ""} checked={point === (k?.id ?? "")} onChange={() => setPoint(k?.id ?? "")}
+                  className="h-5 w-5 shrink-0 accent-[var(--primary)]" />
+                <span>
+                  <span className="font-semibold">{k ? t("dropKiosk", { name: k.name }) : t("dropShop")}</span>
+                  {k ? <span className="block text-sm text-muted">{[`${k.street}, ${k.postcode} ${k.city}`, k.hours_note].filter(Boolean).join(" · ")}</span> : null}
+                </span>
+              </label>
+            ))}
+            {atKiosk ? <p className="text-sm">{t("dropKioskHelp")}</p> : null}
+          </fieldset>
+        ) : null}
         {needsAddress ? (
           <div className="flex flex-col gap-4 border-t border-border pt-4">
             <p className="text-sm text-muted">{t(type === "pickup" ? "addressPickup" : "addressVisit")}</p>
@@ -320,14 +341,14 @@ export default function BookingForm({ partnerId, categories, brands, models, ser
                 <input type="radio" name="payment" value={m} checked={payment === m} onChange={() => setPayment(m)}
                   className="h-5 w-5 accent-[var(--primary)]" />
                 <span>
-                  <span className="font-semibold">{t(`paymentOptions.${m}`)}</span>
-                  <span className="block text-sm text-muted">{t(`paymentHints.${m}`)}</span>
+                  <span className="font-semibold">{atKiosk && m === "later" ? t("kioskLater") : t(`paymentOptions.${m}`)}</span>
+                  <span className="block text-sm text-muted">{atKiosk && m === "later" ? t("kioskPayHint") : t(`paymentHints.${m}`)}</span>
                 </span>
               </label>
             ))}
           </div>
         ) : (
-          <p className="text-sm text-muted">{t(fixed ? "payAtShopOnly" : "quoteFlowNote")}</p>
+          <p className="text-sm text-muted">{t(fixed ? "payAtShopOnly" : "quoteFlowNote")}{atKiosk ? ` ${t("kioskPayHint")}` : ""}</p>
         )}
         <div className="flex flex-col gap-2">
           <SubmitButton pendingLabel={t("sending")}>

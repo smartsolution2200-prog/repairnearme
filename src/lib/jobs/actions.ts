@@ -6,6 +6,7 @@ import { redirect } from "@/i18n/navigation";
 import { toLocale } from "@/lib/auth/redirects";
 import { getUserAccess } from "@/lib/auth/access";
 import { createClient } from "@/lib/supabase/server";
+import { loadShopKiosks } from "@/lib/kiosk/load";
 import { getModelOffers, getModels, getOffers, getPartnerProfile } from "@/lib/catalogue";
 import { parsePriceKr } from "@/lib/partners/services";
 import { notifyJob } from "@/lib/notify/sms";
@@ -28,7 +29,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 export type BookingState = {
   status: "idle" | "error";
   /** A key into Booking.errors. */
-  error?: "fixFields" | "notAvailable" | "signIn" | "generic" | "paused" | "badCode";
+  error?: "fixFields" | "notAvailable" | "signIn" | "generic" | "paused" | "badCode" | "kioskGone";
   fieldErrors?: BookingErrors;
   values?: BookingValues;
   /** The company the booking is for, kept when the form comes back with errors. */
@@ -38,9 +39,9 @@ export type BookingState = {
   payment?: string;
 };
 
-type BookInput = { partnerId: string; values: BookingValues; businessId: string; businessDeviceId: string };
+type BookInput = { partnerId: string; values: BookingValues; businessId: string; businessDeviceId: string; kioskId: string };
 type BookResult =
-  | { ok: true; jobId: string; companyFailed: boolean }
+  | { ok: true; jobId: string; companyFailed: boolean; kioskFailed: boolean }
   | { ok: false; state: BookingState };
 
 /** True when an admin has paused new bookings in Settings. */
@@ -51,7 +52,7 @@ async function bookingsPaused(): Promise<boolean> {
 }
 
 /** Checks one booking against the shop's offer; with `create`, also stores it. */
-async function bookOne({ partnerId, values, businessId, businessDeviceId }: BookInput, create: boolean): Promise<BookResult> {
+async function bookOne({ partnerId, values, businessId, businessDeviceId, kioskId }: BookInput, create: boolean): Promise<BookResult> {
   const fail = (state: BookingState): BookResult => ({ ok: false, state });
   if (!UUID.test(partnerId)) return fail({ status: "error", error: "notAvailable", values });
   if (await bookingsPaused()) return fail({ status: "error", error: "paused", values });
@@ -80,7 +81,10 @@ async function bookOne({ partnerId, values, businessId, businessDeviceId }: Book
     }
   }
   if (Object.keys(fieldErrors).length) return fail({ status: "error", error: "fixFields", fieldErrors, values, businessId, businessDeviceId });
-  if (!create) return { ok: true, jobId: "", companyFailed: false };
+  if (kioskId && !(await loadShopKiosks(partnerId)).some((k) => k.id === kioskId)) {
+    return fail({ status: "error", error: "kioskGone", values, businessId, businessDeviceId });
+  }
+  if (!create) return { ok: true, jobId: "", companyFailed: false, kioskFailed: false };
 
   const needsAddress = values.serviceType !== "dropoff";
   const common = {
@@ -118,8 +122,16 @@ async function bookOne({ partnerId, values, businessId, businessDeviceId }: Book
       companyFailed = true;
     }
   }
+  let kioskFailed = false;
+  if (kioskId) {
+    const chosen = await supabase.rpc("choose_job_kiosk", { p_job_id: row.job_id, p_point_id: kioskId });
+    if (chosen.error) {
+      console.error("kiosk choice failed", chosen.error.code);
+      kioskFailed = true;
+    }
+  }
   await notifyJob(supabase, row.job_id, "new_job");
-  return { ok: true, jobId: row.job_id, companyFailed };
+  return { ok: true, jobId: row.job_id, companyFailed, kioskFailed };
 }
 
 /** Pay now only when the visit is soon: a MobilePay reservation can lapse after about 7 days. */
@@ -138,6 +150,7 @@ export async function createBooking(_prev: BookingState, formData: FormData): Pr
   const businessId = UUID.test(rawBusiness) ? rawBusiness : "";
   const rawDevice = String(formData.get("businessDeviceId") ?? "");
   const code = String(formData.get("discountCode") ?? "").trim().toUpperCase().slice(0, 30);
+  const rawKiosk = String(formData.get("kioskId") ?? "");
   const payment = formData.get("payment");
   const payNow = payment === "mobilepay" || payment === "card";
   const input: BookInput = {
@@ -145,6 +158,7 @@ export async function createBooking(_prev: BookingState, formData: FormData): Pr
     values,
     businessId,
     businessDeviceId: businessId && UUID.test(rawDevice) ? rawDevice : "",
+    kioskId: values.serviceType === "dropoff" && UUID.test(rawKiosk) ? rawKiosk : "",
   };
   const keep = { values, businessId, businessDeviceId: input.businessDeviceId, discountCode: code, payment: payNow ? String(payment) : "later" };
   if (!(await getUserAccess())) return { status: "error", error: "signIn", ...keep };
@@ -169,7 +183,7 @@ export async function createBooking(_prev: BookingState, formData: FormData): Pr
     if (attached.error) console.error("attach job to order failed", attached.error.code);
   }
   revalidatePath(`/${locale}/bookings`);
-  const query: Record<string, string> = { id: result.jobId, booked: "1", ...(result.companyFailed ? { company: "failed" } : {}) };
+  const query: Record<string, string> = { id: result.jobId, booked: "1", ...(result.companyFailed ? { company: "failed" } : {}), ...(result.kioskFailed ? { kiosk: "failed" } : {}) };
   if (payNow) {
     const when = values.preferredTime ? copenhagenToDate(values.preferredTime) : null;
     if (when && when.getTime() - Date.now() > PAY_NOW_MAX_DAYS * 86_400_000) {

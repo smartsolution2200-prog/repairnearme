@@ -10,6 +10,7 @@ import { getBrands, getCategories, getOffers, getPartnerProfile, getPriceList } 
 import { formatKr } from "@/lib/partners/services";
 import type { ServiceType } from "@/lib/jobs/status";
 import { createClient } from "@/lib/supabase/server";
+import { loadShopKiosks } from "@/lib/kiosk/load";
 import BookingForm from "@/components/jobs/BookingForm";
 import { toSavedAddress } from "@/lib/addresses/validation";
 import { companyDevices, myCompanies } from "@/lib/business/load";
@@ -87,7 +88,7 @@ async function Book({
   }
   const t = await getTranslations({ locale, namespace: "Booking" });
   const supabase = await createClient();
-  const [profile, offers, categories, brands, priceList, me, again, saved, companies, online] = await Promise.all([
+  const [profile, offers, categories, brands, priceList, me, again, saved, companies, online, kiosks] = await Promise.all([
     getPartnerProfile(partnerId),
     getOffers([partnerId]),
     getCategories(locale),
@@ -112,6 +113,7 @@ async function Book({
       .order("created_at", { ascending: true }),
     myCompanies(result.user.id),
     supabase.rpc("shop_takes_online_payment", { p_partner_id: partnerId }),
+    loadShopKiosks(partnerId),
   ]);
   if (saved.error) console.error("saved addresses load failed", saved.error.code);
   const devices = companies?.length ? await companyDevices(companies.map((c) => c.id), true) : [];
@@ -192,6 +194,8 @@ async function Book({
             hours={profile.hours}
             savedAddresses={savedAddresses}
             payOnline={online.data === true}
+            // A kiosk takes no payment, so it needs a shop that can be paid online.
+            kiosks={online.data === true ? kiosks : []}
             companies={(companies ?? []).map((c) => ({ id: c.id, name: c.name }))}
             devices={(devices ?? []).map((d) => ({ id: d.id, businessId: d.businessId, label: d.label, brand: d.brand, deviceModel: d.deviceModel }))}
           />

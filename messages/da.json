@@ -185,7 +185,8 @@
         "serviceAreas": "Serviceområder",
         "settings": "Indstillinger",
         "auditLogs": "Revisionslog",
-        "messages": "Beskeder"
+        "messages": "Beskeder",
+        "kiosks": "Kiosker (indlevering)"
       },
       "stats": {
         "accounts": "Konti",
@@ -1620,7 +1621,8 @@
       "complaints": "Reklamation",
       "complaintsText": "Kontakt først værkstedet, eller meld et problem fra denne booking. Du kan også skrive til {email}."
     },
-    "paymentNoteOnline": "Du kan betale online med MobilePay ovenfor eller betale i butikken. Butikken bekræfter den endelige pris med dig, før den reparerer noget."
+    "paymentNoteOnline": "Du kan betale online med MobilePay ovenfor eller betale i butikken. Butikken bekræfter den endelige pris med dig, før den reparerer noget.",
+    "kioskFailed": "Bookingen er oprettet, men kiosken kunne ikke vælges. Aflever enheden i butikken, eller skriv til os."
   },
   "Booking": {
     "title": "Book en reparation",
@@ -1679,7 +1681,8 @@
       "signIn": "Log ind igen for at booke.",
       "generic": "Noget gik galt. Intet blev booket. Prøv igen.",
       "paused": "Bookinger er sat på pause lige nu. Prøv igen senere.",
-      "badCode": "Rabatkoden er ikke gyldig. Tjek den, eller fjern den for at fortsætte."
+      "badCode": "Rabatkoden er ikke gyldig. Tjek den, eller fjern den for at fortsætte.",
+      "kioskGone": "Kiosken kan ikke bruges lige nu. Vælg en anden kiosk eller aflevering i butikken."
     },
     "shopClosedThen": "Butikken har lukket den dag. Vælg en anden dag, eller butikken foreslår et tidspunkt.",
     "outsideHours": "Det er uden for butikkens åbningstid ({from}–{to} den dag). Butikken kan foreslå et andet tidspunkt.",
@@ -1723,7 +1726,13 @@
     "afterPayNow": "Næste skridt: godkend betalingen i MobilePay. Derefter kommer du tilbage hertil med dit bookingnummer.",
     "afterBook": "Du får et bookingnummer med det samme og kan følge alt på din bookingside.",
     "payCardSubmit": "Gå til kortbetaling · {price}",
-    "afterPayCard": "Næste skridt: indtast dine kortoplysninger på MobilePays sikre side. Derefter kommer du tilbage hertil med dit bookingnummer."
+    "afterPayCard": "Næste skridt: indtast dine kortoplysninger på MobilePays sikre side. Derefter kommer du tilbage hertil med dit bookingnummer.",
+    "dropWhere": "Hvor vil du aflevere enheden?",
+    "dropShop": "I butikken",
+    "dropKiosk": "Kiosk: {name}",
+    "dropKioskHelp": "Vis QR-koden fra din booking i kiosken. En tekniker henter enheden, og du henter den i kiosken igen, når den er færdig og betalt.",
+    "kioskPayHint": "Betal online på din bookingside, når prisen er aftalt. Kiosken tager ikke imod betaling, og enheden udleveres først, når den er betalt.",
+    "kioskLater": "Betal online senere"
   },
   "AdminReviews": {
     "title": "Anmeldelser",
@@ -1884,7 +1893,8 @@
       "support": "Supportsager",
       "role": "Roller",
       "user": "Brugerkonti",
-      "commission": "Kommission"
+      "commission": "Kommission",
+      "kiosk": "Kiosker"
     },
     "entityLabel": "Id på booking, butik, sag eller bruger",
     "entityHint": "Indsæt et id for kun at se dets poster.",
@@ -3752,5 +3762,222 @@
       "directAll": "Delene sendes direkte fra vores leverandør til dig.",
       "directSome": "Nogle af delene kommer i en separat pakke direkte fra vores leverandør: {carrier}, sporingsnummer {tracking}."
     }
+  },
+  "Kiosk": {
+    "title": "Kiosk",
+    "working": "Øjeblik…",
+    "cancel": "Annuller",
+    "next": "Næste enhed",
+    "setupTitle": "Åbn kiosk-appen",
+    "setupIntro": "Scan den QR-kode, du har fået af RepairNearMe. Det skal kun gøres én gang på denne telefon.",
+    "setupScan": "Scan QR-koden",
+    "setupPaste": "Eller indsæt linket",
+    "setupOpen": "Åbn",
+    "badKey": "Linket virker ikke. Bed RepairNearMe om et nyt.",
+    "error": "Der er ikke forbindelse lige nu. Prøv igen om lidt.",
+    "changed": "Noget har ændret sig siden scanningen. Scan koden igen.",
+    "cameraFailed": "Kameraet kan ikke åbnes. Giv appen lov til at bruge kameraet, eller skriv koden i stedet.",
+    "cameraLabel": "Kamerabillede til scanning",
+    "scan": "Scan kode",
+    "typeLabel": "Eller skriv koden",
+    "typeHint": "8 tegn fra kundens eller teknikerens kode. Ved modtagelse kan du også skrive bookingnummeret, fx RNM-2026-000123.",
+    "typeSubmit": "Find enheden",
+    "customer": "Kunde: {name}",
+    "ask": {
+      "receive": "Modtag enheden. Læg den i en pose, og skriv {ref} på posen.",
+      "to_technician": "Giv enheden til teknikeren fra {shop}. Tjek, at posen er mærket {ref}.",
+      "receive_repaired": "Modtag den reparerede enhed fra teknikeren. Læg posen {ref} klar til kunden.",
+      "hand_out": "Alt er betalt. Giv posen {ref} til kunden.",
+      "hand_back": "Bookingen er annulleret. Giv posen {ref} tilbage til kunden."
+    },
+    "confirm": {
+      "receive": "Ja, modtaget",
+      "to_technician": "Ja, givet til tekniker",
+      "receive_repaired": "Ja, modtaget",
+      "hand_out": "Ja, udleveret",
+      "hand_back": "Ja, givet tilbage"
+    },
+    "done": {
+      "receive": "{ref} er modtaget. Teknikeren får besked.",
+      "to_technician": "{ref} er givet til teknikeren.",
+      "receive_repaired": "{ref} er klar. Kunden får besked.",
+      "hand_out": "{ref} er udleveret. Tak!",
+      "hand_back": "{ref} er givet tilbage til kunden."
+    },
+    "block": {
+      "unknown": "Koden findes ikke. Tjek den, og prøv igen.",
+      "other_kiosk": "Denne booking hører til en anden kiosk.",
+      "done": "Denne enhed er allerede udleveret.",
+      "need_code": "Bookingnummeret er ikke nok her. Bed om at se koden.",
+      "need_shop_code": "Enheden er her. Den må kun gives til teknikeren, som skal vise sin egen kode.",
+      "need_customer_code": "Enheden er klar til kunden, som skal vise sin egen kode.",
+      "cancelled": "Bookingen er annulleret. Tag ikke imod enheden.",
+      "not_accepted": "Værkstedet har ikke accepteret bookingen endnu. Behold enheden.",
+      "not_repaired": "Reparationen er ikke meldt færdig. Teknikeren skal først gøre det på sin side.",
+      "unpaid": "Ikke betalt endnu. Kunden skal betale på sin bookingside, før enheden må udleveres."
+    },
+    "list": {
+      "technician": "Venter på tekniker ({count})",
+      "customer": "Klar til kunden ({count})",
+      "ended": "annulleret, gives tilbage",
+      "due": "færdig senest {date}",
+      "empty": "Ingen lige nu."
+    },
+    "money": {
+      "heading": "Din provision",
+      "month": "Denne måned: {count, plural, one {# enhed} other {# enheder}}, {amount}",
+      "unpaid": "Til udbetaling: {amount}"
+    },
+    "install": "Tip: åbn browserens menu, og vælg “Installer app” eller “Føj til hjemmeskærm”."
+  },
+  "KioskJob": {
+    "heading": "Aflevering i kiosk",
+    "due": "Færdig og tilbage i kiosken senest {date}",
+    "late": "Forsinket: skulle være tilbage i kiosken {date}",
+    "customer": {
+      "awaiting_dropoff": "Aflever din enhed hos {kiosk}, og vis denne kode.",
+      "at_kiosk": "{kiosk} har din enhed. Teknikeren har fået besked om at hente den.",
+      "with_technician": "Teknikeren har hentet din enhed hos {kiosk}.",
+      "ready": "Din enhed er klar hos {kiosk}. Vis denne kode for at få den udleveret.",
+      "handed_out": "Du har fået din enhed hos {kiosk}.",
+      "handed_back": "Din enhed er givet tilbage hos {kiosk}.",
+      "ended_here": "Bookingen er afsluttet uden reparation. Hent din enhed hos {kiosk}, og vis denne kode.",
+      "ended_away": "Bookingen er afsluttet uden reparation. Teknikeren bringer din enhed tilbage til {kiosk}."
+    },
+    "payFirst": "Betal online her på siden først. Kiosken må ikke udlevere enheden, før den er betalt.",
+    "customerCode": "Din kode: {code}",
+    "customerCodeHelp": "Vis kun koden i kiosken. Den, der har koden, kan hente enheden.",
+    "shop": {
+      "awaiting_dropoff": "Kunden afleverer hos {kiosk}. Du får besked, når enheden er der.",
+      "accept_first": "Enheden er afleveret hos {kiosk}. Acceptér bookingen, så får I koden til at hente den.",
+      "at_kiosk": "Hent enheden hos {kiosk}, og vis denne kode.",
+      "with_technician": "Hentet. Bring enheden tilbage til {kiosk}, når den er repareret.",
+      "bring_back": "Bring enheden tilbage til {kiosk}, og vis denne kode.",
+      "ready": "Enheden er tilbage hos {kiosk} og klar til kunden.",
+      "handed_out": "Kunden har hentet enheden hos {kiosk}.",
+      "handed_back": "Kunden har fået enheden tilbage hos {kiosk}."
+    },
+    "shopCode": "Teknikerens kode: {code}",
+    "shopCodeHelp": "Koden er kun til jeres teknikere. Kiosken registrerer afhentning og tilbagelevering."
+  },
+  "KioskMail": {
+    "footer": "RepairNearMe",
+    "unpaid": "Betal først online på din bookingside.",
+    "receive_shop": {
+      "subject": "{ref}: enhed afleveret hos {kiosk}",
+      "body": "{device} ({ref}) er afleveret hos {kiosk}, {address}. Den skal hentes af {shop} og være repareret og tilbage i kiosken senest {due}. Teknikerens kode står på jobbet."
+    },
+    "receive": {
+      "subject": "{ref}: vi har modtaget din enhed",
+      "body": "{kiosk} har modtaget din enhed ({device}, {ref}). Den er efter planen færdig og tilbage hos {kiosk} senest {due}. Vi skriver, når den er klar."
+    },
+    "to_technician": {
+      "subject": "{ref}: teknikeren har hentet din enhed",
+      "body": "{shop} har hentet din enhed ({device}, {ref}) hos {kiosk}."
+    },
+    "receive_repaired": {
+      "subject": "{ref}: din enhed er klar til afhentning",
+      "body": "Din enhed ({device}, {ref}) er klar hos {kiosk}, {address}. Vis koden {code} for at få den udleveret."
+    },
+    "hand_out": {
+      "subject": "{ref}: din enhed er udleveret",
+      "body": "Din enhed ({device}, {ref}) er udleveret hos {kiosk}. Var det ikke dig, så skriv til os med det samme."
+    },
+    "hand_back": {
+      "subject": "{ref}: din enhed er givet tilbage",
+      "body": "Din enhed ({device}, {ref}) er givet tilbage hos {kiosk}. Var det ikke dig, så skriv til os med det samme."
+    }
+  },
+  "AdminKiosks": {
+    "title": "Kiosker",
+    "loading": "Henter kiosker…",
+    "backToAdmin": "Tilbage til admin",
+    "intro": "Kiosker, hvor kunder afleverer og henter deres enheder. Kunden booker og betaler her på siden, kiosken scanner koden, og teknikeren henter og bringer tilbage.",
+    "working": "Arbejder…",
+    "updated": "Listen er opdateret",
+    "doneSaved": "Kiosken er gemt.",
+    "doneUpdated": "Ændringen er gemt.",
+    "donePaid": "Provisionen er markeret som udbetalt.",
+    "errorFields": "Tjek navn, adresse, postnummer, provision og timer.",
+    "errorChanged": "Noget har ændret sig i mellemtiden. Tjek listen, og prøv igen.",
+    "errorGeneric": "Noget gik galt. Prøv igen.",
+    "openHeading": "Enheder lige nu ({count})",
+    "openEmpty": "Ingen enheder i kioskerne lige nu.",
+    "late": "Forsinket: skulle være tilbage {date}",
+    "due": "Tilbage i kiosken senest {date}",
+    "byHand": "Registrer i hånden",
+    "byHandHelp": "Kun hvis kiosken ikke kan scanne, og du ved, at det er sket. Kunden får besked som normalt.",
+    "remove": "Fjern kiosken fra bookingen",
+    "step": {
+      "receive": "Kiosken har modtaget enheden",
+      "to_technician": "Teknikeren har hentet enheden",
+      "receive_repaired": "Den er repareret og tilbage i kiosken",
+      "hand_out": "Kunden har fået enheden",
+      "hand_back": "Kunden har fået enheden tilbage"
+    },
+    "wait": {
+      "unknown": "Afventer",
+      "other_kiosk": "Afventer",
+      "done": "Afsluttet",
+      "need_code": "Afventer kode",
+      "need_shop_code": "Afventer teknikeren",
+      "need_customer_code": "Afventer kunden",
+      "cancelled": "Bookingen er annulleret",
+      "not_accepted": "Afventer, at værkstedet accepterer bookingen",
+      "not_repaired": "Afventer, at teknikeren melder reparationen færdig",
+      "unpaid": "Afventer kundens betaling"
+    },
+    "stage": {
+      "awaiting_dropoff": "Ikke afleveret endnu",
+      "at_kiosk": "I kiosken, skal hentes",
+      "with_technician": "Hos teknikeren",
+      "ready": "Klar til kunden",
+      "handed_out": "Udleveret",
+      "handed_back": "Givet tilbage"
+    },
+    "listHeading": "Dine kiosker",
+    "listEmpty": "Ingen kiosker endnu. Tilføj den første nedenfor.",
+    "inactive": "ikke aktiv",
+    "ratePercent": "{n} % af reparationens pris",
+    "rateFixed": "{amount} pr. reparation",
+    "counts": "{open} i gang, {done} færdige",
+    "noLink": "Vises ikke for kunder endnu: opret app-linket.",
+    "noShops": "Vises ikke for kunder endnu: vælg mindst ét værksted.",
+    "lastSeen": "Appen blev sidst brugt {date}",
+    "neverSeen": "Appen er ikke åbnet endnu",
+    "owed": "Til udbetaling: {amount}",
+    "markPaid": "Markér som udbetalt",
+    "paidBefore": "Udbetalt før: {amount}",
+    "linkCreate": "Opret app-link",
+    "linkNew": "Opret nyt app-link",
+    "linkWarning": "Det gamle link holder op med at virke.",
+    "linkOnce": "Scan koden med kioskens telefon, eller send linket til kiosken. Det vises kun denne ene gang. Del det ikke med andre.",
+    "linkQr": "QR-kode, der åbner kiosk-appen",
+    "linkCopy": "Kopiér link",
+    "linkCopied": "Kopieret",
+    "linkClose": "Luk appens adgang",
+    "edit": "Ret kiosken",
+    "add": "Tilføj en kiosk",
+    "name": "Navn",
+    "street": "Gade og nummer",
+    "postcode": "Postnummer",
+    "city": "By",
+    "phone": "Telefon (valgfri)",
+    "email": "E-mail (valgfri)",
+    "hoursNote": "Åbningstider, som kunden ser (valgfri)",
+    "kind": "Provisionstype",
+    "kindFixed": "Fast beløb pr. reparation (kr.)",
+    "kindPercent": "Procent af prisen (%)",
+    "amount": "Provision (kr. eller %)",
+    "hours": "Frist i timer fra aflevering til tilbage i kiosken",
+    "active": "Aktiv",
+    "shops": "Værksteder, der henter her",
+    "shopsHelp": "Kunder, der booker hos disse værksteder, kan vælge kiosken.",
+    "save": "Gem",
+    "create": "Tilføj kiosk",
+    "closedHeading": "Afsluttede ({count})",
+    "commission": "provision {amount}",
+    "isPaid": "udbetalt",
+    "isOwed": "ikke udbetalt"
   }
 }

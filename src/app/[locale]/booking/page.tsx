@@ -12,6 +12,9 @@ import JobMedia from "@/components/jobs/JobMedia";
 import JobOnlinePayment from "@/components/jobs/JobOnlinePayment";
 import { loadOnlinePayment } from "@/lib/payments/load";
 import Stars from "@/components/reviews/Stars";
+import { CustomerKioskCard, ShopKioskCard } from "@/components/kiosk/KioskCards";
+import { loadJobKiosks } from "@/lib/kiosk/load";
+import { createClient } from "@/lib/supabase/server";
 import { dateTimeFormat } from "@/lib/jobs/load";
 import { loadJob } from "@/lib/jobs/load";
 import { canCustomerCancel, canSendQuote, latestQuote } from "@/lib/jobs/status";
@@ -101,6 +104,8 @@ async function Booking({
   const latest = latestQuote(job.quotes);
   const open = latest?.status === "pending" && canSendQuote(job.status) ? latest : null;
   const online = await loadOnlinePayment(job.id, job.partnerId, isCustomer);
+  const kiosk = (await loadJobKiosks([job.id])).get(job.id);
+  const paid = kiosk ? Boolean((await (await createClient()).from("repair_jobs").select("paid_at").eq("id", job.id).maybeSingle()).data?.paid_at) : false;
 
   return (
     <>
@@ -113,6 +118,7 @@ async function Booking({
       ]} />
       {sp.booked === "1" ? <FormMessage tone="success">{t("bookedNotice")}</FormMessage> : null}
       {sp.company === "failed" ? <FormMessage tone="error">{t("companyLinkFailed")}</FormMessage> : null}
+      {sp.kiosk === "failed" ? <FormMessage tone="error">{t("kioskFailed")}</FormMessage> : null}
       {sp.done === "cancelled" ? <FormMessage tone="success">{t("cancelledNotice")}</FormMessage> : null}
       {sp.done === "quoteApproved" ? <FormMessage tone="success">{t("quoteApprovedNotice")}</FormMessage> : null}
       {sp.done === "quoteDeclined" ? <FormMessage tone="success">{t("quoteDeclinedNotice")}</FormMessage> : null}
@@ -173,9 +179,15 @@ async function Booking({
         </section>
       ) : null}
 
+      {kiosk && isMember && !isCustomer ? (
+        <ShopKioskCard k={kiosk} status={job.status} declined={latest?.status === "declined"} now={new Date().getTime()} locale={locale} />
+      ) : kiosk ? (
+        <CustomerKioskCard k={kiosk} status={job.status} paid={paid} owner={isCustomer} locale={locale} />
+      ) : null}
+
       <section aria-labelledby="tracker-heading" className={CARD}>
         <h2 id="tracker-heading" className="text-lg font-semibold">{t("trackerHeading")}</h2>
-        <Tracker job={job} history={history} locale={locale} />
+        <Tracker job={job} history={history} locale={locale} kiosk={!!kiosk} />
       </section>
 
       <JobOnlinePayment data={online} jobId={job.id} jobStatus={job.status} locale={locale} isCustomer={isCustomer}
