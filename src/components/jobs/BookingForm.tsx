@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useRef, useState } from "react";
+import { type ReactNode, useActionState, useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { FormMessage, SubmitButton } from "@/components/auth/FormParts";
 import { type BookingState, createBooking } from "@/lib/jobs/actions";
@@ -45,13 +45,15 @@ type Props = {
   payOnline?: boolean;
   /** Kiosks where the device can be dropped off for this shop. */
   kiosks?: KioskChoice[];
+  /** Who the customer's agreement is with, shown above the button. */
+  agreement: ReactNode;
 };
 
 const INPUT =
   "min-h-11 w-full rounded-lg border border-muted bg-background px-3 text-base text-foreground aria-invalid:border-danger";
 const CARD = "flex flex-col gap-4 rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-5";
 
-export default function BookingForm({ partnerId, categories, brands, models, serviceTypes, initial, minTime, hours, savedAddresses = [], companies = [], devices = [], payOnline = false, kiosks = [] }: Props) {
+export default function BookingForm({ partnerId, categories, brands, models, serviceTypes, initial, minTime, hours, savedAddresses = [], companies = [], devices = [], payOnline = false, kiosks = [], agreement }: Props) {
   const t = useTranslations("Booking");
   const locale = useLocale();
   const [state, action] = useActionState(createBooking, { status: "idle" } as BookingState);
@@ -350,6 +352,7 @@ export default function BookingForm({ partnerId, categories, brands, models, ser
         ) : (
           <p className="text-sm text-muted">{t(fixed ? "payAtShopOnly" : "quoteFlowNote")}{atKiosk ? ` ${t("kioskPayHint")}` : ""}</p>
         )}
+        {agreement}
         <div className="flex flex-col gap-2">
           <SubmitButton pendingLabel={t("sending")}>
             {!fixed ? t("submit") : payNow ? t(payment === "card" ? "payCardSubmit" : "payNowSubmit", { price: chosen!.price }) : t("bookSubmit")}

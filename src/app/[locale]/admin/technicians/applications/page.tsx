@@ -20,9 +20,9 @@ type App = {
   device_types: string[]; repair_types: string[]; years_experience: number; experience: string; own_tools: boolean;
   transport: "car" | "bike" | "public"; ref1_name: string; ref1_phone: string; ref2_name: string; ref2_phone: string;
   file_paths: string[]; admin_notes: string | null; test_result: "passed" | "failed" | null; test_note: string | null;
-  record_seen_on: string | null; contract_signed_on: string | null; partner_id: string | null; created_at: string; decided_at: string | null;
+  record_seen_on: string | null; contract_signed_on: string | null; allowed_repair_types: string[]; max_open_jobs: number | null; partner_id: string | null; created_at: string; decided_at: string | null;
 };
-const COLS = "id, status, full_name, phone, email, area, cvr, device_types, repair_types, years_experience, experience, own_tools, transport, ref1_name, ref1_phone, ref2_name, ref2_phone, file_paths, admin_notes, test_result, test_note, record_seen_on, contract_signed_on, partner_id, created_at, decided_at";
+const COLS = "id, status, full_name, phone, email, area, cvr, device_types, repair_types, years_experience, experience, own_tools, transport, ref1_name, ref1_phone, ref2_name, ref2_phone, file_paths, admin_notes, test_result, test_note, record_seen_on, contract_signed_on, allowed_repair_types, max_open_jobs, partner_id, created_at, decided_at";
 const BOX = "flex flex-col gap-3 rounded-card border border-border bg-background p-4";
 const SMALL_BTN = "btn min-h-11 border-2 border-ink bg-background px-4 text-sm text-ink hover:bg-ink hover:text-white";
 
@@ -74,7 +74,7 @@ async function Body({ locale, searchParams }: { locale: "da" | "en"; searchParam
     <div className="flex flex-col gap-6">
       <p><Link href="/admin/technicians" className="text-sm font-semibold text-primary underline">{t("toTeams")}</Link></p>
       {result ? (
-        <FormMessage tone={result === "saved" ? "success" : "error"}>{t(`results.${["saved", "requirements", "partner", "transition", "closed"].includes(result) ? result : "failed"}`)}</FormMessage>
+        <FormMessage tone={result === "saved" ? "success" : "error"}>{t(`results.${["saved", "requirements", "partner", "transition", "closed", "level"].includes(result) ? result : "failed"}`)}</FormMessage>
       ) : null}
       <nav aria-label={t("filterLabel")} className="flex flex-wrap gap-2">
         {(["open", ...TECH_STATUSES] as const).map((s) => (
@@ -87,7 +87,7 @@ async function Body({ locale, searchParams }: { locale: "da" | "en"; searchParam
       {!apps.length ? <p className="text-muted">{t("empty")}</p> : null}
       <ul className="flex flex-col gap-4">
         {apps.map((a, i) => {
-          const missing = missingForApproval({ testResult: a.test_result, recordSeenOn: a.record_seen_on, contractSignedOn: a.contract_signed_on });
+          const missing = missingForApproval({ testResult: a.test_result, recordSeenOn: a.record_seen_on, contractSignedOn: a.contract_signed_on, maxOpenJobs: a.max_open_jobs });
           const closed = a.status === "approved" || a.status === "rejected";
           return (
             <li key={a.id}>
@@ -145,21 +145,45 @@ async function Body({ locale, searchParams }: { locale: "da" | "en"; searchParam
                         <input id={`tn-${a.id}`} name="note" maxLength={1000} defaultValue={a.test_note ?? ""} className="min-h-11 rounded-lg border border-muted bg-background px-3 text-base" />
                         <button type="submit" className={`${SMALL_BTN} self-start`}>{t("save")}</button>
                       </form>
-                      {(["record", "contract"] as const).map((k) => {
-                        const on = k === "record" ? a.record_seen_on : a.contract_signed_on;
-                        return (
-                          <form key={k} action={reviewTechnicianApplication} className={BOX}>
-                            {hidden(a)}
-                            <input type="hidden" name="action" value={k} />
-                            <input type="hidden" name="value" value={on ? "no" : "yes"} />
-                            <p className="text-sm font-semibold">{t(`${k}.label`)}</p>
-                            <p className="text-sm">{on ? t(`${k}.done`, { date: fmt(on) }) : t(`${k}.notYet`)}</p>
-                            {k === "record" ? <p className="text-xs text-muted">{t("record.privacy")}</p> : null}
-                            <button type="submit" className={`${SMALL_BTN} mt-auto self-start`}>{on ? t(`${k}.undo`) : t(`${k}.mark`)}</button>
-                          </form>
-                        );
-                      })}
+                      <form action={reviewTechnicianApplication} className={BOX}>
+                        {hidden(a)}
+                        <input type="hidden" name="action" value="record" />
+                        <input type="hidden" name="value" value={a.record_seen_on ? "no" : "yes"} />
+                        <p className="text-sm font-semibold">{t("record.label")}</p>
+                        <p className="text-sm">{a.record_seen_on ? t("record.done", { date: fmt(a.record_seen_on) }) : t("record.notYet")}</p>
+                        <p className="text-xs text-muted">{t("record.privacy")}</p>
+                        <button type="submit" className={`${SMALL_BTN} mt-auto self-start`}>{a.record_seen_on ? t("record.undo") : t("record.mark")}</button>
+                      </form>
+                      <div className={BOX}>
+                        <p className="text-sm font-semibold">{t("contract.label")}</p>
+                        <p className="text-sm">{a.contract_signed_on ? t("contract.done", { date: fmt(a.contract_signed_on) }) : t("contract.notYet")}</p>
+                        <p className="text-xs text-muted">{t("contract.help")}</p>
+                        <Link href="/admin/contracts" className={`${SMALL_BTN} mt-auto self-start`}>{t("contract.link")}</Link>
+                      </div>
                     </div>
+                  ) : null}
+
+                  {a.status !== "rejected" ? (
+                    <form action={reviewTechnicianApplication} className={BOX}>
+                      {hidden(a)}
+                      <input type="hidden" name="action" value="level" />
+                      <p className="text-sm font-semibold">{t("level.label")}</p>
+                      <p className="text-sm text-muted">{t("level.help")}</p>
+                      <fieldset>
+                        <legend className="text-sm font-semibold">{t("level.types")}</legend>
+                        <div className="grid sm:grid-cols-2">
+                          {(repairs ?? []).map((r) => (
+                            <label key={r.slug} className="flex min-h-11 items-center gap-2">
+                              <input type="checkbox" name="types" value={r.slug} defaultChecked={a.allowed_repair_types.includes(r.slug)} className="h-5 w-5 accent-[var(--primary)]" />
+                              <span>{r.name}{a.repair_types.includes(r.slug) ? "" : <span className="text-sm text-muted"> · {t("level.notApplied")}</span>}</span>
+                            </label>
+                          ))}
+                        </div>
+                      </fieldset>
+                      <label htmlFor={`max-${a.id}`} className="text-sm font-semibold">{t("level.max")}</label>
+                      <input id={`max-${a.id}`} name="max" type="number" required min={1} max={100} defaultValue={a.max_open_jobs ?? ""} className="min-h-11 w-28 rounded-lg border border-muted bg-background px-3 text-base" />
+                      <button type="submit" className={`${SMALL_BTN} self-start`}>{t("level.save")}</button>
+                    </form>
                   ) : null}
 
                   {!closed ? (

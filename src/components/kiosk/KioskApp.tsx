@@ -10,6 +10,19 @@ import QrScanner from "./QrScanner";
 const INPUT = "min-h-14 w-full min-w-0 rounded-xl border border-muted bg-background px-4 text-xl text-foreground";
 const BIG = "btn-primary min-h-16 w-full text-xl";
 
+/** A smaller JPEG of the camera's picture: quick to send, and without the place it was taken. */
+async function smallPhoto(file: File): Promise<Blob | null> {
+  const image = await createImageBitmap(file).catch(() => null);
+  if (!image) return null;
+  const scale = Math.min(1, 1600 / Math.max(image.width, image.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(image.width * scale);
+  canvas.height = Math.round(image.height * scale);
+  canvas.getContext("2d")?.drawImage(image, 0, 0, canvas.width, canvas.height);
+  image.close();
+  return new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.8));
+}
+
 /** First start on a device: scan, open or paste the kiosk's own app link from the admin. */
 export function KioskSetup() {
   const t = useTranslations("Kiosk");
@@ -61,10 +74,25 @@ export default function KioskApp() {
   const [result, setResult] = useState<KioskLookup | null>(null);
   const [done, setDone] = useState<{ action: string; reference: string } | null>(null);
   const [problem, setProblem] = useState<"changed" | "error" | null>(null);
+  const [photo, setPhoto] = useState<{ blob: Blob; url: string } | null>(null);
+  const [photoProblem, setPhotoProblem] = useState(false);
   const [busy, start] = useTransition();
   const box = useRef<HTMLDivElement>(null);
 
+  const dropPhoto = () => {
+    if (photo) URL.revokeObjectURL(photo.url);
+    setPhoto(null);
+    setPhotoProblem(false);
+  };
+  const pickPhoto = async (file: File | undefined) => {
+    if (!file) return;
+    dropPhoto();
+    const blob = await smallPhoto(file);
+    if (blob) setPhoto({ blob, url: URL.createObjectURL(blob) });
+    else setPhotoProblem(true);
+  };
   const reset = () => {
+    dropPhoto();
     setScan(false);
     setResult(null);
     setDone(null);
@@ -83,9 +111,15 @@ export default function KioskApp() {
       else setResult(r);
     });
   };
-  const take = (r: Extract<KioskLookup, { state: "ok" }>) => start(async () => {
-    const x = await takeKioskStep(r.code, r.action).catch(() => "error" as const);
+  const take = (r: Extract<KioskLookup, { state: "ok" }>, blob: Blob) => start(async () => {
+    const form = new FormData();
+    form.set("code", r.code);
+    form.set("action", r.action);
+    form.set("photo", new File([blob], "photo.jpg", { type: "image/jpeg" }));
+    const x = await takeKioskStep(form).catch(() => "error" as const);
     if (x === "signedOut") return router.refresh();
+    dropPhoto();
+    if (x === "photo") return setPhotoProblem(true);
     setResult(null);
     if (x === "ok") {
       setDone({ action: r.action, reference: r.found.reference });
@@ -116,7 +150,17 @@ export default function KioskApp() {
         {result?.state === "ok" ? (
           <>
             <p className="rounded-xl bg-card p-4 text-xl font-semibold">{t(`ask.${result.action}`, { ref: result.found.reference, shop: result.found.shop })}</p>
-            <button type="button" className={BIG} onClick={() => take(result)}>{t(`confirm.${result.action}`)}</button>
+            {photo ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={photo.url} alt={t("photo.alt")} className="max-h-72 w-full rounded-xl bg-card object-contain" />
+            ) : <p>{t("photo.help")}</p>}
+            {photoProblem ? <p role="alert" className="rounded-xl border border-danger bg-danger-soft p-4 font-semibold text-danger">{t("photo.failed")}</p> : null}
+            <label className={`${photo ? "btn-outline min-h-12" : BIG} cursor-pointer focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ink`}>
+              <Icon name="camera" className="h-7 w-7" />{t(photo ? "photo.again" : "photo.take")}
+              <input type="file" accept="image/*" capture="environment" className="sr-only"
+                onChange={(e) => { void pickPhoto(e.target.files?.[0]); e.target.value = ""; }} />
+            </label>
+            {photo ? <button type="button" className={BIG} onClick={() => take(result, photo.blob)}>{t(`confirm.${result.action}`)}</button> : null}
           </>
         ) : result?.state === "blocked" ? (
           <p role="alert" className="rounded-xl border border-danger bg-danger-soft p-4 text-xl font-semibold text-danger">{t(`block.${result.block}`)}</p>

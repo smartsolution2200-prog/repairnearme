@@ -101,7 +101,10 @@ async function AdminPartners({ locale, searchParams }: { locale: Locale; searchP
       </p>
       <h1 className="page-title">{t("title")}</h1>
       {sp.done ? <FormMessage tone="success">{t(`done.${String(sp.done)}`)}</FormMessage> : null}
-      {sp.error || error ? <FormMessage tone="error">{t("error")}</FormMessage> : null}
+      {sp.error || error ? <FormMessage tone="error">{t(sp.error === "contract" ? "errorContract" : "error")}</FormMessage> : null}
+      {status === "pending" && rows.length ? (
+        <p className="text-sm">{t("contractNote")} <Link href="/admin/contracts" className="font-semibold text-primary underline">{t("contractLink")}</Link></p>
+      ) : null}
 
       <nav aria-label={t("filterLabel")}>
         <ul className="flex flex-wrap gap-2">

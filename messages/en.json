@@ -186,7 +186,8 @@
         "settings": "Settings",
         "auditLogs": "Audit Logs",
         "messages": "Messages",
-        "kiosks": "Kiosks (drop-off)"
+        "kiosks": "Kiosks (drop-off)",
+        "contracts": "Contracts"
       },
       "stats": {
         "accounts": "Accounts",
@@ -1121,7 +1122,10 @@
         "rejected": "Reject",
         "suspended": "Suspend",
         "reactivate": "Reactivate"
-      }
+      },
+      "errorContract": "The shop has not signed the contract yet. It can be approved when it has.",
+      "contractNote": "A shop must sign its contract before you can approve it.",
+      "contractLink": "See contracts"
     },
     "settings": {
       "title": "Business settings",
@@ -1622,7 +1626,25 @@
       "complaintsText": "Contact the shop first, or report a problem from this booking. You can also write to {email}."
     },
     "paymentNoteOnline": "You can pay online with MobilePay above, or pay at the shop. The shop confirms the final price with you before it repairs anything.",
-    "kioskFailed": "Your booking is made, but the kiosk could not be chosen. Drop the device off at the shop, or write to us."
+    "kioskFailed": "Your booking is made, but the kiosk could not be chosen. Drop the device off at the shop, or write to us.",
+    "technician": {
+      "levelHeading": "Your level",
+      "level": "You can take: {types}. Up to {max, plural, one {# open job} other {# open jobs}} at a time.",
+      "take": "Take this job",
+      "takeFor": "Take job {ref}",
+      "yours": "This is your job.",
+      "other": "Another technician has this job.",
+      "label": "Technician",
+      "nobody": "Not chosen",
+      "save": "Save technician",
+      "saveFor": "Save technician for {ref}",
+      "saved": "The technician is saved.",
+      "errors": {
+        "type": "This type of repair is not in the technician's level.",
+        "max": "The technician already has as many open jobs as allowed.",
+        "taken": "Someone else took this job first."
+      }
+    }
   },
   "Booking": {
     "title": "Book a repair",
@@ -1894,7 +1916,8 @@
       "role": "Roles",
       "user": "User accounts",
       "commission": "Commissions",
-      "kiosk": "Kiosks"
+      "kiosk": "Kiosks",
+      "contract": "Contracts"
     },
     "entityLabel": "Booking, shop, case or user id",
     "entityHint": "Paste an id to see only its entries.",
@@ -2332,11 +2355,13 @@
       "intake": "When received",
       "before": "Before repair",
       "after": "After repair",
-      "other": "Other"
+      "other": "Other",
+      "handover": "At the kiosk"
     },
     "by": {
       "partner": "by the shop",
-      "admin": "by RepairNearMe"
+      "admin": "by RepairNearMe",
+      "kiosk": "by the kiosk"
     },
     "notices": {
       "added": "Uploaded.",
@@ -2344,7 +2369,14 @@
       "size": "The file is larger than 20 MB.",
       "failed": "The upload failed. Please try again."
     },
-    "paymentNoteOnline": "The customer pays online with MobilePay (see above) or directly at the shop. Mark it here when the customer paid at the shop; a full MobilePay capture marks it automatically."
+    "paymentNoteOnline": "The customer pays online with MobilePay (see above) or directly at the shop. Mark it here when the customer paid at the shop; a full MobilePay capture marks it automatically.",
+    "handover": {
+      "receive": "Received from the customer",
+      "to_technician": "Given to the technician",
+      "receive_repaired": "Back from the technician",
+      "hand_out": "Handed out to the customer",
+      "hand_back": "Given back to the customer"
+    }
   },
   "Board": {
     "title": "Repair tracker",
@@ -3682,8 +3714,8 @@
       "label": "Agreement",
       "done": "Signed {date}",
       "notYet": "Not signed yet",
-      "mark": "Mark as signed today",
-      "undo": "Remove mark"
+      "help": "The technician signs on the website when you have checked the ID.",
+      "link": "Check ID and see contract"
     },
     "nextStep": "Next step",
     "joinShop": "Link to shop",
@@ -3697,17 +3729,27 @@
     "missingItems": {
       "test": "passed test",
       "record": "criminal record seen",
-      "contract": "signed agreement"
+      "contract": "signed agreement",
+      "level": "start level"
     },
     "mailNote": "The applicant gets an e-mail when the step changes.",
     "decided": "Decided {date}",
     "results": {
       "saved": "Saved.",
-      "requirements": "Cannot be approved yet: test, criminal record and agreement must be in place.",
+      "requirements": "Cannot be approved yet: test, criminal record, signed contract and start level must be in place.",
       "partner": "Choose an approved shop.",
       "transition": "That step is not possible from here.",
       "closed": "The application is closed.",
-      "failed": "That did not work. Please try again."
+      "failed": "That did not work. Please try again.",
+      "level": "Choose at least one repair type and a number of jobs from 1 to 100."
+    },
+    "level": {
+      "label": "Start level",
+      "help": "The technician only sees and takes jobs of these types. Start small and add more later.",
+      "types": "Repairs the technician may do",
+      "notApplied": "not in the application",
+      "max": "Open jobs at the same time",
+      "save": "Save level"
     }
   },
   "PartsTrack": {
@@ -3828,7 +3870,15 @@
       "month": "This month: {count, plural, one {# device} other {# devices}}, {amount}",
       "unpaid": "To be paid out: {amount}"
     },
-    "install": "Tip: open the browser menu and choose “Install app” or “Add to Home screen”."
+    "install": "Tip: open the browser menu and choose “Install app” or “Add to Home screen”.",
+    "contractFirst": "Before you can receive devices, we need a signed contract.",
+    "photo": {
+      "help": "First take a photo of the device. It shows its condition if something happens later.",
+      "take": "Take a photo",
+      "again": "Take a new photo",
+      "alt": "Your photo of the device",
+      "failed": "The photo could not be used. Take a new one."
+    }
   },
   "KioskJob": {
     "heading": "Kiosk drop-off",
@@ -3889,6 +3939,8 @@
     }
   },
   "AdminKiosks": {
+    "contractNote": "Customers can only choose a new kiosk when it has signed its contract.",
+    "contractLink": "See contracts",
     "title": "Kiosks",
     "loading": "Loading kiosks…",
     "backToAdmin": "Back to admin",
@@ -3979,5 +4031,121 @@
     "commission": "commission {amount}",
     "isPaid": "paid out",
     "isOwed": "not paid out"
+  },
+  "Contracts": {
+    "title": "Your contract",
+    "intro": "Read the contract with RepairNearMe and sign it here. You get a copy as a PDF by e-mail.",
+    "back": "Back to partner page",
+    "loading": "Loading your contract…",
+    "none": "You have no contract to sign.",
+    "kinds": {
+      "shop": "Contract for repair shops",
+      "technician": "Contract for private technicians",
+      "kiosk": "Contract for kiosks"
+    },
+    "readFirst": "Read the whole contract before you sign (version {version}).",
+    "newVersion": "The contract has a new version ({version}). Read it and sign again.",
+    "textLabel": "The contract",
+    "name": "Your full name",
+    "nameHint": "Write your name as it is on your ID.",
+    "accept": "I have read the contract and accept it for {name}.",
+    "sign": "Sign the contract",
+    "signing": "Signing…",
+    "signed": "Signed by {name} on {date} (version {version})",
+    "download": "Download PDF",
+    "wait": {
+      "check": "We check your ID or company first. You get an e-mail when you can sign.",
+      "notOpen": "The contract is not ready for signing yet. You do not need to do anything now.",
+      "paused": "You cannot sign right now, because your account is paused. Contact us if you have questions."
+    },
+    "errors": {
+      "name": "Write your full name.",
+      "accept": "Tick that you accept the contract.",
+      "changed": "Something changed since you opened this page. Load the page again.",
+      "generic": "The contract was not signed. Please try again.",
+      "load": "Your contract could not be loaded. Please try again."
+    },
+    "notice": {
+      "ready": "You have a contract to sign",
+      "waiting": "You need a signed contract",
+      "blocked": "You can start when the contract is signed.",
+      "reminder": "You can keep working, but please read and sign it soon.",
+      "link": "Go to contract"
+    },
+    "agreement": {
+      "heading": "Your agreement is with {shop}",
+      "body": "{shop} does the repair and is responsible for it, also if something has to be put right later. RepairNearMe, run by {company}, only arranges the booking.",
+      "own": "{shop} is run by {company}, the company behind RepairNearMe. It does the repair and is responsible for it."
+    },
+    "pdf": {
+      "signedHeading": "Signature",
+      "company": "RepairNearMe: {name}, CVR {cvr}",
+      "party": "Other party: {name}",
+      "signedBy": "Signed by: {name}",
+      "signedAt": "Signed at: {date} (Danish time)",
+      "checked": "ID or company checked by RepairNearMe: {date}",
+      "how": "Signed electronically on repairnearme.dk: the name was typed and the contract accepted.",
+      "checksum": "Checksum of the text (SHA-256): {sum}",
+      "footer": "Version {version} · Signature {id}",
+      "unsignedHeading": "Not signed",
+      "unsigned": "This is a copy for reading. It is not a signed contract.",
+      "footerUnsigned": "Version {version} · not signed"
+    },
+    "mail": {
+      "signedSubject": "Your signed contract with RepairNearMe",
+      "signedBody": "Hi {name}\n\nThank you for signing. Your copy of the contract is attached as a PDF. You can also find it here:\n{url}\n\nBest regards\nRepairNearMe",
+      "adminSubject": "Contract signed: {party}",
+      "adminBody": "{name} signed the contract for {party}. The PDF is attached.\n\nAll contracts: {url}",
+      "readySubject": "Your contract with RepairNearMe is ready",
+      "readyBody": "Hi\n\nWe have checked your details. You can now read and sign your contract here:\n{url}\n\nBest regards\nRepairNearMe"
+    }
+  },
+  "AdminContracts": {
+    "title": "Contracts",
+    "intro": "The contracts for shops, private technicians and kiosks, and who has signed.",
+    "backToAdmin": "Back to admin",
+    "isOpen": "Version {version} is open for signing since {date}",
+    "isClosed": "Not open for signing yet. New ones cannot sign or start.",
+    "reviewedBy": "reviewed by {name}",
+    "openHeading": "Open version {version} for signing",
+    "reviewedByLabel": "Reviewed by (optional, for example a lawyer)",
+    "openSure": "I have read both languages. The text cannot be changed after this, only replaced by a new version.",
+    "openSureNew": "I have read both languages. This version replaces the current one, and everyone is asked to sign again.",
+    "open": "Open for signing",
+    "working": "One moment…",
+    "pdf": "Version {version}, {lang} (PDF)",
+    "danish": "Danish",
+    "english": "English",
+    "edit": "Edit the text",
+    "editHelp": "Lines starting with # are the title, ## a heading and - a point.",
+    "editHelpNew": "The open version stays as it is. Your changes are saved as a new version, which you open yourself. Lines starting with # are the title, ## a heading and - a point.",
+    "save": "Save text",
+    "saveNew": "Save as new version",
+    "who": "Signed: {signed} of {all}",
+    "signed": "Signed by {name} on {date} (version {version})",
+    "oldVersion": "has not signed the new version",
+    "blocked": "Not signed. Cannot start yet.",
+    "reminded": "Not signed. Was here before contracts, so can keep working.",
+    "signedPdf": "Signed contract, version {version} (PDF)",
+    "checked": "ID or company checked {date}",
+    "notChecked": "ID or company not checked yet",
+    "company": "Company name",
+    "note": "Note (optional)",
+    "checkId": "I have checked the ID",
+    "checkCvr": "I have checked the CVR number",
+    "uncheck": "Remove the check",
+    "nobody": "None yet.",
+    "done": {
+      "save": "The text is saved.",
+      "open": "The contract is open for signing.",
+      "check": "The check is saved.",
+      "uncheck": "The check is removed."
+    },
+    "errors": {
+      "open_questions": "There is still text in [square brackets]. Fill it in first.",
+      "company": "Write the company name and a CVR number of 8 digits.",
+      "length": "The text is too short or too long.",
+      "generic": "That did not work. Nothing was changed. Please try again."
+    }
   }
 }

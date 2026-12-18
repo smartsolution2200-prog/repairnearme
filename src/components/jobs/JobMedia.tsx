@@ -2,7 +2,8 @@ import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { createClient } from "@/lib/supabase/server";
 import { addJobMedia, setJobPaid } from "@/lib/jobs/media-actions";
-import { JOB_MEDIA_STAGES } from "@/lib/jobs/media";
+import { isKioskAction } from "@/lib/kiosk/codes";
+import { HANDOVER_STAGE, JOB_MEDIA_STAGES } from "@/lib/jobs/media";
 
 const CARD = "flex flex-col gap-4 rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-5";
 const INPUT = "min-h-11 w-full rounded-lg border border-muted bg-background px-3 text-base text-foreground";
@@ -48,7 +49,7 @@ export default async function JobMedia({ jobId, locale, canAdd, notice, online =
         <h2 id="media-heading" className="text-lg font-semibold">{t("heading")}</h2>
         <p className="text-sm text-muted">{t("intro")}</p>
         {known ? <p role="status" className="rounded-lg border border-border p-3 text-sm">{t(`notices.${known}`)}</p> : null}
-        {JOB_MEDIA_STAGES.map((stage) => {
+        {([...JOB_MEDIA_STAGES, HANDOVER_STAGE] as const).map((stage) => {
           const list = rows.filter((r) => r.stage === stage);
           if (!list.length) return null;
           return (
@@ -66,7 +67,7 @@ export default async function JobMedia({ jobId, locale, canAdd, notice, online =
                       </a>
                     )}
                     <span className="text-muted">{when.format(new Date(m.created_at))} · {t(`by.${m.uploader_kind}`)}</span>
-                    {m.note ? <span className="break-words">{m.note}</span> : null}
+                    {m.note ? <span className="break-words">{stage === HANDOVER_STAGE && isKioskAction(m.note) ? t(`handover.${m.note}`) : m.note}</span> : null}
                   </li>
                 ))}
               </ul>

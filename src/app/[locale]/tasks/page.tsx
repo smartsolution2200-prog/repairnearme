@@ -10,6 +10,7 @@ import { getBrands, getCategories, getPartnerProfile } from "@/lib/catalogue";
 import { formatKr } from "@/lib/partners/services";
 import { TASK_PHOTOS } from "@/lib/tasks/tasks";
 import { acceptOffer, cancelTask, postTask } from "@/lib/tasks/actions";
+import AgreementWith from "@/components/contracts/AgreementWith";
 import TaskSummary, { TASK_SELECT, type TaskRow, taskPhotoUrls } from "@/components/tasks/TaskSummary";
 import { FormMessage } from "@/components/auth/FormParts";
 
@@ -198,6 +199,7 @@ async function CustomerTasks({ locale, searchParams }: { locale: Locale; searchP
                                   <input id={`phone-${o.id}`} name="contactPhone" type="tel" required minLength={6} maxLength={32} defaultValue={(me.data?.phone as string | null) ?? ""} className={INPUT} />
                                 </div>
                               </div>
+                              <AgreementWith partnerId={o.partner_id} shop={shops.get(o.partner_id) ?? t("shop")} locale={locale} />
                               <p className="text-sm text-muted">{t("pickNote")}</p>
                               <div><button type="submit" className="btn-primary">{t("pickButton", { price: formatKr(o.amount_ore, locale) })}</button></div>
                             </form>

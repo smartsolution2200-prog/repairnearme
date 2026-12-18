@@ -130,13 +130,14 @@ export function nextTechStatuses(s: TechStatus): TechStatus[] {
   return [];
 }
 
-export type Checks = { testResult: "passed" | "failed" | null; recordSeenOn: string | null; contractSignedOn: string | null };
+export type Checks = { testResult: "passed" | "failed" | null; recordSeenOn: string | null; contractSignedOn: string | null; maxOpenJobs: number | null };
 
 /** What is still missing before approval (empty when it may be approved). */
-export function missingForApproval(c: Checks): ("test" | "record" | "contract")[] {
-  const out: ("test" | "record" | "contract")[] = [];
+export function missingForApproval(c: Checks): ("test" | "record" | "contract" | "level")[] {
+  const out: ("test" | "record" | "contract" | "level")[] = [];
   if (c.testResult !== "passed") out.push("test");
   if (!c.recordSeenOn) out.push("record");
   if (!c.contractSignedOn) out.push("contract");
+  if (!c.maxOpenJobs) out.push("level");
   return out;
 }

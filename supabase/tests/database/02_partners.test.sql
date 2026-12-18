@@ -151,6 +151,7 @@ select throws_ok(
 reset role;
 
 -- Admin approves X ----------------------------------------------------------------
+insert into public.contract_parties (kind, subject_id, required) values ('shop', 'aaaaaaaa-0000-0000-0000-000000000001', false); -- contracts: see 33
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "55555555-5555-5555-5555-555555555555", "role": "authenticated"}';
 select lives_ok(

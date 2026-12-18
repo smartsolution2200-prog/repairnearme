@@ -1,6 +1,6 @@
 # RepairNearMe: Project Status
 
-_Last updated: 2026-12-17 (whole-site finishing touch)_
+_Last updated: 2026-12-18 (contracts and signing)_
 
 ## Current phase
 **Phase 2 is in progress. Step 1 (partner registration with admin approval, PR 7) step 2 (partner business settings, PR 8) step 3 (repairs, prices and brands, with search filters, PR 8) step 4 (team members) step 5 (public repair shop page) and step 6 (job allocation) are built and tested, together with Phase 3 step 1 (booking system and customer tracking, without payment) Phase 3 step 2 (quote approval) and step 3 (booking messages). The step 4 database change was applied by the owner on 2026-12-04.** Phase 1 is complete and live, except the map view (needs a map provider account).
@@ -8,6 +8,16 @@ _Last updated: 2026-12-17 (whole-site finishing touch)_
 Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built and tested (PR 6).** Steps 1 to 5 are merged and live. After step 6, Phase 1 is complete except the map view (needs a map provider account). Step 3 (auth) is merged and live. Step 1 (project setup) is done. Step 2 (database schema) is **applied to the cloud Supabase project and tested** (see Tests, 2026-12-03). The site is hosted on Vercel and connected to Supabase. Step 3 (sign up, log in, log out, password reset) is **built and checked locally and on a Vercel preview, in PR 2. The full email flow against Supabase is not tested yet** (needs the Supabase URL settings below and a test by the owner).
 
 ## Completed work
+
+- 2026-12-18: Contracts and signing (owner: shops, private technicians and kiosks sign; technicians do not get all tasks at first):
+  - Three contracts in Danish and English (`contract_versions`; version 1 texts in the migration, standard clauses, not checked by a lawyer). Admin > Contracts (`/admin/contracts`): read, edit (a new version when one is open), "Open for signing", ID/CVR check, who has signed, PDFs.
+  - Signing at `/account/contracts` (shop owner, technician) and in the kiosk app: full name + "I accept". Stored for good with the text, SHA-256, time and version; PDF for both sides by e-mail and download (`/api/contracts/pdf`). New version: asked to sign again, not blocked.
+  - New shops and technicians cannot be approved, and new kiosks are not offered or usable, before they have signed (enforced in the database). Those here before are reminded only. ITSMARTSOLUTIONS' own shop needs none.
+  - Private technicians: start level (repair types, max open jobs) set by the admin; they see only matching free jobs and take them themselves ("Take this job"); customer contact shows after that. Owners and managers can choose the technician.
+  - Booking and offers show "Your agreement is with {shop}" (legal name, CVR). The kiosk app needs a photo at every hand-over (shown on the booking page).
+  - Migrations `20261231090000_contracts`, `20261231091000_contract_drafts`. No new dependencies.
+  - Tests: pgTAP 33_contracts 66/66, 02 36/36, 06 17/17, 32 59/59 on a copy of the live database; npm test 157/157, lint, build; click-through on the copy as admin, shop, technician, customer and kiosk, incl. e-mail with PDF to a test mail server.
+  - To do by the owner: open the contracts for signing; agree technicians' pay and kiosks' payment day in writing; ask the insurance company about customers' phones.
 
 - 2026-12-17: Whole-site finishing touch (owner: add missing sections, consistent look, one go):
   - New pages `/about`, `/contact` (booking help, customer service case, company details with map link, shops) and `/faq` (10 questions, open/close rows). Shared `FaqList` (src/components/site/Faq.tsx). Added to sitemap.
