@@ -1,7 +1,9 @@
 "use server";
 
+import { randomUUID } from "node:crypto";
 import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
+import { HANDOVER_STAGE, looksLikeMedia } from "@/lib/jobs/media";
 import { captureJobIfDue } from "@/lib/payments/flow";
 import { createServiceClient } from "@/lib/supabase/service";
 import { type KioskAction, type KioskBlock, isKioskAction, isKioskBlock, readCode, readKey } from "./codes";
@@ -56,16 +58,41 @@ export async function findKioskCode(raw: string): Promise<KioskLookup> {
   }
 }
 
-/** Takes the step the kiosk confirmed. The database refuses it when something changed since the scan. */
-export async function takeKioskStep(rawCode: string, action: string): Promise<"ok" | "changed" | "signedOut" | "error"> {
-  const code = readCode(String(rawCode ?? "").slice(0, 100));
+/** The app makes photos smaller before sending them; this is only a guard. */
+const PHOTO_MAX = 8 * 1024 * 1024;
+
+/**
+ * Takes the step the kiosk confirmed, with the photo of the device. The
+ * database refuses it when something changed since the scan or the photo is
+ * missing, and stores the step and its photo together.
+ */
+export async function takeKioskStep(formData: FormData): Promise<"ok" | "changed" | "signedOut" | "photo" | "error"> {
+  const code = readCode(String(formData.get("code") ?? "").slice(0, 100));
+  const action = String(formData.get("action") ?? "");
   if (!code || !isKioskAction(action)) return "error";
+  const photo = formData.get("photo");
+  if (!(photo instanceof File) || photo.size > PHOTO_MAX) return "photo";
+  const bytes = new Uint8Array(await photo.arrayBuffer());
+  if (!looksLikeMedia(bytes, "image/jpeg")) return "photo";
   const hash = await kioskKeyHash();
   const db = createServiceClient();
   if (!hash) return "signedOut";
   if (!db) return "error";
-  const { data, error } = await db.rpc("kiosk_step", { p_key_hash: hash, p_code: code, p_action: action });
+  const look = await db.rpc("kiosk_lookup", { p_key_hash: hash, p_code: code });
+  if (look.error) return look.error.code === "42501" ? "signedOut" : "error";
+  const now = look.data as { job_id?: string; action?: string; blocked: string | null };
+  if (!now.job_id || now.blocked || now.action !== action) return "changed";
+  const path = `jobs/${now.job_id}/${HANDOVER_STAGE}-${randomUUID()}.jpg`;
+  const bucket = db.storage.from("job-media");
+  const up = await bucket.upload(path, bytes, { contentType: "image/jpeg" });
+  if (up.error) {
+    console.error("kiosk photo upload failed", up.error.message);
+    return "error";
+  }
+  const { data, error } = await db.rpc("kiosk_step", { p_key_hash: hash, p_code: code, p_action: action, p_photo: path });
   if (error) {
+    // The step was not taken, so its photo goes too.
+    await bucket.remove([path]);
     if (error.code === "42501") return "signedOut";
     if (error.code === "22023") return "changed";
     console.error("kiosk step failed", error.code);

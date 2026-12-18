@@ -11,6 +11,7 @@ import { formatKr } from "@/lib/partners/services";
 import type { ServiceType } from "@/lib/jobs/status";
 import { createClient } from "@/lib/supabase/server";
 import { loadShopKiosks } from "@/lib/kiosk/load";
+import AgreementWith from "@/components/contracts/AgreementWith";
 import BookingForm from "@/components/jobs/BookingForm";
 import { toSavedAddress } from "@/lib/addresses/validation";
 import { companyDevices, myCompanies } from "@/lib/business/load";
@@ -169,6 +170,7 @@ async function Book({
           <p className="rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-4 text-sm">{t("noPasswords")}</p>
           <BookingForm
             partnerId={partnerId}
+            agreement={<AgreementWith partnerId={partnerId} shop={profile.name} locale={locale} />}
             categories={shopCategories}
             brands={shopBrands}
             models={models}

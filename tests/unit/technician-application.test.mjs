@@ -71,7 +71,7 @@ test("vetting steps and what approval needs", () => {
   assert.deepEqual(nextTechStatuses("trial"), ["approved", "rejected"]);
   assert.deepEqual(nextTechStatuses("approved"), []);
   assert.deepEqual(nextTechStatuses("rejected"), []);
-  assert.deepEqual(missingForApproval({ testResult: null, recordSeenOn: null, contractSignedOn: null }), ["test", "record", "contract"]);
-  assert.deepEqual(missingForApproval({ testResult: "failed", recordSeenOn: "2026-12-17", contractSignedOn: "2026-12-17" }), ["test"]);
-  assert.deepEqual(missingForApproval({ testResult: "passed", recordSeenOn: "2026-12-17", contractSignedOn: "2026-12-17" }), []);
+  assert.deepEqual(missingForApproval({ testResult: null, recordSeenOn: null, contractSignedOn: null, maxOpenJobs: null }), ["test", "record", "contract", "level"]);
+  assert.deepEqual(missingForApproval({ testResult: "failed", recordSeenOn: "2026-12-17", contractSignedOn: "2026-12-17", maxOpenJobs: 2 }), ["test"]);
+  assert.deepEqual(missingForApproval({ testResult: "passed", recordSeenOn: "2026-12-17", contractSignedOn: "2026-12-17", maxOpenJobs: 2 }), []);
 });

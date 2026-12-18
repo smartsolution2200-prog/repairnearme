@@ -23,6 +23,9 @@ insert into public.partner_services (partner_id, category_id, price_from_ore)
 create temp table _k (name text primary key, id uuid, v text);
 grant all on _k to public;
 -- Runs a kiosk function the way the website's server does.
+-- A hand-over with its photo.
+create function pg_temp.step(k text, c text, a text) returns uuid language sql as $$
+  select public.kiosk_step(k, c, a, 'jobs/' || (public.kiosk_lookup(k, c) ->> 'job_id') || '/handover-' || replace(gen_random_uuid()::text, '-', '') || '.jpg') $$;
 create function pg_temp.home(k text) returns jsonb language sql as $$ select public.kiosk_home(repeat(k, 64)) $$;
 
 -- Admin sets up two kiosks.
@@ -38,6 +41,9 @@ insert into _k select 'k2', public.admin_save_kiosk(null, '{"name":"Kiosk Two","
 select is((select count(*)::int from public.kiosks_for_partner('8a000000-0000-0000-0000-0000000000aa')), 0, 'a kiosk without an app link is not offered yet');
 select public.admin_set_kiosk_key((select id from _k where name = 'k1'), repeat('a', 64));
 select public.admin_set_kiosk_key((select id from _k where name = 'k2'), repeat('b', 64));
+reset role;
+insert into public.contract_parties (kind, subject_id, required) select 'kiosk', id, false from _k where name in ('k1', 'k2'); -- contracts: see 33
+set local role authenticated;
 select is((select count(*)::int from public.kiosks_for_partner('8a000000-0000-0000-0000-0000000000aa')), 2, 'both kiosks are offered by shop A');
 select is((select count(*)::int from public.kiosks_for_partner('8b000000-0000-0000-0000-0000000000bb')), 0, 'shop B does not use kiosks');
 select ok(not (public.admin_kiosks() -> 0 ? 'key_hash'), 'the key hash is never shown');
@@ -71,13 +77,13 @@ select is(public.kiosk_lookup(repeat('a', 64), 'ZZZZZZZZ') ->> 'blocked', 'unkno
 select is(public.kiosk_lookup(repeat('b', 64), (select v from _k where name = 'cust_j1')) ->> 'blocked', 'other_kiosk', 'code of another kiosk');
 select is(public.kiosk_lookup(repeat('a', 64), (select v from _k where name = 'shop_j1')) ->> 'blocked', 'need_customer_code', 'the shop code cannot drop off');
 select is(public.kiosk_lookup(repeat('a', 64), (select v from _k where name = 'j1')) ->> 'action', 'receive', 'the booking number works for dropping off');
-select is(public.kiosk_step(repeat('a', 64), (select v from _k where name = 'j1'), 'receive'), (select id from _k where name = 'j1'), 'device received');
-select throws_ok($$select public.kiosk_step(repeat('a', 64), (select v from _k where name = 'cust_j1'), 'receive')$$, '22023', null, 'not twice');
+select is(pg_temp.step(repeat('a', 64), (select v from _k where name = 'j1'), 'receive'), (select id from _k where name = 'j1'), 'device received');
+select throws_ok($$select pg_temp.step(repeat('a', 64), (select v from _k where name = 'cust_j1'), 'receive')$$, '22023', null, 'not twice');
 select is((select due_at - dropped_at from public.kiosk_handovers where job_id = (select id from _k where name = 'j1')), interval '48 hours', 'the deadline follows the kiosk');
 select is(jsonb_array_length(pg_temp.home('a') -> 'items'), 1, 'the kiosk sees the device');
 select is(public.kiosk_lookup(repeat('a', 64), (select v from _k where name = 'cust_j1')) ->> 'blocked', 'need_shop_code', 'the customer code cannot collect for the technician');
 select is(public.kiosk_lookup(repeat('a', 64), (select v from _k where name = 'j1')) ->> 'blocked', 'need_code', 'the booking number cannot collect');
-select lives_ok($$select public.kiosk_step(repeat('a', 64), (select v from _k where name = 'shop_j1'), 'to_technician')$$, 'given to the technician');
+select lives_ok($$select pg_temp.step(repeat('a', 64), (select v from _k where name = 'shop_j1'), 'to_technician')$$, 'given to the technician');
 select is((select status::text from public.repair_jobs where id = (select id from _k where name = 'j1')), 'device_received', 'the booking follows');
 select is(public.kiosk_lookup(repeat('a', 64), (select v from _k where name = 'shop_j1')) ->> 'blocked', 'not_repaired', 'cannot come back before the repair');
 set local role authenticated;
@@ -86,39 +92,39 @@ select public.set_repair_job_status((select id from _k where name = 'j1'), 'in_r
 select public.set_repair_job_status((select id from _k where name = 'j1'), 'repair_completed');
 select throws_ok($$select public.set_repair_job_status((select id from _k where name = 'j1'), 'ready_for_collection')$$, '22023', null, 'the shop cannot say it is at the kiosk');
 set local role service_role;
-select lives_ok($$select public.kiosk_step(repeat('a', 64), (select v from _k where name = 'shop_j1'), 'receive_repaired')$$, 'repaired device back');
+select lives_ok($$select pg_temp.step(repeat('a', 64), (select v from _k where name = 'shop_j1'), 'receive_repaired')$$, 'repaired device back');
 select is((select status::text from public.repair_jobs where id = (select id from _k where name = 'j1')), 'ready_for_collection', 'ready for the customer');
 select is(public.kiosk_lookup(repeat('a', 64), (select v from _k where name = 'shop_j1')) ->> 'blocked', 'need_customer_code', 'only the customer collects');
 select is(public.kiosk_lookup(repeat('a', 64), (select v from _k where name = 'cust_j1')) ->> 'blocked', 'unpaid', 'not handed out before payment');
-select throws_ok($$select public.kiosk_step(repeat('a', 64), (select v from _k where name = 'cust_j1'), 'hand_out')$$, '22023', null, 'refused as well');
+select throws_ok($$select pg_temp.step(repeat('a', 64), (select v from _k where name = 'cust_j1'), 'hand_out')$$, '22023', null, 'refused as well');
 set local role authenticated;
 select public.set_job_paid((select id from _k where name = 'j1'), true);
 set local role service_role;
-select lives_ok($$select public.kiosk_step(repeat('a', 64), (select v from _k where name = 'cust_j1'), 'hand_out')$$, 'handed out once paid');
+select lives_ok($$select pg_temp.step(repeat('a', 64), (select v from _k where name = 'cust_j1'), 'hand_out')$$, 'handed out once paid');
 select is((select status::text from public.repair_jobs where id = (select id from _k where name = 'j1')), 'completed', 'the booking is completed');
 select is((select commission_ore from public.kiosk_handovers where job_id = (select id from _k where name = 'j1')), 5000, '10% of 500 kr');
 select is((pg_temp.home('a') ->> 'month_ore')::int, 5000, 'the kiosk sees what it earned');
 select is(public.kiosk_lookup(repeat('a', 64), (select v from _k where name = 'cust_j1')) ->> 'blocked', 'done', 'finished');
 
 -- Declined price: back unrepaired, no payment needed, fixed commission.
-select public.kiosk_step(repeat('b', 64), (select v from _k where name = 'cust_j2'), 'receive');
-select public.kiosk_step(repeat('b', 64), (select v from _k where name = 'shop_j2'), 'to_technician');
+select pg_temp.step(repeat('b', 64), (select v from _k where name = 'cust_j2'), 'receive');
+select pg_temp.step(repeat('b', 64), (select v from _k where name = 'shop_j2'), 'to_technician');
 set local role authenticated;
 insert into _k (name, v) select 'quote', public.send_repair_quote((select id from _k where name = 'j2'), 90000)::text;
 set local request.jwt.claims = '{"sub": "81000000-0000-0000-0000-000000000001", "role": "authenticated"}';
 select public.answer_repair_quote((select v::bigint from _k where name = 'quote'), false);
 set local role service_role;
-select lives_ok($$select public.kiosk_step(repeat('b', 64), (select v from _k where name = 'shop_j2'), 'receive_repaired')$$, 'an unrepaired device comes back');
-select lives_ok($$select public.kiosk_step(repeat('b', 64), (select v from _k where name = 'cust_j2'), 'hand_out')$$, 'and is handed out without payment');
+select lives_ok($$select pg_temp.step(repeat('b', 64), (select v from _k where name = 'shop_j2'), 'receive_repaired')$$, 'an unrepaired device comes back');
+select lives_ok($$select pg_temp.step(repeat('b', 64), (select v from _k where name = 'cust_j2'), 'hand_out')$$, 'and is handed out without payment');
 select is((select commission_ore from public.kiosk_handovers where job_id = (select id from _k where name = 'j2')), 4000, 'fixed commission');
 
 -- Cancelled while at the kiosk: straight back, no commission.
-select public.kiosk_step(repeat('a', 64), (select v from _k where name = 'cust_j3'), 'receive');
+select pg_temp.step(repeat('a', 64), (select v from _k where name = 'cust_j3'), 'receive');
 set local role authenticated;
 select public.set_repair_job_status((select id from _k where name = 'j3'), 'cancelled');
 set local role service_role;
 select is(public.kiosk_lookup(repeat('a', 64), (select v from _k where name = 'cust_j3')) ->> 'action', 'hand_back', 'cancelled: hand back');
-select lives_ok($$select public.kiosk_step(repeat('a', 64), (select v from _k where name = 'cust_j3'), 'hand_back')$$, 'handed back');
+select lives_ok($$select pg_temp.step(repeat('a', 64), (select v from _k where name = 'cust_j3'), 'hand_back')$$, 'handed back');
 select is((select commission_ore from public.kiosk_handovers where job_id = (select id from _k where name = 'j3')), 0, 'no commission');
 
 -- Paying the kiosk, by-hand steps, closing the link.

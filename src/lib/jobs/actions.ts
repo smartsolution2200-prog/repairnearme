@@ -266,6 +266,23 @@ export async function reassignJob(formData: FormData): Promise<void> {
   return redirect({ href: { pathname: "/admin/jobs", query: error ? { error: "1" } : { done: "reassigned" } }, locale });
 }
 
+/** A technician takes a free job, or an owner or manager gives it to someone (empty: nobody). The database checks the technician's level. */
+export async function assignTechnician(formData: FormData): Promise<void> {
+  const locale = toLocale(formData.get("locale"));
+  const jobId = String(formData.get("jobId") ?? "");
+  const partnerId = String(formData.get("partnerId") ?? "");
+  const technician = String(formData.get("technicianId") ?? "");
+  const back = (query: Record<string, string>) => {
+    revalidatePath(`/${locale}/partner/jobs`);
+    return redirect({ href: { pathname: "/partner/jobs", query: { id: UUID.test(partnerId) ? partnerId : "", ...query } }, locale });
+  };
+  if (!UUID.test(jobId) || (technician && !UUID.test(technician))) return back({ error: "1" });
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("assign_job_technician", { p_job_id: jobId, p_user: technician || null });
+  if (error) console.error("job technician failed", error.code, error.hint);
+  return back(error ? { error: ["type", "max", "taken"].includes(error.hint ?? "") ? error.hint! : "1" } : { done: "technician" });
+}
+
 /** A shop member sends the customer a price after looking at the device. */
 export async function sendQuote(formData: FormData): Promise<void> {
   const locale = toLocale(formData.get("locale"));
