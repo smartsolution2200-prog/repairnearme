@@ -700,3 +700,11 @@ _Previous (done):_ commission on completed repairs, model pictures, SMS notices,
 - Tests: checked /devices?group=iphone at 1366 px and the home page at 375 px in the browser. eslint OK. npm test 142/142. Deployed with rollback image repairnearme-web-rollback:528b459.
 - Outstanding: none.
 - Next: owner review.
+
+## 2026-12-18: ITSMARTSOLUTIONS position on the map
+
+- Completed: the stored point was right (55.695599, 12.547281), but `show_exact_address` was false, so the public search rounded it to 55.70, 12.55 (about 520 m away). Set to true for this shop only, with an audit log entry. Its street is now also shown on the public shop page.
+- Files: none (data only). Row backup: D:\\Server\\backups\\partner_location_itsmartsolutions_2026-12-18.json.
+- Tests: live home page and find-repair links use the exact point. Google Maps places Thorsgade 2 at 55.6956109, 12.5473503, about 5 m away.
+- Outstanding: shops have no setting of their own for showing the exact address; new shops are rounded by default. The Danish address service (Dataforsyningen) refused the lookup without a key.
+- Next: decide whether shops should get that setting.
