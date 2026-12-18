@@ -185,7 +185,8 @@
         "serviceAreas": "Service Areas",
         "settings": "Settings",
         "auditLogs": "Audit Logs",
-        "messages": "Messages"
+        "messages": "Messages",
+        "kiosks": "Kiosks (drop-off)"
       },
       "stats": {
         "accounts": "Accounts",
@@ -1620,7 +1621,8 @@
       "complaints": "Complaints",
       "complaintsText": "Contact the shop first, or report a problem from this booking. You can also write to {email}."
     },
-    "paymentNoteOnline": "You can pay online with MobilePay above, or pay at the shop. The shop confirms the final price with you before it repairs anything."
+    "paymentNoteOnline": "You can pay online with MobilePay above, or pay at the shop. The shop confirms the final price with you before it repairs anything.",
+    "kioskFailed": "Your booking is made, but the kiosk could not be chosen. Drop the device off at the shop, or write to us."
   },
   "Booking": {
     "title": "Book a repair",
@@ -1679,7 +1681,8 @@
       "signIn": "Please log in again to book.",
       "generic": "Something went wrong. Nothing was booked. Please try again.",
       "paused": "Bookings are paused right now. Please try again later.",
-      "badCode": "The discount code is not valid. Check it, or remove it to continue."
+      "badCode": "The discount code is not valid. Check it, or remove it to continue.",
+      "kioskGone": "This kiosk cannot be used right now. Choose another kiosk or drop off at the shop."
     },
     "shopClosedThen": "The shop is closed on that day. Pick another day, or the shop will suggest a time.",
     "outsideHours": "That is outside the shop's opening hours ({from}–{to} that day). The shop may suggest another time.",
@@ -1723,7 +1726,13 @@
     "afterPayNow": "Next: approve the payment in MobilePay. You then return here with your booking number.",
     "afterBook": "You get a booking number at once and can follow everything on your booking page.",
     "payCardSubmit": "Go to card payment · {price}",
-    "afterPayCard": "Next: enter your card details on MobilePay's secure page. You then return here with your booking number."
+    "afterPayCard": "Next: enter your card details on MobilePay's secure page. You then return here with your booking number.",
+    "dropWhere": "Where will you drop off the device?",
+    "dropShop": "At the shop",
+    "dropKiosk": "Kiosk: {name}",
+    "dropKioskHelp": "Show the QR code from your booking at the kiosk. A technician collects the device, and you collect it at the kiosk again when it is finished and paid.",
+    "kioskPayHint": "Pay online on your booking page once the price is agreed. The kiosk takes no payment, and the device is only handed out when it is paid.",
+    "kioskLater": "Pay online later"
   },
   "AdminReviews": {
     "title": "Reviews",
@@ -1884,7 +1893,8 @@
       "support": "Support cases",
       "role": "Roles",
       "user": "User accounts",
-      "commission": "Commissions"
+      "commission": "Commissions",
+      "kiosk": "Kiosks"
     },
     "entityLabel": "Booking, shop, case or user id",
     "entityHint": "Paste an id to see only its entries.",
@@ -3097,7 +3107,30 @@
     "slipItem": "Part",
     "slipQty": "Qty",
     "slipTotal": "{count, plural, one {# part in total} other {# parts in total}}",
-    "slipDirect": "{count, plural, one {# line ships directly from MobileSentrix and is not packed here.} other {# lines ship directly from MobileSentrix and are not packed here.}}"
+    "slipDirect": "{count, plural, one {# line ships directly from MobileSentrix and is not packed here.} other {# lines ship directly from MobileSentrix and are not packed here.}}",
+    "part": {
+      "bar": "Admin only",
+      "hide": "Hide item",
+      "show": "Show item again",
+      "hidden": "Hidden",
+      "manual": "Manual price",
+      "edit": "Change price",
+      "price": "Price incl. VAT (kr)",
+      "trade": "Trade price excl. VAT (kr)",
+      "tradeHelp": "Price left blank: automatic price. Trade price left blank: same price as private customers.",
+      "save": "Save price",
+      "auto": "Use automatic price",
+      "working": "Saving…",
+      "bad": "Write the price like 199 or 199.50 (1 to 100,000 kr).",
+      "failed": "It could not be saved. Try again.",
+      "belowCost": "Below cost price",
+      "info": "Automatic price: {auto} · Our cost incl. VAT: {cost}",
+      "listHeading": "Hidden items and manual prices",
+      "listHelp": "Hide items or change prices directly on the items in the webshop. Find and undo them here. Fetching from MobileSentrix does not change them.",
+      "listHidden": "Hidden items ({count})",
+      "listPriced": "Manual prices ({count})",
+      "listEmpty": "None."
+    }
   },
   "Tasks": {
     "eyebrow": "Repair tasks",
@@ -3729,5 +3762,222 @@
       "directAll": "Your parts are sent directly from our supplier to you.",
       "directSome": "Some of your parts come in a separate parcel directly from our supplier: {carrier}, tracking number {tracking}."
     }
+  },
+  "Kiosk": {
+    "title": "Kiosk",
+    "working": "One moment…",
+    "cancel": "Cancel",
+    "next": "Next device",
+    "setupTitle": "Open the kiosk app",
+    "setupIntro": "Scan the QR code you got from RepairNearMe. You only do this once on this phone.",
+    "setupScan": "Scan the QR code",
+    "setupPaste": "Or paste the link",
+    "setupOpen": "Open",
+    "badKey": "The link does not work. Ask RepairNearMe for a new one.",
+    "error": "No connection right now. Try again in a moment.",
+    "changed": "Something changed since the scan. Scan the code again.",
+    "cameraFailed": "The camera cannot be opened. Allow the app to use the camera, or type the code instead.",
+    "cameraLabel": "Camera picture for scanning",
+    "scan": "Scan code",
+    "typeLabel": "Or type the code",
+    "typeHint": "8 characters from the customer's or technician's code. When receiving, you can also type the booking number, such as RNM-2026-000123.",
+    "typeSubmit": "Find the device",
+    "customer": "Customer: {name}",
+    "ask": {
+      "receive": "Take the device. Put it in a bag and write {ref} on the bag.",
+      "to_technician": "Give the device to the technician from {shop}. Check that the bag says {ref}.",
+      "receive_repaired": "Take the repaired device from the technician. Keep bag {ref} ready for the customer.",
+      "hand_out": "Everything is paid. Give bag {ref} to the customer.",
+      "hand_back": "The booking is cancelled. Give bag {ref} back to the customer."
+    },
+    "confirm": {
+      "receive": "Yes, received",
+      "to_technician": "Yes, given to technician",
+      "receive_repaired": "Yes, received",
+      "hand_out": "Yes, handed out",
+      "hand_back": "Yes, given back"
+    },
+    "done": {
+      "receive": "{ref} is received. The technician is told.",
+      "to_technician": "{ref} is with the technician.",
+      "receive_repaired": "{ref} is ready. The customer is told.",
+      "hand_out": "{ref} is handed out. Thank you!",
+      "hand_back": "{ref} is given back to the customer."
+    },
+    "block": {
+      "unknown": "This code does not exist. Check it and try again.",
+      "other_kiosk": "This booking belongs to another kiosk.",
+      "done": "This device has already been handed out.",
+      "need_code": "The booking number is not enough here. Ask to see the code.",
+      "need_shop_code": "The device is here. Only the technician may take it, and must show their own code.",
+      "need_customer_code": "The device is ready for the customer, who must show their own code.",
+      "cancelled": "The booking is cancelled. Do not take the device.",
+      "not_accepted": "The shop has not accepted the booking yet. Keep the device.",
+      "not_repaired": "The repair is not marked as finished. The technician must do that on their page first.",
+      "unpaid": "Not paid yet. The customer must pay on their booking page before you may hand out the device."
+    },
+    "list": {
+      "technician": "Waiting for technician ({count})",
+      "customer": "Ready for the customer ({count})",
+      "ended": "cancelled, give it back",
+      "due": "finished by {date}",
+      "empty": "None right now."
+    },
+    "money": {
+      "heading": "Your commission",
+      "month": "This month: {count, plural, one {# device} other {# devices}}, {amount}",
+      "unpaid": "To be paid out: {amount}"
+    },
+    "install": "Tip: open the browser menu and choose “Install app” or “Add to Home screen”."
+  },
+  "KioskJob": {
+    "heading": "Kiosk drop-off",
+    "due": "Finished and back at the kiosk by {date}",
+    "late": "Late: should have been back at the kiosk {date}",
+    "customer": {
+      "awaiting_dropoff": "Drop off your device at {kiosk} and show this code.",
+      "at_kiosk": "{kiosk} has your device. The technician has been told to collect it.",
+      "with_technician": "The technician has collected your device from {kiosk}.",
+      "ready": "Your device is ready at {kiosk}. Show this code to get it.",
+      "handed_out": "You got your device at {kiosk}.",
+      "handed_back": "Your device was given back at {kiosk}.",
+      "ended_here": "The booking ended without a repair. Collect your device at {kiosk} and show this code.",
+      "ended_away": "The booking ended without a repair. The technician is bringing your device back to {kiosk}."
+    },
+    "payFirst": "Pay online on this page first. The kiosk may not hand out the device before it is paid.",
+    "customerCode": "Your code: {code}",
+    "customerCodeHelp": "Only show the code at the kiosk. Whoever has the code can collect the device.",
+    "shop": {
+      "awaiting_dropoff": "The customer drops off at {kiosk}. You are told when the device is there.",
+      "accept_first": "The device was dropped off at {kiosk}. Accept the booking to get the code for collecting it.",
+      "at_kiosk": "Collect the device at {kiosk} and show this code.",
+      "with_technician": "Collected. Bring the device back to {kiosk} when it is repaired.",
+      "bring_back": "Bring the device back to {kiosk} and show this code.",
+      "ready": "The device is back at {kiosk} and ready for the customer.",
+      "handed_out": "The customer collected the device at {kiosk}.",
+      "handed_back": "The customer got the device back at {kiosk}."
+    },
+    "shopCode": "Technician's code: {code}",
+    "shopCodeHelp": "The code is only for your technicians. The kiosk registers collection and return."
+  },
+  "KioskMail": {
+    "footer": "RepairNearMe",
+    "unpaid": "Please pay online on your booking page first.",
+    "receive_shop": {
+      "subject": "{ref}: device dropped off at {kiosk}",
+      "body": "{device} ({ref}) was dropped off at {kiosk}, {address}. {shop} must collect it and have it repaired and back at the kiosk by {due}. The technician's code is on the job."
+    },
+    "receive": {
+      "subject": "{ref}: we have received your device",
+      "body": "{kiosk} has received your device ({device}, {ref}). It is planned to be finished and back at {kiosk} by {due}. We will write when it is ready."
+    },
+    "to_technician": {
+      "subject": "{ref}: the technician has collected your device",
+      "body": "{shop} has collected your device ({device}, {ref}) from {kiosk}."
+    },
+    "receive_repaired": {
+      "subject": "{ref}: your device is ready to collect",
+      "body": "Your device ({device}, {ref}) is ready at {kiosk}, {address}. Show the code {code} to get it."
+    },
+    "hand_out": {
+      "subject": "{ref}: your device was handed out",
+      "body": "Your device ({device}, {ref}) was handed out at {kiosk}. If that was not you, write to us right away."
+    },
+    "hand_back": {
+      "subject": "{ref}: your device was given back",
+      "body": "Your device ({device}, {ref}) was given back at {kiosk}. If that was not you, write to us right away."
+    }
+  },
+  "AdminKiosks": {
+    "title": "Kiosks",
+    "loading": "Loading kiosks…",
+    "backToAdmin": "Back to admin",
+    "intro": "Kiosks where customers drop off and collect their devices. The customer books and pays on this website, the kiosk scans the code, and the technician collects and brings back.",
+    "working": "Working…",
+    "updated": "The list was updated",
+    "doneSaved": "The kiosk is saved.",
+    "doneUpdated": "The change is saved.",
+    "donePaid": "The commission is marked as paid out.",
+    "errorFields": "Check the name, address, postcode, commission and hours.",
+    "errorChanged": "Something changed in the meantime. Check the list and try again.",
+    "errorGeneric": "Something went wrong. Try again.",
+    "openHeading": "Devices right now ({count})",
+    "openEmpty": "No devices at the kiosks right now.",
+    "late": "Late: should have been back {date}",
+    "due": "Back at the kiosk by {date}",
+    "byHand": "Register by hand",
+    "byHandHelp": "Only when the kiosk cannot scan and you know it happened. The customer is told as usual.",
+    "remove": "Remove the kiosk from the booking",
+    "step": {
+      "receive": "The kiosk received the device",
+      "to_technician": "The technician collected the device",
+      "receive_repaired": "It is repaired and back at the kiosk",
+      "hand_out": "The customer got the device",
+      "hand_back": "The customer got the device back"
+    },
+    "wait": {
+      "unknown": "Waiting",
+      "other_kiosk": "Waiting",
+      "done": "Finished",
+      "need_code": "Waiting for a code",
+      "need_shop_code": "Waiting for the technician",
+      "need_customer_code": "Waiting for the customer",
+      "cancelled": "The booking is cancelled",
+      "not_accepted": "Waiting for the shop to accept the booking",
+      "not_repaired": "Waiting for the technician to mark the repair as finished",
+      "unpaid": "Waiting for the customer's payment"
+    },
+    "stage": {
+      "awaiting_dropoff": "Not dropped off yet",
+      "at_kiosk": "At the kiosk, to be collected",
+      "with_technician": "With the technician",
+      "ready": "Ready for the customer",
+      "handed_out": "Handed out",
+      "handed_back": "Given back"
+    },
+    "listHeading": "Your kiosks",
+    "listEmpty": "No kiosks yet. Add the first one below.",
+    "inactive": "not active",
+    "ratePercent": "{n}% of the repair price",
+    "rateFixed": "{amount} per repair",
+    "counts": "{open} in progress, {done} finished",
+    "noLink": "Not shown to customers yet: create the app link.",
+    "noShops": "Not shown to customers yet: choose at least one shop.",
+    "lastSeen": "App last used {date}",
+    "neverSeen": "The app has not been opened yet",
+    "owed": "To be paid out: {amount}",
+    "markPaid": "Mark as paid out",
+    "paidBefore": "Paid out before: {amount}",
+    "linkCreate": "Create app link",
+    "linkNew": "Create new app link",
+    "linkWarning": "The old link stops working.",
+    "linkOnce": "Scan the code with the kiosk's phone, or send the link to the kiosk. It is shown only this once. Do not share it with others.",
+    "linkQr": "QR code that opens the kiosk app",
+    "linkCopy": "Copy link",
+    "linkCopied": "Copied",
+    "linkClose": "Close the app's access",
+    "edit": "Edit the kiosk",
+    "add": "Add a kiosk",
+    "name": "Name",
+    "street": "Street and number",
+    "postcode": "Postcode",
+    "city": "City",
+    "phone": "Phone (optional)",
+    "email": "Email (optional)",
+    "hoursNote": "Opening hours shown to the customer (optional)",
+    "kind": "Commission type",
+    "kindFixed": "Fixed amount per repair (kr.)",
+    "kindPercent": "Percent of the price (%)",
+    "amount": "Commission (kr. or %)",
+    "hours": "Deadline in hours, from drop-off to back at the kiosk",
+    "active": "Active",
+    "shops": "Shops that collect here",
+    "shopsHelp": "Customers who book with these shops can choose the kiosk.",
+    "save": "Save",
+    "create": "Add kiosk",
+    "closedHeading": "Finished ({count})",
+    "commission": "commission {amount}",
+    "isPaid": "paid out",
+    "isOwed": "not paid out"
   }
 }

@@ -83,7 +83,7 @@ async function Content({ locale, searchParams }: { locale: Locale; searchParams:
                     href={{ pathname: "/find-repair", query: { device: m.name } }}
                     className="group flex h-full flex-col items-center gap-2 rounded-card border border-border bg-background p-3 text-center text-sm font-semibold text-ink transition hover:-translate-y-0.5 hover:border-primary hover:shadow-lg"
                   >
-                    <span className={`flex h-28 w-full items-center justify-center rounded-xl ${toneFor(group.key).soft}`}>
+                    <span className="flex h-28 w-full items-center justify-center rounded-xl bg-white">
                       {img ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={img} alt="" width={96} height={96} loading="lazy" className="h-24 w-24 object-contain" />

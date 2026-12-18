@@ -28,7 +28,7 @@ export async function DeviceCards({ groups, locale, limit }: { groups: DeviceGro
             href={{ pathname: "/devices", query: { group: g.key } }}
             className="group flex h-full flex-col overflow-hidden rounded-card border border-border bg-background transition hover:-translate-y-0.5 hover:border-primary hover:shadow-xl"
           >
-            <span className={`flex h-36 items-center justify-center sm:h-48 ${toneFor(g.key).soft}`}>
+            <span className="flex h-36 items-center justify-center border-b border-border bg-white sm:h-48">
               {g.image ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={g.image} alt="" width={160} height={160} loading="lazy" className="h-28 w-28 object-contain transition group-hover:scale-105 sm:h-40 sm:w-40" />

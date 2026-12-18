@@ -251,3 +251,8 @@ body {
   background: #e5195f;
   border-radius: 999px;
 }
+
+/* The kiosk app fills the screen: no site header, banners or footer around it. */
+body:has([data-app="kiosk"]) > :not(main, script, style, next-route-announcer) {
+  display: none;
+}

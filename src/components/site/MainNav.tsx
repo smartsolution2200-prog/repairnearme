@@ -50,7 +50,7 @@ function CategoryLinks({ categories, parts, onPick }: { categories: NavCategory[
       {categories.map((c) => (
         <li key={c.key}>
           <Link href={{ pathname: "/devices", query: { group: c.key } }} className={item} onClick={onPick}>
-            <span aria-hidden="true" className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${toneFor(c.key).soft}`}>
+            <span aria-hidden="true" className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${c.image ? "border border-border bg-white" : toneFor(c.key).soft}`}>
               {c.image ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={c.image} alt="" width={28} height={28} loading="lazy" className="h-7 w-7 object-contain" />

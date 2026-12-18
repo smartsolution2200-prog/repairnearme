@@ -692,3 +692,42 @@ _Previous (done):_ commission on completed repairs, model pictures, SMS notices,
 - Tests: checked in the browser at 1366, 768 and 375 px. eslint OK. npm test 142/142. Deployed with rollback image repairnearme-web-rollback:7b16ee5.
 - Outstanding: none.
 - Next: owner review of the strip on a real phone.
+
+## 2026-12-17: No pink behind device and part pictures
+
+- Completed: picture boxes now use plain white instead of the category tint. This covers the /devices model tiles, the home page device cards (white with a thin line under the photo), the device thumbnails in the menu, and the parts shop picture tiles (neutral border, primary on hover, no tinted hover fill). Icon-only tiles (repair types, account shortcuts) and the letter tiles without a picture keep their colours.
+- Files: src/app/[locale]/devices/page.tsx, src/components/site/DeviceCards.tsx, src/components/site/MainNav.tsx, src/app/[locale]/parts/ui.tsx.
+- Tests: checked /devices?group=iphone at 1366 px and the home page at 375 px in the browser. eslint OK. npm test 142/142. Deployed with rollback image repairnearme-web-rollback:528b459.
+- Outstanding: none.
+- Next: owner review.
+
+## 2026-12-18: ITSMARTSOLUTIONS position on the map
+
+- Completed: the stored point was right (55.695599, 12.547281), but `show_exact_address` was false, so the public search rounded it to 55.70, 12.55 (about 520 m away). Set to true for this shop only, with an audit log entry. Its street is now also shown on the public shop page.
+- Files: none (data only). Row backup: D:\\Server\\backups\\partner_location_itsmartsolutions_2026-12-18.json.
+- Tests: live home page and find-repair links use the exact point. Google Maps places Thorsgade 2 at 55.6956109, 12.5473503, about 5 m away.
+- Outstanding: shops have no setting of their own for showing the exact address; new shops are rounded by default. The Danish address service (Dataforsyningen) refused the lookup without a key.
+- Next: decide whether shops should get that setting.
+
+## 2026-12-18: Hide parts and set prices by hand (admin only)
+
+- Completed: admins get a small bar on every part in /parts: hide/show, and a manual price (private incl. VAT, trade ex VAT; blank = automatic). Hidden parts leave search, listings, cart and checkout, enforced in the database. Admins still see them greyed out with a badge. Manual prices are used in the listing, cart, checkout, order and invoice. Admin > Parts has lists of hidden parts and manual prices. The MobileSentrix sync cannot change either, because they are stored in their own table. Every change is in the audit log. There is no separate product page in the shop, so the bar is on the cards.
+- Files: migration 20261229090000, src/lib/parts/price.ts, src/lib/parts/product-actions.ts, src/components/admin/PartAdminBar.tsx, parts/PartAdmin.tsx, parts/page.tsx, parts/CategoryView.tsx, admin/parts/page.tsx, messages (da, en), tests.
+- Tests: 31_parts_hide_and_price.test.sql, 19 of 19 in a scratch copy of the database. npm test 146/146. Build and eslint OK. The bar was checked at 375 and 1280 px with sample data.
+- Incident: the first SQL test was meant to be rolled back, but a broken first line swallowed its `begin`, so it ran on the live database (09:56:37 UTC). It applied the migration before a backup was taken and left the shop published for about 8 seconds. It also made a test order (RNM-P100020), a test user, a staff link and a price. No real orders came in. The shop was hidden and the rows removed at once. Audit entries 1142-1146 are explained by a note in the audit log. From now on: run SQL tests only in a scratch database restored from a dump.
+- Confirmed by the owner signed in as admin (2026-12-18): the buttons work.
+- Next: the owner hides one part and changes one price, then checks them signed out once the shop is open.
+
+## 2026-12-18: Kiosk drop-off points
+
+- Completed: customers can drop off and collect a device at a kiosk. Booking and payment stay on the website; the kiosk only scans.
+  - Flow: book and choose a kiosk → show the QR code → kiosk scans (received; shop and all admins get an email, the deadline starts) → technician collects with the shop's own code → repair finished → technician brings it back with the same code (customer gets an email) → customer shows their code and gets the device, only when it is paid → commission is recorded. Cancelled or rejected bookings are handed back without commission.
+  - Kiosk app `/kiosk`: no login; opened once with a secret link/QR from the admin (only its hash is stored; a new link closes the old one). One scan button, or type the code; one clear next step. Installable on Android and iPhone (manifest and icons at `/api/kiosk/...`).
+  - Admin > Kiosks (`/admin/kiosks`): address, commission (fixed or %), deadline in hours, shops, app link, open devices with late mark, steps by hand, commission paid out. A kiosk is offered only when active, linked to a shop that takes online payment, and with an app link.
+  - For kiosk bookings the database refuses the shop's own "received", "ready" and "completed" steps: only the kiosk (or an admin by hand) registers them.
+- Files: migration `20261230090000_kiosk_collection_points`; `src/lib/kiosk/*`, `src/components/kiosk/*`, `/kiosk`, `/admin/kiosks`, `/api/kiosk/*`; booking form and page, partner jobs and board, tracker, job actions, messages da+en.
+- New dependencies (both without dependencies of their own): `jsqr` reads QR codes on iPhone, which has no built-in reader; `qrcode-generator` draws them.
+- Tests: pgTAP 32 59/59 on a copy of the live database; npm test 154/154; lint, typecheck, build. Whole route clicked through in an isolated copy (admin adds kiosk, link, booking, receive, collect, repair, return, refused while unpaid, hand out, 25 kr. commission, paid out), phone and PC width, no overflow. Drawn QR codes read back correctly with jsqr.
+- Outstanding: scanning with a real phone camera, installing the app on a phone, and the real emails are not tested. SMS is not set up, so notices go by email only. The kiosk is paid its commission by hand; the app only keeps the sum. No reminder is sent when a device is late (it is marked in red).
+- pgTAP 23 check 10 fails on a copy of the live database because that copy already holds real log rows; not caused by this change.
+- Next: the owner adds the first kiosk and runs one real device through it.

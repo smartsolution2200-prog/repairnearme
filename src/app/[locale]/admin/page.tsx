@@ -16,7 +16,7 @@ export function generateMetadata({ params }: PageProps<"/[locale]/admin">) {
 // Admin navigation from the spec (section 2.C). Sections not in LIVE_SECTIONS are built later.
 const SECTIONS = [
   "dashboard", "liveMarketplace", "repairTasks", "customers", "partnerShops", "technicians",
-  "businessAccounts", "allJobs", "jobAllocation", "pickupDelivery", "liveMap",
+  "businessAccounts", "allJobs", "jobAllocation", "pickupDelivery", "kiosks", "liveMap",
   "payments", "partsShop", "commissions", "partnerPayouts", "discounts", "reviews",
   "support", "messages", "disputes", "reports", "notifications", "websiteContent",
   "categories", "pricingRules", "serviceAreas", "settings", "auditLogs",
@@ -49,6 +49,7 @@ const LIVE_SECTIONS = {
   settings: "/admin/settings",
   websiteContent: "/admin/content",
   pickupDelivery: "/admin/delivery",
+  kiosks: "/admin/kiosks",
   reports: "/admin/reports",
 } as const;
 
@@ -78,6 +79,7 @@ const SECTION_ICON: Record<string, { icon: IconName; group: keyof typeof GROUP_C
   partsShop: { icon: "cart", group: "money" },
   commissions: { icon: "percent", group: "money" },
   partnerPayouts: { icon: "coins", group: "money" },
+  kiosks: { icon: "store", group: "jobs" },
   discounts: { icon: "tag", group: "money" },
   reviews: { icon: "star", group: "contact" },
   support: { icon: "shield", group: "contact" },

@@ -3,10 +3,10 @@ import { toneAt, toneFor } from "@/lib/category-colors";
 
 export type Cat = { id: string; parent_id: string | null; name: string; depth: number; image_url: string | null; children: number };
 
-// Tile colours come from the site-wide category palette (same as the menu and home page).
+// Letter tiles keep the category colour; picture tiles stay plain white so the photo stands alone.
 export const tone = (i: number, name?: string) => {
   const t = name ? toneFor(name) : toneAt(i);
-  return { dot: t.dot, tile: t.edge };
+  return { dot: t.dot, tile: "border-border hover:border-primary" };
 };
 
 /** A category with its MobileSentrix picture (brand logo, series or model photo), or a coloured letter. */

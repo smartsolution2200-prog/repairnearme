@@ -9,6 +9,8 @@ import { deletePartsKeys, savePartsCategories, savePartsKeys, savePartsSettings,
 import { nextOrderSteps, orderDirect } from "@/lib/parts/steps";
 import CopyButton from "@/components/admin/CopyButton";
 import { isSyncRunning } from "@/lib/parts/server";
+import type { PartOverride } from "@/lib/parts/price";
+import { PartAdmin } from "../../parts/PartAdmin";
 import WebshopToggle from "@/components/admin/WebshopToggle";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/admin/parts">): Promise<Metadata> {
@@ -143,6 +145,8 @@ async function Body({ locale, searchParams }: { locale: "da" | "en"; searchParam
           </form>
         ) : <p className="text-sm text-muted">{t("noCats")}</p>}
       </section>
+
+      <PartLists locale={locale} vatBp={s?.vat_bp ?? 0} />
 
       <ReturnsAdmin locale={locale} />
 
@@ -413,6 +417,35 @@ async function ReturnsAdmin({ locale }: { locale: "da" | "en" }) {
           ))}
         </ul>
       ) : <p className="text-muted">{t("adminNone")}</p>}
+    </section>
+  );
+}
+
+/** Parts hidden from the webshop and parts with a manual price, to find and undo them. */
+async function PartLists({ locale, vatBp }: { locale: "da" | "en"; vatBp: number }) {
+  const t = await getTranslations({ locale, namespace: "AdminParts.part" });
+  const supabase = await createClient();
+  const lists = await Promise.all((["hidden", "priced"] as const).map(async (list) =>
+    [list, ((await supabase.rpc("admin_part_overrides", { p_list: list })).data ?? []) as PartOverride[]] as const));
+  return (
+    <section aria-labelledby="ms-parts" className="surface flex flex-col gap-3 p-4">
+      <h2 id="ms-parts" className="text-lg font-semibold">{t("listHeading")}</h2>
+      <p className="text-sm text-muted">{t("listHelp")}</p>
+      {lists.map(([list, rows]) => (
+        <details key={list} className="rounded-lg border border-border p-3">
+          <summary className="cursor-pointer font-semibold">{t(list === "hidden" ? "listHidden" : "listPriced", { count: rows[0]?.total_count ?? 0 })}</summary>
+          {rows.length ? (
+            <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+              {rows.map((o) => (
+                <li key={o.id} className="flex flex-col gap-2 rounded-lg border border-border p-3 text-sm">
+                  <p className="font-semibold">{o.name}{o.sku ? <span className="font-normal text-muted"> · {o.sku}</span> : null}</p>
+                  <PartAdmin o={o} locale={locale} vatBp={vatBp} />
+                </li>
+              ))}
+            </ul>
+          ) : <p className="mt-2 text-sm text-muted">{t("listEmpty")}</p>}
+        </details>
+      ))}
     </section>
   );
 }

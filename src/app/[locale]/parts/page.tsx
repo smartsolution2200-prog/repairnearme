@@ -10,6 +10,7 @@ import { toPartType } from "@/lib/parts/part-types";
 import { AddToCart, CartLink } from "./Cart";
 import { CategoryView } from "./CategoryView";
 import { InstantSearch } from "./InstantSearch";
+import { PartAdmin, partOverrides } from "./PartAdmin";
 import { type Cat, PictureTile, stockLabel } from "./ui";
 import Icon from "@/components/site/Icon";
 
@@ -89,6 +90,7 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
   const tools = groups.find((c) => /tool|supplie|værktøj/i.test(c.name));
   const items = (rows.data ?? []) as Row[];
   const total = items[0]?.total_count ?? 0;
+  const admin = await partOverrides(own ? items.map((p) => p.id) : []);
   const landing = !q && !cat && page === 1;
   const delivery = info.shipping_enabled
     ? info.pickup_enabled ? t("land.deliveryBoth", { price: formatKr(info.shipping_ore, locale) }) : t("land.deliveryShip", { price: formatKr(info.shipping_ore, locale) })
@@ -161,6 +163,7 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
       <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
         {items.map((p) => (
           <li key={p.id} className="flex flex-col gap-2 rounded-xl border border-border bg-background p-3 transition-colors hover:border-primary">
+            <div className={`flex flex-1 flex-col gap-2 ${admin.byId.get(p.id)?.hidden ? "opacity-50" : ""}`}>
             {p.image_url ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={p.image_url} alt="" loading="lazy" decoding="async" width={160} height={160} className="mx-auto aspect-square w-full max-w-40 rounded-lg bg-white object-contain" />
@@ -169,9 +172,11 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
             {p.sku ? <p className="text-xs text-muted">{t("sku")}: {p.sku}</p> : null}
             <p className="mt-auto text-base font-bold">{p.trade ? <>{formatKr(p.price_ex_vat_ore, locale)} <span className="text-sm font-normal text-muted">{t("exVat")}</span></> : formatKr(p.price_ore, locale)}</p>
             <p className={p.in_stock ? "badge-success w-fit" : "badge-neutral w-fit"}>{stockLabel(p, t)}</p>
-            {p.in_stock ? (
+            </div>
+            {p.in_stock && !admin.byId.get(p.id)?.hidden ? (
               <AddToCart id={p.id} max={p.quantity || 20} labels={{ add: t("addToCart"), inCart: t.raw("inCart") as string, qty: t("qty"), less: t("less"), more: t("more") }} />
             ) : null}
+            {admin.byId.has(p.id) ? <PartAdmin o={admin.byId.get(p.id)!} locale={locale} vatBp={admin.vatBp} /> : null}
           </li>
         ))}
       </ul>
