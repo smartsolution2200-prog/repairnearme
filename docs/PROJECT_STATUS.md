@@ -708,3 +708,12 @@ _Previous (done):_ commission on completed repairs, model pictures, SMS notices,
 - Tests: live home page and find-repair links use the exact point. Google Maps places Thorsgade 2 at 55.6956109, 12.5473503, about 5 m away.
 - Outstanding: shops have no setting of their own for showing the exact address; new shops are rounded by default. The Danish address service (Dataforsyningen) refused the lookup without a key.
 - Next: decide whether shops should get that setting.
+
+## 2026-12-18: Hide parts and set prices by hand (admin only)
+
+- Completed: admins get a small bar on every part in /parts: hide/show, and a manual price (private incl. VAT, trade ex VAT; blank = automatic). Hidden parts leave search, listings, cart and checkout, enforced in the database. Admins still see them greyed out with a badge. Manual prices are used in the listing, cart, checkout, order and invoice. Admin > Parts has lists of hidden parts and manual prices. The MobileSentrix sync cannot change either, because they are stored in their own table. Every change is in the audit log. There is no separate product page in the shop, so the bar is on the cards.
+- Files: migration 20261229090000, src/lib/parts/price.ts, src/lib/parts/product-actions.ts, src/components/admin/PartAdminBar.tsx, parts/PartAdmin.tsx, parts/page.tsx, parts/CategoryView.tsx, admin/parts/page.tsx, messages (da, en), tests.
+- Tests: 31_parts_hide_and_price.test.sql, 19 of 19 in a scratch copy of the database. npm test 146/146. Build and eslint OK. The bar was checked at 375 and 1280 px with sample data.
+- Incident: the first SQL test was meant to be rolled back, but a broken first line swallowed its `begin`, so it ran on the live database (09:56:37 UTC). It applied the migration before a backup was taken and left the shop published for about 8 seconds. It also made a test order (RNM-P100020), a test user, a staff link and a price. No real orders came in. The shop was hidden and the rows removed at once. Audit entries 1142-1146 are explained by a note in the audit log. From now on: run SQL tests only in a scratch database restored from a dump.
+- Outstanding: not clicked through as a signed-in admin (no test login).
+- Next: the owner hides one part and changes one price, then checks them signed out once the shop is open.

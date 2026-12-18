@@ -3097,7 +3097,30 @@
     "slipItem": "Reservedel",
     "slipQty": "Antal",
     "slipTotal": "{count, plural, one {# del i alt} other {# dele i alt}}",
-    "slipDirect": "{count, plural, one {# linje sendes direkte fra MobileSentrix og skal ikke pakkes her.} other {# linjer sendes direkte fra MobileSentrix og skal ikke pakkes her.}}"
+    "slipDirect": "{count, plural, one {# linje sendes direkte fra MobileSentrix og skal ikke pakkes her.} other {# linjer sendes direkte fra MobileSentrix og skal ikke pakkes her.}}",
+    "part": {
+      "bar": "Kun for admin",
+      "hide": "Skjul vare",
+      "show": "Vis vare igen",
+      "hidden": "Skjult",
+      "manual": "Manuel pris",
+      "edit": "Ret pris",
+      "price": "Pris inkl. moms (kr.)",
+      "trade": "Erhvervspris ekskl. moms (kr.)",
+      "tradeHelp": "Tomt felt i prisen: automatisk pris. Tomt felt i erhvervsprisen: samme pris som til private.",
+      "save": "Gem pris",
+      "auto": "Brug automatisk pris",
+      "working": "Gemmer…",
+      "bad": "Skriv prisen som fx 199 eller 199,50 (1 til 100.000 kr.).",
+      "failed": "Det kunne ikke gemmes. Prøv igen.",
+      "belowCost": "Under indkøbspris",
+      "info": "Automatisk pris: {auto} · Vores indkøb inkl. moms: {cost}",
+      "listHeading": "Skjulte varer og manuelle priser",
+      "listHelp": "Skjul varer eller ret priser direkte på varerne i webshoppen. Her kan du finde dem og fortryde. Hentning fra MobileSentrix ændrer dem ikke.",
+      "listHidden": "Skjulte varer ({count})",
+      "listPriced": "Manuelle priser ({count})",
+      "listEmpty": "Ingen."
+    }
   },
   "Tasks": {
     "eyebrow": "Reparationsopgaver",

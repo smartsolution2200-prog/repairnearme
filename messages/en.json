@@ -3097,7 +3097,30 @@
     "slipItem": "Part",
     "slipQty": "Qty",
     "slipTotal": "{count, plural, one {# part in total} other {# parts in total}}",
-    "slipDirect": "{count, plural, one {# line ships directly from MobileSentrix and is not packed here.} other {# lines ship directly from MobileSentrix and are not packed here.}}"
+    "slipDirect": "{count, plural, one {# line ships directly from MobileSentrix and is not packed here.} other {# lines ship directly from MobileSentrix and are not packed here.}}",
+    "part": {
+      "bar": "Admin only",
+      "hide": "Hide item",
+      "show": "Show item again",
+      "hidden": "Hidden",
+      "manual": "Manual price",
+      "edit": "Change price",
+      "price": "Price incl. VAT (kr)",
+      "trade": "Trade price excl. VAT (kr)",
+      "tradeHelp": "Price left blank: automatic price. Trade price left blank: same price as private customers.",
+      "save": "Save price",
+      "auto": "Use automatic price",
+      "working": "Saving…",
+      "bad": "Write the price like 199 or 199.50 (1 to 100,000 kr).",
+      "failed": "It could not be saved. Try again.",
+      "belowCost": "Below cost price",
+      "info": "Automatic price: {auto} · Our cost incl. VAT: {cost}",
+      "listHeading": "Hidden items and manual prices",
+      "listHelp": "Hide items or change prices directly on the items in the webshop. Find and undo them here. Fetching from MobileSentrix does not change them.",
+      "listHidden": "Hidden items ({count})",
+      "listPriced": "Manual prices ({count})",
+      "listEmpty": "None."
+    }
   },
   "Tasks": {
     "eyebrow": "Repair tasks",
