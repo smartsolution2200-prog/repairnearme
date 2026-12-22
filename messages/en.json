@@ -3157,11 +3157,19 @@
       "failed": "It could not be saved. Try again.",
       "belowCost": "Below cost price",
       "info": "Automatic price: {auto} · Our cost incl. VAT: {cost}",
-      "listHeading": "Hidden items and manual prices",
-      "listHelp": "Hide items or change prices directly on the items in the webshop. Find and undo them here. Fetching from MobileSentrix does not change them.",
+      "listHeading": "Hidden items, manual prices and own names",
+      "listHelp": "Hide items, change prices or names directly on the items in the webshop. Find and undo them here. Fetching from MobileSentrix does not change them.",
       "listHidden": "Hidden items ({count})",
       "listPriced": "Manual prices ({count})",
-      "listEmpty": "None."
+      "listEmpty": "None.",
+      "rename": "Change name",
+      "nameLabel": "Name shown in the webshop",
+      "saveName": "Save name",
+      "resetName": "Use original name",
+      "renamed": "Own name",
+      "badName": "Write a name of 2 to 200 characters.",
+      "originalName": "Original name: {name}",
+      "listRenamed": "Own names ({count})"
     }
   },
   "Tasks": {

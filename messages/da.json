@@ -3157,11 +3157,19 @@
       "failed": "Det kunne ikke gemmes. Prøv igen.",
       "belowCost": "Under indkøbspris",
       "info": "Automatisk pris: {auto} · Vores indkøb inkl. moms: {cost}",
-      "listHeading": "Skjulte varer og manuelle priser",
-      "listHelp": "Skjul varer eller ret priser direkte på varerne i webshoppen. Her kan du finde dem og fortryde. Hentning fra MobileSentrix ændrer dem ikke.",
+      "listHeading": "Skjulte varer, manuelle priser og egne navne",
+      "listHelp": "Skjul varer, ret priser eller navne direkte på varerne i webshoppen. Her kan du finde dem og fortryde. Hentning fra MobileSentrix ændrer dem ikke.",
       "listHidden": "Skjulte varer ({count})",
       "listPriced": "Manuelle priser ({count})",
-      "listEmpty": "Ingen."
+      "listEmpty": "Ingen.",
+      "rename": "Ret navn",
+      "nameLabel": "Navn i webshoppen",
+      "saveName": "Gem navn",
+      "resetName": "Brug originalt navn",
+      "renamed": "Eget navn",
+      "badName": "Skriv et navn på 2 til 200 tegn.",
+      "originalName": "Originalt navn: {name}",
+      "listRenamed": "Egne navne ({count})"
     }
   },
   "Tasks": {

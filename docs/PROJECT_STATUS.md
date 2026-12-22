@@ -741,3 +741,10 @@ _Previous (done):_ commission on completed repairs, model pictures, SMS notices,
 - Outstanding: scanning with a real phone camera, installing the app on a phone, and the real emails are not tested. SMS is not set up, so notices go by email only. The kiosk is paid its commission by hand; the app only keeps the sum. No reminder is sent when a device is late (it is marked in red).
 - pgTAP 23 check 10 fails on a copy of the live database because that copy already holds real log rows; not caused by this change.
 - Next: the owner adds the first kiosk and runs one real device through it.
+
+## 2026-12-22: Webshop: admins can rename parts
+- **Completed:** "Change name" next to "Change price" on each part (admin only). The own name is used everywhere (cards, search, cart, orders, invoices) because a trigger keeps it on the product row when the MobileSentrix sync rewrites it. "Use original name" undoes it. New list "Own names" on Admin → Parts. Audit log entry `parts_product.title`.
+- **Files changed:** migration 20270101090000_parts_manual_title.sql, supabase/tests/database/34_parts_manual_title.test.sql, src/components/admin/PartAdminBar.tsx, src/app/[locale]/parts/PartAdmin.tsx, src/app/[locale]/admin/parts/page.tsx, src/lib/parts/product-actions.ts, src/lib/parts/price.ts, messages/da.json, messages/en.json.
+- **Tests:** DB test 34 9/9 on a local copy, tsc, lint, unit tests 157/157. Not clicked through in a browser yet.
+- **Outstanding:** deploy on the store PC (migration + rebuild); the PC was offline when this was built.
+- **Next task:** deploy and let the owner rename a part.

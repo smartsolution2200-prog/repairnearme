@@ -5,7 +5,7 @@ import { formatKr } from "@/lib/partners/services";
 import { belowCost, oreToField, type PartOverride } from "@/lib/parts/price";
 import { createClient } from "@/lib/supabase/server";
 
-const KEYS = ["bar", "hide", "show", "hidden", "manual", "edit", "price", "trade", "tradeHelp", "save", "auto", "working", "bad", "failed", "belowCost"] as const;
+const KEYS = ["bar", "hide", "show", "hidden", "manual", "edit", "price", "trade", "tradeHelp", "save", "auto", "working", "bad", "failed", "belowCost", "rename", "nameLabel", "saveName", "resetName", "renamed", "badName"] as const;
 
 /**
  * Admins only: hidden flag and manual price for these parts, as a map.
@@ -30,6 +30,7 @@ export async function PartAdmin({ o, locale, vatBp }: { o: PartOverride; locale:
   return (
     <PartAdminBar id={o.id} name={o.name} locale={locale} hidden={o.hidden} labels={labels}
       price={oreToField(o.price_ore)} trade={oreToField(o.trade_price_ex_ore)}
+      title={o.title ?? ""} original={o.title && o.original_name ? t("originalName", { name: o.original_name }) : ""}
       info={t("info", { auto: kr(o.auto_ore), cost: kr(o.cost_ore) })} low={belowCost(o, vatBp)} />
   );
 }

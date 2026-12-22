@@ -421,11 +421,11 @@ async function ReturnsAdmin({ locale }: { locale: "da" | "en" }) {
   );
 }
 
-/** Parts hidden from the webshop and parts with a manual price, to find and undo them. */
+/** Parts hidden from the webshop, with a manual price or with an own name, to find and undo them. */
 async function PartLists({ locale, vatBp }: { locale: "da" | "en"; vatBp: number }) {
   const t = await getTranslations({ locale, namespace: "AdminParts.part" });
   const supabase = await createClient();
-  const lists = await Promise.all((["hidden", "priced"] as const).map(async (list) =>
+  const lists = await Promise.all((["hidden", "priced", "renamed"] as const).map(async (list) =>
     [list, ((await supabase.rpc("admin_part_overrides", { p_list: list })).data ?? []) as PartOverride[]] as const));
   return (
     <section aria-labelledby="ms-parts" className="surface flex flex-col gap-3 p-4">
@@ -433,7 +433,7 @@ async function PartLists({ locale, vatBp }: { locale: "da" | "en"; vatBp: number
       <p className="text-sm text-muted">{t("listHelp")}</p>
       {lists.map(([list, rows]) => (
         <details key={list} className="rounded-lg border border-border p-3">
-          <summary className="cursor-pointer font-semibold">{t(list === "hidden" ? "listHidden" : "listPriced", { count: rows[0]?.total_count ?? 0 })}</summary>
+          <summary className="cursor-pointer font-semibold">{t(list === "hidden" ? "listHidden" : list === "priced" ? "listPriced" : "listRenamed", { count: rows[0]?.total_count ?? 0 })}</summary>
           {rows.length ? (
             <ul className="mt-3 grid gap-3 sm:grid-cols-2">
               {rows.map((o) => (
