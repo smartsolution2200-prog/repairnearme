@@ -28,17 +28,17 @@ select throws_ok($$ select public.admin_set_part_title('00000000-0000-0000-0000-
 
 set local request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000a1';
 select throws_ok($$ select public.admin_set_part_title('00000000-0000-0000-0000-00000000aa01', 'x') $$, '22023', null, 'a one-letter name is refused');
-select lives_ok($$ select public.admin_set_part_title('00000000-0000-0000-0000-00000000aa01', '  Zzqtest   iPhone 16 screen ') $$, 'admin renames');
+select lives_ok($$ select public.admin_set_part_title('00000000-0000-0000-0000-00000000aa01', '  Zzqtest   Qqxname screen ') $$, 'admin renames');
 set local request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000c1';
-select is((select name from public.parts_catalog(null, null, array['00000000-0000-0000-0000-00000000aa01'::uuid])), 'Zzqtest iPhone 16 screen', 'customers see the new name');
-select is((select count(*) from public.parts_catalog('iphone 16 screen')), 1::bigint, 'search finds the new name');
+select is((select name from public.parts_catalog(null, null, array['00000000-0000-0000-0000-00000000aa01'::uuid])), 'Zzqtest Qqxname screen', 'customers see the new name');
+select is((select count(*) from public.parts_catalog('qqxname screen')), 1::bigint, 'search finds the new name');
 reset role;
 
 -- The sync writes MobileSentrix's name again; ours stays.
 insert into public.parts_products (supplier_id, sku, name, category_ids, cost_cents, in_stock, active)
 values ('t501', 'TSTA', 'Zzqtest screen one v2', '{t10}', 4000, true, true)
 on conflict (supplier_id) do update set name = excluded.name, synced_at = now();
-select is((select name from public.parts_products where id = '00000000-0000-0000-0000-00000000aa01'), 'Zzqtest iPhone 16 screen', 'still our name after a sync');
+select is((select name from public.parts_products where id = '00000000-0000-0000-0000-00000000aa01'), 'Zzqtest Qqxname screen', 'still our name after a sync');
 select is((select original_name from public.parts_product_overrides where product_id = '00000000-0000-0000-0000-00000000aa01'), 'Zzqtest screen one v2', 'the new supplier name is kept for undo');
 
 set local role authenticated;
