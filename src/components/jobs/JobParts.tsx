@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { formatKr } from "@/lib/partners/services";
 import { dateTimeFormat, type JobRow } from "@/lib/jobs/load";
-import { type JobStatus, canSendQuote, latestQuote, trackerSteps } from "@/lib/jobs/status";
+import { type JobStatus, canSendQuote, deviceHolder, latestQuote, trackerSteps } from "@/lib/jobs/status";
 import { Link } from "@/i18n/navigation";
 import { getPartnerProfile } from "@/lib/catalogue";
 import { createClient } from "@/lib/supabase/server";
@@ -21,7 +21,12 @@ export function StatusBadge({ status, label }: { status: JobStatus; label: strin
 }
 
 /** The customer tracker: the steps for this service type, done steps with their time. */
-export async function Tracker({ job, history, locale, kiosk = false }: { job: JobRow; history: History; locale: Locale; /** A kiosk card says what happens next instead. */ kiosk?: boolean }) {
+export async function Tracker({ job, history, locale, kiosk = false, late = false, shopName = null }: {
+  job: JobRow; history: History; locale: Locale;
+  /** A kiosk card says what happens next instead. */ kiosk?: boolean;
+  /** The current step is over the admin-set time limit. */ late?: boolean;
+  shopName?: string | null;
+}) {
   const t = await getTranslations({ locale, namespace: "Jobs" });
   const date = dateTimeFormat(locale);
   const reached = new Map<JobStatus, string>();
@@ -29,6 +34,7 @@ export async function Tracker({ job, history, locale, kiosk = false }: { job: Jo
   const ended = job.status === "rejected" || job.status === "cancelled";
   const steps = trackerSteps(job.serviceType);
   const currentIndex = steps.indexOf(job.status);
+  const holder = deviceHolder(job.status, job.serviceType);
   return (
     <ol className="flex flex-col">
       {steps.map((s, i) => {
@@ -53,6 +59,10 @@ export async function Tracker({ job, history, locale, kiosk = false }: { job: Jo
               </p>
               {done && at ? <p className="text-sm text-muted">{date.format(new Date(at))}</p> : null}
               {current && s !== "completed" && !(kiosk && s !== "in_repair") ? <p className="text-sm">{nextText(job, s, t)}</p> : null}
+              {current && !kiosk && holder ? (
+                <p className="text-sm"><span className="font-semibold">{t("holderLabel")}</span> {t(`holder.${holder}`, { shop: shopName ?? t("holderShopFallback") })}</p>
+              ) : null}
+              {current && late ? <p className="alert-warning mt-1 p-2">{t("lateCustomer")}</p> : null}
             </div>
           </li>
         );

@@ -53,12 +53,16 @@ async function AccountDetails({
   const t = await getTranslations({ locale, namespace: "Auth" });
   const { passwordUpdated } = await searchParams;
   const supabase = await createClient();
-  const [companies, shopOpen, partsOrders] = await Promise.all([
+  const [companies, shopOpen, partsOrders, myJobs] = await Promise.all([
     myCompanies(user.id),
     isPartsShopPublished(),
     // RLS: a customer sees only their own parts orders.
     supabase.from("parts_orders").select("id", { count: "exact", head: true }),
+    supabase.from("repair_jobs").select("id", { count: "exact", head: true }).eq("customer_id", user.id),
   ]);
+  // New customers (no repairs yet, not a shop or admin) get the "how it works" guide first.
+  const showWelcome = !myJobs.error && (myJobs.count ?? 0) === 0 && access.partners.length === 0 && !access.platformRoles.some((r) => r !== "customer");
+  const welcome = t.raw("account.welcome") as { title: string; intro: string; steps: { title: string; body: string }[]; promisesTitle: string; promises: string[]; start: string; more: string };
   const business = (companies ?? []).length > 0;
   const showParts = shopOpen || (partsOrders.count ?? 0) > 0;
 
@@ -75,6 +79,31 @@ async function AccountDetails({
     <div className="flex flex-col gap-6">
       {passwordUpdated === "1" ? (
         <FormMessage tone="success">{t("account.passwordUpdated")}</FormMessage>
+      ) : null}
+      {showWelcome ? (
+        <section aria-labelledby="welcome-heading" className="surface flex flex-col gap-4">
+          <h2 id="welcome-heading" className="text-lg font-semibold">{welcome.title}</h2>
+          <p className="text-muted">{welcome.intro}</p>
+          <ol className="grid gap-3 sm:grid-cols-2">
+            {welcome.steps.map((st, i) => (
+              <li key={st.title} className="flex gap-3 rounded-card border border-border p-3">
+                <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink text-sm font-bold text-white">{i + 1}</span>
+                <span className="flex flex-col">
+                  <span className="font-semibold">{st.title}</span>
+                  <span className="text-sm text-muted">{st.body}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+          <h3 className="font-semibold">{welcome.promisesTitle}</h3>
+          <ul className="flex list-disc flex-col gap-1 pl-5 text-sm">
+            {welcome.promises.map((p) => <li key={p}>{p}</li>)}
+          </ul>
+          <p className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <Link href="/find-repair" className="btn-primary">{welcome.start}</Link>
+            <Link href="/how-it-works" className="link text-sm">{welcome.more}</Link>
+          </p>
+        </section>
       ) : null}
       <section aria-labelledby="account-details-heading" className="surface flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">

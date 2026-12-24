@@ -106,6 +106,36 @@
           "title": "Ny reparation",
           "text": "Find et godkendt værksted tæt på dig."
         }
+      },
+      "welcome": {
+        "title": "Velkommen! Sådan foregår din reparation",
+        "intro": "Du kan følge hvert trin i din reparation her på din konto, og du får en e-mail, når noget ændrer sig.",
+        "steps": [
+          {
+            "title": "Vælg et værksted",
+            "body": "Find din enhed og sammenlign værksteder, priser og anmeldelser nær dig."
+          },
+          {
+            "title": "Book og betal trygt",
+            "body": "Vælg indlevering, afhentning eller hjemmebesøg. Beløbet bliver kun reserveret, ikke trukket, før reparationen er færdig."
+          },
+          {
+            "title": "Følg reparationen",
+            "body": "Se hvert trin med dato og tid, hvem der har din enhed, og hvad der sker nu. Ændres prisen, sker der intet, før du har godkendt den."
+          },
+          {
+            "title": "Få din enhed tilbage",
+            "body": "Hent den, få den bragt eller repareret hjemme. Bagefter kan du give en anmeldelse."
+          }
+        ],
+        "promisesTitle": "Vores løfter",
+        "promises": [
+          "Du ser prisen, før reparationen starter.",
+          "Din aftale er med værkstedet, og værkstedet giver garantien på sin reparation.",
+          "Hvert trin gemmes med tidspunkt og hvem der gjorde det, så intet er skjult."
+        ],
+        "start": "Find en reparation",
+        "more": "Læs mere om hvordan det virker"
       }
     },
     "errors": {
@@ -1428,6 +1458,7 @@
     "adminTitle": "Reparationsopgaver",
     "adminFilters": {
       "attention": "Kræver handling",
+      "late": "Forsinkede",
       "open": "Åbne",
       "closed": "Lukkede"
     },
@@ -1644,7 +1675,20 @@
         "max": "Teknikeren har allerede så mange åbne opgaver, som niveauet tillader.",
         "taken": "En anden tog opgaven først."
       }
-    }
+    },
+    "holderLabel": "Din enhed er nu hos:",
+    "holder": {
+      "customer": "Dig",
+      "shop": "{shop}",
+      "technician": "Teknikeren",
+      "courier": "På vej til dig"
+    },
+    "holderShopFallback": "Værkstedet",
+    "lateCustomer": "Dette trin tager længere tid end planlagt. Du kan skrive en besked nedenfor.",
+    "lateBadge": "Forsinket",
+    "lateCount": "{count, plural, one {# opgave er forsinket} other {# opgaver er forsinkede}}",
+    "lateNoRules": "Der er ikke sat tidsgrænser, så ingen opgaver vises som forsinkede.",
+    "lateSetRules": "Sæt grænserne under Indstillinger"
   },
   "Booking": {
     "title": "Book en reparation",
@@ -2473,7 +2517,9 @@
       "hero_title_da": "Forsidens overskrift (dansk)",
       "hero_title_en": "Forsidens overskrift (engelsk)",
       "hero_subtitle_da": "Forsidens introtekst (dansk)",
-      "hero_subtitle_en": "Forsidens introtekst (engelsk)"
+      "hero_subtitle_en": "Forsidens introtekst (engelsk)",
+      "job_reply_hours": "Timer et værksted har til at svare på en ny booking (tom = ingen advarsel)",
+      "job_step_hours": "Timer hvert reparationstrin må tage, før det vises som forsinket (tom = ingen advarsel)"
     },
     "emptyKeepsDefault": "Et tomt felt bruger standardværdien."
   },

@@ -200,3 +200,46 @@ export function openAt(local: string, hours: ShopHours[]): "open" | "closed" | "
   const t = `${m[4]}:${m[5]}`;
   return t >= day.opensAt.slice(0, 5) && t < day.closesAt.slice(0, 5) ? "open" : "outside";
 }
+
+/** Who has the device at a status (shown on the tracker). */
+export type DeviceHolder = "customer" | "shop" | "technician" | "courier";
+export function deviceHolder(status: JobStatus, type: ServiceType): DeviceHolder | null {
+  switch (status) {
+    case "requested":
+    case "accepted":
+    case "technician_on_the_way":
+    case "completed":
+      return "customer";
+    case "device_received":
+    case "in_repair":
+    case "repair_completed":
+      return type === "home_visit" ? "technician" : "shop";
+    case "ready_for_collection":
+      return "shop";
+    case "out_for_delivery":
+      return "courier";
+    default:
+      return null;
+  }
+}
+
+/** Admin-set hour limits; null means no late warning for that kind of step. */
+export type LateRules = { replyHours: number | null; stepHours: number | null };
+
+/** Reads the limits from site_settings values; anything not a whole number 1..2000 is ignored. */
+export function readLateRules(values: Record<string, string | undefined>): LateRules {
+  const n = (v: string | undefined) => (v && /^\d{1,4}$/.test(v) && +v >= 1 && +v <= 2000 ? +v : null);
+  return { replyHours: n(values.job_reply_hours), stepHours: n(values.job_step_hours) };
+}
+
+/**
+ * True when an open job has waited longer than the admin limit in its current
+ * step. Waiting for the customer (collection, a price to approve) never counts.
+ */
+export function isLate(status: JobStatus, changedAt: string, rules: LateRules, now: number, waitingOnCustomer = false): boolean {
+  if (!isOpen(status) || status === "ready_for_collection" || waitingOnCustomer) return false;
+  const limit = status === "requested" ? rules.replyHours : rules.stepHours;
+  const at = Date.parse(changedAt);
+  if (limit === null || Number.isNaN(at)) return false;
+  return now - at > limit * 3_600_000;
+}

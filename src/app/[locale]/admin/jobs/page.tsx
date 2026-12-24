@@ -8,12 +8,13 @@ import { requireArea } from "@/lib/auth/access";
 import { createClient } from "@/lib/supabase/server";
 import { changeJobStatus, reassignJob } from "@/lib/jobs/actions";
 import { JOB_SELECT, toJob } from "@/lib/jobs/load";
-import { isOpen } from "@/lib/jobs/status";
+import { isLate, isOpen, latestQuote, readLateRules } from "@/lib/jobs/status";
+import { getSiteSettings } from "@/lib/site-settings";
 import { FormMessage } from "@/components/auth/FormParts";
 import LiveRefresh from "@/components/live/LiveRefresh";
 import { JobDetails, QuoteList, StatusBadge } from "@/components/jobs/JobParts";
 
-const FILTERS = ["attention", "open", "closed"] as const;
+const FILTERS = ["attention", "late", "open", "closed"] as const;
 type Filter = (typeof FILTERS)[number];
 const INPUT = "min-h-11 rounded-lg border border-muted bg-background px-3 text-base text-foreground";
 
@@ -62,9 +63,12 @@ async function AdminJobs({
     return { job: toJob(r, locale), shop: p?.display_name ?? "" };
   });
   const attention = (s: string) => s === "requested" || s === "rejected";
-  const shown = all.filter(({ job }) =>
-    filter === "attention" ? attention(job.status) : filter === "open" ? isOpen(job.status) : !isOpen(job.status),
-  );
+  const lateRules = readLateRules(await getSiteSettings());
+  const now = new Date().getTime();
+  const late = (job: (typeof all)[number]["job"]) => isLate(job.status, job.statusChangedAt, lateRules, now, latestQuote(job.quotes)?.status === "pending");
+  const match = (f: Filter, job: (typeof all)[number]["job"]) =>
+    f === "attention" ? attention(job.status) : f === "late" ? late(job) : f === "open" ? isOpen(job.status) : !isOpen(job.status);
+  const shown = all.filter(({ job }) => match(filter, job));
   const shops = (partnersRes.data ?? []) as { id: string; display_name: string }[];
 
   return (
@@ -80,7 +84,7 @@ async function AdminJobs({
       <nav aria-label={t("filterLabel")}>
         <ul className="flex flex-wrap gap-2">
           {FILTERS.map((f) => {
-            const n = all.filter(({ job }) => (f === "attention" ? attention(job.status) : f === "open" ? isOpen(job.status) : !isOpen(job.status))).length;
+            const n = all.filter(({ job }) => match(f, job)).length;
             return (
               <li key={f}>
                 <Link
@@ -98,6 +102,13 @@ async function AdminJobs({
         </ul>
       </nav>
 
+      {filter === "late" && lateRules.replyHours === null && lateRules.stepHours === null ? (
+        <p className="alert-info">
+          {t("lateNoRules")}{" "}
+          <Link href="/admin/settings" className="link">{t("lateSetRules")}</Link>
+        </p>
+      ) : null}
+
       {shown.length === 0 ? (
         <p className="rounded-card border border-border p-6 text-muted">{t("adminEmpty")}</p>
       ) : (
@@ -107,6 +118,7 @@ async function AdminJobs({
               <div className="flex flex-wrap items-center gap-3">
                 <h2 className="text-lg font-semibold">{job.reference}</h2>
                 <StatusBadge status={job.status} label={t(`status.${job.status}`)} />
+                {late(job) ? <span className="badge border-danger/30 bg-danger-soft text-danger">{t("lateBadge")}</span> : null}
                 <span className="text-muted">{shop}</span>
                 <Link href={{ pathname: "/booking", query: { id: job.id } }} className="text-sm font-semibold text-primary underline"
                   aria-label={t("openBookingFor", { ref: job.reference })}>

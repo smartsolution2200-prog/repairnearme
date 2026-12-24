@@ -106,6 +106,36 @@
           "title": "New repair",
           "text": "Find an approved shop near you."
         }
+      },
+      "welcome": {
+        "title": "Welcome! This is how your repair works",
+        "intro": "You can follow every step of your repair here on your account, and you get an e-mail when something changes.",
+        "steps": [
+          {
+            "title": "Choose a shop",
+            "body": "Find your device and compare shops, prices and reviews near you."
+          },
+          {
+            "title": "Book and pay safely",
+            "body": "Pick drop-off, pickup or home visit. The money is only reserved, not taken, until the repair is done."
+          },
+          {
+            "title": "Follow the repair",
+            "body": "See each step with date and time, who has your device and what happens next. If the price changes, nothing happens until you approve it."
+          },
+          {
+            "title": "Get your device back",
+            "body": "Collect it, get it delivered or have it fixed at home. You can then leave a review."
+          }
+        ],
+        "promisesTitle": "Our promises",
+        "promises": [
+          "You see the price before the repair starts.",
+          "Your agreement is with the repair shop, and the shop gives the warranty on its repair.",
+          "Every step is saved with the time and who did it, so nothing is hidden."
+        ],
+        "start": "Find a repair",
+        "more": "Read more about how it works"
       }
     },
     "errors": {
@@ -1428,6 +1458,7 @@
     "adminTitle": "Repair jobs",
     "adminFilters": {
       "attention": "Needs attention",
+      "late": "Late",
       "open": "Open",
       "closed": "Closed"
     },
@@ -1644,7 +1675,20 @@
         "max": "The technician already has as many open jobs as allowed.",
         "taken": "Someone else took this job first."
       }
-    }
+    },
+    "holderLabel": "Your device is now with:",
+    "holder": {
+      "customer": "You",
+      "shop": "{shop}",
+      "technician": "The technician",
+      "courier": "On its way to you"
+    },
+    "holderShopFallback": "The repair shop",
+    "lateCustomer": "This step is taking longer than planned. You can write a message below.",
+    "lateBadge": "Late",
+    "lateCount": "{count, plural, one {# job is late} other {# jobs are late}}",
+    "lateNoRules": "No time limits are set, so no job is shown as late.",
+    "lateSetRules": "Set the limits in Settings"
   },
   "Booking": {
     "title": "Book a repair",
@@ -2473,7 +2517,9 @@
       "hero_title_da": "Home page headline (Danish)",
       "hero_title_en": "Home page headline (English)",
       "hero_subtitle_da": "Home page intro text (Danish)",
-      "hero_subtitle_en": "Home page intro text (English)"
+      "hero_subtitle_en": "Home page intro text (English)",
+      "job_reply_hours": "Hours a shop has to answer a new booking (empty = no warning)",
+      "job_step_hours": "Hours each repair step may take before it shows as late (empty = no warning)"
     },
     "emptyKeepsDefault": "An empty field uses the default."
   },

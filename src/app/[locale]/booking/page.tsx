@@ -17,7 +17,8 @@ import { loadJobKiosks } from "@/lib/kiosk/load";
 import { createClient } from "@/lib/supabase/server";
 import { dateTimeFormat } from "@/lib/jobs/load";
 import { loadJob } from "@/lib/jobs/load";
-import { canCustomerCancel, canSendQuote, latestQuote } from "@/lib/jobs/status";
+import { canCustomerCancel, canSendQuote, isLate, latestQuote, readLateRules } from "@/lib/jobs/status";
+import { getSiteSettings } from "@/lib/site-settings";
 import { formatKr } from "@/lib/partners/services";
 import LiveRefresh from "@/components/live/LiveRefresh";
 import PrintButton from "@/components/jobs/PrintButton";
@@ -187,7 +188,8 @@ async function Booking({
 
       <section aria-labelledby="tracker-heading" className={CARD}>
         <h2 id="tracker-heading" className="text-lg font-semibold">{t("trackerHeading")}</h2>
-        <Tracker job={job} history={history} locale={locale} kiosk={!!kiosk} />
+        <Tracker job={job} history={history} locale={locale} kiosk={!!kiosk} shopName={shopName}
+          late={isLate(job.status, job.statusChangedAt, readLateRules(await getSiteSettings()), new Date().getTime(), latest?.status === "pending")} />
       </section>
 
       <JobOnlinePayment data={online} jobId={job.id} jobStatus={job.status} locale={locale} isCustomer={isCustomer}

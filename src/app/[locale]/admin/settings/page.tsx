@@ -31,7 +31,7 @@ async function Body({ locale, searchParams }: { locale: "da" | "en"; searchParam
   const supabase = await createClient();
   const { data } = await supabase.from("site_settings").select("key, value");
   const v = Object.fromEntries((data ?? []).map((r) => [r.key as string, r.value as string])) as Record<string, string>;
-  const keys: readonly SettingKey[] = ["bookings_paused", "support_email", "support_phone"];
+  const keys: readonly SettingKey[] = ["bookings_paused", "support_email", "support_phone", "job_reply_hours", "job_step_hours"];
   return (
     <>
       {saved ? <p role="status" className="rounded-card border border-border p-3 font-semibold">{saved === "1" ? t("saved") : t("failed")}</p> : null}
@@ -47,7 +47,9 @@ async function Body({ locale, searchParams }: { locale: "da" | "en"; searchParam
           <label key={k} className="flex flex-col gap-1 text-sm font-semibold">{t(`keys.${k}`)}
             {k.startsWith("announcement") || k.startsWith("hero_subtitle")
               ? <textarea name={k} maxLength={500} rows={2} defaultValue={v[k] ?? ""} className={`${INPUT} py-2 font-normal`} />
-              : <input name={k} maxLength={500} defaultValue={v[k] ?? ""} className={`${INPUT} font-normal`} />}
+              : k.startsWith("job_")
+                ? <input name={k} type="number" inputMode="numeric" min={1} max={2000} step={1} defaultValue={v[k] ?? ""} className={`${INPUT} max-w-40 font-normal`} />
+                : <input name={k} maxLength={500} defaultValue={v[k] ?? ""} className={`${INPUT} font-normal`} />}
           </label>
         ))}
         <p className="text-sm text-muted">{t("emptyKeepsDefault")}</p>

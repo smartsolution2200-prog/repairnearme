@@ -748,3 +748,20 @@ _Previous (done):_ commission on completed repairs, model pictures, SMS notices,
 - **Tests:** DB test 34 9/9 on a local copy, tsc, lint, unit tests 157/157. Not clicked through in a browser yet.
 - **Outstanding:** deploy on the store PC (migration + rebuild); the PC was offline when this was built.
 - **Next task:** deploy and let the owner rename a part.
+
+## 2026-12-24: Repair tracker improvements (PR 70, not deployed yet)
+
+**Completed**
+- Booking tracker now shows who has the device at the current step (you / the shop / the technician / on its way) and a "taking longer than planned" note when the step is late.
+- Late warnings: admin sets two limits in Admin → Settings (hours to answer a new booking, hours per repair step). Empty = no warnings; nothing hardcoded. Waiting for the customer (collection, a price to approve) never counts as late.
+- Shop job list: red "Late" badge per job and a count at the top. Admin → Repair jobs: new "Late" filter with badge, and a hint when no limits are set.
+- Account page: new customers (no repairs yet, not a shop or admin) see "This is how your repair works" (4 steps + our promises) with a "Find a repair" button.
+- Step e-mails/SMS already existed (notifyJob); unchanged.
+
+**Files changed**: supabase/migrations/20270102090000_repair_tracker_late.sql, supabase/tests/database/35_repair_tracker_late.test.sql, src/lib/jobs/status.ts, src/lib/site-settings.ts, src/components/jobs/JobParts.tsx, src/app/[locale]/booking/page.tsx, src/app/[locale]/partner/jobs/page.tsx, src/app/[locale]/admin/jobs/page.tsx, src/app/[locale]/admin/settings/page.tsx, src/app/[locale]/account/page.tsx, messages/en.json, messages/da.json, tests/unit/repair-tracker.test.mjs.
+
+**Tests**: tsc OK, lint clean, unit 160/160, DB test 35 6/6 and 34 9/9 on a local copy. Not yet clicked through in a browser.
+
+**Remaining**: admin must enter the two limits; deploy needs the owner's typed OK.
+
+**Next task**: deploy PR 70 to the store PC after the owner's OK.

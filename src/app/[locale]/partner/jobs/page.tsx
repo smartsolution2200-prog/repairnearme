@@ -13,7 +13,8 @@ import { loadJobKiosks } from "@/lib/kiosk/load";
 import { assignTechnician, changeJobStatus, sendQuote } from "@/lib/jobs/actions";
 import { getCategories } from "@/lib/catalogue";
 import { JOB_SELECT, toJob, type JobRow } from "@/lib/jobs/load";
-import { JOB_STATUSES, type JobStatus, canSendQuote, isOpen, latestQuote, partnerNext, repairGate } from "@/lib/jobs/status";
+import { JOB_STATUSES, type JobStatus, canSendQuote, isLate, isOpen, latestQuote, partnerNext, readLateRules, repairGate } from "@/lib/jobs/status";
+import { getSiteSettings } from "@/lib/site-settings";
 import LiveRefresh from "@/components/live/LiveRefresh";
 import { FormMessage } from "@/components/auth/FormParts";
 import { JobDetails, QuoteList, StatusBadge } from "@/components/jobs/JobParts";
@@ -84,6 +85,8 @@ async function PartnerJobs({
   const shown = jobs.filter((j) => (show === "open" ? isOpen(j.status) : !isOpen(j.status)));
   const kiosks = await loadJobKiosks(shown.map((j) => j.id));
   const now = new Date().getTime();
+  const lateRules = readLateRules(await getSiteSettings());
+  const lateCount = jobs.filter((j) => isLate(j.status, j.statusChangedAt, lateRules, now, latestQuote(j.quotes)?.status === "pending")).length;
   const openCount = jobs.filter((j) => isOpen(j.status)).length;
   const newCount = jobs.filter((j) => j.status === "requested").length;
 
@@ -97,6 +100,7 @@ async function PartnerJobs({
         <p className="text-muted">{membership.displayName}</p>
         <LiveRefresh label={t("liveUpdated")} sources={[{ table: "repair_jobs", filter: `partner_id=eq.${partnerId}` }]} />
         {newCount ? <p className="font-semibold">{t("newCount", { count: newCount })}</p> : null}
+        {lateCount ? <p className="font-semibold text-danger">{t("lateCount", { count: lateCount })}</p> : null}
       </header>
       {sp.done === "quote" ? (
         <FormMessage tone="success">{t("quoteSentNotice")}</FormMessage>
@@ -145,6 +149,7 @@ async function PartnerJobs({
               <div className="flex flex-wrap items-center gap-3">
                 <h2 className="text-lg font-semibold">{j.reference}</h2>
                 <StatusBadge status={j.status} label={t(`status.${j.status}`)} />
+                {isLate(j.status, j.statusChangedAt, lateRules, now, latestQuote(j.quotes)?.status === "pending") ? <span className="badge border-danger/30 bg-danger-soft text-danger">{t("lateBadge")}</span> : null}
                 <Link href={{ pathname: "/booking", query: { id: j.id } }} className="text-sm font-semibold text-primary underline"
                   aria-label={t("openBookingFor", { ref: j.reference })}>
                   {t("openBooking")}
