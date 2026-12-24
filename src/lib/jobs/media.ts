@@ -4,6 +4,8 @@ export const JOB_MEDIA_TYPES = {
   "video/mp4": ["mp4", "video"], "video/webm": ["webm", "video"],
 } as const;
 export const JOB_MEDIA_STAGES = ["intake", "before", "after", "other"] as const;
+/** Photos the kiosk app takes at each hand-over; nobody picks this stage by hand. */
+export const HANDOVER_STAGE = "handover";
 export type JobMediaStage = (typeof JOB_MEDIA_STAGES)[number];
 export const JOB_MEDIA_MAX = 20 * 1024 * 1024;
 

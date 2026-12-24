@@ -113,6 +113,8 @@ async function Body({ locale, searchParams }: { locale: "da" | "en"; searchParam
       {sp.done ? <FormMessage tone="success">{t(sp.done === "paid" ? "donePaid" : sp.done === "saved" ? "doneSaved" : "doneUpdated")}</FormMessage> : null}
       {sp.error || failed ? <FormMessage tone="error">{t(sp.error === "fields" ? "errorFields" : sp.error === "changed" ? "errorChanged" : "errorGeneric")}</FormMessage> : null}
 
+      <p>{t("contractNote")} <Link href="/admin/contracts" className="link">{t("contractLink")}</Link></p>
+
       <section aria-labelledby="k-open" className="flex flex-col gap-3">
         <h2 id="k-open" className="text-lg font-semibold">{t("openHeading", { count: openRows.length })}</h2>
         {openRows.length ? (

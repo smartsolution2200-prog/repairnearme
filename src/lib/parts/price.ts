@@ -26,6 +26,8 @@ export type PartOverride = {
   id: string; sku: string | null; name: string; hidden: boolean;
   price_ore: number | null; trade_price_ex_ore: number | null;
   auto_ore: number | null; cost_ore: number | null; total_count: number;
+  /** Own name set by an admin, and MobileSentrix's name to go back to. */
+  title?: string | null; original_name?: string | null;
 };
 
 /** True when a manual price is lower than what the part costs us (compared without VAT for trade). */

@@ -9,6 +9,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getCategories, getDeviceTypes } from "@/lib/catalogue";
 import { TECH_STATUSES, type TechStatus } from "@/lib/technicians/validation";
 import TechnicianApplicationForm from "@/components/technicians/TechnicianApplicationForm";
+import ContractNotice from "@/components/contracts/ContractNotice";
 import { FormMessage } from "@/components/auth/FormParts";
 import Icon from "@/components/site/Icon";
 
@@ -101,6 +102,7 @@ async function Gate({ locale, searchParams }: { locale: Locale; searchParams: Pr
           ) : null}
           <p className="leading-7 text-muted">{t(`statusHelp.${mine.status}`)}</p>
         </div>
+        <ContractNotice locale={locale} />
       </div>
     );
   }

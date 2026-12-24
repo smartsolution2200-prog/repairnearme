@@ -1,6 +1,6 @@
 # RepairNearMe: Project Status
 
-_Last updated: 2026-12-17 (whole-site finishing touch)_
+_Last updated: 2026-12-18 (contracts and signing)_
 
 ## Current phase
 **Phase 2 is in progress. Step 1 (partner registration with admin approval, PR 7) step 2 (partner business settings, PR 8) step 3 (repairs, prices and brands, with search filters, PR 8) step 4 (team members) step 5 (public repair shop page) and step 6 (job allocation) are built and tested, together with Phase 3 step 1 (booking system and customer tracking, without payment) Phase 3 step 2 (quote approval) and step 3 (booking messages). The step 4 database change was applied by the owner on 2026-12-04.** Phase 1 is complete and live, except the map view (needs a map provider account).
@@ -8,6 +8,16 @@ _Last updated: 2026-12-17 (whole-site finishing touch)_
 Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built and tested (PR 6).** Steps 1 to 5 are merged and live. After step 6, Phase 1 is complete except the map view (needs a map provider account). Step 3 (auth) is merged and live. Step 1 (project setup) is done. Step 2 (database schema) is **applied to the cloud Supabase project and tested** (see Tests, 2026-12-03). The site is hosted on Vercel and connected to Supabase. Step 3 (sign up, log in, log out, password reset) is **built and checked locally and on a Vercel preview, in PR 2. The full email flow against Supabase is not tested yet** (needs the Supabase URL settings below and a test by the owner).
 
 ## Completed work
+
+- 2026-12-18: Contracts and signing (owner: shops, private technicians and kiosks sign; technicians do not get all tasks at first):
+  - Three contracts in Danish and English (`contract_versions`; version 1 texts in the migration, standard clauses, not checked by a lawyer). Admin > Contracts (`/admin/contracts`): read, edit (a new version when one is open), "Open for signing", ID/CVR check, who has signed, PDFs.
+  - Signing at `/account/contracts` (shop owner, technician) and in the kiosk app: full name + "I accept". Stored for good with the text, SHA-256, time and version; PDF for both sides by e-mail and download (`/api/contracts/pdf`). New version: asked to sign again, not blocked.
+  - New shops and technicians cannot be approved, and new kiosks are not offered or usable, before they have signed (enforced in the database). Those here before are reminded only. ITSMARTSOLUTIONS' own shop needs none.
+  - Private technicians: start level (repair types, max open jobs) set by the admin; they see only matching free jobs and take them themselves ("Take this job"); customer contact shows after that. Owners and managers can choose the technician.
+  - Booking and offers show "Your agreement is with {shop}" (legal name, CVR). The kiosk app needs a photo at every hand-over (shown on the booking page).
+  - Migrations `20261231090000_contracts`, `20261231091000_contract_drafts`. No new dependencies.
+  - Tests: pgTAP 33_contracts 66/66, 02 36/36, 06 17/17, 32 59/59 on a copy of the live database; npm test 157/157, lint, build; click-through on the copy as admin, shop, technician, customer and kiosk, incl. e-mail with PDF to a test mail server.
+  - To do by the owner: open the contracts for signing; agree technicians' pay and kiosks' payment day in writing; ask the insurance company about customers' phones.
 
 - 2026-12-17: Whole-site finishing touch (owner: add missing sections, consistent look, one go):
   - New pages `/about`, `/contact` (booking help, customer service case, company details with map link, shops) and `/faq` (10 questions, open/close rows). Shared `FaqList` (src/components/site/Faq.tsx). Added to sitemap.
@@ -731,3 +741,27 @@ _Previous (done):_ commission on completed repairs, model pictures, SMS notices,
 - Outstanding: scanning with a real phone camera, installing the app on a phone, and the real emails are not tested. SMS is not set up, so notices go by email only. The kiosk is paid its commission by hand; the app only keeps the sum. No reminder is sent when a device is late (it is marked in red).
 - pgTAP 23 check 10 fails on a copy of the live database because that copy already holds real log rows; not caused by this change.
 - Next: the owner adds the first kiosk and runs one real device through it.
+
+## 2026-12-22: Webshop: admins can rename parts
+- **Completed:** "Change name" next to "Change price" on each part (admin only). The own name is used everywhere (cards, search, cart, orders, invoices) because a trigger keeps it on the product row when the MobileSentrix sync rewrites it. "Use original name" undoes it. New list "Own names" on Admin → Parts. Audit log entry `parts_product.title`.
+- **Files changed:** migration 20270101090000_parts_manual_title.sql, supabase/tests/database/34_parts_manual_title.test.sql, src/components/admin/PartAdminBar.tsx, src/app/[locale]/parts/PartAdmin.tsx, src/app/[locale]/admin/parts/page.tsx, src/lib/parts/product-actions.ts, src/lib/parts/price.ts, messages/da.json, messages/en.json.
+- **Tests:** DB test 34 9/9 on a local copy, tsc, lint, unit tests 157/157. Not clicked through in a browser yet.
+- **Outstanding:** deploy on the store PC (migration + rebuild); the PC was offline when this was built.
+- **Next task:** deploy and let the owner rename a part.
+
+## 2026-12-24: Repair tracker improvements (PR 70, not deployed yet)
+
+**Completed**
+- Booking tracker now shows who has the device at the current step (you / the shop / the technician / on its way) and a "taking longer than planned" note when the step is late.
+- Late warnings: admin sets two limits in Admin → Settings (hours to answer a new booking, hours per repair step). Empty = no warnings; nothing hardcoded. Waiting for the customer (collection, a price to approve) never counts as late.
+- Shop job list: red "Late" badge per job and a count at the top. Admin → Repair jobs: new "Late" filter with badge, and a hint when no limits are set.
+- Account page: new customers (no repairs yet, not a shop or admin) see "This is how your repair works" (4 steps + our promises) with a "Find a repair" button.
+- Step e-mails/SMS already existed (notifyJob); unchanged.
+
+**Files changed**: supabase/migrations/20270102090000_repair_tracker_late.sql, supabase/tests/database/35_repair_tracker_late.test.sql, src/lib/jobs/status.ts, src/lib/site-settings.ts, src/components/jobs/JobParts.tsx, src/app/[locale]/booking/page.tsx, src/app/[locale]/partner/jobs/page.tsx, src/app/[locale]/admin/jobs/page.tsx, src/app/[locale]/admin/settings/page.tsx, src/app/[locale]/account/page.tsx, messages/en.json, messages/da.json, tests/unit/repair-tracker.test.mjs.
+
+**Tests**: tsc OK, lint clean, unit 160/160, DB test 35 6/6 and 34 9/9 on a local copy. Not yet clicked through in a browser.
+
+**Remaining**: admin must enter the two limits; deploy needs the owner's typed OK.
+
+**Next task**: deploy PR 70 to the store PC after the owner's OK.

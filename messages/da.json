@@ -106,6 +106,36 @@
           "title": "Ny reparation",
           "text": "Find et godkendt værksted tæt på dig."
         }
+      },
+      "welcome": {
+        "title": "Velkommen! Sådan foregår din reparation",
+        "intro": "Du kan følge hvert trin i din reparation her på din konto, og du får en e-mail, når noget ændrer sig.",
+        "steps": [
+          {
+            "title": "Vælg et værksted",
+            "body": "Find din enhed og sammenlign værksteder, priser og anmeldelser nær dig."
+          },
+          {
+            "title": "Book og betal trygt",
+            "body": "Vælg indlevering, afhentning eller hjemmebesøg. Beløbet bliver kun reserveret, ikke trukket, før reparationen er færdig."
+          },
+          {
+            "title": "Følg reparationen",
+            "body": "Se hvert trin med dato og tid, hvem der har din enhed, og hvad der sker nu. Ændres prisen, sker der intet, før du har godkendt den."
+          },
+          {
+            "title": "Få din enhed tilbage",
+            "body": "Hent den, få den bragt eller repareret hjemme. Bagefter kan du give en anmeldelse."
+          }
+        ],
+        "promisesTitle": "Vores løfter",
+        "promises": [
+          "Du ser prisen, før reparationen starter.",
+          "Din aftale er med værkstedet, og værkstedet giver garantien på sin reparation.",
+          "Hvert trin gemmes med tidspunkt og hvem der gjorde det, så intet er skjult."
+        ],
+        "start": "Find en reparation",
+        "more": "Læs mere om hvordan det virker"
       }
     },
     "errors": {
@@ -186,7 +216,8 @@
         "settings": "Indstillinger",
         "auditLogs": "Revisionslog",
         "messages": "Beskeder",
-        "kiosks": "Kiosker (indlevering)"
+        "kiosks": "Kiosker (indlevering)",
+        "contracts": "Kontrakter"
       },
       "stats": {
         "accounts": "Konti",
@@ -1121,7 +1152,10 @@
         "rejected": "Afvis",
         "suspended": "Suspendér",
         "reactivate": "Genaktivér"
-      }
+      },
+      "errorContract": "Butikken har ikke skrevet under på kontrakten endnu. Den kan godkendes, når det er sket.",
+      "contractNote": "En butik skal skrive under på sin kontrakt, før du kan godkende den.",
+      "contractLink": "Se kontrakter"
     },
     "settings": {
       "title": "Virksomhedsindstillinger",
@@ -1424,6 +1458,7 @@
     "adminTitle": "Reparationsopgaver",
     "adminFilters": {
       "attention": "Kræver handling",
+      "late": "Forsinkede",
       "open": "Åbne",
       "closed": "Lukkede"
     },
@@ -1622,7 +1657,38 @@
       "complaintsText": "Kontakt først værkstedet, eller meld et problem fra denne booking. Du kan også skrive til {email}."
     },
     "paymentNoteOnline": "Du kan betale online med MobilePay ovenfor eller betale i butikken. Butikken bekræfter den endelige pris med dig, før den reparerer noget.",
-    "kioskFailed": "Bookingen er oprettet, men kiosken kunne ikke vælges. Aflever enheden i butikken, eller skriv til os."
+    "kioskFailed": "Bookingen er oprettet, men kiosken kunne ikke vælges. Aflever enheden i butikken, eller skriv til os.",
+    "technician": {
+      "levelHeading": "Dit niveau",
+      "level": "Du kan tage: {types}. Højst {max, plural, one {# åben opgave} other {# åbne opgaver}} ad gangen.",
+      "take": "Tag opgaven",
+      "takeFor": "Tag opgave {ref}",
+      "yours": "Det er din opgave.",
+      "other": "En anden tekniker har opgaven.",
+      "label": "Tekniker",
+      "nobody": "Ikke valgt",
+      "save": "Gem tekniker",
+      "saveFor": "Gem tekniker for {ref}",
+      "saved": "Teknikeren er gemt.",
+      "errors": {
+        "type": "Denne slags reparation er ikke i teknikerens niveau.",
+        "max": "Teknikeren har allerede så mange åbne opgaver, som niveauet tillader.",
+        "taken": "En anden tog opgaven først."
+      }
+    },
+    "holderLabel": "Din enhed er nu hos:",
+    "holder": {
+      "customer": "Dig",
+      "shop": "{shop}",
+      "technician": "Teknikeren",
+      "courier": "På vej til dig"
+    },
+    "holderShopFallback": "Værkstedet",
+    "lateCustomer": "Dette trin tager længere tid end planlagt. Du kan skrive en besked nedenfor.",
+    "lateBadge": "Forsinket",
+    "lateCount": "{count, plural, one {# opgave er forsinket} other {# opgaver er forsinkede}}",
+    "lateNoRules": "Der er ikke sat tidsgrænser, så ingen opgaver vises som forsinkede.",
+    "lateSetRules": "Sæt grænserne under Indstillinger"
   },
   "Booking": {
     "title": "Book en reparation",
@@ -1894,7 +1960,8 @@
       "role": "Roller",
       "user": "Brugerkonti",
       "commission": "Kommission",
-      "kiosk": "Kiosker"
+      "kiosk": "Kiosker",
+      "contract": "Kontrakter"
     },
     "entityLabel": "Id på booking, butik, sag eller bruger",
     "entityHint": "Indsæt et id for kun at se dets poster.",
@@ -2332,11 +2399,13 @@
       "intake": "Ved modtagelse",
       "before": "Før reparation",
       "after": "Efter reparation",
-      "other": "Andet"
+      "other": "Andet",
+      "handover": "I kiosken"
     },
     "by": {
       "partner": "af værkstedet",
-      "admin": "af RepairNearMe"
+      "admin": "af RepairNearMe",
+      "kiosk": "af kiosken"
     },
     "notices": {
       "added": "Uploadet.",
@@ -2344,7 +2413,14 @@
       "size": "Filen er større end 20 MB.",
       "failed": "Upload mislykkedes. Prøv igen."
     },
-    "paymentNoteOnline": "Kunden betaler online med MobilePay (se ovenfor) eller direkte i butikken. Markér det her, når kunden har betalt i butikken; en fuld MobilePay-betaling markeres automatisk."
+    "paymentNoteOnline": "Kunden betaler online med MobilePay (se ovenfor) eller direkte i butikken. Markér det her, når kunden har betalt i butikken; en fuld MobilePay-betaling markeres automatisk.",
+    "handover": {
+      "receive": "Modtaget fra kunden",
+      "to_technician": "Givet til teknikeren",
+      "receive_repaired": "Tilbage fra teknikeren",
+      "hand_out": "Udleveret til kunden",
+      "hand_back": "Givet tilbage til kunden"
+    }
   },
   "Board": {
     "title": "Reparationstracker",
@@ -2441,7 +2517,9 @@
       "hero_title_da": "Forsidens overskrift (dansk)",
       "hero_title_en": "Forsidens overskrift (engelsk)",
       "hero_subtitle_da": "Forsidens introtekst (dansk)",
-      "hero_subtitle_en": "Forsidens introtekst (engelsk)"
+      "hero_subtitle_en": "Forsidens introtekst (engelsk)",
+      "job_reply_hours": "Timer et værksted har til at svare på en ny booking (tom = ingen advarsel)",
+      "job_step_hours": "Timer hvert reparationstrin må tage, før det vises som forsinket (tom = ingen advarsel)"
     },
     "emptyKeepsDefault": "Et tomt felt bruger standardværdien."
   },
@@ -3125,11 +3203,19 @@
       "failed": "Det kunne ikke gemmes. Prøv igen.",
       "belowCost": "Under indkøbspris",
       "info": "Automatisk pris: {auto} · Vores indkøb inkl. moms: {cost}",
-      "listHeading": "Skjulte varer og manuelle priser",
-      "listHelp": "Skjul varer eller ret priser direkte på varerne i webshoppen. Her kan du finde dem og fortryde. Hentning fra MobileSentrix ændrer dem ikke.",
+      "listHeading": "Skjulte varer, manuelle priser og egne navne",
+      "listHelp": "Skjul varer, ret priser eller navne direkte på varerne i webshoppen. Her kan du finde dem og fortryde. Hentning fra MobileSentrix ændrer dem ikke.",
       "listHidden": "Skjulte varer ({count})",
       "listPriced": "Manuelle priser ({count})",
-      "listEmpty": "Ingen."
+      "listEmpty": "Ingen.",
+      "rename": "Ret navn",
+      "nameLabel": "Navn i webshoppen",
+      "saveName": "Gem navn",
+      "resetName": "Brug originalt navn",
+      "renamed": "Eget navn",
+      "badName": "Skriv et navn på 2 til 200 tegn.",
+      "originalName": "Originalt navn: {name}",
+      "listRenamed": "Egne navne ({count})"
     }
   },
   "Tasks": {
@@ -3682,8 +3768,8 @@
       "label": "Aftale",
       "done": "Underskrevet {date}",
       "notYet": "Ikke underskrevet endnu",
-      "mark": "Markér som underskrevet i dag",
-      "undo": "Fjern markering"
+      "help": "Teknikeren skriver under på hjemmesiden, når du har tjekket ID.",
+      "link": "Tjek ID og se kontrakt"
     },
     "nextStep": "Næste trin",
     "joinShop": "Knyt til værksted",
@@ -3697,17 +3783,27 @@
     "missingItems": {
       "test": "bestået prøve",
       "record": "straffeattest set",
-      "contract": "underskrevet aftale"
+      "contract": "underskrevet aftale",
+      "level": "startniveau"
     },
     "mailNote": "Ansøgeren får en e-mail, når trinnet skifter.",
     "decided": "Afgjort {date}",
     "results": {
       "saved": "Gemt.",
-      "requirements": "Kan ikke godkendes endnu: prøve, straffeattest og aftale skal være på plads.",
+      "requirements": "Kan ikke godkendes endnu: test, straffeattest, underskrevet kontrakt og startniveau skal være på plads.",
       "partner": "Vælg et godkendt værksted.",
       "transition": "Det trin er ikke muligt herfra.",
       "closed": "Ansøgningen er afsluttet.",
-      "failed": "Det lykkedes ikke. Prøv igen."
+      "failed": "Det lykkedes ikke. Prøv igen.",
+      "level": "Vælg mindst én slags reparation og et antal opgaver fra 1 til 100."
+    },
+    "level": {
+      "label": "Startniveau",
+      "help": "Teknikeren ser og tager kun opgaver af disse slags. Start småt, og giv flere senere.",
+      "types": "Reparationer, teknikeren må lave",
+      "notApplied": "ikke i ansøgningen",
+      "max": "Åbne opgaver på samme tid",
+      "save": "Gem niveau"
     }
   },
   "PartsTrack": {
@@ -3828,7 +3924,15 @@
       "month": "Denne måned: {count, plural, one {# enhed} other {# enheder}}, {amount}",
       "unpaid": "Til udbetaling: {amount}"
     },
-    "install": "Tip: åbn browserens menu, og vælg “Installer app” eller “Føj til hjemmeskærm”."
+    "install": "Tip: åbn browserens menu, og vælg “Installer app” eller “Føj til hjemmeskærm”.",
+    "contractFirst": "Før du kan modtage enheder, skal vi have en underskrevet kontrakt.",
+    "photo": {
+      "help": "Tag først et billede af enheden. Det viser dens stand, hvis der sker noget senere.",
+      "take": "Tag et billede",
+      "again": "Tag et nyt billede",
+      "alt": "Dit billede af enheden",
+      "failed": "Billedet kunne ikke bruges. Tag et nyt."
+    }
   },
   "KioskJob": {
     "heading": "Aflevering i kiosk",
@@ -3889,6 +3993,8 @@
     }
   },
   "AdminKiosks": {
+    "contractNote": "Kunder kan først vælge en ny kiosk, når den har skrevet under på sin kontrakt.",
+    "contractLink": "Se kontrakter",
     "title": "Kiosker",
     "loading": "Henter kiosker…",
     "backToAdmin": "Tilbage til admin",
@@ -3979,5 +4085,121 @@
     "commission": "provision {amount}",
     "isPaid": "udbetalt",
     "isOwed": "ikke udbetalt"
+  },
+  "Contracts": {
+    "title": "Din kontrakt",
+    "intro": "Læs kontrakten med RepairNearMe, og skriv under her. Du får en kopi som PDF på e-mail.",
+    "back": "Tilbage til partnersiden",
+    "loading": "Indlæser din kontrakt…",
+    "none": "Du har ingen kontrakt at skrive under på.",
+    "kinds": {
+      "shop": "Kontrakt for værksteder",
+      "technician": "Kontrakt for private teknikere",
+      "kiosk": "Kontrakt for kiosker"
+    },
+    "readFirst": "Læs hele kontrakten, før du skriver under (version {version}).",
+    "newVersion": "Kontrakten er kommet i en ny version ({version}). Læs den, og skriv under igen.",
+    "textLabel": "Kontrakten",
+    "name": "Dit fulde navn",
+    "nameHint": "Skriv dit navn, som det står på dit ID.",
+    "accept": "Jeg har læst kontrakten og accepterer den for {name}.",
+    "sign": "Skriv under",
+    "signing": "Skriver under…",
+    "signed": "Underskrevet af {name} {date} (version {version})",
+    "download": "Hent PDF",
+    "wait": {
+      "check": "Vi tjekker først dit ID eller din virksomhed. Du får en e-mail, når du kan skrive under.",
+      "notOpen": "Kontrakten er ikke klar til underskrift endnu. Du skal ikke gøre noget nu.",
+      "paused": "Du kan ikke skrive under lige nu, fordi din konto er sat på pause. Kontakt os, hvis du har spørgsmål."
+    },
+    "errors": {
+      "name": "Skriv dit fulde navn.",
+      "accept": "Sæt kryds ved, at du accepterer kontrakten.",
+      "changed": "Noget er ændret, siden du åbnede siden. Indlæs siden igen.",
+      "generic": "Kontrakten blev ikke underskrevet. Prøv igen.",
+      "load": "Din kontrakt kunne ikke hentes. Prøv igen."
+    },
+    "notice": {
+      "ready": "Du har en kontrakt at skrive under på",
+      "waiting": "Du mangler en underskrevet kontrakt",
+      "blocked": "Du kan gå i gang, når kontrakten er underskrevet.",
+      "reminder": "Du kan arbejde videre, men læs den og skriv under snart.",
+      "link": "Gå til kontrakten"
+    },
+    "agreement": {
+      "heading": "Din aftale er med {shop}",
+      "body": "{shop} udfører reparationen og har ansvaret for den, også hvis noget skal rettes senere. RepairNearMe, som drives af {company}, formidler kun bookingen.",
+      "own": "{shop} drives af {company}, virksomheden bag RepairNearMe. Den udfører reparationen og har ansvaret for den."
+    },
+    "pdf": {
+      "signedHeading": "Underskrift",
+      "company": "RepairNearMe: {name}, CVR {cvr}",
+      "party": "Anden part: {name}",
+      "signedBy": "Underskrevet af: {name}",
+      "signedAt": "Underskrevet: {date} (dansk tid)",
+      "checked": "ID eller virksomhed tjekket af RepairNearMe: {date}",
+      "how": "Underskrevet elektronisk på repairnearme.dk: navnet er skrevet, og kontrakten er accepteret.",
+      "checksum": "Kontrolsum af teksten (SHA-256): {sum}",
+      "footer": "Version {version} · Underskrift {id}",
+      "unsignedHeading": "Ikke underskrevet",
+      "unsigned": "Dette er en læsekopi. Det er ikke en underskrevet kontrakt.",
+      "footerUnsigned": "Version {version} · ikke underskrevet"
+    },
+    "mail": {
+      "signedSubject": "Din underskrevne kontrakt med RepairNearMe",
+      "signedBody": "Hej {name}\n\nTak, fordi du skrev under. Din kopi af kontrakten er vedhæftet som PDF. Du finder den også her:\n{url}\n\nVenlig hilsen\nRepairNearMe",
+      "adminSubject": "Kontrakt underskrevet: {party}",
+      "adminBody": "{name} har skrevet under på kontrakten for {party}. PDF'en er vedhæftet.\n\nAlle kontrakter: {url}",
+      "readySubject": "Din kontrakt med RepairNearMe er klar",
+      "readyBody": "Hej\n\nVi har tjekket dine oplysninger. Du kan nu læse din kontrakt og skrive under her:\n{url}\n\nVenlig hilsen\nRepairNearMe"
+    }
+  },
+  "AdminContracts": {
+    "title": "Kontrakter",
+    "intro": "Kontrakterne for butikker, private teknikere og kiosker, og hvem der har skrevet under.",
+    "backToAdmin": "Tilbage til admin",
+    "isOpen": "Version {version} er åben for underskrift siden {date}",
+    "isClosed": "Ikke åben for underskrift endnu. Nye kan ikke skrive under eller gå i gang.",
+    "reviewedBy": "gennemgået af {name}",
+    "openHeading": "Åbn version {version} for underskrift",
+    "reviewedByLabel": "Gennemgået af (valgfrit, for eksempel en advokat)",
+    "openSure": "Jeg har læst begge sprog. Teksten kan ikke ændres bagefter, kun erstattes af en ny version.",
+    "openSureNew": "Jeg har læst begge sprog. Denne version erstatter den nuværende, og alle bliver bedt om at skrive under igen.",
+    "open": "Åbn for underskrift",
+    "working": "Et øjeblik…",
+    "pdf": "Version {version}, {lang} (PDF)",
+    "danish": "Dansk",
+    "english": "Engelsk",
+    "edit": "Ret teksten",
+    "editHelp": "Linjer, der starter med #, er titlen, ## en overskrift og - et punkt.",
+    "editHelpNew": "Den åbne version bliver, som den er. Dine ændringer gemmes som en ny version, som du selv åbner. Linjer, der starter med #, er titlen, ## en overskrift og - et punkt.",
+    "save": "Gem tekst",
+    "saveNew": "Gem som ny version",
+    "who": "Underskrevet: {signed} af {all}",
+    "signed": "Underskrevet af {name} {date} (version {version})",
+    "oldVersion": "har ikke skrevet under på den nye version",
+    "blocked": "Ikke underskrevet. Kan ikke gå i gang endnu.",
+    "reminded": "Ikke underskrevet. Var her før kontrakterne og kan arbejde videre.",
+    "signedPdf": "Underskrevet kontrakt, version {version} (PDF)",
+    "checked": "ID eller virksomhed tjekket {date}",
+    "notChecked": "ID eller virksomhed ikke tjekket endnu",
+    "company": "Virksomhedens navn",
+    "note": "Note (valgfri)",
+    "checkId": "Jeg har tjekket ID",
+    "checkCvr": "Jeg har tjekket CVR-nummeret",
+    "uncheck": "Fjern tjekket",
+    "nobody": "Ingen endnu.",
+    "done": {
+      "save": "Teksten er gemt.",
+      "open": "Kontrakten er åben for underskrift.",
+      "check": "Tjekket er gemt.",
+      "uncheck": "Tjekket er fjernet."
+    },
+    "errors": {
+      "open_questions": "Der er stadig tekst i [kantede parenteser]. Udfyld den først.",
+      "company": "Skriv virksomhedens navn og et CVR-nummer på 8 cifre.",
+      "length": "Teksten er for kort eller for lang.",
+      "generic": "Det virkede ikke. Intet blev ændret. Prøv igen."
+    }
   }
 }

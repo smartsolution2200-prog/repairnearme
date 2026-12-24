@@ -69,7 +69,7 @@ export async function submitTechnicianApplication(_prev: TechApplyState, formDat
   return redirect({ href: { pathname: "/become-technician", query: filesFailed ? { sent: "1", files: "failed" } : { sent: "1" } }, locale });
 }
 
-/** Admin: notes, test result, record seen, contract signed or the next step. */
+/** Admin: notes, test result, record seen, start level or the next step. (The technician signs the contract.) */
 export async function reviewTechnicianApplication(formData: FormData): Promise<void> {
   const locale = toLocale(formData.get("locale"));
   const id = String(formData.get("applicationId") ?? "");
@@ -78,9 +78,17 @@ export async function reviewTechnicianApplication(formData: FormData): Promise<v
     redirect({ href: { pathname: "/admin/technicians/applications", query: { ...(UUID.test(id) ? { open: id } : {}), ...query } }, locale });
   const me = await getUserAccess();
   if (!me?.access.platformRoles.includes("admin")) return redirect({ href: "/", locale });
-  if (!UUID.test(id) || !["notes", "test", "record", "contract", "status"].includes(action)) return back({ result: "failed" });
+  if (!UUID.test(id) || !["notes", "test", "record", "level", "status"].includes(action)) return back({ result: "failed" });
   const partner = String(formData.get("partnerId") ?? "");
   const supabase = await createClient();
+  if (action === "level") {
+    const level = await supabase.rpc("admin_set_technician_level", {
+      p_application: id, p_types: formData.getAll("types").map(String).slice(0, 100), p_max: Number.parseInt(String(formData.get("max") ?? ""), 10) || null,
+    });
+    if (level.error) console.error("technician level", level.error.code, level.error.hint);
+    revalidatePath(`/${locale}/admin/technicians/applications`);
+    return back({ result: level.error ? (level.error.hint === "level" ? "level" : "failed") : "saved" });
+  }
   const { data, error } = await supabase.rpc("admin_review_technician_application", {
     p_application: id,
     p_action: action,

@@ -73,6 +73,9 @@ select is_empty(
   'a pending partner is not in the public search');
 
 -- The admin reviews and approves.
+reset role;
+insert into public.contract_parties (kind, subject_id, required) select 'shop', id, false from public.partners where cvr = '30000002'; -- contracts: see 33
+set local role authenticated;
 set local request.jwt.claims = '{"sub": "a3000000-0000-0000-0000-000000000003", "role": "authenticated"}';
 select results_eq(
   $$select count(*)::int from public.partners where cvr = '30000002'$$,

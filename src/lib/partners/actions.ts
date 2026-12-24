@@ -108,7 +108,7 @@ export async function reviewPartner(formData: FormData): Promise<void> {
   return redirect({
     href: {
       pathname: "/admin/partners",
-      query: error || count !== 1 ? { status: back, error: "1" } : { status: back, done: status },
+      query: error || count !== 1 ? { status: back, error: error?.hint === "contract" ? "contract" : "1" } : { status: back, done: status },
     },
     locale,
   });

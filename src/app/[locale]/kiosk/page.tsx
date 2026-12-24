@@ -6,6 +6,9 @@ import type { Locale } from "@/i18n/routing";
 import { toLocale } from "@/lib/auth/redirects";
 import { formatKr } from "@/lib/partners/services";
 import { kioskKeyHash, loadKiosk } from "@/lib/kiosk/session";
+import { loadKioskContract } from "@/lib/contracts/load";
+import { contractStep } from "@/lib/contracts/text";
+import ContractCard from "@/components/contracts/ContractCard";
 import KioskApp, { KioskSetup } from "@/components/kiosk/KioskApp";
 import { AutoRefresh } from "@/components/site/PendingButton";
 
@@ -40,10 +43,26 @@ export default async function KioskPage({ params }: PageProps<"/[locale]/kiosk">
 
 async function Kiosk({ locale }: { locale: Locale }) {
   const hash = await kioskKeyHash();
-  const kiosk = hash ? await loadKiosk(hash) : null;
+  const [kiosk, contract] = hash ? await Promise.all([loadKiosk(hash), loadKioskContract(hash)]) : [null, null];
   const t = await getTranslations({ locale, namespace: "Kiosk" });
   if (kiosk === "error") return <p role="alert" className="rounded-lg border border-danger bg-danger-soft p-4 text-danger">{t("error")}</p>;
   if (!kiosk) return <KioskSetup />;
+  const header = (
+    <header>
+      <p className="text-sm font-semibold text-muted">RepairNearMe</p>
+      <h1 className="page-title">{kiosk.name}</h1>
+    </header>
+  );
+  // A new kiosk signs before it starts.
+  if (contract && !contract.ok) {
+    return (
+      <>
+        {header}
+        <p className="text-lg">{t("contractFirst")}</p>
+        <ContractCard state={contract} locale={locale} />
+      </>
+    );
+  }
   const date = new Intl.DateTimeFormat(locale === "da" ? "da-DK" : "en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Copenhagen" });
   const groups = [
     ["technician", kiosk.items.filter((i) => i.stage === "at_kiosk" && !i.ended)],
@@ -52,10 +71,7 @@ async function Kiosk({ locale }: { locale: Locale }) {
   return (
     <>
       <AutoRefresh seconds={60} />
-      <header>
-        <p className="text-sm font-semibold text-muted">RepairNearMe</p>
-        <h1 className="page-title">{kiosk.name}</h1>
-      </header>
+      {header}
       <KioskApp />
       {groups.map(([key, items]) => (
         <section key={key} aria-labelledby={`kiosk-${key}`} className="surface flex flex-col gap-3">
@@ -79,6 +95,7 @@ async function Kiosk({ locale }: { locale: Locale }) {
         <p>{t("money.month", { count: kiosk.month_count, amount: formatKr(kiosk.month_ore, locale) })}</p>
         <p>{t("money.unpaid", { amount: formatKr(kiosk.unpaid_ore, locale) })}</p>
       </section>
+      {contract && (contract.signatures.length || contractStep(contract) === "sign") ? <ContractCard state={contract} locale={locale} /> : null}
       <p className="text-sm text-muted">{t("install")}</p>
     </>
   );

@@ -33,10 +33,12 @@ export type JobRow = {
   statusChangedAt: string;
   partnerNote: string | null;
   createdAt: string;
+  /** The technician who has the job, if the shop uses that. */
+  technicianId: string | null;
 };
 
 export const JOB_SELECT =
-  "id, reference, partner_id, customer_id, device_model, problem_description, service_type, preferred_time, contact_name, contact_phone, street, postcode, city, quoted_price_ore, approved_price_ore, status, status_changed_at, partner_note, created_at, category:service_categories(name_da, name_en), brand:brands(name_da, name_en), quotes:repair_job_quotes(id, amount_ore, note, status, created_at, decided_at)";
+  "id, reference, partner_id, customer_id, device_model, problem_description, service_type, preferred_time, contact_name, contact_phone, street, postcode, city, quoted_price_ore, approved_price_ore, status, status_changed_at, partner_note, created_at, technician_id, category:service_categories(name_da, name_en), brand:brands(name_da, name_en), quotes:repair_job_quotes(id, amount_ore, note, status, created_at, decided_at)";
 
 const one = (v: unknown) => (Array.isArray(v) ? v[0] : v) as { name_da?: string; name_en?: string } | null;
 
@@ -77,6 +79,7 @@ export function toJob(r: Record<string, unknown>, locale: Locale): JobRow {
     statusChangedAt: r.status_changed_at as string,
     partnerNote: (r.partner_note as string | null) ?? null,
     createdAt: r.created_at as string,
+    technicianId: (r.technician_id as string | null) ?? null,
   };
 }
 

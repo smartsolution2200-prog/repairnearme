@@ -10,9 +10,11 @@ import { createClient } from "@/lib/supabase/server";
 import { ShopKioskCard } from "@/components/kiosk/KioskCards";
 import { KIOSK_STEPS } from "@/lib/kiosk/codes";
 import { loadJobKiosks } from "@/lib/kiosk/load";
-import { changeJobStatus, sendQuote } from "@/lib/jobs/actions";
+import { assignTechnician, changeJobStatus, sendQuote } from "@/lib/jobs/actions";
+import { getCategories } from "@/lib/catalogue";
 import { JOB_SELECT, toJob, type JobRow } from "@/lib/jobs/load";
-import { JOB_STATUSES, type JobStatus, canSendQuote, isOpen, latestQuote, partnerNext, repairGate } from "@/lib/jobs/status";
+import { JOB_STATUSES, type JobStatus, canSendQuote, isLate, isOpen, latestQuote, partnerNext, readLateRules, repairGate } from "@/lib/jobs/status";
+import { getSiteSettings } from "@/lib/site-settings";
 import LiveRefresh from "@/components/live/LiveRefresh";
 import { FormMessage } from "@/components/auth/FormParts";
 import { JobDetails, QuoteList, StatusBadge } from "@/components/jobs/JobParts";
@@ -62,16 +64,29 @@ async function PartnerJobs({
   const t = await getTranslations({ locale, namespace: "Jobs" });
 
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("repair_jobs")
-    .select(JOB_SELECT)
-    .eq("partner_id", partnerId)
-    .order("created_at", { ascending: false })
-    .limit(200);
+  const me = result.user.id;
+  const [{ data, error }, mine, team, categories] = await Promise.all([
+    supabase
+      .from("repair_jobs")
+      .select(JOB_SELECT)
+      .eq("partner_id", partnerId)
+      .order("created_at", { ascending: false })
+      .limit(200),
+    // A private technician has a level set by RepairNearMe; the database enforces it.
+    membership.role === "technician"
+      ? supabase.from("technician_applications").select("allowed_repair_types, max_open_jobs").eq("user_id", me).eq("partner_id", partnerId).eq("status", "approved").maybeSingle()
+      : null,
+    canDecide ? supabase.rpc("partner_team", { p_partner_id: partnerId }) : null,
+    getCategories(locale),
+  ]);
+  const level = (mine?.data ?? null) as { allowed_repair_types: string[]; max_open_jobs: number } | null;
+  const members = ((team?.data ?? []) as { user_id: string; full_name: string | null; email: string; active: boolean }[]).filter((m) => m.active);
   const jobs = (data ?? []).map((r) => toJob(r as Record<string, unknown>, locale));
   const shown = jobs.filter((j) => (show === "open" ? isOpen(j.status) : !isOpen(j.status)));
   const kiosks = await loadJobKiosks(shown.map((j) => j.id));
   const now = new Date().getTime();
+  const lateRules = readLateRules(await getSiteSettings());
+  const lateCount = jobs.filter((j) => isLate(j.status, j.statusChangedAt, lateRules, now, latestQuote(j.quotes)?.status === "pending")).length;
   const openCount = jobs.filter((j) => isOpen(j.status)).length;
   const newCount = jobs.filter((j) => j.status === "requested").length;
 
@@ -85,15 +100,27 @@ async function PartnerJobs({
         <p className="text-muted">{membership.displayName}</p>
         <LiveRefresh label={t("liveUpdated")} sources={[{ table: "repair_jobs", filter: `partner_id=eq.${partnerId}` }]} />
         {newCount ? <p className="font-semibold">{t("newCount", { count: newCount })}</p> : null}
+        {lateCount ? <p className="font-semibold text-danger">{t("lateCount", { count: lateCount })}</p> : null}
       </header>
       {sp.done === "quote" ? (
         <FormMessage tone="success">{t("quoteSentNotice")}</FormMessage>
       ) : typeof sp.done === "string" && (JOB_STATUSES as readonly string[]).includes(sp.done) ? (
         <FormMessage tone="success">{t("updatedTo", { status: t(`status.${sp.done as JobStatus}`) })}</FormMessage>
       ) : null}
+      {sp.done === "technician" ? <FormMessage tone="success">{t("technician.saved")}</FormMessage> : null}
       {sp.error === "price" ? <FormMessage tone="error">{t("quotePriceError")}</FormMessage> : null}
-      {(sp.error && sp.error !== "price") || error ? <FormMessage tone="error">{t("actionError")}</FormMessage> : null}
+      {sp.error === "type" || sp.error === "max" || sp.error === "taken" ? <FormMessage tone="error">{t(`technician.errors.${sp.error}`)}</FormMessage> : null}
+      {(sp.error && !["price", "type", "max", "taken"].includes(String(sp.error))) || error ? <FormMessage tone="error">{t("actionError")}</FormMessage> : null}
       <p className="text-sm text-muted">{t("partnerNotificationsNote")}</p>
+      {level ? (
+        <section aria-labelledby="level-heading" className="rounded-card border border-border bg-card p-4">
+          <h2 id="level-heading" className="font-semibold">{t("technician.levelHeading")}</h2>
+          <p>{t("technician.level", {
+            types: level.allowed_repair_types.map((s) => categories?.find((c) => c.slug === s)?.name ?? s).join(", "),
+            max: level.max_open_jobs,
+          })}</p>
+        </section>
+      ) : null}
 
       <nav aria-label={t("filterLabel")}>
         <ul className="flex flex-wrap gap-2">
@@ -122,12 +149,17 @@ async function PartnerJobs({
               <div className="flex flex-wrap items-center gap-3">
                 <h2 className="text-lg font-semibold">{j.reference}</h2>
                 <StatusBadge status={j.status} label={t(`status.${j.status}`)} />
+                {isLate(j.status, j.statusChangedAt, lateRules, now, latestQuote(j.quotes)?.status === "pending") ? <span className="badge border-danger/30 bg-danger-soft text-danger">{t("lateBadge")}</span> : null}
                 <Link href={{ pathname: "/booking", query: { id: j.id } }} className="text-sm font-semibold text-primary underline"
                   aria-label={t("openBookingFor", { ref: j.reference })}>
                   {t("openBooking")}
                 </Link>
               </div>
-              <JobDetails job={j} locale={locale} showContact />
+              {/* Contact details come with the job. */}
+              <JobDetails job={j} locale={locale} showContact={!level || j.technicianId === me} />
+              {isOpen(j.status) && j.status !== "requested" ? (
+                <Technician job={j} locale={locale} partnerId={partnerId} me={me} canDecide={canDecide} members={members} t={t} />
+              ) : null}
               {j.quotes.length ? (
                 <section aria-label={t("quoteHeading")} className="flex flex-col gap-1">
                   <h3 className="font-semibold">{t("quoteHeading")}</h3>
@@ -137,7 +169,9 @@ async function PartnerJobs({
               {kiosks.has(j.id) ? (
                 <ShopKioskCard k={kiosks.get(j.id)!} status={j.status} declined={latestQuote(j.quotes)?.status === "declined"} now={now} locale={locale} />
               ) : null}
-              <JobActions job={j} locale={locale} partnerId={partnerId} canDecide={canDecide} atKiosk={kiosks.has(j.id)} t={t} />
+              {level && j.technicianId !== me ? null : (
+                <JobActions job={j} locale={locale} partnerId={partnerId} canDecide={canDecide} atKiosk={kiosks.has(j.id)} t={t} />
+              )}
             </li>
           ))}
         </ul>
@@ -154,6 +188,50 @@ function Hidden({ job, locale, partnerId }: { job: JobRow; locale: string; partn
       <input type="hidden" name="partnerId" value={partnerId} />
       <input type="hidden" name="back" value="partner" />
     </>
+  );
+}
+
+/** Who does the repair: a technician takes a free job; an owner or manager gives it to anyone in the team. */
+function Technician({
+  job,
+  locale,
+  partnerId,
+  me,
+  canDecide,
+  members,
+  t,
+}: {
+  job: JobRow;
+  locale: string;
+  partnerId: string;
+  me: string;
+  canDecide: boolean;
+  members: { user_id: string; full_name: string | null; email: string }[];
+  t: Awaited<ReturnType<typeof getTranslations<"Jobs">>>;
+}) {
+  if (!canDecide) {
+    if (job.technicianId) return <p className="font-semibold">{t(job.technicianId === me ? "technician.yours" : "technician.other")}</p>;
+    if (job.status !== "accepted") return null;
+    return (
+      <form action={assignTechnician}>
+        <Hidden job={job} locale={locale} partnerId={partnerId} />
+        <input type="hidden" name="technicianId" value={me} />
+        <button type="submit" className={PRIMARY} aria-label={t("technician.takeFor", { ref: job.reference })}>{t("technician.take")}</button>
+      </form>
+    );
+  }
+  return (
+    <form action={assignTechnician} className="flex flex-wrap items-end gap-3">
+      <Hidden job={job} locale={locale} partnerId={partnerId} />
+      <label className="flex min-w-0 flex-col gap-1.5 text-sm font-semibold">
+        {t("technician.label")}
+        <select name="technicianId" defaultValue={job.technicianId ?? ""} className="min-h-11 rounded-lg border border-muted bg-background px-3 text-base font-normal text-foreground">
+          <option value="">{t("technician.nobody")}</option>
+          {members.map((m) => <option key={m.user_id} value={m.user_id}>{m.full_name || m.email}</option>)}
+        </select>
+      </label>
+      <button type="submit" className="btn-outline" aria-label={t("technician.saveFor", { ref: job.reference })}>{t("technician.save")}</button>
+    </form>
   );
 }
 

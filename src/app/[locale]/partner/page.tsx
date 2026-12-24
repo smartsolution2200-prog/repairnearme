@@ -6,6 +6,7 @@ import type { Locale } from "@/i18n/routing";
 import { requireArea } from "@/lib/auth/access";
 import { areaPageMetadata, initAuthPage } from "@/lib/auth/page";
 import { createClient } from "@/lib/supabase/server";
+import ContractNotice from "@/components/contracts/ContractNotice";
 import { AcceptInvite } from "@/components/partners/TeamForms";
 import Icon from "@/components/site/Icon";
 
@@ -47,6 +48,7 @@ async function PartnerDetails({
   const tb = await getTranslations({ locale, namespace: "Board" });
   const tc = await getTranslations({ locale, namespace: "CommissionStatements" });
   const tk = await getTranslations({ locale, namespace: "Tasks" });
+  const tco = await getTranslations({ locale, namespace: "Contracts" });
   const applied = (await searchParams).applied === "1";
   const hasPending = access.partners.some((p) => p.role === "owner" && p.status === "pending");
   const applyLink = (
@@ -81,6 +83,7 @@ async function PartnerDetails({
   return (
     <div className="flex flex-col gap-6">
       {applied ? <FormMessage tone="success">{ta("sent")}</FormMessage> : null}
+      <ContractNotice locale={locale} />
       {invites}
       <section
         aria-labelledby="partner-businesses-heading"
@@ -150,6 +153,9 @@ async function PartnerDetails({
           ))}
         </ul>
       </section>
+      {access.partners.some((p) => p.role === "owner") ? (
+        <p><Link href="/account/contracts" className="inline-flex min-h-11 items-center font-semibold text-primary underline">{tco("title")}</Link></p>
+      ) : null}
       <p className="text-muted">{t("partner.comingSoon")}</p>
       {hasPending ? null : applyLink}
     </div>
