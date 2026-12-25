@@ -48,5 +48,8 @@ export async function GET(request: NextRequest) {
   }
 
   const target = ok ? next : `/${locale}/login?error=link`;
-  return NextResponse.redirect(new URL(target, request.nextUrl.origin));
+  // Behind the tunnel the request's own origin is http://localhost:3000, so the
+  // configured public address wins.
+  const site = (process.env.NEXT_PUBLIC_SITE_URL || request.nextUrl.origin).replace(/\/$/, "");
+  return NextResponse.redirect(new URL(target, site));
 }

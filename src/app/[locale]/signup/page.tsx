@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { AuthCard } from "@/components/auth/FormParts";
 import { SignupForm } from "@/components/auth/AuthForms";
@@ -27,7 +28,10 @@ export default async function SignupPage({
           <span className="text-xs text-muted">{tc("businessText")}</span>
         </Link>
       </nav>
-      <SignupForm />
+      {/* SignupForm reads ?next= from the URL. */}
+      <Suspense>
+        <SignupForm />
+      </Suspense>
     </AuthCard>
   );
 }

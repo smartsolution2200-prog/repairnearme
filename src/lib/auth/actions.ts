@@ -50,6 +50,7 @@ export async function signUp(
   const fullName = readString(formData, "fullName").trim();
   const password = readString(formData, "password");
   const confirm = readString(formData, "confirmPassword");
+  const next = safeNextPath(readString(formData, "next"), `/${locale}/account`);
 
   const invalid =
     validateEmail(email) ??
@@ -62,7 +63,7 @@ export async function signUp(
     email,
     password,
     options: {
-      emailRedirectTo: confirmUrl(await siteUrl(), `/${locale}/account`),
+      emailRedirectTo: confirmUrl(await siteUrl(), next),
       // Read by the signup trigger to fill in the profile row.
       data: { full_name: fullName || null, preferred_locale: locale },
     },
