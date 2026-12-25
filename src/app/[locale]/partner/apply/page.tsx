@@ -5,6 +5,8 @@ import { Link, redirect } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { toLocale } from "@/lib/auth/redirects";
 import { getUserAccess } from "@/lib/auth/access";
+import { getMainCategories } from "@/lib/catalogue";
+import { SITE } from "@/lib/site";
 import ApplicationForm from "@/components/partners/ApplicationForm";
 
 export async function generateMetadata({
@@ -52,5 +54,9 @@ async function Gate({ locale }: { locale: Locale }) {
       </div>
     );
   }
-  return <ApplicationForm />;
+  const groups = (await getMainCategories(locale)) ?? [];
+  return (
+    <ApplicationForm radii={SITE.partnerServiceRadiiKm}
+      groups={groups.map((g) => ({ slug: g.slug, name: g.name, subs: g.subs.map(({ slug, name }) => ({ slug, name })) }))} />
+  );
 }

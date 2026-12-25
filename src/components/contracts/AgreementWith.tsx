@@ -15,6 +15,7 @@ export default async function AgreementWith({ partnerId, shop, locale }: { partn
       <p className="text-lg font-bold">{t("heading", { shop })}</p>
       {party ? <p className="text-sm font-semibold">{party.legal_name} · CVR {party.cvr}</p> : null}
       <p className="mt-1 text-sm">{t(party?.cvr === SITE.company.cvr ? "own" : "body", { shop, company: SITE.company.name })}</p>
+      <p className="mt-1 text-sm">{t("technician")}</p>
     </div>
   );
 }

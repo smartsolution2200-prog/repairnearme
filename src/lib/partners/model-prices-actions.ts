@@ -32,7 +32,7 @@ export async function saveModelPrices(_prev: ModelPricesState, formData: FormDat
   const supabase = await createClient();
   const [models, cats] = await Promise.all([
     getModels(),
-    supabase.from("service_categories").select("id, slug, name_da, name_en").eq("active", true),
+    supabase.from("service_categories").select("id, slug, name_da, name_en").eq("active", true).eq("device_repair", true),
   ]);
   if (!models || cats.error || !cats.data) return { status: "error", error: "generic", text };
   // Accept the repair's Danish or English name.

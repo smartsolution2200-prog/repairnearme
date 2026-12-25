@@ -6,6 +6,7 @@ import type { Locale } from "@/i18n/routing";
 import { toLocale } from "@/lib/auth/redirects";
 import { requireArea } from "@/lib/auth/access";
 import { createClient } from "@/lib/supabase/server";
+import { AUTHORISATIONS } from "@/lib/partners/authorisations";
 import { CATALOGUE_KINDS, CATALOGUE_TABLE, type CatalogueKind } from "@/lib/admin/catalogue";
 import { saveCatalogueItem, setCatalogueItemActive } from "@/lib/admin/catalogue-actions";
 import { FormMessage } from "@/components/auth/FormParts";
@@ -16,7 +17,8 @@ const OUTLINE = "inline-flex min-h-11 items-center justify-center rounded-full b
 const NOTICES = ["added", "saved", "hidden", "shown"] as const;
 const ERRORS = ["nameDa", "nameEn", "slug", "sortOrder", "slugTaken", "generic"] as const;
 
-type Row = { id: string; slug: string; name_da: string; name_en: string; active: boolean; sort_order: number };
+type Row = { id: string; slug: string; name_da: string; name_en: string; active: boolean; sort_order: number; main_id?: string; authorisation?: string | null; keywords?: string };
+type Main = { id: string; name_da: string; name_en: string };
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/admin/catalogue">): Promise<Metadata> {
   const locale = toLocale((await params).locale);
@@ -41,17 +43,22 @@ async function AdminCatalogue({ locale, searchParams }: { locale: Locale; search
   // Server-side check: non-admins get a 404. RLS lets only admins write the catalogue.
   await requireArea("admin", locale);
   const t = await getTranslations({ locale, namespace: "AdminCatalogue" });
+  const tt = await getTranslations({ locale, namespace: "Tasks" });
   const sp = await searchParams;
   const kind: CatalogueKind = CATALOGUE_KINDS.find((k) => k === sp.show) ?? "categories";
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from(CATALOGUE_TABLE[kind])
-    .select("id, slug, name_da, name_en, active, sort_order")
-    .order("active", { ascending: false })
-    .order("sort_order")
-    .order("name_en");
+  const list = kind === "categories"
+    ? supabase.from("service_categories").select("id, slug, name_da, name_en, active, sort_order, main_id, authorisation, keywords")
+    : supabase.from(CATALOGUE_TABLE[kind]).select("id, slug, name_da, name_en, active, sort_order");
+  const [{ data, error }, mainRows] = await Promise.all([
+    list.order("active", { ascending: false }).order("sort_order").order("name_en"),
+    supabase.from("main_categories").select("id, name_da, name_en").order("sort_order"),
+  ]);
+  const mains = (mainRows.data ?? []) as Main[];
   if (error) console.error("admin catalogue load failed", error.code);
-  const rows = (data ?? []) as Row[];
+  const everything = (data ?? []) as unknown as Row[];
+  const main = mains.find((m) => m.id === sp.main) ?? mains[0];
+  const rows = kind === "categories" ? everything.filter((r) => r.main_id === main?.id) : everything;
   const notice = NOTICES.find((n) => n === sp.done);
   const problem = ERRORS.find((e) => e === sp.error) ?? (sp.error ? "generic" : null);
 
@@ -76,6 +83,29 @@ async function AdminCatalogue({ locale, searchParams }: { locale: Locale; search
           {r ? null : f("slug", t("slug"), "", { maxLength: 60, pattern: "[a-z0-9\\-]*", autoComplete: "off" }, t("slugHint"))}
           {f("sortOrder", t("sortOrder"), String(r?.sort_order ?? 0), { inputMode: "numeric", pattern: "-?[0-9]*", maxLength: 7 }, t("sortHint"))}
         </div>
+        {kind === "categories" ? (
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor={`${p}-main`} className="text-sm font-semibold">{t("main")}</label>
+              <select id={`${p}-main`} name="mainId" defaultValue={r?.main_id ?? main?.id} className={INPUT}>
+                {mains.map((m) => <option key={m.id} value={m.id}>{locale === "da" ? m.name_da : m.name_en}</option>)}
+              </select>
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor={`${p}-auth`} className="text-sm font-semibold">{t("authorisation")}</label>
+              <select id={`${p}-auth`} name="authorisation" defaultValue={r?.authorisation ?? ""} className={INPUT}>
+                <option value="">{t("noAuthorisation")}</option>
+                {AUTHORISATIONS.map((a) => <option key={a} value={a}>{tt(`authorisation.${a}`)}</option>)}
+              </select>
+            </div>
+            {f("keywords", t("keywords"), r?.keywords ?? "", { maxLength: 500 }, t("keywordsHint"))}
+            {r ? null : (
+              <label className="flex min-h-11 items-center gap-3 text-sm font-semibold">
+                <input type="checkbox" name="deviceRepair" className="h-5 w-5 accent-[var(--primary)]" />{t("deviceRepair")}
+              </label>
+            )}
+          </div>
+        ) : null}
         <div>
           <button type="submit" className={BUTTON}>{t(r ? "save" : "add")}</button>
         </div>
@@ -108,6 +138,21 @@ async function AdminCatalogue({ locale, searchParams }: { locale: Locale; search
           ))}
         </ul>
       </nav>
+
+      {kind === "categories" ? (
+        <nav aria-label={t("main")}>
+          <ul className="flex flex-wrap gap-2">
+            {mains.map((m) => (
+              <li key={m.id}>
+                <Link href={{ pathname: "/admin/catalogue", query: { show: kind, main: m.id } }} aria-current={m.id === main?.id ? "page" : undefined}
+                  className={`inline-flex min-h-11 items-center rounded-full border px-3 text-sm ${m.id === main?.id ? "border-primary font-semibold text-primary" : "border-border hover:bg-card"}`}>
+                  {locale === "da" ? m.name_da : m.name_en}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ) : null}
 
       {rows.length ? (
         <ul className="flex flex-col gap-2" aria-label={t(`kinds.${kind}`)}>

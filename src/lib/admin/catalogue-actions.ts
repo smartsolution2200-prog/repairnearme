@@ -6,7 +6,7 @@ import { toLocale } from "@/lib/auth/redirects";
 import { getUserAccess } from "@/lib/auth/access";
 import { createClient } from "@/lib/supabase/server";
 import { CATALOGUE_TAG } from "@/lib/catalogue";
-import { CATALOGUE_KINDS, CATALOGUE_TABLE, type CatalogueKind, catalogueProblem, readCatalogueItem } from "./catalogue";
+import { CATALOGUE_KINDS, CATALOGUE_TABLE, type CatalogueKind, catalogueProblem, readCatalogueItem, readCategoryExtras } from "./catalogue";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
@@ -28,7 +28,11 @@ export async function saveCatalogueItem(formData: FormData): Promise<void> {
   if (problem) return back(locale, kind, { error: problem });
 
   const supabase = await createClient();
-  const row = { name_da: item.nameDa, name_en: item.nameEn, sort_order: item.sortOrder };
+  const extras = kind === "categories" ? readCategoryExtras((k) => formData.get(k)) : {};
+  if (!extras) return back(locale, kind, { error: "generic" });
+  // A new repair joins the device price lists only when that box is ticked.
+  const device = kind === "categories" && !id ? { device_repair: formData.get("deviceRepair") === "on" } : {};
+  const row = { name_da: item.nameDa, name_en: item.nameEn, sort_order: item.sortOrder, ...extras, ...device };
   const { error, count } = id
     ? await supabase.from(CATALOGUE_TABLE[kind]).update(row, { count: "exact" }).eq("id", id)
     : await supabase.from(CATALOGUE_TABLE[kind]).insert({ ...row, slug: item.slug, active: true }, { count: "exact" });

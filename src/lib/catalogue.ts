@@ -6,6 +6,13 @@ import { createPublicClient } from "@/lib/supabase/public";
 import type { Offer } from "@/lib/partners/services";
 import type { ModelItem, ModelPrice } from "@/lib/search/device";
 
+/**
+ * How long a failed read is kept: tried again after 30 seconds. The menu on every
+ * page uses these reads, and Next.js only builds pages whose data may live for at
+ * least 5 minutes, so a shorter time would stop the whole build.
+ */
+const FAILED = { stale: 30, revalidate: 30, expire: 300 };
+
 export type CatalogueItem = { slug: string; name: string };
 /** Cache tag for categories and brands; admin catalogue changes refresh it. */
 export const CATALOGUE_TAG = "catalogue";
@@ -23,7 +30,7 @@ export type PublicPartner = {
   lng: number | null;
 };
 
-type CatalogueTable = "brands" | "service_categories" | "device_types";
+type CatalogueTable = "brands" | "device_types";
 
 async function readCatalogue(
   table: CatalogueTable,
@@ -44,16 +51,74 @@ async function readCatalogue(
   } catch {
     // fall through
   }
-  cacheLife("seconds"); // do not keep a failure cached for hours
+  cacheLife(FAILED); // do not keep a failure cached for hours
   return null;
 }
 
-/** Active repair categories (spec section 11). Null when unavailable. */
-export async function getCategories(locale: Locale): Promise<CatalogueItem[] | null> {
+export type FormKind = "device" | "vehicle" | "appliance" | "property" | "item";
+export type SubCategory = CatalogueItem & {
+  /** Part of the device booking flow and the per-model price lists. */
+  deviceRepair: boolean;
+  /** The "something else" choice of its main category. */
+  isOther: boolean;
+  /** Work that needs an authorisation in Denmark (el, vvs, kloak, koel). */
+  authorisation: string | null;
+  /** Extra search words, Danish and English. */
+  keywords: string[];
+};
+export type MainCategory = CatalogueItem & { description: string; icon: string; formKind: FormKind; keywords: string[]; subs: SubCategory[] };
+
+/** The main categories with their active repairs, in the admin's order. Null when unavailable. */
+export async function getMainCategories(locale: Locale): Promise<MainCategory[] | null> {
   "use cache";
   cacheLife("hours");
   cacheTag(CATALOGUE_TAG);
-  return readCatalogue("service_categories", locale);
+  const da = locale === "da";
+  const words = (v: string | null) => (v ?? "").split(",").map((k) => k.trim()).filter(Boolean);
+  try {
+    const { data, error } = await createPublicClient()
+      .from("main_categories")
+      .select("slug, name_da, name_en, description_da, description_en, icon, form_kind, keywords, " +
+        "subs:service_categories(slug, name_da, name_en, active, sort_order, device_repair, is_other, authorisation, keywords)")
+      .eq("active", true)
+      .order("sort_order")
+      .order("sort_order", { referencedTable: "service_categories" });
+    if (!error && data) {
+      type Row = Record<string, string> & { subs: (Record<string, string> & { active: boolean; device_repair: boolean; is_other: boolean })[] };
+      return (data as unknown as Row[]).map((m) => ({
+        slug: m.slug,
+        name: da ? m.name_da : m.name_en,
+        description: da ? m.description_da : m.description_en,
+        icon: m.icon,
+        formKind: m.form_kind as FormKind,
+        keywords: words(m.keywords),
+        subs: m.subs.filter((s) => s.active).map((s) => ({
+          slug: s.slug,
+          name: da ? s.name_da : s.name_en,
+          deviceRepair: s.device_repair,
+          isOther: s.is_other,
+          authorisation: s.authorisation ?? null,
+          keywords: words(s.keywords),
+        })),
+      })).filter((m) => m.subs.length);
+    }
+    console.error("main categories load failed", error?.code);
+  } catch {
+    // fall through
+  }
+  cacheLife(FAILED); // do not keep a failure cached for hours
+  return null;
+}
+
+/** Every active repair in every main category, as one list. */
+export async function getAllCategories(locale: Locale): Promise<SubCategory[] | null> {
+  return (await getMainCategories(locale))?.flatMap((m) => m.subs) ?? null;
+}
+
+/** The device repairs only (booking a device, per-model prices, electronics technicians). */
+export async function getCategories(locale: Locale): Promise<CatalogueItem[] | null> {
+  const all = await getAllCategories(locale);
+  return all?.filter((c) => c.deviceRepair).map(({ slug, name }) => ({ slug, name })) ?? null;
 }
 
 /**
@@ -104,7 +169,7 @@ async function searchNear(
   } catch {
     // fall through
   }
-  cacheLife("seconds");
+  cacheLife(FAILED);
   return null;
 }
 
@@ -164,7 +229,7 @@ export async function getOffers(
   } catch {
     // fall through
   }
-  cacheLife("seconds");
+  cacheLife(FAILED);
   return null;
 }
 
@@ -190,7 +255,7 @@ export async function getRatings(partnerIds: string[]): Promise<Map<string, Rati
   } catch {
     // fall through
   }
-  cacheLife("seconds");
+  cacheLife(FAILED);
   return null;
 }
 
@@ -215,7 +280,7 @@ export async function getReviews(partnerId: string): Promise<PublicReview[] | nu
   } catch {
     // fall through
   }
-  cacheLife("seconds");
+  cacheLife(FAILED);
   return null;
 }
 
@@ -269,7 +334,7 @@ export async function getPartnerProfile(id: string): Promise<PartnerProfile | "m
   } catch {
     // fall through
   }
-  cacheLife("seconds");
+  cacheLife(FAILED);
   return null;
 }
 
@@ -308,7 +373,7 @@ export async function getModels(): Promise<CatalogueModel[] | null> {
   } catch {
     // fall through
   }
-  cacheLife("seconds");
+  cacheLife(FAILED);
   return null;
 }
 
@@ -342,7 +407,7 @@ export async function getModelOffers(
   } catch {
     // fall through
   }
-  cacheLife("seconds");
+  cacheLife(FAILED);
   return null;
 }
 
@@ -394,7 +459,7 @@ export async function getPriceList(partnerId: string, locale: Locale): Promise<P
   } catch {
     // fall through
   }
-  cacheLife("seconds");
+  cacheLife(FAILED);
   return null;
 }
 
@@ -453,4 +518,17 @@ export async function getDeviceTypes(locale: Locale): Promise<CatalogueItem[] | 
   cacheLife("hours");
   cacheTag(CATALOGUE_TAG);
   return readCatalogue("device_types", locale);
+}
+
+/** The platform-wide commission in percent from the admin's rules; null when there is none. */
+export async function getCommissionPercent(): Promise<number | null> {
+  "use cache";
+  cacheLife("minutes");
+  try {
+    const { data, error } = await createPublicClient().rpc("public_commission_percent");
+    if (!error && data !== null) return Number(data);
+  } catch {
+    // fall through
+  }
+  return null;
 }

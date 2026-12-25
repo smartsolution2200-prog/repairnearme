@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getSiteSettings, isPartsShopPublished } from "@/lib/site-settings";
 import { getDeviceGroups } from "@/components/site/DeviceCards";
-import { getCategories } from "@/lib/catalogue";
+import { getMainCategories } from "@/lib/catalogue";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
@@ -75,11 +75,11 @@ export default async function LocaleLayout({
   // Device groups for the header "Categories" menu (same as the device cards).
   const [groups, repairCats, partsPublished] = await Promise.all([
     getDeviceGroups(locale).catch(() => []),
-    getCategories(locale).catch(() => null),
+    getMainCategories(locale).catch(() => null),
     isPartsShopPublished().catch(() => false),
   ]);
   const navCategories = groups.map((g) => ({ key: g.key, label: g.label, image: g.image }));
-  const navRepairs = (repairCats ?? []).map((c) => ({ slug: c.slug, name: c.name }));
+  const navRepairs = (repairCats ?? []).map((c) => ({ slug: c.slug, name: c.name, icon: c.icon }));
   const clientMessages = {
     Auth: allMessages.Auth,
     LanguageSwitcher: allMessages.LanguageSwitcher,
@@ -160,7 +160,7 @@ export default async function LocaleLayout({
             {children}
           </main>
           <SiteFooter locale={locale} />
-          <MobileBookBar label={tHome("hero.ctaPrimary")} />
+          <MobileBookBar label={tHome("hero.ctaPost")} />
         </NextIntlClientProvider>
       </body>
     </html>

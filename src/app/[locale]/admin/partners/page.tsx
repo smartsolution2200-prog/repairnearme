@@ -6,6 +6,8 @@ import type { Locale } from "@/i18n/routing";
 import { toLocale } from "@/lib/auth/redirects";
 import { requireArea } from "@/lib/auth/access";
 import { reviewPartner } from "@/lib/partners/actions";
+import { reviewAuthorisation } from "@/lib/partners/authorisation-actions";
+import { AUTHORISATION_BADGE, type AuthorisationRow } from "@/lib/partners/authorisations";
 import { PARTNER_STATUSES, type PartnerStatus } from "@/lib/auth/roles";
 import { createClient } from "@/lib/supabase/server";
 import { FormMessage } from "@/components/auth/FormParts";
@@ -53,6 +55,9 @@ type Row = {
   offers_home_visit: boolean;
   created_at: string;
   partner_locations: { street: string; postcode: string; city: string }[];
+  partner_services: { active: boolean; category: { name_da: string; name_en: string } | null }[];
+  service_areas: { radius_km: number }[];
+  partner_authorisations: AuthorisationRow[];
 };
 
 async function AdminPartners({ locale, searchParams }: { locale: Locale; searchParams: Promise<Raw> }) {
@@ -60,6 +65,8 @@ async function AdminPartners({ locale, searchParams }: { locale: Locale; searchP
   await requireArea("admin", locale);
   const t = await getTranslations({ locale, namespace: "Partners.admin" });
   const tp = await getTranslations({ locale, namespace: "Areas.partner" });
+  const tt = await getTranslations({ locale, namespace: "Tasks" });
+  const ta = await getTranslations({ locale, namespace: "Partners.authorisations" });
   const sp = await searchParams;
   const status: PartnerStatus = PARTNER_STATUSES.includes(sp.status as PartnerStatus)
     ? (sp.status as PartnerStatus)
@@ -70,7 +77,8 @@ async function AdminPartners({ locale, searchParams }: { locale: Locale; searchP
     supabase
       .from("partners")
       .select(
-        "id, legal_name, display_name, cvr, email, phone, website, description, contact_name, status, status_reason, offers_dropoff, offers_pickup, offers_home_visit, created_at, partner_locations(street, postcode, city)",
+        "id, legal_name, display_name, cvr, email, phone, website, description, contact_name, status, status_reason, offers_dropoff, offers_pickup, offers_home_visit, created_at, partner_locations(street, postcode, city), " +
+        "partner_services(active, category:service_categories(name_da, name_en)), service_areas(radius_km), partner_authorisations(partner_id, kind, number, status)",
       )
       .eq("status", status)
       .order("created_at", { ascending: status !== "pending" ? false : true })
@@ -85,7 +93,7 @@ async function AdminPartners({ locale, searchParams }: { locale: Locale; searchP
       }),
     ),
   ]);
-  const rows = (data ?? []) as Row[];
+  const rows = (data ?? []) as unknown as Row[];
   const date = new Intl.DateTimeFormat(locale === "da" ? "da-DK" : "en-GB", {
     dateStyle: "medium",
     timeStyle: "short",
@@ -162,9 +170,34 @@ async function AdminPartners({ locale, searchParams }: { locale: Locale; searchP
                   <dt className="font-semibold">{t("fields.address")}</dt>
                   <dd>{loc ? `${loc.street}, ${loc.postcode} ${loc.city}` : "–"}</dd>
                   <dt className="font-semibold">{t("fields.services")}</dt><dd>{services.join(", ") || "–"}</dd>
+                  <dt className="font-semibold">{t("fields.trades")}</dt>
+                  <dd>{p.partner_services.filter((s) => s.active && s.category).map((s) => (locale === "da" ? s.category!.name_da : s.category!.name_en)).join(", ") || "–"}</dd>
+                  <dt className="font-semibold">{t("fields.area")}</dt>
+                  <dd>{p.service_areas[0] ? t("areaKm", { km: Number(p.service_areas[0].radius_km) }) : "–"}</dd>
                   {p.description ? (<><dt className="font-semibold">{t("fields.description")}</dt><dd className="whitespace-pre-line">{p.description}</dd></>) : null}
                   {p.status_reason ? (<><dt className="font-semibold">{t("fields.reason")}</dt><dd>{p.status_reason}</dd></>) : null}
                 </dl>
+                {p.partner_authorisations.length ? (
+                  <section className="flex flex-col gap-2 border-t border-border pt-4" aria-label={t("authorisations")}>
+                    <h3 className="font-semibold">{t("authorisations")}</h3>
+                    <p className="text-sm text-muted">
+                      {t("authorisationHelp")}{" "}
+                      <a href="https://www.sik.dk/registre/autorisationsregister" target="_blank" rel="noopener noreferrer" className="link">{t("authorisationRegister")}</a>
+                    </p>
+                    {p.partner_authorisations.map((a) => (
+                      <form key={a.kind} action={reviewAuthorisation} className="flex flex-wrap items-center gap-2 text-sm">
+                        <input type="hidden" name="locale" value={locale} />
+                        <input type="hidden" name="partnerId" value={p.id} />
+                        <input type="hidden" name="kind" value={a.kind} />
+                        <input type="hidden" name="back" value={status} />
+                        <span className="font-semibold">{tt(`authorisation.${a.kind}`)}: {a.number}</span>
+                        <span className={AUTHORISATION_BADGE[a.status]}>{ta(`status.${a.status}`)}</span>
+                        {a.status !== "approved" ? <button type="submit" name="decision" value="approve" className="btn-primary">{t("authorisationApprove")}</button> : null}
+                        {a.status !== "rejected" ? <button type="submit" name="decision" value="reject" className="btn-outline">{t("authorisationReject")}</button> : null}
+                      </form>
+                    ))}
+                  </section>
+                ) : null}
                 <ReviewForms locale={locale} id={p.id} status={p.status} t={t} />
               </li>
             );

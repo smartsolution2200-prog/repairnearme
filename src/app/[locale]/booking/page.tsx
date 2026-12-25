@@ -106,6 +106,9 @@ async function Booking({
   const open = latest?.status === "pending" && canSendQuote(job.status) ? latest : null;
   const online = await loadOnlinePayment(job.id, job.partnerId, isCustomer);
   const kiosk = (await loadJobKiosks([job.id])).get(job.id);
+  const technician = job.technicianId ? await (await createClient()).rpc("job_private_technician", { p_job_id: job.id }) : null;
+  if (technician?.error) console.error("job technician load failed", technician.error.code);
+  const technicianName = (technician?.data as string | null | undefined) ?? null;
   const paid = kiosk ? Boolean((await (await createClient()).from("repair_jobs").select("paid_at").eq("id", job.id).maybeSingle()).data?.paid_at) : false;
 
   return (
@@ -190,6 +193,7 @@ async function Booking({
         <h2 id="tracker-heading" className="text-lg font-semibold">{t("trackerHeading")}</h2>
         <Tracker job={job} history={history} locale={locale} kiosk={!!kiosk} shopName={shopName}
           late={isLate(job.status, job.statusChangedAt, readLateRules(await getSiteSettings()), new Date().getTime(), latest?.status === "pending")} />
+        {technicianName ? <p className="text-sm">{t("privateTechnician", { name: technicianName })}</p> : null}
       </section>
 
       <JobOnlinePayment data={online} jobId={job.id} jobStatus={job.status} locale={locale} isCustomer={isCustomer}

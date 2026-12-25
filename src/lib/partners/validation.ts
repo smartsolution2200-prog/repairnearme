@@ -27,16 +27,20 @@ export type ApplicationErrorKey =
   | "phoneInvalid"
   | "websiteInvalid"
   | "postcodeInvalid"
-  | "servicesRequired";
+  | "servicesRequired"
+  | "tradesRequired";
 
 export type ApplicationValues = Record<ApplicationField, string> & {
   offersDropoff: boolean;
   offersPickup: boolean;
   offersHomeVisit: boolean;
+  /** Repairs from the catalogue (slugs) and how far the professional drives. */
+  trades: string[];
+  radiusKm: number;
 };
 
 export type ApplicationErrors = Partial<
-  Record<ApplicationField | "services", ApplicationErrorKey>
+  Record<ApplicationField | "services" | "trades", ApplicationErrorKey>
 >;
 
 const MAX: Record<ApplicationField, number> = {
@@ -67,7 +71,7 @@ const clean = (v: unknown) =>
   typeof v === "string" ? v.replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, "").trim() : "";
 
 /** Reads and normalises the form values. */
-export function readApplication(get: (name: string) => unknown): ApplicationValues {
+export function readApplication(get: (name: string) => unknown, trades: readonly unknown[] = [], radii: readonly number[] = []): ApplicationValues {
   const v = Object.fromEntries(APPLICATION_FIELDS.map((f) => [f, clean(get(f))])) as Record<
     ApplicationField,
     string
@@ -82,6 +86,8 @@ export function readApplication(get: (name: string) => unknown): ApplicationValu
     offersDropoff: get("offersDropoff") === "on",
     offersPickup: get("offersPickup") === "on",
     offersHomeVisit: get("offersHomeVisit") === "on",
+    trades: [...new Set(trades.filter((s): s is string => typeof s === "string" && /^[a-z0-9-]{1,60}$/.test(s)))].slice(0, 500),
+    radiusKm: radii.find((r) => String(r) === get("radiusKm")) ?? 0,
   };
 }
 
@@ -104,5 +110,6 @@ export function validateApplication(v: ApplicationValues): ApplicationErrors {
   }
   if (!errors.postcode && !/^\d{4}$/.test(v.postcode)) errors.postcode = "postcodeInvalid";
   if (!v.offersDropoff && !v.offersPickup && !v.offersHomeVisit) errors.services = "servicesRequired";
+  if (!v.trades.length) errors.trades = "tradesRequired";
   return errors;
 }

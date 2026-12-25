@@ -59,7 +59,7 @@ export async function Tracker({ job, history, locale, kiosk = false, late = fals
               </p>
               {done && at ? <p className="text-sm text-muted">{date.format(new Date(at))}</p> : null}
               {current && s !== "completed" && !(kiosk && s !== "in_repair") ? <p className="text-sm">{nextText(job, s, t)}</p> : null}
-              {current && !kiosk && holder ? (
+              {current && !kiosk && holder && job.serviceType !== "home_visit" ? (
                 <p className="text-sm"><span className="font-semibold">{t("holderLabel")}</span> {t(`holder.${holder}`, { shop: shopName ?? t("holderShopFallback") })}</p>
               ) : null}
               {current && late ? <p className="alert-warning mt-1 p-2">{t("lateCustomer")}</p> : null}

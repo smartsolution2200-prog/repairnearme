@@ -48,6 +48,7 @@ export default async function SiteFooter({ locale }: { locale: Locale }) {
         <nav aria-labelledby="footer-site-heading">
           <h2 id="footer-site-heading" className="text-sm font-semibold text-white">{t("siteHeading")}</h2>
           <ul className="mt-2">
+            <li><Link href="/repairs" className={linkClass}>{nav("allRepairs")}</Link></li>
             {NAV_ITEMS.map(({ href, key }) => (
               <li key={key}>
                 <Link href={href} className={linkClass}>{nav(key)}</Link>
@@ -91,12 +92,16 @@ export default async function SiteFooter({ locale }: { locale: Locale }) {
             <br />
             {t("cvr", { cvr: SITE.company.cvr })}
           </address>
-          <a href={`mailto:${email}`} className={`${linkClass} flex`}>
-            {email}
-          </a>
-          <a href={`tel:+45${phone.replace(/[^\d]/g, "").slice(-8)}`} className={`${linkClass} flex`}>
-            {t("phone", { phone })}
-          </a>
+          <div>
+            <a href={`mailto:${email}`} className={linkClass}>
+              {email}
+            </a>
+          </div>
+          <div>
+            <a href={`tel:+45${phone.replace(/[^\d]/g, "").slice(-8)}`} className={linkClass}>
+              {t("phone", { phone })}
+            </a>
+          </div>
         </div>
       </div>
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-2 border-t border-white/15 px-4 py-6 text-xs text-white/70 sm:flex-row sm:justify-between sm:px-6">

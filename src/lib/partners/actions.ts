@@ -5,6 +5,7 @@ import { redirect } from "@/i18n/navigation";
 import { toLocale } from "@/lib/auth/redirects";
 import { getUserAccess } from "@/lib/auth/access";
 import { createClient } from "@/lib/supabase/server";
+import { SITE } from "@/lib/site";
 import { geocode } from "@/lib/search/geocode";
 import {
   type ApplicationErrors,
@@ -35,7 +36,7 @@ export async function submitApplication(
     });
   }
 
-  const values = readApplication((k) => formData.get(k));
+  const values = readApplication((k) => formData.get(k), formData.getAll("trades"), SITE.partnerServiceRadiiKm);
   const fieldErrors = validateApplication(values);
   if (Object.keys(fieldErrors).length) return { status: "error", fieldErrors, values };
 
@@ -47,7 +48,7 @@ export async function submitApplication(
   }
 
   const supabase = await createClient();
-  const { error } = await supabase.rpc("submit_partner_application", {
+  const { data: partnerId, error } = await supabase.rpc("submit_partner_application", {
     p_legal_name: values.legalName,
     p_display_name: values.displayName,
     p_cvr: values.cvr,
@@ -71,6 +72,10 @@ export async function submitApplication(
     if (key === "generic") console.error("partner application failed", error.code);
     return { status: "error", error: key, values };
   }
+
+  // The repairs and working area decide which customer requests they will see.
+  const trades = await supabase.rpc("set_application_trades", { p_partner_id: partnerId, p_category_slugs: values.trades, p_radius_km: values.radiusKm });
+  if (trades.error) console.error("application trades failed", trades.error.code);
 
   revalidatePath(`/${locale}/partner`);
   return redirect({ href: { pathname: "/partner", query: { applied: "1" } }, locale });

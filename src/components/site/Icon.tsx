@@ -45,7 +45,28 @@ const paths = {
   pen: "M4 20h4L19 9l-4-4L4 16v4Zm9-13 4 4",
   board: "M4 4h16v16H4zM9 4v16M15 4v16",
   cart: "M3 4h2l2.5 11h11L21 7H6.5M9 20a1 1 0 1 0 0-.01M18 20a1 1 0 1 0 0-.01",
+  tap: "M6 6h5V4h3v2h1a5 5 0 0 1 5 5v2h-4v-2H6V6Zm-3 0h3v5H3M9 4h7M18 16v.01M18 19v2",
+  bolt: "M13 2 5 13h6l-1 9 8-12h-6l1-8Z",
+  washer: "M5 3h14a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm-1 5h16M7 5.5h2M12 19a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm-4-4c1.5-1 2.5-1 4 0s2.5 1 4 0",
+  car: "M4 12l2-5.5A2 2 0 0 1 8 5h8a2 2 0 0 1 2 1.500L20 12M4 12h16a1 1 0 0 1 1 1v5H3v-5a1 1 0 0 1 1-1Zm1 6v2M19 18v2M7 15h.01M17 15h.01",
+  saw: "M3 8h11l7 6v3H3V8Zm3 3h4M5 17l1.5 2L8 17l1.5 2 1.5-2 1.5 2 1.5-2 1.5 2 1.5-2",
+  roller: "M5 3h12a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm13 3h2v6h-8v3M10.5 15h3v6h-3z",
+  bricks: "M3 5h18v14H3zM3 9.700h18M3 14.300h18M9 5v4.700M15 5v4.700M6 9.700v4.600M12 9.700v4.600M18 9.700v4.600M9 14.300V19M15 14.300V19",
+  lock: "M6 10h12a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Zm2 0V7a4 4 0 0 1 8 0v3M12 14v3",
+  sofa: "M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3M3 11a2 2 0 0 1 4 0v3h10v-3a2 2 0 0 1 4 0v7H3v-7Zm3 7v2M18 18v2",
+  bike: "M6 20a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm12 0a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM6 16l4-8h5l3 8M10 8l4 8H6M8 8h3M14 5h2l1 3",
+  roof: "M2 12 12 4l10 8M5 10v10h14V10M9 20v-6h6v6M17 8V4h2v5.5",
+  leaf: "M5 19C5 9 11 4 20 4c0 10-5 15-12 15a6 6 0 0 1-3-1m0 3c1-5 4-9 9-11",
+  flame: "M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 1.5-2 .5-6 2-9.500Z",
+  shirt: "M8 3 3 6l2 5 2-1v11h10V10l2 1 2-5-5-3a4 4 0 0 1-8 0Z",
+  sparkle: "M11 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6Zm8 12 .8 2.200L22 18l-2.2.8L19 21l-.8-2.200L16 18l2.2-.8L19 15Z",
+  window: "M4 3h16v18H4zM12 3v18M4 12h16",
+  garage: "M3 21V9l9-6 9 6v12M6 21V11h12v10M6 14.500h12M6 18h12",
+  sun: "M12 16.500a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9ZM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.400M17.6 17.6 19 19M5 19l1.4-1.400M17.6 6.4 19 5",
 } as const;
+
+/** An icon name stored in the database; unknown names become the wrench. */
+export const iconName = (name: string): IconName => (name in paths ? (name as IconName) : "wrench");
 
 export type IconName = keyof typeof paths;
 

@@ -1,20 +1,24 @@
 import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
+import { getMainCategories } from "@/lib/catalogue";
 import { siteBaseUrl } from "@/lib/site";
 
 // Public pages only. Account, partner, admin and booking pages are left out.
 const PAGES = [
-  "", "/devices", "/find-repair", "/tasks", "/how-it-works", "/business", "/become-partner", "/become-technician", "/track",
+  "", "/repairs", "/devices", "/find-repair", "/tasks", "/how-it-works", "/business", "/become-partner", "/become-technician", "/track",
   "/faq", "/about", "/privacy", "/cookies", "/terms",
-] as const;
+];
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteBaseUrl();
-  return PAGES.flatMap((path) =>
+  // The category pages follow the database; without it the fixed pages are still listed.
+  const mains = (await getMainCategories(routing.defaultLocale)) ?? [];
+  const repairs = mains.flatMap((m) => [`/repairs/${m.slug}`, ...m.subs.map((c) => `/repairs/${m.slug}/${c.slug}`)]);
+  return [...PAGES, ...repairs].flatMap((path) =>
     routing.locales.map((locale) => ({
       url: `${base}/${locale}${path}`,
       changeFrequency: path === "" || path === "/find-repair" ? ("daily" as const) : ("monthly" as const),
-      priority: path === "" ? 1 : 0.6,
+      priority: path === "" ? 1 : path.startsWith("/repairs") ? 0.8 : 0.6,
       alternates: { languages: Object.fromEntries(routing.locales.map((l) => [l, `${base}/${l}${path}`])) },
     })),
   );
