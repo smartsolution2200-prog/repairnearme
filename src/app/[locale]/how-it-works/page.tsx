@@ -1,6 +1,6 @@
 import { InfoPage, infoPageMetadata } from "@/components/site/InfoPage";
 import { toLocale } from "@/lib/auth/redirects";
-import { HowItWorksSteps } from "@/components/site/HowItWorksSteps";
+import { HowItWorksSteps, TaskSteps } from "@/components/site/HowItWorksSteps";
 import { ServiceOptions } from "@/components/site/ServiceOptions";
 
 export function generateMetadata({ params }: PageProps<"/[locale]/how-it-works">) {
@@ -12,6 +12,7 @@ export default async function Page({ params }: PageProps<"/[locale]/how-it-works
   return (
     <InfoPage params={params} pageKey="howItWorks">
       <HowItWorksSteps locale={locale} />
+      <TaskSteps locale={locale} />
       <ServiceOptions locale={locale} />
     </InfoPage>
   );

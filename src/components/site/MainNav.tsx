@@ -151,11 +151,76 @@ function CategoriesMenu({ categories, repairs }: { categories: NavCategory[]; re
   );
 }
 
+type TaskKey = "taskPost" | "taskMine" | "taskFind" | "taskHow";
+const TASK_LINKS: { href: "/tasks" | "/partner/tasks" | "/how-it-works"; hash?: string; key: TaskKey; icon: "plus" | "list" | "search" | "check" }[] = [
+  { href: "/tasks", hash: "post-heading", key: "taskPost", icon: "plus" },
+  { href: "/tasks", hash: "mine-heading", key: "taskMine", icon: "list" },
+  { href: "/partner/tasks", key: "taskFind", icon: "search" },
+  { href: "/how-it-works", hash: "tasks", key: "taskHow", icon: "check" },
+];
+
+function TaskLinks({ onPick }: { onPick?: () => void }) {
+  const t = useTranslations("Nav");
+  return (
+    <ul className="flex flex-col gap-0.5">
+      {TASK_LINKS.map((l) => (
+        <li key={l.key}>
+          <Link href={l.hash ? { pathname: l.href, hash: l.hash } : l.href} onClick={onPick} className={menuItem}>
+            <Icon name={iconName(l.icon)} className="h-5 w-5 shrink-0 text-primary" />
+            <span>
+              <span className="block">{t(l.key)}</span>
+              <span className="block text-xs font-normal text-muted">{t(`${l.key}Hint`)}</span>
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** "Repair requests" in the wide menu row: post, see your own, find work (shops), how it works. */
+function TasksMenu() {
+  const t = useTranslations("Nav");
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onDown = (e: MouseEvent) => {
+      if (box.current && !box.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("mousedown", onDown);
+    };
+  }, [open]);
+  const active = pathname.startsWith("/tasks") || pathname.startsWith("/partner/tasks");
+  return (
+    <div ref={box} className="relative">
+      <button type="button" aria-expanded={open} aria-controls="nav-tasks" onClick={() => setOpen((o) => !o)} className={barLink(active || open)}>
+        <Icon name={NAV_ICONS.tasks} className="h-5 w-5 shrink-0 text-primary" />
+        {t("tasks")}
+        <svg aria-hidden="true" viewBox="0 0 24 24" className={`h-4 w-4 transition ${open ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+      <div id="nav-tasks" hidden={!open} className="absolute left-0 top-full z-50 mt-1 w-80 rounded-card border border-border bg-background p-2 shadow-xl">
+        <TaskLinks onPick={() => setOpen(false)} />
+      </div>
+    </div>
+  );
+}
+
 /** The webshop link only shows while the shop is open. `bar` is the wide menu row, otherwise the phone menu. */
 function NavLinks({ parts, bar = false }: { parts: boolean; bar?: boolean }) {
   const t = useTranslations("Nav");
   const pathname = usePathname();
-  const items = parts ? [{ href: "/parts", key: "parts" } as const, ...HEADER_ITEMS] : HEADER_ITEMS;
+  // "tasks" is its own menu (TasksMenu / mobile group).
+  const rest = HEADER_ITEMS.filter((i) => i.key !== "tasks");
+  const items = parts ? [{ href: "/parts", key: "parts" } as const, ...rest] : rest;
   return (
     <>
       {items.map(({ href, key }) => {
@@ -197,7 +262,7 @@ function NavLinks({ parts, bar = false }: { parts: boolean; bar?: boolean }) {
 }
 
 /** An expandable group in the mobile menu (works without JavaScript). */
-function MobileGroup({ label, icon, children }: { label: string; icon: "wrench" | "phone"; children: React.ReactNode }) {
+function MobileGroup({ label, icon, children }: { label: string; icon: "wrench" | "phone" | "tag"; children: React.ReactNode }) {
   return (
     <details className="group/cat">
       <summary className={`${linkBase} cursor-pointer list-none justify-between text-ink [&::-webkit-details-marker]:hidden`}>
@@ -227,6 +292,9 @@ export function MainNavBar({ categories, repairs, parts }: NavProps) {
             <CategoriesMenu categories={categories} repairs={repairs} />
           </li>
         ) : null}
+        <li>
+          <TasksMenu />
+        </li>
         <NavLinks parts={parts} bar />
       </ul>
     </nav>
@@ -253,6 +321,11 @@ export default function MobileNav({ categories, repairs, parts }: NavProps) {
         </summary>
         <div className="absolute inset-x-4 top-full z-50 mt-1 max-h-[80vh] overflow-y-auto rounded-card border border-border bg-background p-2 shadow-xl sm:left-auto sm:right-6 sm:w-80">
           <ul className="flex flex-col gap-1">
+            <li>
+              <MobileGroup label={t("tasks")} icon="tag">
+                <TaskLinks />
+              </MobileGroup>
+            </li>
             {repairs.length ? (
               <li>
                 <MobileGroup label={t("repairsHeading")} icon="wrench">

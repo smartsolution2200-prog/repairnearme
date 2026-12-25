@@ -850,3 +850,10 @@ _Previous (done):_ commission on completed repairs, model pictures, SMS notices,
 **Tests**: tsc, lint, unit 170/170, build. Browser at 1280, 1440 and phone width in both languages, signed out, as admin and as shop: nothing overlaps, and the phone link opens the shop.
 **Remaining**: deploy (no migration).
 **Next task**: one real webshop order.
+
+## 2026-12-25: Repair requests in the menu
+- Completed: new "Opgaver / Requests" menu (desktop dropdown + mobile group) with Post a request, My requests, Find work (professionals) and How it works. /partner/tasks without a shop id now opens the user's first approved shop (or /become-partner). New "Requests: how a post works" section (#tasks) on /how-it-works with six steps.
+- Files: src/components/site/MainNav.tsx, src/components/site/Icon.tsx (plus icon), src/components/site/HowItWorksSteps.tsx, src/app/[locale]/how-it-works/page.tsx, src/app/[locale]/partner/tasks/page.tsx, messages/da.json, messages/en.json.
+- Tests: npm test (0 failures), typecheck and lint clean, build ok; Playwright with fake Supabase: desktop dropdown, mobile menu (no sideways scroll at 390 px), link to /how-it-works#tasks, signed-out /partner/tasks redirects to login.
+- Remaining: signed-in shop redirect not tried against a real database.
+- Next: owner tests the menu live after deploy.
