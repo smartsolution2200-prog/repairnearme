@@ -250,9 +250,9 @@
     "home": "Home",
     "findRepair": "Find professionals",
     "howItWorks": "How it works",
-    "business": "Business repairs",
-    "becomePartner": "Join as a professional",
-    "track": "Track my repair",
+    "business": "Business",
+    "becomePartner": "Become a partner",
+    "track": "Track repair",
     "tasks": "Requests",
     "categories": "Repairs",
     "allDevices": "All devices",
@@ -271,7 +271,9 @@
     "taskHow": "How it works",
     "taskHowHint": "Post, approval, offers, booking, payment",
     "taskOpen": "Open requests",
-    "taskOpenHint": "All approved posts waiting for offers"
+    "taskOpenHint": "All approved posts waiting for offers",
+    "findBtn": "Find a pro",
+    "postBtn": "Post a request"
   },
   "Footer": {
     "tagline": "Any repair. Any problem. Find the right professional.",

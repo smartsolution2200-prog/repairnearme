@@ -14,7 +14,7 @@ const linkBase =
 
 /** A link in the wide menu row: the current page has a pink line under it. */
 const barLink = (active: boolean) =>
-  `inline-flex h-14 items-center gap-2 whitespace-nowrap border-b-[3px] border-t-[3px] border-t-transparent px-2 text-base font-semibold transition-colors hover:border-b-primary hover:text-primary ${active ? "border-b-primary text-primary" : "border-b-transparent text-ink"}`;
+  `inline-flex h-12 items-center gap-2 whitespace-nowrap border-b-2 px-3 text-[15px] font-medium transition-colors hover:text-primary ${active ? "border-b-primary text-primary" : "border-b-transparent text-ink"}`;
 
 const NAV_ICONS = {
   parts: "cart",
@@ -125,7 +125,7 @@ function CategoriesMenu({ categories, repairs }: { categories: NavCategory[]; re
         onClick={() => setOpen((o) => !o)}
         className={barLink(active || open)}
       >
-        <Icon name="wrench" className="h-5 w-5 shrink-0 text-primary" />
+        <Icon name="wrench" className="h-[18px] w-[18px] shrink-0 text-primary" />
         {t("categories")}
         <svg aria-hidden="true" viewBox="0 0 24 24" className={`h-4 w-4 transition ${open ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
           <path d="m6 9 6 6 6-6" />
@@ -202,7 +202,7 @@ function TasksMenu() {
   return (
     <div ref={box} className="relative">
       <button type="button" aria-expanded={open} aria-controls="nav-tasks" onClick={() => setOpen((o) => !o)} className={barLink(active || open)}>
-        <Icon name={NAV_ICONS.tasks} className="h-5 w-5 shrink-0 text-primary" />
+        <Icon name={NAV_ICONS.tasks} className="h-[18px] w-[18px] shrink-0 text-primary" />
         {t("tasks")}
         <svg aria-hidden="true" viewBox="0 0 24 24" className={`h-4 w-4 transition ${open ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
           <path d="m6 9 6 6 6-6" />
@@ -219,8 +219,8 @@ function TasksMenu() {
 function NavLinks({ parts, bar = false }: { parts: boolean; bar?: boolean }) {
   const t = useTranslations("Nav");
   const pathname = usePathname();
-  // "tasks" is its own menu (TasksMenu / mobile group).
-  const rest = HEADER_ITEMS.filter((i) => i.key !== "tasks");
+  // "tasks" is its own menu (TasksMenu / mobile group); on wide screens "find" is a header button.
+  const rest = HEADER_ITEMS.filter((i) => i.key !== "tasks" && !(bar && i.key === "findRepair"));
   const items = parts ? [{ href: "/parts", key: "parts" } as const, ...rest] : rest;
   return (
     <>
@@ -234,8 +234,8 @@ function NavLinks({ parts, bar = false }: { parts: boolean; bar?: boolean }) {
               className={bar ? barLink(active) : `${linkBase} ${active ? "bg-secondary-soft text-primary" : "text-ink"}`}
             >
               {/* The webshop stands out with a soft pink background. */}
-              <span className={`inline-flex items-center ${bar ? "gap-2" : "gap-3"} ${key === "parts" ? `rounded-full bg-secondary-soft text-secondary ${bar ? "px-3.5 py-1.5" : "-ml-1.5 py-1.5 pl-1.5 pr-4"}` : ""}`}>
-                <Icon name={NAV_ICONS[key]} className="h-5 w-5 shrink-0 text-primary" />
+              <span className={`inline-flex items-center ${bar ? "gap-2" : "gap-3"} ${key === "parts" && !bar ? "-ml-1.5 rounded-full bg-secondary-soft py-1.5 pl-1.5 pr-4 text-secondary" : ""}`}>
+                <Icon name={NAV_ICONS[key]} className={`${bar ? "h-[18px] w-[18px]" : "h-5 w-5"} shrink-0 text-primary`} />
                 {t(key)}
               </span>
             </Link>
@@ -287,7 +287,7 @@ export function MainNavBar({ categories, repairs, parts }: NavProps) {
   const t = useTranslations("Nav");
   return (
     <nav aria-label={t("label")} className="hidden xl:block">
-      <ul className="-mx-2 flex items-center justify-between">
+      <ul className="-mx-3 flex items-center gap-1">
         {categories.length > 0 || repairs.length > 0 ? (
           <li>
             <CategoriesMenu categories={categories} repairs={repairs} />
