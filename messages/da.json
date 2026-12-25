@@ -269,7 +269,9 @@
     "taskFind": "Find opgaver (fagfolk)",
     "taskFindHint": "Godkendte opslag i dit område: send tilbud",
     "taskHow": "Sådan virker det",
-    "taskHowHint": "Opret, godkendelse, tilbud, booking, betaling"
+    "taskHowHint": "Opret, godkendelse, tilbud, booking, betaling",
+    "taskOpen": "Åbne opgaver",
+    "taskOpenHint": "Alle godkendte opslag, der venter på tilbud"
   },
   "Footer": {
     "tagline": "Alle slags reparationer. Find den rette fagperson.",
@@ -3643,7 +3645,8 @@
       "take": "Tag billede",
       "done": "Færdig",
       "failed": "Kameraet kan ikke åbnes. Giv siden lov til at bruge kameraet i browseren, eller luk vinduet og vælg billeder i stedet."
-    }
+    },
+    "noAreaWarning": "Du har ikke sat et serviceområde. Du ser kun opgaver tæt på din butik. Sæt et område for at se flere."
   },
   "PartsReturns": {
     "heading": "Returnering",
@@ -4594,5 +4597,25 @@
     "signedOut": "Log ind for at få besked om dine reparationer.",
     "login": "Log ind",
     "empty": "Ingen beskeder endnu. Nye vises her og dukker op i hjørnet."
+  },
+  "OpenTasks": {
+    "eyebrow": "Opgaver",
+    "title": "Åbne opgaver",
+    "intro": "Godkendte reparationsopgaver, der venter på tilbud. Er du fagperson eller værksted, kan du sende en pris på opgaver i dit område.",
+    "offerCta": "Send tilbud som fagperson",
+    "postCta": "Har du selv noget, der skal repareres? Opret en opgave",
+    "loading": "Henter opgaver…",
+    "notAvailable": "Listen over åbne opgaver er ikke tilgængelig endnu.",
+    "empty": "Der er ingen åbne opgaver lige nu. Kig forbi igen senere.",
+    "count": "{count, plural, one {# åben opgave} other {# åbne opgaver}}",
+    "budget": "Budget",
+    "budgetNone": "Giv dit bud",
+    "area": "Område",
+    "areaNone": "Ikke oplyst",
+    "posted": "Oprettet",
+    "open": "Åben",
+    "daysLeft": "{days, plural, =0 {sidste dag} one {# dag mere} other {# dage mere}}",
+    "offer": "Se opgaven og giv tilbud",
+    "privacy": "Vi viser kun type, enhed, budget og postnummer. Kundens navn, telefon og adresse deles først, når kunden vælger et tilbud. Kun godkendte fagfolk, der dækker området, kan se hele opgaven og sende tilbud."
   }
 }
