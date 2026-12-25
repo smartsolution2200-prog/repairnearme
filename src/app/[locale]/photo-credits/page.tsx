@@ -7,6 +7,9 @@ export function generateMetadata({ params }: PageProps<"/[locale]/photo-credits"
   return infoPageMetadata(params, "photoCredits");
 }
 
+/** "Apple / iPhone" + "iPad 10.2" -> "Apple iPad 10.2". */
+const deviceName = (brand: string, model: string) => `${brand.split(" / ")[0]} ${model}`.trim();
+
 /** "CC BY-SA 4.0" -> the licence text at Creative Commons; null for anything else. */
 function licenceUrl(license: string | null): string | null {
   const cc = license?.match(/^CC (BY(?:-SA)?) (\d\.\d)$/i);
@@ -25,7 +28,7 @@ export default async function Page({ params }: PageProps<"/[locale]/photo-credit
       ) : credits.length === 0 ? (
         <p className="text-muted">{t("empty")}</p>
       ) : (
-        <div tabIndex={0} role="region" aria-label={t("title")} className="overflow-x-auto rounded-card border border-border">
+        <div tabIndex={0} role="region" aria-label={t("title")} className="relative overflow-x-auto rounded-card border border-border">
           <table className="w-full text-left text-sm">
             <thead className="bg-card">
               <tr>
@@ -38,7 +41,7 @@ export default async function Page({ params }: PageProps<"/[locale]/photo-credit
             <tbody>
               {credits.map((c) => (
                 <tr key={`${c.brand}/${c.model}`} className="border-t border-border align-top">
-                  <td className="p-3">{c.brand} {c.model}</td>
+                  <td className="p-3">{deviceName(c.brand, c.model)}</td>
                   <td className="p-3 break-words">{c.author}</td>
                   <td className="p-3">
                     {licenceUrl(c.license) ? (
@@ -48,7 +51,7 @@ export default async function Page({ params }: PageProps<"/[locale]/photo-credit
                   <td className="p-3">
                     {c.sourceUrl ? (
                       <a href={c.sourceUrl} rel="noopener noreferrer nofollow" target="_blank" className="link">
-                        {t("open")}<span className="sr-only">: {c.brand} {c.model}</span>
+                        {t("open")}<span className="sr-only">: {deviceName(c.brand, c.model)}</span>
                       </a>
                     ) : null}
                   </td>
