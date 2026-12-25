@@ -9,6 +9,8 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
 
 ## Completed work
 
+- 2026-12-25: Larger, more professional top menu (owner). Wide screens have two rows: logo, search, login, language and "Opret reparation"; below it the menu with icons, 16 px text and a pink line under the current page. The webshop link has a soft pink background. The menu row stays on screen when scrolling. The phone menu has the same icons and larger rows; the header now fits 320 px phones. Files: `src/app/[locale]/layout.tsx`, `src/components/site/MainNav.tsx`, `src/components/auth/AuthNav.tsx`, messages. No migration, no new dependencies. Tests: npm test 170/170, typecheck, lint, build; browser at 320 to 1440 px in both languages, signed in and out: nothing overlaps or scrolls sideways; search, dropdown and phone link work.
+
 - 2026-12-25: Ready for Google (owner). Every public page names its own address and its Danish/English version (before, all pages pointed to the home page as their other language); shop pages have the shop's name and are in the sitemap; company details and category paths as structured data; unknown categories and the hidden parts shop are kept out. `www`, `ny` and plain http now go to https://repairnearme.dk with a permanent redirect (`src/lib/one-address.ts`, uses Cloudflare's `cf-visitor` header). Files: `src/lib/seo.ts`, `src/proxy.ts`, `src/app/sitemap.ts`, page metadata. No migration, no new dependencies. Tests: npm test 167/167, typecheck, lint, build; every sitemap page fetched as Googlebot on a local copy: status, address, languages, title, text and heading right.
   - Owner to do: Google Search Console (add the domain, send the sitemap), "Always Use HTTPS" in Cloudflare.
 
