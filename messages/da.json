@@ -253,7 +253,7 @@
     "business": "Erhvervsreparationer",
     "becomePartner": "Bliv partner",
     "track": "Følg min reparation",
-    "tasks": "Få tilbud",
+    "tasks": "Opgaver",
     "categories": "Reparationer",
     "allDevices": "Alle enheder",
     "parts": "Reservedele",
@@ -261,7 +261,15 @@
     "repairsHeading": "Alle reparationer",
     "allRepairs": "Se alle kategorier",
     "post": "Opret reparation",
-    "app": "Hent appen"
+    "app": "Hent appen",
+    "taskPost": "Opret en opgave",
+    "taskPostHint": "Beskriv problemet og få tilbud gratis",
+    "taskMine": "Mine opgaver",
+    "taskMineHint": "Se dine opslag, status og tilbud",
+    "taskFind": "Find opgaver (fagfolk)",
+    "taskFindHint": "Godkendte opslag i dit område: send tilbud",
+    "taskHow": "Sådan virker det",
+    "taskHowHint": "Opret, godkendelse, tilbud, booking, betaling"
   },
   "Footer": {
     "tagline": "Alle slags reparationer. Find den rette fagperson.",
@@ -598,7 +606,37 @@
         "body": "Book den samme reparation igen med ét klik fra dine bookinger.",
         "later": "RepairNearMe Rewards: kommer senere, der optjenes ingen point endnu"
       }
-    ]
+    ],
+    "tasksHeading": "Opgaver: sådan virker et opslag",
+    "tasksIntro": "Beskriv din reparation én gang, og lad fagfolk give dig et tilbud. Du vælger selv, om du vil tage imod et tilbud.",
+    "tasksJourney": [
+      {
+        "title": "Opret opgaven",
+        "body": "Beskriv problemet, tilføj billeder hvis du vil, og skriv dit budget. Det er gratis at oprette."
+      },
+      {
+        "title": "Vi tjekker opslaget",
+        "body": "RepairNearMe ser opslaget igennem, før det bliver synligt. Du får besked, når det er godkendt eller afvist."
+      },
+      {
+        "title": "Fagfolk giver tilbud",
+        "body": "Godkendte fagfolk i dit område ser opgaven (kun dit postnummer, ikke dit navn) og sender en pris. Opgaven er åben i 14 dage."
+      },
+      {
+        "title": "Du vælger et tilbud",
+        "body": "Se tilbuddene under Mine opgaver og vælg det, du kan lide. Først nu deler du navn og telefon, og tilbuddet bliver til en booking."
+      },
+      {
+        "title": "Reparationen",
+        "body": "Aflever enheden som aftalt. Du kan følge status under Følg min reparation og i notifikationerne."
+      },
+      {
+        "title": "Færdig",
+        "body": "Når reparationen er færdig, betaler og henter du som vist i din booking. Bagefter kan du skrive en anmeldelse."
+      }
+    ],
+    "tasksCta": "Opret en opgave",
+    "tasksShopCta": "Er du fagperson? Se åbne opgaver"
   },
   "Pages": {
     "howItWorks": {

@@ -253,7 +253,7 @@
     "business": "Business repairs",
     "becomePartner": "Join as a professional",
     "track": "Track my repair",
-    "tasks": "Get offers",
+    "tasks": "Requests",
     "categories": "Repairs",
     "allDevices": "All devices",
     "parts": "Spare parts",
@@ -261,7 +261,15 @@
     "repairsHeading": "All repairs",
     "allRepairs": "See all categories",
     "post": "Post a repair",
-    "app": "Get the app"
+    "app": "Get the app",
+    "taskPost": "Post a request",
+    "taskPostHint": "Describe the problem and get free offers",
+    "taskMine": "My requests",
+    "taskMineHint": "See your posts, status and offers",
+    "taskFind": "Find work (professionals)",
+    "taskFindHint": "Approved requests in your area: send offers",
+    "taskHow": "How it works",
+    "taskHowHint": "Post, approval, offers, booking, payment"
   },
   "Footer": {
     "tagline": "Any repair. Any problem. Find the right professional.",
@@ -598,7 +606,37 @@
         "body": "Book the same repair again in one click from your bookings.",
         "later": "RepairNearMe Rewards: coming later, no points collected yet"
       }
-    ]
+    ],
+    "tasksHeading": "Requests: how a post works",
+    "tasksIntro": "Describe your repair once and let professionals send you an offer. You decide whether to accept one.",
+    "tasksJourney": [
+      {
+        "title": "Post the request",
+        "body": "Describe the problem, add pictures if you like and set your budget. Posting is free."
+      },
+      {
+        "title": "We check the post",
+        "body": "RepairNearMe reviews the post before it goes live. You get a notice when it is approved or rejected."
+      },
+      {
+        "title": "Professionals send offers",
+        "body": "Approved professionals in your area see the request (only your postcode, not your name) and send a price. The request stays open for 14 days."
+      },
+      {
+        "title": "You pick an offer",
+        "body": "See the offers under My requests and pick the one you like. Only then do you share your name and phone, and the offer becomes a booking."
+      },
+      {
+        "title": "The repair",
+        "body": "Hand in the device as agreed. Follow the status under Track my repair and in your notifications."
+      },
+      {
+        "title": "Done",
+        "body": "When the repair is done, pay and collect as shown in your booking. Afterwards you can write a review."
+      }
+    ],
+    "tasksCta": "Post a request",
+    "tasksShopCta": "A professional? See open requests"
   },
   "Pages": {
     "howItWorks": {

@@ -43,6 +43,13 @@ async function ShopTasks({ locale, searchParams }: { locale: Locale; searchParam
   if (!result) {
     return redirect({ href: { pathname: "/login", query: { next: `/${locale}/partner/tasks?id=${partnerId}` } }, locale });
   }
+  // From the menu (no shop chosen): open the first approved shop, or explain how to join.
+  if (!partnerId) {
+    const first = result.access.partners.find((p) => p.status === "approved") ?? result.access.partners[0];
+    return first
+      ? redirect({ href: { pathname: "/partner/tasks", query: { id: first.partnerId } }, locale })
+      : redirect({ href: "/become-partner", locale });
+  }
   const membership = UUID.test(partnerId) ? result.access.partners.find((p) => p.partnerId === partnerId) : undefined;
   if (!membership) notFound();
   const t = await getTranslations({ locale, namespace: "Tasks" });
