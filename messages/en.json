@@ -259,7 +259,9 @@
     "parts": "Spare parts",
     "devicesHeading": "Phone and computer prices",
     "repairsHeading": "All repairs",
-    "allRepairs": "See all categories"
+    "allRepairs": "See all categories",
+    "businessShort": "Business",
+    "becomePartnerShort": "Join as a pro"
   },
   "Footer": {
     "tagline": "Any repair. Any problem. Find the right professional.",

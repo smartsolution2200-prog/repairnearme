@@ -41,7 +41,7 @@ function RepairLinks({ repairs, wide = false, onPick }: { repairs: NavRepair[]; 
   );
 }
 
-function CategoryLinks({ categories, parts, onPick }: { categories: NavCategory[]; parts: boolean; onPick?: () => void }) {
+function CategoryLinks({ categories, onPick }: { categories: NavCategory[]; onPick?: () => void }) {
   const t = useTranslations("Nav");
   const item = menuItem;
   return (
@@ -69,22 +69,12 @@ function CategoryLinks({ categories, parts, onPick }: { categories: NavCategory[
           {t("allDevices")}
         </Link>
       </li>
-      {parts ? (
-        <li className="mt-1 border-t border-border pt-1">
-          <Link href="/parts" className={item} onClick={onPick}>
-            <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-card">
-              <Icon name="cart" className="h-5 w-5 text-primary" />
-            </span>
-            {t("parts")}
-          </Link>
-        </li>
-      ) : null}
     </ul>
   );
 }
 
 /** Desktop "Categories" dropdown: button with aria-expanded, Esc and outside click close it. */
-function CategoriesMenu({ categories, repairs, parts }: { categories: NavCategory[]; repairs: NavRepair[]; parts: boolean }) {
+function CategoriesMenu({ categories, repairs }: { categories: NavCategory[]; repairs: NavRepair[] }) {
   const t = useTranslations("Nav");
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -110,7 +100,7 @@ function CategoriesMenu({ categories, repairs, parts }: { categories: NavCategor
     };
   }, [open]);
 
-  const active = pathname.startsWith("/repairs") || pathname.startsWith("/devices") || pathname.startsWith("/parts");
+  const active = pathname.startsWith("/repairs") || pathname.startsWith("/devices");
   return (
     <div ref={box} className="relative">
       <button
@@ -139,19 +129,21 @@ function CategoriesMenu({ categories, repairs, parts }: { categories: NavCategor
         ) : null}
         <div className={repairs.length ? "border-l border-border pl-2" : ""}>
           <p className={menuHeading}>{t("devicesHeading")}</p>
-          <CategoryLinks categories={categories} parts={parts} onPick={() => setOpen(false)} />
+          <CategoryLinks categories={categories} onPick={() => setOpen(false)} />
         </div>
       </div>
     </div>
   );
 }
 
-function NavLinks({ onDark = false }: { onDark?: boolean }) {
+/** The webshop link only shows while the shop is open. On wide screens two links have short texts, so all fit. */
+function NavLinks({ parts, onDark = false }: { parts: boolean; onDark?: boolean }) {
   const t = useTranslations("Nav");
   const pathname = usePathname();
+  const items = parts ? [{ href: "/parts", key: "parts" } as const, ...HEADER_ITEMS] : HEADER_ITEMS;
   return (
     <>
-      {HEADER_ITEMS.map(({ href, key }) => {
+      {items.map(({ href, key }) => {
         const active = pathname.startsWith(href);
         return (
           <li key={key}>
@@ -160,7 +152,7 @@ function NavLinks({ onDark = false }: { onDark?: boolean }) {
               aria-current={active ? "page" : undefined}
               className={`${linkBase} ${active ? "bg-secondary-soft text-primary" : "text-ink"}`}
             >
-              {t(key)}
+              {t(!onDark && (key === "business" || key === "becomePartner") ? `${key}Short` : key)}
             </Link>
           </li>
         );
@@ -203,16 +195,16 @@ export default function MainNav({ categories, repairs, parts }: { categories: Na
     if (details.current) details.current.open = false;
   }, [pathname]);
 
-  const hasCategories = categories.length > 0 || repairs.length > 0 || parts;
+  const hasCategories = categories.length > 0 || repairs.length > 0;
   return (
     <nav aria-label={t("label")} className="order-last xl:order-none xl:flex xl:flex-1 xl:justify-center">
       <ul className="hidden items-center gap-0.5 xl:flex">
         {hasCategories ? (
           <li>
-            <CategoriesMenu categories={categories} repairs={repairs} parts={parts} />
+            <CategoriesMenu categories={categories} repairs={repairs} />
           </li>
         ) : null}
-        <NavLinks />
+        <NavLinks parts={parts} />
       </ul>
       <details ref={details} className="group xl:hidden">
         <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-full border border-border px-3 text-sm font-semibold text-ink [&::-webkit-details-marker]:hidden">
@@ -228,14 +220,14 @@ export default function MainNav({ categories, repairs, parts }: { categories: Na
                 </MobileGroup>
               </li>
             ) : null}
-            {categories.length > 0 || parts ? (
+            {categories.length > 0 ? (
               <li>
                 <MobileGroup label={t("devicesHeading")}>
-                  <CategoryLinks categories={categories} parts={parts} />
+                  <CategoryLinks categories={categories} />
                 </MobileGroup>
               </li>
             ) : null}
-            <NavLinks onDark />
+            <NavLinks parts={parts} onDark />
           </ul>
         </div>
       </details>

@@ -259,7 +259,9 @@
     "parts": "Reservedele",
     "devicesHeading": "Priser på mobil og computer",
     "repairsHeading": "Alle reparationer",
-    "allRepairs": "Se alle kategorier"
+    "allRepairs": "Se alle kategorier",
+    "businessShort": "Erhverv",
+    "becomePartnerShort": "Bliv partner"
   },
   "Footer": {
     "tagline": "Alle slags reparationer. Find den rette fagperson.",
