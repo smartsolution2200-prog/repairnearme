@@ -297,7 +297,8 @@
     "mobilepay": "Betal med MobilePay",
     "shop": "Fysisk butik",
     "becomeTechnician": "Bliv tekniker (elektronik)",
-    "app": "Hent appen"
+    "app": "Hent appen",
+    "photoCredits": "Fotokreditering"
   },
   "Home": {
     "hero": {
@@ -1088,6 +1089,17 @@
         }
       ],
       "back": "Til forsiden"
+    },
+    "photoCredits": {
+      "title": "Fotokreditering",
+      "intro": "Nogle billeder af enheder på RepairNearMe er fotos delt under frie licenser. Her er fotograferne, licenserne og hvor hvert foto kommer fra. Billederne er gjort mindre og i nogle tilfælde beskåret.",
+      "empty": "Ingen krediterede fotos endnu.",
+      "model": "Enhed",
+      "author": "Foto",
+      "license": "Licens",
+      "source": "Kilde",
+      "open": "Åbn kildeside",
+      "failed": "Listen kan ikke hentes lige nu. Prøv igen om lidt."
     }
   },
   "Search": {

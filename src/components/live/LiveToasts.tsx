@@ -89,7 +89,7 @@ export default function LiveToasts() {
   useEffect(() => {
     const supabase = createClient();
     let stopped = false;
-    let roles: { admin: boolean; shops: string[] } | null = null;
+    let roles: { uid: string; admin: boolean; shops: string[] } | null = null;
 
     const check = async () => {
       const { data: auth } = await supabase.auth.getUser();
@@ -99,13 +99,14 @@ export default function LiveToasts() {
         saveInbox(null, []);
         return;
       }
-      if (!roles) {
+      if (roles?.uid !== uid) {
         const [r, e] = await Promise.all([
           supabase.from("user_roles").select("role_code").eq("user_id", uid),
           supabase.from("partner_employees").select("partner_id").eq("user_id", uid).eq("active", true),
         ]);
         if (r.error || e.error) return;
         roles = {
+          uid,
           admin: (r.data ?? []).some((x) => x.role_code === "admin"),
           shops: (e.data ?? []).map((x) => x.partner_id as string),
         };

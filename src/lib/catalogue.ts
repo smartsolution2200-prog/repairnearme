@@ -538,3 +538,43 @@ export async function getCommissionPercent(): Promise<number | null> {
   }
   return null;
 }
+
+export type PhotoCredit = { brand: string; model: string; author: string; license: string | null; sourceUrl: string | null };
+
+/** Model pictures that carry a credit (author, licence, source), for the Photo credits page; null when the read fails. */
+export async function getPhotoCredits(locale: Locale): Promise<PhotoCredit[] | null> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(CATALOGUE_TAG);
+  const rows: PhotoCredit[] = [];
+  try {
+    const supabase = createPublicClient();
+    // The API returns at most 1,000 rows per request.
+    for (let from = 0; ; from += 1000) {
+      const { data, error } = await supabase
+        .from("device_models")
+        .select("id, name, image_credit, image_license, image_source_url, brand:brands(name_da, name_en)")
+        .eq("active", true)
+        .not("image_path", "is", null)
+        .not("image_credit", "is", null)
+        .order("id")
+        .range(from, from + 999);
+      if (error) throw error;
+      for (const m of data) {
+        const b = (Array.isArray(m.brand) ? m.brand[0] : m.brand) as { name_da: string; name_en: string } | null;
+        rows.push({
+          brand: (locale === "da" ? b?.name_da : b?.name_en) ?? "",
+          model: m.name as string,
+          author: m.image_credit as string,
+          license: (m.image_license as string | null) ?? null,
+          sourceUrl: (m.image_source_url as string | null) ?? null,
+        });
+      }
+      if (data.length < 1000) break;
+    }
+  } catch {
+    cacheLife(FAILED); // do not keep a failure cached for hours
+    return null;
+  }
+  return rows.sort((a, b) => a.brand.localeCompare(b.brand) || a.model.localeCompare(b.model, undefined, { numeric: true }));
+}

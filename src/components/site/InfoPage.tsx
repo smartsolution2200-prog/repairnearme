@@ -15,11 +15,13 @@ export type InfoKey =
   | "terms"
   | "faq"
   | "about"
-  | "app";
+  | "app"
+  | "photoCredits";
 
 const INFO_PATH: Record<InfoKey, string> = {
   howItWorks: "/how-it-works", business: "/business", becomePartner: "/become-partner", track: "/track",
   privacy: "/privacy", cookies: "/cookies", terms: "/terms", faq: "/faq", about: "/about", app: "/app",
+  photoCredits: "/photo-credits",
 };
 
 const CTA_CLASS =

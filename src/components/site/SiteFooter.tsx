@@ -10,6 +10,7 @@ const LEGAL = [
   { href: "/privacy", key: "privacy" },
   { href: "/cookies", key: "cookies" },
   { href: "/terms", key: "terms" },
+  { href: "/photo-credits", key: "photoCredits" },
 ] as const;
 
 const HELP = [
