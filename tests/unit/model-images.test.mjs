@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { modelImageProblem, modelImagePath, looksLikeImage, MODEL_IMAGE_MAX_BYTES } from "../../src/lib/admin/model-images.ts";
+import { categoryImagePath, modelImageProblem, modelImagePath, looksLikeImage, MODEL_IMAGE_MAX_BYTES } from "../../src/lib/admin/model-images.ts";
 
 test("only small JPEG, PNG or WebP pictures are accepted", () => {
   assert.equal(modelImageProblem(null), "imageMissing");
@@ -15,6 +15,7 @@ test("picture paths match the database rule", () => {
   const p = modelImagePath("0a1b2c3d-0000-4000-8000-000000000001", "image/jpeg", 1700000000000);
   assert.match(p, /^models\/[a-z0-9-]+\.(jpg|png|webp)$/);
   assert.ok(p.endsWith(".jpg"));
+  assert.match(categoryImagePath("0a1b2c3d-0000-4000-8000-000000000001", "image/webp"), /^categories\/[a-z0-9-]+\.(jpg|png|webp)$/);
 });
 
 test("file contents must match the picture type", () => {

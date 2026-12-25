@@ -3,8 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { toLocale } from "@/lib/auth/redirects";
 import { getMainCategories } from "@/lib/catalogue";
-import { toneFor } from "@/lib/category-colors";
-import Icon, { iconName } from "@/components/site/Icon";
+import CategoryPicture from "@/components/site/CategoryPicture";
 import { RepairHow } from "@/components/site/RepairPageParts";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/repairs">): Promise<Metadata> {
@@ -30,9 +29,7 @@ export default async function RepairsPage({ params }: PageProps<"/[locale]/repai
           {mains.map((m) => (
             <li key={m.slug} className="surface flex flex-col gap-3">
               <h2 className="flex items-center gap-3 text-lg font-semibold">
-                <span aria-hidden="true" className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${toneFor(m.slug).soft} ${toneFor(m.slug).icon}`}>
-                  <Icon name={iconName(m.icon)} className="h-6 w-6" />
-                </span>
+                <CategoryPicture slug={m.slug} icon={m.icon} image={m.image} className="h-10 w-10 rounded-xl" iconClass="h-6 w-6" />
                 <Link href={`/repairs/${m.slug}`} className="text-ink hover:text-primary hover:underline">{m.name}</Link>
               </h2>
               <ul className="flex flex-wrap gap-x-4">

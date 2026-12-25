@@ -66,7 +66,7 @@ export type SubCategory = CatalogueItem & {
   /** Extra search words, Danish and English. */
   keywords: string[];
 };
-export type MainCategory = CatalogueItem & { description: string; icon: string; formKind: FormKind; keywords: string[]; subs: SubCategory[] };
+export type MainCategory = CatalogueItem & { description: string; icon: string; /** Web address of the admin's own picture; null shows the icon. */ image: string | null; formKind: FormKind; keywords: string[]; subs: SubCategory[] };
 
 /** The main categories with their active repairs, in the admin's order. Null when unavailable. */
 export async function getMainCategories(locale: Locale): Promise<MainCategory[] | null> {
@@ -78,7 +78,7 @@ export async function getMainCategories(locale: Locale): Promise<MainCategory[] 
   try {
     const { data, error } = await createPublicClient()
       .from("main_categories")
-      .select("slug, name_da, name_en, description_da, description_en, icon, form_kind, keywords, " +
+      .select("slug, name_da, name_en, description_da, description_en, icon, image_path, form_kind, keywords, " +
         "subs:service_categories(slug, name_da, name_en, active, sort_order, device_repair, is_other, authorisation, keywords)")
       .eq("active", true)
       .order("sort_order")
@@ -90,6 +90,7 @@ export async function getMainCategories(locale: Locale): Promise<MainCategory[] 
         name: da ? m.name_da : m.name_en,
         description: da ? m.description_da : m.description_en,
         icon: m.icon,
+        image: m.image_path ? categoryImageUrl(m.image_path) : null,
         formKind: m.form_kind as FormKind,
         keywords: words(m.keywords),
         subs: m.subs.filter((s) => s.active).map((s) => ({
@@ -461,6 +462,11 @@ export async function getPriceList(partnerId: string, locale: Locale): Promise<P
   }
   cacheLife(FAILED);
   return null;
+}
+
+/** Public web address of a picture in the "category-images" bucket. */
+export function categoryImageUrl(path: string): string {
+  return `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/category-images/${path}`;
 }
 
 /** Public web address of a picture in the "model-images" bucket. */

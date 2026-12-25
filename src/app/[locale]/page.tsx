@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import { toneFor } from "@/lib/category-colors";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getSiteSettings, isPartsShopPublished } from "@/lib/site-settings";
 import { Link } from "@/i18n/navigation";
@@ -7,7 +6,9 @@ import type { Locale } from "@/i18n/routing";
 import { toLocale } from "@/lib/auth/redirects";
 import { getCategories, getFeaturedPartners, getLatestReviews, getMainCategories, getModels } from "@/lib/catalogue";
 import { DeviceCards, getDeviceGroups } from "@/components/site/DeviceCards";
-import Icon, { iconName, type IconName } from "@/components/site/Icon";
+import Icon, { type IconName } from "@/components/site/Icon";
+import CategoryPicture from "@/components/site/CategoryPicture";
+import { getUserAccess } from "@/lib/auth/access";
 import CategoryGrid from "@/components/site/CategoryGrid";
 import ShopMap from "@/components/search/ShopMap";
 import { SITE, showShopCount } from "@/lib/site";
@@ -343,20 +344,25 @@ async function HeroVisual({ locale }: { locale: Locale }) {
   const count = partners?.length ?? 0;
   const tiles = (mains ?? []).slice(0, 12);
   return (
-    <div aria-hidden="true" className="relative flex flex-col justify-between gap-4 overflow-hidden rounded-card bg-gradient-to-br from-card via-background to-sky-soft p-4 sm:p-6">
+    <div className="relative flex flex-col justify-between gap-4 overflow-hidden rounded-card bg-gradient-to-br from-card via-background to-sky-soft p-4 sm:p-6">
       <div className="flex items-center gap-3 self-start rounded-full bg-background py-1.5 pl-1.5 pr-4 text-ink shadow-lg ring-1 ring-black/5">
         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ink text-white">
           <Icon name="shield" className="h-4 w-4" />
         </span>
         <span className="text-sm font-bold">{showShopCount(count) ? t("chipShops", { count }) : t("chipShopsNone")}</span>
       </div>
-      <div className="grid grid-cols-4 gap-2 sm:gap-3">
+      <ul aria-label={t("tilesLabel")} className="grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3">
         {tiles.map((m) => (
-          <span key={m.slug} className={`flex aspect-square items-center justify-center rounded-2xl shadow-sm ring-1 ring-black/5 ${toneFor(m.slug).soft} ${toneFor(m.slug).icon}`}>
-            <Icon name={iconName(m.icon)} className="h-7 w-7 sm:h-10 sm:w-10" />
-          </span>
+          <li key={m.slug}>
+            <Link href={`/repairs/${m.slug}`} className="group flex h-full flex-col gap-1.5 rounded-2xl text-ink hover:text-primary">
+              <CategoryPicture slug={m.slug} icon={m.icon} image={m.image} iconClass="h-9 w-9 sm:h-10 sm:w-10"
+                className="aspect-square w-full rounded-2xl shadow-sm ring-1 ring-black/5 transition group-hover:-translate-y-0.5 group-hover:shadow-md group-hover:ring-2 group-hover:ring-primary" />
+              <span className="hyphens-auto break-words text-center text-xs font-semibold leading-4">{m.name}</span>
+            </Link>
+          </li>
         ))}
-      </div>
+      </ul>
+      <Suspense fallback={null}><ChangePictures locale={locale} /></Suspense>
       <div className="flex items-center gap-3 self-end rounded-full bg-background py-1.5 pl-1.5 pr-4 text-ink shadow-lg ring-1 ring-black/5">
         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-success-soft text-success">
           <Icon name="tag" className="h-4 w-4" />
@@ -368,6 +374,14 @@ async function HeroVisual({ locale }: { locale: Locale }) {
       </div>
     </div>
   );
+}
+
+/** A shortcut for admins only; everyone else sees nothing here. */
+async function ChangePictures({ locale }: { locale: Locale }) {
+  const access = await getUserAccess();
+  if (!access?.access.platformRoles.includes("admin")) return null;
+  const t = await getTranslations({ locale, namespace: "AdminCategoryPictures" });
+  return <Link href="/admin/category-pictures" className="btn-outline self-start text-sm">{t("shortcut")}</Link>;
 }
 
 /** "Which device needs fixing?" cards plus popular repair links. */
