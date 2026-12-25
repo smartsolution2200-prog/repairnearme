@@ -2887,7 +2887,7 @@
     "address": "Address",
     "postcode": "Postcode",
     "city": "City",
-    "payNote": "MobilePay only reserves the money. It is taken when your parts are sent or ready for pickup.",
+    "payNote": "MobilePay only reserves the money. It is taken when your parts are sent.",
     "payMobilePay": "Pay with MobilePay",
     "payCard": "Pay by card",
     "error": {
@@ -2907,7 +2907,7 @@
       "ordered": "Ordered from supplier",
       "ready": "Ready for pickup",
       "shipped": "Sent",
-      "completed": "Delivered/Picked up",
+      "completed": "Delivered",
       "cancelled": "Cancelled",
       "supplier_received": "Received from supplier",
       "packed": "Packed"
@@ -3008,7 +3008,8 @@
       "searchIn": "Search within results",
       "showing": "Showing {from}–{to} of {total} ({pages, plural, one {# page} other {# pages}})",
       "pages": "Pages",
-      "pageOf": "Page {page} of {pages}"
+      "pageOf": "Page {page} of {pages}",
+      "metaDescription": "Parts for {name}: see prices incl. VAT and stock, and order online from RepairNearMe."
     },
     "type": {
       "screen": "Screen",
@@ -3050,7 +3051,7 @@
       "ask": "Ask us a question",
       "faq": {
         "payQ": "When do I pay?",
-        "payA": "MobilePay or your card only reserves the money. It is taken when your parts are ready for pickup or sent.",
+        "payA": "MobilePay or your card only reserves the money. It is taken when your parts are sent.",
         "batteryQ": "Parts with batteries",
         "batteryA": "Batteries are packed and handled safely. Fit them carefully and don't use a battery that is damaged or swollen.",
         "returnsQ": "Returns and complaints",
@@ -3063,7 +3064,8 @@
     "track": "Track your order",
     "trackShort": "Track order",
     "downloadPdf": "Download invoice (PDF)",
-    "downloadPdfShort": "Invoice (PDF)"
+    "downloadPdfShort": "Invoice (PDF)",
+    "metaPage": "{title} – page {page}"
   },
   "AdminParts": {
     "backToAdmin": "Back to admin",
@@ -4029,7 +4031,7 @@
     "free": "Free",
     "total": "Total",
     "downloadInvoice": "Download invoice {no} (PDF)",
-    "invoiceLater": "The invoice comes once the parts are sent or picked up.",
+    "invoiceLater": "The invoice comes once the parts are sent.",
     "orderPage": "Order and returns",
     "myOrders": "My orders",
     "help": "Questions about the order?",
@@ -4042,7 +4044,7 @@
       "readySubject": "Your order {ref} is ready for pickup",
       "readyText": "Hi {name}\n\nYour order {ref} is ready for pickup at {shop}.\nBring the order number. The money is taken when you pick up the parts.",
       "completedSubject": "Order {ref} is complete",
-      "completedText": "Hi {name}\n\nYour order {ref} has been delivered/picked up. Thank you for your order.\nIf something is wrong with a part, you can ask for a return on the order page.",
+      "completedText": "Hi {name}\n\nYour order {ref} has been delivered. Thank you for your order.\nIf something is wrong with a part, you can ask for a return on the order page.",
       "cancelledSubject": "Order {ref} is cancelled",
       "cancelledText": "Hi {name}\n\nYour order {ref} is cancelled. If you paid, the money has been returned to your MobilePay or card.",
       "directAll": "Your parts are sent directly from our supplier to you.",

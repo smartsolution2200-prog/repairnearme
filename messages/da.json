@@ -2833,7 +2833,7 @@
     "seeOrder": "Se din ordre",
     "adminSubject": "Ny reservedelsordre {ref}",
     "adminText": "Ny betalt reservedelsordre {ref} fra {name}: {total} kr. ({delivery}). Bestil delene hos MobileSentrix og opdatér ordren.",
-    "notYet": "Fakturaen laves, når betalingen er trukket (når delene er klar eller sendt).",
+    "notYet": "Fakturaen laves, når betalingen er trukket (når delene er sendt).",
     "back": "Tilbage til ordren",
     "print": "Udskriv eller gem som PDF",
     "reverseCharge": "Omvendt betalingspligt / Reverse charge",
@@ -2887,7 +2887,7 @@
     "address": "Adresse",
     "postcode": "Postnr.",
     "city": "By",
-    "payNote": "MobilePay reserverer kun beløbet. Pengene trækkes, når dine dele er sendt eller klar til afhentning.",
+    "payNote": "MobilePay reserverer kun beløbet. Pengene trækkes, når dine dele er sendt.",
     "payMobilePay": "Betal med MobilePay",
     "payCard": "Betal med kort",
     "error": {
@@ -2907,7 +2907,7 @@
       "ordered": "Bestilt hos leverandør",
       "ready": "Klar til afhentning",
       "shipped": "Sendt",
-      "completed": "Leveret/Afhentet",
+      "completed": "Leveret",
       "cancelled": "Annulleret",
       "supplier_received": "Modtaget fra leverandør",
       "packed": "Pakket"
@@ -2967,7 +2967,7 @@
       "total": "Total inkl. moms",
       "pay": "Betal",
       "paying": "Sender dig til betaling …",
-      "payNote": "Beløbet reserveres først og trækkes, når delene er klar eller sendt. Ordrebekræftelse og faktura kommer på e-mail.",
+      "payNote": "Beløbet reserveres først og trækkes, når delene er sendt. Ordrebekræftelse og faktura kommer på e-mail.",
       "empty": "Kurven er tom.",
       "continue": "Fortsæt med at handle",
       "tradeNote": "Du handler som firma: priserne vises ekskl. moms, og du betaler inkl. moms. Faktura med CVR sendes på e-mail.",
@@ -3008,7 +3008,8 @@
       "searchIn": "Søg i resultaterne",
       "showing": "Viser {from}–{to} af {total} ({pages, plural, one {# side} other {# sider}})",
       "pages": "Sider",
-      "pageOf": "Side {page} af {pages}"
+      "pageOf": "Side {page} af {pages}",
+      "metaDescription": "Dele til {name}: se priser inkl. moms og lagerstatus, og bestil online hos RepairNearMe."
     },
     "type": {
       "screen": "Skærm",
@@ -3050,7 +3051,7 @@
       "ask": "Stil os et spørgsmål",
       "faq": {
         "payQ": "Hvornår betaler jeg?",
-        "payA": "MobilePay eller dit kort reserverer kun beløbet. Det trækkes, når dine dele er klar til afhentning eller sendt.",
+        "payA": "MobilePay eller dit kort reserverer kun beløbet. Det trækkes, når dine dele er sendt.",
         "batteryQ": "Dele med batterier",
         "batteryA": "Batterier pakkes og håndteres sikkert. Montér dem forsigtigt, og brug ikke et batteri, der er beskadiget eller opsvulmet.",
         "returnsQ": "Retur og reklamation",
@@ -3063,7 +3064,8 @@
     "track": "Følg din ordre",
     "trackShort": "Følg ordren",
     "downloadPdf": "Download faktura (PDF)",
-    "downloadPdfShort": "Faktura (PDF)"
+    "downloadPdfShort": "Faktura (PDF)",
+    "metaPage": "{title} – side {page}"
   },
   "AdminParts": {
     "backToAdmin": "Tilbage til admin",
@@ -4029,7 +4031,7 @@
     "free": "Gratis",
     "total": "I alt",
     "downloadInvoice": "Download faktura {no} (PDF)",
-    "invoiceLater": "Fakturaen kommer, når delene er sendt eller hentet.",
+    "invoiceLater": "Fakturaen kommer, når delene er sendt.",
     "orderPage": "Ordre og returnering",
     "myOrders": "Mine ordrer",
     "help": "Spørgsmål til ordren?",
@@ -4042,7 +4044,7 @@
       "readySubject": "Din ordre {ref} er klar til afhentning",
       "readyText": "Hej {name}\n\nDin ordre {ref} er klar til afhentning hos {shop}.\nHusk ordrenummeret. Pengene trækkes, når du henter delene.",
       "completedSubject": "Ordre {ref} er afsluttet",
-      "completedText": "Hej {name}\n\nDin ordre {ref} er leveret/afhentet. Tak for handlen.\nEr der noget galt med en del, kan du bede om en returnering på ordresiden.",
+      "completedText": "Hej {name}\n\nDin ordre {ref} er leveret. Tak for handlen.\nEr der noget galt med en del, kan du bede om en returnering på ordresiden.",
       "cancelledSubject": "Ordre {ref} er annulleret",
       "cancelledText": "Hej {name}\n\nDin ordre {ref} er annulleret. Har du betalt, er pengene givet tilbage til din MobilePay eller dit kort.",
       "directAll": "Delene sendes direkte fra vores leverandør til dig.",

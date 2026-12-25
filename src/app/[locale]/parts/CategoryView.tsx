@@ -3,6 +3,8 @@ import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { formatKr } from "@/lib/partners/services";
 import { PART_TYPES, type PartType, partQuality } from "@/lib/parts/part-types";
+import { structuredData } from "@/lib/seo";
+import { siteBaseUrl } from "@/lib/site";
 import { createClient } from "@/lib/supabase/server";
 import { AddToCart } from "./Cart";
 import { type ModelGroup, ModelSearch } from "./ModelSearch";
@@ -58,6 +60,8 @@ export async function CategoryView({ locale, cat, q, type, page }: { locale: Loc
   const keep = (extra: Record<string, string | undefined>) =>
     Object.fromEntries(Object.entries({ cat, q: q || undefined, type: type ?? undefined, ...extra }).filter(([, v]) => v)) as Record<string, string>;
   const path = trail.filter((c) => c.depth >= 1);
+  const crumbs = [{ name: t("title"), href: "/parts" }, ...path.map((c) => ({ name: c.name, href: `/parts?cat=${c.id}` }))]
+    .map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: `${siteBaseUrl()}/${locale}${c.href}` }));
 
   return (
     <div className="grid gap-8 lg:grid-cols-[17rem_1fr]">
@@ -102,6 +106,7 @@ export async function CategoryView({ locale, cat, q, type, page }: { locale: Loc
       </aside>
 
       <div className="flex min-w-0 flex-col gap-5">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData({ "@type": "BreadcrumbList", itemListElement: crumbs }) }} />
         <h1 className="font-display text-2xl font-semibold sm:text-3xl">{t("cat.title", { name: current.name })}</h1>
 
         <div className="flex flex-wrap items-center gap-2">

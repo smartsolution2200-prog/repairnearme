@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
 import { getMainCategories, searchPartners } from "@/lib/catalogue";
+import { getIndexableCategories } from "@/lib/parts/search-pages";
+import { isPartsShopPublished } from "@/lib/site-settings";
 import { SITE, siteBaseUrl } from "@/lib/site";
 
 // Public pages only. Account, partner, admin and booking pages are left out.
@@ -16,7 +18,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const repairs = mains.flatMap((m) => [`/repairs/${m.slug}`, ...m.subs.map((c) => `/repairs/${m.slug}/${c.slug}`)]);
   // Approved shops in the whole country (the widest distance covers it).
   const shops = (await searchPartners(SITE.launchCity.lat, SITE.launchCity.lng, Math.max(...SITE.partnerServiceRadiiKm))) ?? [];
-  return [...PAGES, ...repairs, ...shops.map((p) => `/repair-shop?id=${p.id}`)].flatMap((path) =>
+  // The webshop and its brands and models, once the shop is open.
+  const parts = (await isPartsShopPublished()) ? ["/parts", ...((await getIndexableCategories()) ?? []).map((id) => `/parts?cat=${id}`)] : [];
+  return [...PAGES, ...repairs, ...parts, ...shops.map((p) => `/repair-shop?id=${p.id}`)].flatMap((path) =>
     routing.locales.map((locale) => ({
       url: `${base}/${locale}${path}`,
       changeFrequency: path === "" || path === "/find-repair" ? ("daily" as const) : ("monthly" as const),
