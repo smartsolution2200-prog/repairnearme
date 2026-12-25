@@ -151,11 +151,10 @@ function CategoriesMenu({ categories, repairs }: { categories: NavCategory[]; re
   );
 }
 
-type TaskKey = "taskPost" | "taskMine" | "taskOpen" | "taskFind" | "taskHow";
-const TASK_LINKS: { href: "/tasks" | "/tasks/open" | "/partner/tasks" | "/how-it-works"; hash?: string; key: TaskKey; icon: "plus" | "list" | "board" | "search" | "check" }[] = [
+type TaskKey = "taskPost" | "taskMine" | "taskFind" | "taskHow";
+const TASK_LINKS: { href: "/tasks" | "/partner/tasks" | "/how-it-works"; hash?: string; key: TaskKey; icon: "plus" | "list" | "search" | "check" }[] = [
   { href: "/tasks", hash: "post-heading", key: "taskPost", icon: "plus" },
   { href: "/tasks", hash: "mine-heading", key: "taskMine", icon: "list" },
-  { href: "/tasks/open", key: "taskOpen", icon: "board" },
   { href: "/partner/tasks", key: "taskFind", icon: "search" },
   { href: "/how-it-works", hash: "tasks", key: "taskHow", icon: "check" },
 ];
@@ -198,7 +197,7 @@ function TasksMenu() {
       document.removeEventListener("mousedown", onDown);
     };
   }, [open]);
-  const active = pathname.startsWith("/tasks") || pathname.startsWith("/partner/tasks");
+  const active = (pathname.startsWith("/tasks") && !pathname.startsWith("/tasks/open")) || pathname.startsWith("/partner/tasks");
   return (
     <div ref={box} className="relative">
       <button type="button" aria-expanded={open} aria-controls="nav-tasks" onClick={() => setOpen((o) => !o)} className={barLink(active || open)}>
@@ -212,6 +211,19 @@ function TasksMenu() {
         <TaskLinks onPick={() => setOpen(false)} />
       </div>
     </div>
+  );
+}
+
+/** The public list of posted repairs: a filled button, so visitors and professionals see it at once. */
+function PostedButton({ wide = false }: { wide?: boolean }) {
+  const t = useTranslations("Nav");
+  const active = usePathname().startsWith("/tasks/open");
+  return (
+    <Link href="/tasks/open" aria-current={active ? "page" : undefined}
+      className={`btn whitespace-nowrap text-white hover:bg-primary ${active ? "bg-primary" : "bg-ink"} ${wide ? "min-h-10 px-4 text-[15px]" : "min-h-12 w-full px-4 text-base"}`}>
+      <Icon name="board" className="h-[18px] w-[18px] shrink-0" />
+      {t("taskOpen")}
+    </Link>
   );
 }
 
@@ -297,6 +309,9 @@ export function MainNavBar({ categories, repairs, parts }: NavProps) {
           <TasksMenu />
         </li>
         <NavLinks parts={parts} bar />
+        <li className="ml-auto pr-3">
+          <PostedButton wide />
+        </li>
       </ul>
     </nav>
   );
@@ -322,6 +337,9 @@ export default function MobileNav({ categories, repairs, parts }: NavProps) {
         </summary>
         <div className="absolute inset-x-4 top-full z-50 mt-1 max-h-[80vh] overflow-y-auto rounded-card border border-border bg-background p-2 shadow-xl sm:left-auto sm:right-6 sm:w-80">
           <ul className="flex flex-col gap-1">
+            <li>
+              <PostedButton />
+            </li>
             <li>
               <MobileGroup label={t("tasks")} icon="tag">
                 <TaskLinks />

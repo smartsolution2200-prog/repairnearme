@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getSiteSettings, isPartsShopPublished } from "@/lib/site-settings";
 import { Link } from "@/i18n/navigation";
@@ -12,6 +13,7 @@ import Icon, { type IconName } from "@/components/site/Icon";
 import CategoryPicture from "@/components/site/CategoryPicture";
 import { getUserAccess } from "@/lib/auth/access";
 import CategoryGrid from "@/components/site/CategoryGrid";
+import { OpenTaskCard, loadOpenTasks } from "@/components/tasks/OpenTasks";
 import ShopMap from "@/components/search/ShopMap";
 import { SITE, showShopCount, siteBaseUrl } from "@/lib/site";
 
@@ -73,6 +75,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                 {t("hero.ctaPost")}
                 <Icon name="arrowRight" className="h-5 w-5" />
               </Link>
+              <Link href="/tasks/open" className="btn min-h-13 bg-ink px-5 text-base text-white hover:bg-primary">
+                <Icon name="board" className="h-5 w-5" />
+                {t("hero.ctaPosted")}
+              </Link>
               <Link href="/find-repair" className="btn-outline min-h-13 px-5 text-base">
                 <Icon name="search" className="h-5 w-5" />
                 {t("hero.ctaFind")}
@@ -112,6 +118,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       </section>
 
       <TrustBar locale={locale} />
+
+      {/* The newest posted problems; nothing is shown while none are open. */}
+      <Suspense fallback={null}>
+        <LatestPosted locale={locale} />
+      </Suspense>
 
       <Suspense fallback={null}>
         <Categories locale={locale} />
@@ -179,6 +190,36 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   );
 }
 
+
+/** Up to three newest open requests, and an invitation to post while there are fewer. */
+async function LatestPosted({ locale }: { locale: Locale }) {
+  await connection();
+  const tasks = await loadOpenTasks(3);
+  if (!tasks?.length) return null;
+  const t = await getTranslations({ locale, namespace: "Home" });
+  return (
+    <section aria-labelledby="posted-heading" className={section}>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <h2 id="posted-heading" className="section-title">{t("posted.heading")}</h2>
+        <Link href="/tasks/open" className="btn min-h-11 bg-ink px-5 text-white hover:bg-primary">
+          {t("posted.all")}
+          <Icon name="arrowRight" className="h-5 w-5" />
+        </Link>
+      </div>
+      <p className="section-lead">{t("posted.intro")}</p>
+      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {tasks.map((task) => <OpenTaskCard key={task.id} task={task} locale={locale} heading="h3" />)}
+        {tasks.length < 3 ? (
+          <li className="flex flex-col gap-3 rounded-card border-2 border-dashed border-border p-6">
+            <h3 className="text-lg font-semibold">{t("posted.yoursTitle")}</h3>
+            <p className="text-sm text-muted">{t("posted.yoursBody")}</p>
+            <Link href="/tasks" className="btn-outline mt-auto self-start">{t("posted.yoursCta")}</Link>
+          </li>
+        ) : null}
+      </ul>
+    </section>
+  );
+}
 
 // 2. Every main category, straight from the database.
 async function Categories({ locale }: { locale: Locale }) {

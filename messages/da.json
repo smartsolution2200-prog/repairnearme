@@ -270,8 +270,7 @@
     "taskFindHint": "Godkendte opslag i dit område: send tilbud",
     "taskHow": "Sådan virker det",
     "taskHowHint": "Opret, godkendelse, tilbud, booking, betaling",
-    "taskOpen": "Åbne opgaver",
-    "taskOpenHint": "Alle godkendte opslag, der venter på tilbud",
+    "taskOpen": "Opslåede problemer",
     "findBtn": "Find fagfolk",
     "postBtn": "Opret opgave"
   },
@@ -336,7 +335,8 @@
       "ctaPost": "Opret reparation – GRATIS",
       "ctaFind": "Find fagfolk",
       "ctaJoin": "Bliv partner",
-      "tilesLabel": "Reparationskategorier"
+      "tilesLabel": "Reparationskategorier",
+      "ctaPosted": "Se opslåede problemer"
     },
     "categories": {
       "heading": "Hvad skal repareres?",
@@ -546,6 +546,14 @@
     "faqTeaser": {
       "heading": "Ofte stillede spørgsmål",
       "all": "Se alle spørgsmål"
+    },
+    "posted": {
+      "heading": "Nyeste opslåede problemer",
+      "intro": "Rigtige reparationer, der venter på tilbud lige nu. Er du fagperson, kan du sende en pris.",
+      "all": "Se alle opslåede problemer",
+      "yoursTitle": "Har du selv noget, der skal repareres?",
+      "yoursBody": "Beskriv problemet, tilføj billeder, og få tilbud fra godkendte fagfolk. Det er gratis at oprette.",
+      "yoursCta": "Opret dit problem gratis"
     }
   },
   "Services": {
@@ -4614,7 +4622,7 @@
   },
   "OpenTasks": {
     "eyebrow": "Opgaver",
-    "title": "Åbne opgaver",
+    "title": "Opslåede problemer",
     "intro": "Godkendte reparationsopgaver, der venter på tilbud. Er du fagperson eller værksted, kan du sende en pris på opgaver i dit område.",
     "offerCta": "Send tilbud som fagperson",
     "postCta": "Har du selv noget, der skal repareres? Opret en opgave",
