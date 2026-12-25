@@ -3396,7 +3396,7 @@
       "postcodeHint": "Fagfolk ser kun postnummer og by. Din adresse deles først, når du vælger et tilbud.",
       "photos": "Billeder og korte videoer",
       "photosHint": "Op til {photos} billeder og {videos} korte videoer (højst 20 MB hver, 30 MB i alt). Billeder gøres mindre, og stedet, de er taget, fjernes.",
-      "reviewNote": "Vi tjekker alle opgaver, før fagfolk kan se dem, normalt inden for én hverdag. Haster det med vand, gas eller el, så ring straks til en døgnvagt.",
+      "reviewNote": "Vi tjekker alle opgaver, før fagfolk kan se dem, normalt inden for én hverdag. Haster det med vand, gas eller el, så ring straks til en døgnvagt. Når opgaven er godkendt, vises type, enhed, budget, postnummer og by på den offentlige liste over åbne opgaver. Skriv derfor ikke navn eller telefonnummer i feltet med enheden.",
       "submit": "Opret gratis",
       "free": "Gratis",
       "optional": "valgfrit",

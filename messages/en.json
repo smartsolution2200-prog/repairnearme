@@ -3396,7 +3396,7 @@
       "postcodeHint": "Professionals only see the postcode and city. Your address is shared only when you pick an offer.",
       "photos": "Pictures and short videos",
       "photosHint": "Up to {photos} pictures and {videos} short videos (at most 20 MB each, 30 MB in total). Pictures are made smaller and the place they were taken is removed.",
-      "reviewNote": "We check every request before professionals see it, usually within one working day. If water, gas or electricity is an emergency, call a 24-hour service right away.",
+      "reviewNote": "We check every request before professionals see it, usually within one working day. If water, gas or electricity is an emergency, call a 24-hour service right away. Once approved, the type, device, budget, postcode and city are shown on the public list of open requests, so do not write your name or phone number in the device field.",
       "submit": "Post for free",
       "free": "Free",
       "optional": "optional",

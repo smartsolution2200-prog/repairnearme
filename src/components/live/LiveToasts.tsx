@@ -48,19 +48,37 @@ const JOB_TONE: Record<string, Tone> = {
 
 type Snap = Record<string, string>;
 
+/** What this user had seen at the last check in this browser, so changes made while they were away give a notice. */
+const seenKey = (uid: string) => `rnm-seen:${uid}`;
+function loadSeen(uid: string): Snap | null {
+  try {
+    return JSON.parse(localStorage.getItem(seenKey(uid)) ?? "null") as Snap | null;
+  } catch {
+    return null;
+  }
+}
+function saveSeen(uid: string, seen: Snap) {
+  try {
+    localStorage.setItem(seenKey(uid), JSON.stringify(seen));
+  } catch {
+    // storage is optional
+  }
+}
+
 /**
  * Coloured pop-up notices for what happens while the user is on the site:
  * booking status changes and new offers (customer), requests waiting for
  * approval (admin), new requests and offer answers (shops). Built only from
  * rows the user may read (RLS); checks every 20 seconds and on booking
- * changes. The first check sets a baseline, so only new events pop up,
- * except a reminder of requests still waiting for an admin.
+ * changes. What was seen is kept per user in the browser, so changes made
+ * while they were away show on the next visit. The very first check in a
+ * browser sets the baseline and only reminds an admin of waiting requests.
  */
 export default function LiveToasts() {
   const t = useTranslations("Toasts");
   const ts = useTranslations("Jobs.status");
   const [toasts, setToasts] = useState<Toast[]>([]);
-  const snap = useRef<Snap | null>(null);
+  const snap = useRef<{ uid: string; seen: Snap } | null>(null);
 
   const push = useCallback((list: Toast[]) => {
     if (!list.length) return;
@@ -86,6 +104,7 @@ export default function LiveToasts() {
           supabase.from("user_roles").select("role_code").eq("user_id", uid),
           supabase.from("partner_employees").select("partner_id").eq("user_id", uid).eq("active", true),
         ]);
+        if (r.error || e.error) return;
         roles = {
           admin: (r.data ?? []).some((x) => x.role_code === "admin"),
           shops: (e.data ?? []).map((x) => x.partner_id as string),
@@ -93,14 +112,17 @@ export default function LiveToasts() {
       }
       const now: Snap = {};
       const out: Toast[] = [];
-      const first = snap.current === null;
-      const prev = snap.current ?? {};
+      const seen = snap.current?.uid === uid ? snap.current.seen : loadSeen(uid);
+      const first = seen === null;
+      const prev = seen ?? {};
 
       // Customer: own bookings and own repair requests.
       const [jobs, tasks] = await Promise.all([
         supabase.from("repair_jobs").select("id, reference, status").eq("customer_id", uid).order("status_changed_at", { ascending: false }).limit(30),
         supabase.from("repair_tasks").select("id, device_model, status").eq("customer_id", uid).order("created_at", { ascending: false }).limit(20),
       ]);
+      // A failed read must not look like "nothing there": try again at the next check.
+      if (jobs.error || tasks.error) return;
       for (const j of jobs.data ?? []) {
         now[`job:${j.id}`] = j.status as string;
         const was = prev[`job:${j.id}`];
@@ -119,7 +141,8 @@ export default function LiveToasts() {
         }
       }
       if (myTasks.length) {
-        const { data: offers } = await supabase.from("repair_task_offers").select("id, task_id").in("task_id", myTasks.map((x) => x.id)).eq("status", "pending");
+        const { data: offers, error } = await supabase.from("repair_task_offers").select("id, task_id").in("task_id", myTasks.map((x) => x.id)).eq("status", "pending");
+        if (error) return;
         for (const o of offers ?? []) {
           now[`offer:${o.id}`] = "1";
           if (!first && !prev[`offer:${o.id}`]) {
@@ -131,12 +154,13 @@ export default function LiveToasts() {
 
       // Admin: requests waiting for approval.
       if (roles.admin) {
-        const { data: waiting } = await supabase.from("repair_tasks").select("id, device_model").eq("status", "pending_review").limit(50);
+        const { data: waiting, error } = await supabase.from("repair_tasks").select("id, device_model").eq("status", "pending_review").limit(50);
+        if (error) return;
         const list = waiting ?? [];
         for (const w of list) now[`review:${w.id}`] = "1";
         const fresh = list.filter((w) => !prev[`review:${w.id}`]);
         if (first && list.length) {
-          out.push({ id: "review:first", tone: "amber", title: t("reviewWaitingTitle", { count: list.length }), body: t("reviewWaitingBody"), href: "/admin/tasks" });
+          out.push({ id: `reviews:${list.map((w) => w.id as string).sort().join(",")}`, tone: "amber", title: t("reviewWaitingTitle", { count: list.length }), body: t("reviewWaitingBody"), href: "/admin/tasks" });
         } else {
           for (const w of fresh) out.push({ id: `review:${w.id}`, tone: "amber", title: t("reviewNewTitle"), body: w.device_model as string, href: "/admin/tasks" });
         }
@@ -149,6 +173,7 @@ export default function LiveToasts() {
           supabase.from("repair_tasks").select("id, device_model").eq("status", "open").neq("customer_id", uid).order("created_at", { ascending: false }).limit(30),
           supabase.from("repair_task_offers").select("id, status, task_id").in("partner_id", roles.shops).order("id", { ascending: false }).limit(30),
         ]);
+        if (open.error || mine.error) return;
         for (const o of open.data ?? []) {
           now[`open:${o.id}`] = "1";
           if (!first && !prev[`open:${o.id}`]) {
@@ -167,7 +192,8 @@ export default function LiveToasts() {
       }
 
       if (stopped) return;
-      snap.current = now;
+      snap.current = { uid, seen: now };
+      saveSeen(uid, now);
       const inbox = loadInbox(uid);
       const fresh = out.filter((x) => !inbox.some((n) => n.id === x.id));
       saveInbox(uid, [...fresh.map((x) => ({ ...x, at: Date.now(), read: false })), ...inbox]);

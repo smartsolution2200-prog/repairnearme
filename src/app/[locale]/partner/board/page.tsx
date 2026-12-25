@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link, redirect } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
@@ -72,6 +73,7 @@ export default async function BoardPage({ params, searchParams }: PageProps<"/[l
 
 async function Board({ locale, searchParams }: { locale: Locale; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const sp = await searchParams;
+  await connection();
   const now = nowMs();
   const one = (v: unknown) => (typeof v === "string" ? v : "");
   const partnerId = one(sp.id);
