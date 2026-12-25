@@ -781,3 +781,15 @@ _Previous (done):_ commission on completed repairs, model pictures, SMS notices,
 **Tests**: unit tests 160/160; live pages checked after deploy.
 **Remaining**: the owner wants partners to be responsible for their own repairs. The Terms wording for that is on hold, because the technician agreement says the customer's agreement is with the company shown at booking. The owner must choose which one applies.
 **Next task**: align Terms with the partner agreements once the owner decides.
+
+## 2026-12-25: Private technicians are responsible for their own repairs
+
+**Completed** (owner's decision)
+- Terms (da + en): whoever does the repair is responsible for their work and for the device while they have it.
+- Technician agreement, section 2, changed while still a draft: the technician is responsible towards the customer, handles complaints, puts faults right, and covers claims caused by their work.
+- Booking box says who is responsible if a private technician does the repair, and the customer sees that technician's name in the booking (only for people who may see the job).
+
+**Files changed**: supabase/migrations/20270103090000_technician_responsibility.sql, supabase/tests/database/36_technician_responsibility.test.sql, src/app/[locale]/booking/page.tsx, src/components/contracts/AgreementWith.tsx, messages/en.json, messages/da.json.
+**Tests**: tsc and lint clean, unit 160/160, DB test 36 6/6. DB test 33 gives the same result with and without this change on the simplified local database (some checks cannot run there). Not clicked through in a browser.
+**Remaining**: the customer's agreement and payment are still with the booked shop, as shown at booking. The agreements are still closed.
+**Next task**: owner reads the technician agreement in Admin → Contracts before opening it for signing.

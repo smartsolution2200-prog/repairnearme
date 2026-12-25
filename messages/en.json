@@ -868,6 +868,7 @@
         {
           "heading": "Warranty and complaints",
           "body": [
+            "Whoever does the repair is responsible for their work, and for your device while they have it. That is the shop, or the private technician who has taken the job. You see the technician's name in your booking.",
             "Any warranty on the repair is given by the shop. Your statutory rights as a consumer under Danish law always apply and are not limited by these terms. If something is wrong, contact the shop or report a problem from your booking, and RepairNearMe will follow up."
           ]
         },
@@ -1688,7 +1689,8 @@
     "lateBadge": "Late",
     "lateCount": "{count, plural, one {# job is late} other {# jobs are late}}",
     "lateNoRules": "No time limits are set, so no job is shown as late.",
-    "lateSetRules": "Set the limits in Settings"
+    "lateSetRules": "Set the limits in Settings",
+    "privateTechnician": "{name}, a private technician, does this repair and is responsible for the work."
   },
   "Booking": {
     "title": "Book a repair",
@@ -4129,7 +4131,8 @@
     "agreement": {
       "heading": "Your agreement is with {shop}",
       "body": "{shop} does the repair and is responsible for it, also if something has to be put right later. RepairNearMe, run by {company}, only arranges the booking.",
-      "own": "{shop} is run by {company}, the company behind RepairNearMe. It does the repair and is responsible for it."
+      "own": "{shop} is run by {company}, the company behind RepairNearMe. It does the repair and is responsible for it.",
+      "technician": "If a private technician does the repair, the technician is responsible for their own work. You see the technician's name in your booking when they have the job."
     },
     "pdf": {
       "signedHeading": "Signature",

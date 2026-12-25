@@ -868,6 +868,7 @@
         {
           "heading": "Garanti og reklamation",
           "body": [
+            "Den, der udfører reparationen, er ansvarlig for sit arbejde og for din enhed, så længe de har den. Det er værkstedet eller den private tekniker, der har fået opgaven. Du kan se teknikerens navn i din booking.",
             "En eventuel garanti på reparationen gives af værkstedet. Dine lovbestemte rettigheder som forbruger efter dansk ret gælder altid og begrænses ikke af disse vilkår. Er noget galt, så kontakt værkstedet eller meld et problem fra din booking, så følger RepairNearMe op."
           ]
         },
@@ -1688,7 +1689,8 @@
     "lateBadge": "Forsinket",
     "lateCount": "{count, plural, one {# opgave er forsinket} other {# opgaver er forsinkede}}",
     "lateNoRules": "Der er ikke sat tidsgrænser, så ingen opgaver vises som forsinkede.",
-    "lateSetRules": "Sæt grænserne under Indstillinger"
+    "lateSetRules": "Sæt grænserne under Indstillinger",
+    "privateTechnician": "{name}, som er privat tekniker, udfører reparationen og er ansvarlig for arbejdet."
   },
   "Booking": {
     "title": "Book en reparation",
@@ -4129,7 +4131,8 @@
     "agreement": {
       "heading": "Din aftale er med {shop}",
       "body": "{shop} udfører reparationen og har ansvaret for den, også hvis noget skal rettes senere. RepairNearMe, som drives af {company}, formidler kun bookingen.",
-      "own": "{shop} drives af {company}, virksomheden bag RepairNearMe. Den udfører reparationen og har ansvaret for den."
+      "own": "{shop} drives af {company}, virksomheden bag RepairNearMe. Den udfører reparationen og har ansvaret for den.",
+      "technician": "Hvis en privat tekniker udfører reparationen, er teknikeren ansvarlig for sit eget arbejde. Du kan se teknikerens navn i din booking, når teknikeren har fået opgaven."
     },
     "pdf": {
       "signedHeading": "Underskrift",
