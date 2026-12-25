@@ -132,7 +132,7 @@ export default async function LocaleLayout({
                 aria-label={t("homeLink")}
                 className="mr-auto flex min-h-11 items-center gap-2 font-display text-lg font-bold max-[359px]:text-base sm:text-xl tracking-tight text-ink xl:mr-0 xl:gap-3 xl:text-[1.65rem]"
               >
-                <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-xl xl:h-12 xl:w-12 xl:rounded-2xl bg-primary text-white shadow-[0_6px_14px_-6px_rgba(229,25,95,0.55)]">
+                <span aria-hidden="true" className="flex h-9 w-9 items-center max-[379px]:hidden justify-center rounded-xl xl:h-12 xl:w-12 xl:rounded-2xl bg-primary text-white shadow-[0_6px_14px_-6px_rgba(229,25,95,0.55)]">
                   <Icon name="wrench" className="h-5 w-5 xl:h-7 xl:w-7" />
                 </span>
                 <span>
