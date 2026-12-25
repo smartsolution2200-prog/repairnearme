@@ -54,8 +54,8 @@ test("validateTask reports each bad field", () => {
 test("mediaProblem limits the number, type and size of files", () => {
   const f = (type, mb = 1) => ({ type, size: mb * 1024 * 1024 });
   assert.equal(mediaProblem([]), null);
-  assert.equal(mediaProblem([...Array(8).fill(f("image/jpeg")), f("video/mp4", 10), f("video/quicktime", 10)]), null);
-  assert.equal(mediaProblem(Array(9).fill(f("image/jpeg"))), "photos");
+  assert.equal(mediaProblem([...Array(15).fill(f("image/jpeg", 0.5)), f("video/mp4", 10), f("video/quicktime", 10)]), null);
+  assert.equal(mediaProblem(Array(16).fill(f("image/jpeg"))), "photos");
   assert.equal(mediaProblem(Array(3).fill(f("video/mp4"))), "videos");
   assert.equal(mediaProblem([f("video/mp4", 21)]), "tooLarge");
   assert.equal(mediaProblem([f("video/mp4", 18), f("video/mp4", 18)]), "tooLarge");

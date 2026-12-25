@@ -3356,7 +3356,10 @@
       "city": "City",
       "urgency": "How urgent is it?",
       "preferredDate": "Preferred date",
-      "sending": "Sending…"
+      "sending": "Sending…",
+      "addPhotos": "Add pictures",
+      "addPhotosHelp": "Tap to choose or take pictures, or drag them here. You can choose several at once.",
+      "photoCount": "{n} of {max} pictures added"
     },
     "errors": {
       "field": {
@@ -3373,7 +3376,7 @@
         "detailRequired": "Fill in this field.",
         "detailInvalid": "Check this field."
       },
-      "photos": "You can add at most 8 pictures.",
+      "photos": "You can add at most {photos} pictures.",
       "tooMany": "You already have 5 tasks waiting or open. Pick an offer or cancel a task first.",
       "contact": "Write your name and a phone number the professional can call.",
       "offerGone": "That offer is no longer open. Please choose another.",
