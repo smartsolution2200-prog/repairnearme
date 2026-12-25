@@ -2750,7 +2750,7 @@
   "AdminPrices": {
     "backToAdmin": "Back to admin",
     "title": "Standard prices",
-    "intro": "The standard price list. Every new shop starts with these prices, and shops can still change their own. Change prices one by one or many at once, and push them to shops.",
+    "intro": "The standard price list. New shops start with these prices for the phone and computer repairs they choose, and shops can still change their own. Change prices one by one or many at once, and push them to shops.",
     "all": "All",
     "filterTitle": "Choose prices",
     "deviceType": "Device type",
