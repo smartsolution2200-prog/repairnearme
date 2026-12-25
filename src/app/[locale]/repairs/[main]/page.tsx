@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { pageAddress } from "@/lib/seo";
 import { toLocale } from "@/lib/auth/redirects";
 import { getMainCategories } from "@/lib/catalogue";
 import CategoryPicture from "@/components/site/CategoryPicture";
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = toLocale(raw);
   const t = await getTranslations({ locale, namespace: "Repairs" });
   const main = (await getMainCategories(locale))?.find((m) => m.slug === slug);
-  return main ? { title: t("mainTitle", { name: main.name }), description: t("mainDescription", { name: main.name, description: main.description }) } : { title: t("title") };
+  return main ? { title: t("mainTitle", { name: main.name }), description: t("mainDescription", { name: main.name, description: main.description }), ...pageAddress(locale, `/repairs/${main.slug}`) } : { title: t("title"), robots: { index: false } };
 }
 
 // The categories live in the database; one placeholder lets the page shell be built.

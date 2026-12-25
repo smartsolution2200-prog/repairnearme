@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
-import { getMainCategories } from "@/lib/catalogue";
-import { siteBaseUrl } from "@/lib/site";
+import { getMainCategories, searchPartners } from "@/lib/catalogue";
+import { SITE, siteBaseUrl } from "@/lib/site";
 
 // Public pages only. Account, partner, admin and booking pages are left out.
 const PAGES = [
@@ -14,7 +14,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // The category pages follow the database; without it the fixed pages are still listed.
   const mains = (await getMainCategories(routing.defaultLocale)) ?? [];
   const repairs = mains.flatMap((m) => [`/repairs/${m.slug}`, ...m.subs.map((c) => `/repairs/${m.slug}/${c.slug}`)]);
-  return [...PAGES, ...repairs].flatMap((path) =>
+  // Approved shops in the whole country (the widest distance covers it).
+  const shops = (await searchPartners(SITE.launchCity.lat, SITE.launchCity.lng, Math.max(...SITE.partnerServiceRadiiKm))) ?? [];
+  return [...PAGES, ...repairs, ...shops.map((p) => `/repair-shop?id=${p.id}`)].flatMap((path) =>
     routing.locales.map((locale) => ({
       url: `${base}/${locale}${path}`,
       changeFrequency: path === "" || path === "/find-repair" ? ("daily" as const) : ("monthly" as const),

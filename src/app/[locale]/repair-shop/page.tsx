@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
+import { pageAddress } from "@/lib/seo";
 import { toLocale } from "@/lib/auth/redirects";
 import { getBrands, getAllCategories, getModelImages, getOffers, getPartnerProfile, getPriceList, getRatings, getReviews, type PriceListRow } from "@/lib/catalogue";
 import Image from "next/image";
@@ -17,10 +18,14 @@ import { createPublicClient } from "@/lib/supabase/public";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const CARD = "flex flex-col gap-3 rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-5";
 
-export async function generateMetadata({ params }: PageProps<"/[locale]/repair-shop">): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: PageProps<"/[locale]/repair-shop">): Promise<Metadata> {
   const locale = toLocale((await params).locale);
   const t = await getTranslations({ locale, namespace: "Shop" });
-  return { title: t("title") };
+  const raw = (await searchParams).id;
+  const id = typeof raw === "string" ? raw.toLowerCase() : "";
+  const shop = UUID.test(id) ? await getPartnerProfile(id) : null;
+  if (!shop || shop === "missing") return { title: t("title"), robots: { index: false } };
+  return { title: shop.name, description: t("metaDescription", { name: shop.name, city: shop.city ?? "" }), ...pageAddress(locale, `/repair-shop?id=${id}`) };
 }
 
 export default async function RepairShopPage({ params, searchParams }: PageProps<"/[locale]/repair-shop">) {

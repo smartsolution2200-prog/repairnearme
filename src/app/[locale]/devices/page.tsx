@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
+import { pageAddress } from "@/lib/seo";
 import { toLocale } from "@/lib/auth/redirects";
 import { getModelImages } from "@/lib/catalogue";
 import { DeviceCards, getDeviceGroups } from "@/components/site/DeviceCards";
@@ -15,7 +16,7 @@ import Icon from "@/components/site/Icon";
 export async function generateMetadata({ params }: PageProps<"/[locale]/devices">): Promise<Metadata> {
   const locale = toLocale((await params).locale);
   const t = await getTranslations({ locale, namespace: "Devices" });
-  return { title: t("title"), description: t("intro") };
+  return { title: t("title"), description: t("intro"), ...pageAddress(locale, "/devices") };
 }
 
 export default async function DevicesPage({ params, searchParams }: PageProps<"/[locale]/devices">) {

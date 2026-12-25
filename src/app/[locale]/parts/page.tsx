@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
+import { isPartsShopPublished } from "@/lib/site-settings";
+import { pageAddress } from "@/lib/seo";
 import { toLocale } from "@/lib/auth/redirects";
 import { formatKr } from "@/lib/partners/services";
 import { createClient } from "@/lib/supabase/server";
@@ -19,8 +21,10 @@ import Icon from "@/components/site/Icon";
 // an admin has connected MobileSentrix and switched the shop on.
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/parts">): Promise<Metadata> {
-  const t = await getTranslations({ locale: toLocale((await params).locale), namespace: "Parts" });
-  return { title: t("title"), description: t("intro") };
+  const locale = toLocale((await params).locale);
+  const t = await getTranslations({ locale, namespace: "Parts" });
+  // Search engines wait until the shop is open.
+  return { title: t("title"), description: t("intro"), ...pageAddress(locale, "/parts"), ...((await isPartsShopPublished()) ? {} : { robots: { index: false } }) };
 }
 
 export default async function PartsPage({ params, searchParams }: PageProps<"/[locale]/parts">) {

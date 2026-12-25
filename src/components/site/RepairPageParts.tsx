@@ -1,14 +1,19 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { structuredData } from "@/lib/seo";
+import { siteBaseUrl } from "@/lib/site";
 import type { Locale } from "@/i18n/routing";
 
 /** The trail above a category page: All repairs / Plumbing / Blocked drain. */
 export async function Crumbs({ locale, trail }: { locale: Locale; trail: { href: string; name: string }[] }) {
   const t = await getTranslations({ locale, namespace: "Repairs" });
+  const steps = [{ href: "/repairs", name: t("all") }, ...trail];
+  const list = steps.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: `${siteBaseUrl()}/${locale}${c.href}` }));
   return (
     <nav aria-label={t("trail")}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData({ "@type": "BreadcrumbList", itemListElement: list }) }} />
       <ol className="flex flex-wrap items-center gap-2 text-sm">
-        {[{ href: "/repairs", name: t("all") }, ...trail].map((c, i, all) => (
+        {steps.map((c, i, all) => (
           <li key={c.href} className="flex items-center gap-2">
             {i === all.length - 1 ? <span aria-current="page" className="text-muted">{c.name}</span> : <><Link href={c.href} className="link">{c.name}</Link><span aria-hidden="true">/</span></>}
           </li>

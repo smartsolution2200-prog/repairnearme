@@ -53,7 +53,6 @@ export async function generateMetadata({
     metadataBase: new URL(base),
     title: { default: t("title"), template: `%s | RepairNearMe` },
     description: t("description"),
-    alternates: { languages: { da: "/da", en: "/en", "x-default": "/da" } },
     openGraph: { type: "website", siteName: "RepairNearMe", locale: locale === "da" ? "da_DK" : "en_GB", title: t("title"), description: t("description") },
   };
 }
