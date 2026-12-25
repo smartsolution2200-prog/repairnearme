@@ -9,6 +9,8 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
 
 ## Completed work
 
+- 2026-12-25: The repair request form says what is shown on the public list of open requests (`Tasks.form.reviewNote`, both languages). Text only.
+
 - 2026-12-25: Notices no longer get lost while a user is away. The bell only noticed changes made while the site was open; the admin reminder came once per browser. Now the last seen state is kept per user in the browser, so changes since the last visit show on the next one. The first visit in a new browser only sets the starting point. A failed read is tried again instead of counting as "nothing there". Also: the shop board no longer logs a `Date.now()` error. Files: `src/components/live/LiveToasts.tsx`, `src/app/[locale]/partner/board/page.tsx`. No migration. Tests: typecheck, lint, 170 unit tests, build; in a browser as admin, customer and shop with changes made between visits (shown once, not again).
 
 - 2026-12-25: The header fits narrow phones again. The new notice bell pushed the menu button off the screen below 380 px; there the pink logo square is now hidden and the name stays. File: `src/app/[locale]/layout.tsx`. No migration. Tests: typecheck, lint, build; browser at 320 to 430 px: no sideways scroll, the menu opens inside the screen.
