@@ -833,3 +833,11 @@ _Previous (done):_ commission on completed repairs, model pictures, SMS notices,
 **Tests**: DB test 40 15/15, 39 6/6, 31 19/19, 34 9/9; unit 170/170, tsc, lint, build. Checkout and the admin setting clicked through in a browser on a local copy (Denmark, private in Germany, company in Germany). DB test 29 stops on the local copy (it still expects delivery without an active carrier).
 **Remaining**: no real payment tested. The limit only knows the webshop's own sales; the EU rule covers the whole company, so the owner should lower it if there are other EU sales. Above the limit the owner needs One Stop Shop and each country's VAT rate, which is not built.
 **Next task**: deploy (migrations first, then build), then one real test order.
+
+## 2026-12-25: Webshop link in the main menu
+
+**Completed**: "Reservedele" / "Spare parts" is now a link of its own in the top menu and the phone menu while the webshop is open (it was hidden at the bottom of the "Reparationer" menu). Two links have shorter texts on wide screens so everything fits.
+**Files changed**: src/components/site/MainNav.tsx, messages/da.json, messages/en.json.
+**Tests**: tsc, lint, unit 170/170, build. Browser at 1280, 1440 and phone width in both languages, signed out, as admin and as shop: nothing overlaps, and the phone link opens the shop.
+**Remaining**: deploy (no migration).
+**Next task**: one real webshop order.
