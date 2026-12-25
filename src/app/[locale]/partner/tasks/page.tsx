@@ -63,12 +63,13 @@ async function ShopTasks({ locale, searchParams }: { locale: Locale; searchParam
   const canOffer = membership.role !== "technician";
 
   const supabase = await createClient();
-  const [me, matches, tasks, mine] = await Promise.all([
+  const [me, matches, tasks, mine, areas] = await Promise.all([
     supabase.from("partners").select("offers_dropoff, offers_pickup, offers_home_visit").eq("id", partnerId).maybeSingle(),
     // This professional's own list: their repairs, ways of working and area.
     supabase.rpc("partner_open_tasks", { p_partner_id: partnerId }),
     supabase.from("repair_tasks").select(TASK_SELECT).order("created_at", { ascending: false }).limit(300),
     supabase.from("repair_task_offers").select("id, task_id, amount_ore, note, status, created_at").eq("partner_id", partnerId).order("id", { ascending: false }).limit(300),
+    supabase.from("service_areas").select("partner_id", { count: "exact", head: true }).eq("partner_id", partnerId).eq("active", true),
   ]);
   if (tasks.error) console.error("shop tasks load failed", tasks.error.code);
   if (matches.error) console.error("matching requests load failed", matches.error.code);
@@ -97,6 +98,12 @@ async function ShopTasks({ locale, searchParams }: { locale: Locale; searchParam
       <section aria-labelledby="open-heading" className="flex flex-col gap-4">
         <h2 id="open-heading" className="text-xl font-semibold">{t("openTasks", { n: open.length })}</h2>
         {open.length === 0 ? <p className="surface-muted text-muted">{t("noOpenTasks")}</p> : null}
+        {!areas.error && areas.count === 0 ? (
+          <p className="alert-warning">
+            {t("noAreaWarning")}{" "}
+            <Link href={{ pathname: "/partner/settings", query: { id: partnerId } }} className="link">{t("matchArea")}</Link>
+          </p>
+        ) : null}
         <p className="text-sm text-muted">
           {t("matchNote")}{" "}
           <Link href={{ pathname: "/partner/services", query: { id: partnerId } }} className="link">{t("matchServices")}</Link>{" · "}

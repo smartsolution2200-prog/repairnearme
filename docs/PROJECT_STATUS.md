@@ -859,3 +859,9 @@ _Previous (done):_ commission on completed repairs, model pictures, SMS notices,
 - Tests: npm test (0 failures), typecheck and lint clean, build ok; Playwright with fake Supabase: desktop dropdown, mobile menu (no sideways scroll at 390 px), link to /how-it-works#tasks, signed-out /partner/tasks redirects to login.
 - Remaining: signed-in shop redirect not tried against a real database.
 - Next: owner tests the menu live after deploy.
+
+## 2026-12-25: Approved requests visible and reaching shops
+- Cause found on live (read-only): the approved iPhone request was pickup only, and ITSMARTSOLUTIONS has no service area; the shop-distance rule only counted for drop-off, so no shop matched.
+- Completed: migration 20270110090000_task_match_shop_distance (shop without a service area also matches pickup/home-visit requests within task_match_km of its shop); warning on /partner/tasks when no service area is set; public board /tasks/open (only category, device, budget, postcode/city, dates; no customer data, description or photos; read server-side with the service key) linked from the Opgaver menu and sitemap; /admin/tasks opens on "open" when nothing waits for approval.
+- Tests: matching function on local Postgres 16 + PostGIS (near pickup without area: match; far: no; area set elsewhere: no; inside area: yes). npm test 0 failures, typecheck/lint clean, build ok, Playwright /da/tasks/open at 1280 and 390 px (no sideways scroll).
+- Remaining: the existing request's match e-mail was already claimed (notified_at), so shops won't get an e-mail for it; they see it on /partner/tasks and /tasks/open.

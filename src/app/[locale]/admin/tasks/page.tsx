@@ -39,12 +39,15 @@ async function AdminTasks({ locale, searchParams }: { locale: Locale; searchPara
   await requireArea("admin", locale);
   const t = await getTranslations({ locale, namespace: "Tasks" });
   const sp = await searchParams;
-  const filter: Filter = FILTERS.includes(sp.show as Filter) ? (sp.show as Filter) : "pending_review";
 
   const supabase = await createClient();
   const { data, error } = await supabase.from("repair_tasks").select(TASK_SELECT).order("created_at", { ascending: false }).limit(300);
   if (error) console.error("admin tasks load failed", error.code);
   const all = (data ?? []) as unknown as TaskRow[];
+  // With nothing waiting for approval, open on the approved (open) requests instead of an empty list.
+  const filter: Filter = FILTERS.includes(sp.show as Filter)
+    ? (sp.show as Filter)
+    : all.some((r) => r.status === "pending_review") ? "pending_review" : "open";
   const shown = all.filter((r) => filter === "all" || r.status === filter);
   const offers = shown.length
     ? (((await supabase.from("repair_task_offers").select("id, task_id, amount_ore, note, status, partner:partners(display_name)")

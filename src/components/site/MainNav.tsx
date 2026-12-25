@@ -151,10 +151,11 @@ function CategoriesMenu({ categories, repairs }: { categories: NavCategory[]; re
   );
 }
 
-type TaskKey = "taskPost" | "taskMine" | "taskFind" | "taskHow";
-const TASK_LINKS: { href: "/tasks" | "/partner/tasks" | "/how-it-works"; hash?: string; key: TaskKey; icon: "plus" | "list" | "search" | "check" }[] = [
+type TaskKey = "taskPost" | "taskMine" | "taskOpen" | "taskFind" | "taskHow";
+const TASK_LINKS: { href: "/tasks" | "/tasks/open" | "/partner/tasks" | "/how-it-works"; hash?: string; key: TaskKey; icon: "plus" | "list" | "board" | "search" | "check" }[] = [
   { href: "/tasks", hash: "post-heading", key: "taskPost", icon: "plus" },
   { href: "/tasks", hash: "mine-heading", key: "taskMine", icon: "list" },
+  { href: "/tasks/open", key: "taskOpen", icon: "board" },
   { href: "/partner/tasks", key: "taskFind", icon: "search" },
   { href: "/how-it-works", hash: "tasks", key: "taskHow", icon: "check" },
 ];
