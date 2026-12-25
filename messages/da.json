@@ -319,7 +319,8 @@
       "mapHeadingPlain": "Godkendte fagfolk på kortet",
       "ctaPost": "Opret reparation – GRATIS",
       "ctaFind": "Find fagfolk",
-      "ctaJoin": "Bliv partner"
+      "ctaJoin": "Bliv partner",
+      "tilesLabel": "Reparationskategorier"
     },
     "categories": {
       "heading": "Hvad skal repareres?",
@@ -2204,7 +2205,8 @@
     "noAuthorisation": "Nej",
     "keywords": "Søgeord",
     "keywordsHint": "Adskil med komma. Bruges i søgningen.",
-    "deviceRepair": "Vis i prislister og booking for mobil og computer"
+    "deviceRepair": "Vis i prislister og booking for mobil og computer",
+    "categoryPicturesLink": "Skift kategoribillederne"
   },
   "AdminServiceAreas": {
     "title": "Serviceområder",
@@ -4445,5 +4447,25 @@
     "matchBody": "En kunde søger hjælp til {category} ({area}).\n\nSe opgaven, og send dit tilbud gratis:\n{url}\n\nDu får denne e-mail, fordi din virksomhed er partner på RepairNearMe. Dine fag og dit område kan ændres i partnerområdet.",
     "offerSubject": "Du har fået et tilbud: {title}",
     "offerBody": "En fagperson har sendt dig et tilbud på {title}.\n\nSe prisen, og sammenlign dine tilbud her:\n{url}\n\nDu vælger selv. Intet er bestilt, før du siger ja."
+  },
+  "AdminCategoryPictures": {
+    "title": "Kategoribilleder",
+    "back": "Tilbage til kategorier",
+    "shortcut": "Skift billederne",
+    "intro": "Vælg dit eget billede til hver kategori. Det gemmes med det samme og vises på forsiden og kategorisiderne.",
+    "choose": "Vælg billede",
+    "replace": "Skift billede",
+    "remove": "Brug ikonet",
+    "removeFor": "Fjern billedet af {name}, og brug ikonet",
+    "working": "Gemmer…",
+    "saved": "Gemt. Det er på hjemmesiden nu.",
+    "removed": "Ikonet er tilbage.",
+    "hint": "JPEG, PNG eller WebP. Kvadratiske billeder er bedst, fordi kanterne skæres af. Store billeder gøres mindre for dig. Brug kun billeder, du har ret til at bruge, for eksempel dine egne fotos.",
+    "errors": {
+      "imageMissing": "Vælg et billede først.",
+      "imageType": "Filen skal være et JPEG-, PNG- eller WebP-billede.",
+      "imageSize": "Billedet er for stort. Prøv et andet.",
+      "generic": "Billedet kunne ikke gemmes. Prøv igen."
+    }
   }
 }

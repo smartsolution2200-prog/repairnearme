@@ -9,7 +9,9 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
 
 ## Completed work
 
-- 2026-12-25: Fix: a new professional in another trade no longer gets all phone repairs and standard prices (found at deploy). Standard prices come with the repairs ticked in the application; "send to all shops" only reaches shops that offer the repair. Existing shops unchanged. Migration `20270105090000_default_prices_by_trade`. Tests: pgTAP 28, 30 and 37, with a filled standard price list.
+- 2026-12-25: Own pictures for the main categories (owner). Admin > Category pictures (`/admin/category-pictures`, also from the home page and Admin > Catalogue): choose, change or remove; saved at once, made smaller in the browser. Shown on the home page, `/repairs` and the category pages; no picture = the icon. The home page tiles now have names and open their category. Migration `20270106090000_category_pictures` (column `image_path`, public bucket `category-images`, admin-only writes). Apply it before building the web image. No new dependencies. Tests: pgTAP 38 6/6 and 37 35/35, npm test 164/164, typecheck, lint, build, browser run (upload, refuse a text file, home page, links, phone, visitor refused, remove).
+
+- 2026-12-25: Fix: a new professional in another trade no longer gets all phone repairs and standard prices (found at deploy). Standard prices come with the repairs ticked in the application; "send to all shops" only reaches shops that offer the repair. Existing shops unchanged. Migration `20270105090000_default_prices_by_trade`. Live on the store PC (6731552). Tests: pgTAP 28, 30 and 37, with a filled standard price list.
 
 - 2026-12-25: All repair categories (owner; plan approved, commission stays 10%). Live on the store PC 2026-12-25 (3993f9c, PR 74):
   - 20 main categories, 149 repairs in the database, editable in Admin > Catalogue. Pages `/repairs`, `/repairs/<main>`, `/repairs/<main>/<repair>`, in the sitemap. New home page, menu, footer, search by trade ("VVS 8000"), Danish and English texts.

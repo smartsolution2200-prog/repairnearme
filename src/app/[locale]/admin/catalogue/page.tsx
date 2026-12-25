@@ -120,6 +120,7 @@ async function AdminCatalogue({ locale, searchParams }: { locale: Locale; search
       </p>
       <h1 className="page-title">{t("title")}</h1>
       <p className="text-muted">{t("intro")}</p>
+      <p><Link href="/admin/category-pictures" className="font-semibold text-primary underline">{t("categoryPicturesLink")}</Link></p>
       <p><Link href="/admin/models" className="font-semibold text-primary underline">{t("modelPicturesLink")}</Link></p>
       {notice ? <FormMessage tone="success">{t(`notices.${notice}`)}</FormMessage> : null}
       {problem || error ? <FormMessage tone="error">{t(`errors.${problem ?? "generic"}`)}</FormMessage> : null}

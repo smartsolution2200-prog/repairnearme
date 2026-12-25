@@ -15,6 +15,11 @@ export function modelImagePath(modelId: string, type: keyof typeof MODEL_IMAGE_T
   return `models/${modelId}-${now.toString(36)}.${MODEL_IMAGE_TYPES[type]}`;
 }
 
+/** "categories/<category id>-<time>.<ext>", for the main categories' pictures. */
+export function categoryImagePath(id: string, type: keyof typeof MODEL_IMAGE_TYPES, now = Date.now()): string {
+  return `categories/${id}-${now.toString(36)}.${MODEL_IMAGE_TYPES[type]}`;
+}
+
 /** The file really is a JPEG, PNG or WebP picture (checks the first bytes, not only the name). */
 export function looksLikeImage(bytes: Uint8Array, type: string): boolean {
   const b = (i: number) => bytes[i] ?? -1;

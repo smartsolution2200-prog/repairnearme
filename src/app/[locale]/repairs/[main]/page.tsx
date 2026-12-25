@@ -5,8 +5,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { toLocale } from "@/lib/auth/redirects";
 import { getMainCategories } from "@/lib/catalogue";
-import { toneFor } from "@/lib/category-colors";
-import Icon, { iconName } from "@/components/site/Icon";
+import CategoryPicture from "@/components/site/CategoryPicture";
+import Icon from "@/components/site/Icon";
 import { Crumbs, RepairActions, RepairHow } from "@/components/site/RepairPageParts";
 
 type Props = PageProps<"/[locale]/repairs/[main]">;
@@ -43,15 +43,12 @@ async function Content({ params }: { params: Props["params"] }) {
   if (!mains) return <p className="alert-warning">{t("unavailable")}</p>;
   const main = mains.find((m) => m.slug === slug);
   if (!main) notFound();
-  const tone = toneFor(main.slug);
   return (
     <>
       <Crumbs locale={locale} trail={[{ href: `/repairs/${main.slug}`, name: main.name }]} />
       <header className="flex flex-col gap-4">
         <h1 className="flex items-center gap-4 page-title hyphens-auto break-words">
-          <span aria-hidden="true" className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl ${tone.soft} ${tone.icon}`}>
-            <Icon name={iconName(main.icon)} className="h-8 w-8" />
-          </span>
+          <CategoryPicture slug={main.slug} icon={main.icon} image={main.image} className="h-14 w-14 rounded-2xl sm:h-20 sm:w-20" iconClass="h-8 w-8" />
           {main.name}
         </h1>
         <p className="max-w-2xl text-lg text-muted">{main.description} {t("mainLead")}</p>

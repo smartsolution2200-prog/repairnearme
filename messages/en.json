@@ -319,7 +319,8 @@
       "mapHeadingPlain": "Approved professionals on the map",
       "ctaPost": "Post a Repair Request – FREE",
       "ctaFind": "Find Repair Professionals",
-      "ctaJoin": "Join as a Professional"
+      "ctaJoin": "Join as a Professional",
+      "tilesLabel": "Repair categories"
     },
     "categories": {
       "heading": "What needs fixing?",
@@ -2204,7 +2205,8 @@
     "noAuthorisation": "No",
     "keywords": "Search words",
     "keywordsHint": "Separate with commas. Used in the search.",
-    "deviceRepair": "Show in phone and computer price lists and booking"
+    "deviceRepair": "Show in phone and computer price lists and booking",
+    "categoryPicturesLink": "Change the category pictures"
   },
   "AdminServiceAreas": {
     "title": "Service areas",
@@ -4445,5 +4447,25 @@
     "matchBody": "A customer needs help with {category} ({area}).\n\nSee the request and send your offer for free:\n{url}\n\nYou get this email because your business is a partner on RepairNearMe. You can change your trades and area in the partner area.",
     "offerSubject": "You have an offer: {title}",
     "offerBody": "A professional has sent you an offer for {title}.\n\nSee the price and compare your offers here:\n{url}\n\nYou decide. Nothing is booked until you say yes."
+  },
+  "AdminCategoryPictures": {
+    "title": "Category pictures",
+    "back": "Back to categories",
+    "shortcut": "Change the pictures",
+    "intro": "Choose your own picture for each category. It is saved at once and shown on the home page and the category pages.",
+    "choose": "Choose picture",
+    "replace": "Change picture",
+    "remove": "Use the icon",
+    "removeFor": "Remove the picture of {name} and use the icon",
+    "working": "Saving…",
+    "saved": "Saved. It is on the website now.",
+    "removed": "The icon is back.",
+    "hint": "JPEG, PNG or WebP. Square pictures look best, because the edges are cut off. Large pictures are made smaller for you. Use only pictures you have the right to use, such as your own photos.",
+    "errors": {
+      "imageMissing": "Choose a picture first.",
+      "imageType": "The file must be a JPEG, PNG or WebP picture.",
+      "imageSize": "The picture is too big. Try another one.",
+      "generic": "The picture could not be saved. Try again."
+    }
   }
 }

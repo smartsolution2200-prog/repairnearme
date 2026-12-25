@@ -3,6 +3,7 @@
 import { type ChangeEvent, type FormEvent, startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { FormMessage } from "@/components/auth/FormParts";
+import { shrinkImage } from "@/lib/shrink-image";
 import { type PostTaskState, postTask } from "@/lib/tasks/actions";
 import {
   type BudgetType, type DetailField, type FormKind, type MediaProblem, type TaskField,
@@ -16,27 +17,6 @@ export type RequestMain = Item & { formKind: FormKind; subs: Item[] };
 const LABEL = "text-sm font-semibold";
 /** Longest side of a picture after shrinking; clear enough to judge a repair. */
 const MAX_SIDE = 2000;
-
-/**
- * Makes a picture smaller before it is sent. This also removes the hidden data
- * phones put in pictures, such as the exact place it was taken.
- */
-async function shrink(file: File): Promise<File> {
-  if (!file.type.startsWith("image/")) return file;
-  try {
-    const bitmap = await createImageBitmap(file);
-    const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.round(bitmap.width * scale);
-    canvas.height = Math.round(bitmap.height * scale);
-    canvas.getContext("2d")?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-    bitmap.close();
-    const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, "image/jpeg", 0.85));
-    return blob ? new File([blob], "photo.jpg", { type: "image/jpeg" }) : file;
-  } catch {
-    return file;
-  }
-}
 
 /** The repair request form. The questions follow the chosen category. */
 export default function RequestForm({ mains, brands, main: givenMain, category: givenCategory, today }: {
@@ -75,7 +55,7 @@ export default function RequestForm({ mains, brands, main: givenMain, category: 
     input.value = ""; // the same file can be picked again after removing it
     if (!chosen.length) return;
     setPreparing(true);
-    const all = [...files, ...(await Promise.all(chosen.map(shrink)))];
+    const all = [...files, ...(await Promise.all(chosen.map((f) => shrinkImage(f, MAX_SIDE))))];
     setPreparing(false);
     const problem = mediaProblem(all);
     setFileError(problem);
