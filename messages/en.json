@@ -297,7 +297,8 @@
     "mobilepay": "Pay with MobilePay",
     "shop": "Physical shop",
     "becomeTechnician": "Become a technician (electronics)",
-    "app": "Get the app"
+    "app": "Get the app",
+    "photoCredits": "Photo credits"
   },
   "Home": {
     "hero": {
@@ -1088,6 +1089,17 @@
         }
       ],
       "back": "To the front page"
+    },
+    "photoCredits": {
+      "title": "Photo credits",
+      "intro": "Some device pictures on RepairNearMe are photos shared under free licences. Here are the photographers, the licences and where each photo comes from.",
+      "empty": "No credited photos yet.",
+      "model": "Device",
+      "author": "Photo",
+      "license": "Licence",
+      "source": "Source",
+      "open": "Open source page",
+      "failed": "The list cannot be loaded right now. Please try again shortly."
     }
   },
   "Search": {
