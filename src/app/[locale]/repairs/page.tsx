@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { pageAddress } from "@/lib/seo";
 import { toLocale } from "@/lib/auth/redirects";
 import { getMainCategories } from "@/lib/catalogue";
 import CategoryPicture from "@/components/site/CategoryPicture";
@@ -9,7 +10,7 @@ import { RepairHow } from "@/components/site/RepairPageParts";
 export async function generateMetadata({ params }: PageProps<"/[locale]/repairs">): Promise<Metadata> {
   const locale = toLocale((await params).locale);
   const t = await getTranslations({ locale, namespace: "Repairs" });
-  return { title: t("title"), description: t("intro") };
+  return { title: t("title"), description: t("intro"), ...pageAddress(locale, "/repairs") };
 }
 
 /** Every main category with its repairs. */

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link, redirect } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
+import { pageAddress } from "@/lib/seo";
 import { toLocale } from "@/lib/auth/redirects";
 import { getUserAccess } from "@/lib/auth/access";
 import { createClient } from "@/lib/supabase/server";
@@ -14,7 +15,7 @@ import LiveRefresh from "@/components/live/LiveRefresh";
 export async function generateMetadata({ params }: PageProps<"/[locale]/track">): Promise<Metadata> {
   const locale = toLocale((await params).locale);
   const t = await getTranslations({ locale, namespace: "Pages.track" });
-  return { title: t("title"), description: t("intro") };
+  return { title: t("title"), description: t("intro"), ...pageAddress(locale, "/track") };
 }
 
 export default async function TrackPage({ params, searchParams }: PageProps<"/[locale]/track">) {

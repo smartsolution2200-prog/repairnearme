@@ -4,6 +4,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
+import { pageAddress } from "@/lib/seo";
 import { toLocale } from "@/lib/auth/redirects";
 import { getUserAccess } from "@/lib/auth/access";
 import { createClient } from "@/lib/supabase/server";
@@ -25,7 +26,7 @@ type Offer = { id: number; task_id: string; partner_id: string; amount_ore: numb
 export async function generateMetadata({ params }: PageProps<"/[locale]/tasks">): Promise<Metadata> {
   const locale = toLocale((await params).locale);
   const t = await getTranslations({ locale, namespace: "Tasks" });
-  return { title: t("title"), description: t("intro") };
+  return { title: t("title"), description: t("intro"), ...pageAddress(locale, "/tasks") };
 }
 
 export default async function TasksPage({ params, searchParams }: PageProps<"/[locale]/tasks">) {

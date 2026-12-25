@@ -1381,6 +1381,7 @@
     }
   },
   "Shop": {
+    "metaDescription": "Se {name} i {city}: reparationer, priser, åbningstider og anmeldelser. Book på RepairNearMe.",
     "title": "Reparationsbutik",
     "loading": "Henter reparationsbutikken…",
     "back": "Tilbage til søgningen",

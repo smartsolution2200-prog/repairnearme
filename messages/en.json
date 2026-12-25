@@ -1381,6 +1381,7 @@
     }
   },
   "Shop": {
+    "metaDescription": "See {name} in {city}: repairs, prices, opening hours and reviews. Book on RepairNearMe.",
     "title": "Repair shop",
     "loading": "Loading the repair shop…",
     "back": "Back to the search",

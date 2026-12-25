@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { pageAddress } from "@/lib/seo";
 import { toLocale } from "@/lib/auth/redirects";
 import { SITE } from "@/lib/site";
 
@@ -15,6 +16,11 @@ export type InfoKey =
   | "faq"
   | "about";
 
+const INFO_PATH: Record<InfoKey, string> = {
+  howItWorks: "/how-it-works", business: "/business", becomePartner: "/become-partner", track: "/track",
+  privacy: "/privacy", cookies: "/cookies", terms: "/terms", faq: "/faq", about: "/about",
+};
+
 const CTA_CLASS =
   "inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-6 font-semibold text-primary-foreground hover:bg-primary-hover";
 
@@ -27,7 +33,7 @@ export async function infoPageMetadata(
 ): Promise<Metadata> {
   const locale = toLocale((await params).locale);
   const t = await getTranslations({ locale, namespace: `Pages.${key}` });
-  return { title: t("title"), description: t("intro") };
+  return { title: t("title"), description: t("intro"), ...pageAddress(locale, INFO_PATH[key]) };
 }
 
 /**

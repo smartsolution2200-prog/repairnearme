@@ -1,8 +1,10 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getSiteSettings, isPartsShopPublished } from "@/lib/site-settings";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
+import { pageAddress, structuredData } from "@/lib/seo";
 import { toLocale } from "@/lib/auth/redirects";
 import { getCategories, getFeaturedPartners, getLatestReviews, getMainCategories, getModels } from "@/lib/catalogue";
 import { DeviceCards, getDeviceGroups } from "@/components/site/DeviceCards";
@@ -11,7 +13,7 @@ import CategoryPicture from "@/components/site/CategoryPicture";
 import { getUserAccess } from "@/lib/auth/access";
 import CategoryGrid from "@/components/site/CategoryGrid";
 import ShopMap from "@/components/search/ShopMap";
-import { SITE, showShopCount } from "@/lib/site";
+import { SITE, showShopCount, siteBaseUrl } from "@/lib/site";
 
 // Homepage (spec section 10). Only real data is shown: brands, categories
 // and partners come from the database. No invented providers, prices,
@@ -19,6 +21,28 @@ import { SITE, showShopCount } from "@/lib/site";
 
 const section = "mx-auto w-full max-w-7xl px-4 sm:px-6";
 const ctaSecondary = "btn-outline";
+
+export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
+  return pageAddress(toLocale((await params).locale), ""); // title and text come from the layout
+}
+
+/** Who is behind the site, for search engines. Only facts that are also on the page. */
+function Organisation({ locale }: { locale: Locale }) {
+  const base = siteBaseUrl();
+  const { company } = SITE;
+  return (
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData({
+      "@graph": [
+        { "@type": "WebSite", "@id": `${base}/#website`, name: "RepairNearMe", url: `${base}/${locale}`, inLanguage: locale, publisher: { "@id": `${base}/#organization` } },
+        {
+          "@type": "Organization", "@id": `${base}/#organization`, name: "RepairNearMe", legalName: company.name, url: base, vatID: `DK${company.cvr}`,
+          email: SITE.contactEmail, telephone: `+45 ${company.phone}`,
+          address: { "@type": "PostalAddress", streetAddress: company.street, postalCode: company.postcode, addressLocality: company.city, addressCountry: "DK" },
+        },
+      ],
+    }) }} />
+  );
+}
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const locale = toLocale((await params).locale);
@@ -29,6 +53,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   return (
     <div className="flex flex-col gap-20 pb-20 sm:gap-28">
+      <Organisation locale={locale} />
       {/* 1. Hero card: headline, two actions, quick search, device visual */}
       <section aria-labelledby="hero-heading" className={`${section} pt-4 sm:pt-6`}>
         <div className="relative grid grid-cols-1 gap-10 overflow-hidden rounded-card bg-background px-5 py-10 [&>*]:min-w-0 sm:px-10 sm:py-14 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-12 lg:px-14">

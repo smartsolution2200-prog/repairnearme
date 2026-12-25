@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
+import { pageAddress } from "@/lib/seo";
 import { toLocale } from "@/lib/auth/redirects";
 import { getUserAccess } from "@/lib/auth/access";
 import { createClient } from "@/lib/supabase/server";
@@ -16,7 +17,7 @@ import Icon from "@/components/site/Icon";
 export async function generateMetadata({ params }: PageProps<"/[locale]/become-technician">): Promise<Metadata> {
   const locale = toLocale((await params).locale);
   const t = await getTranslations({ locale, namespace: "TechnicianApply" });
-  return { title: t("title"), description: t("intro"), alternates: { languages: { da: "/da/become-technician", en: "/en/become-technician" } } };
+  return { title: t("title"), description: t("intro"), ...pageAddress(locale, "/become-technician") };
 }
 
 const STEPS = ["apply", "interview", "trial", "approved"] as const;
