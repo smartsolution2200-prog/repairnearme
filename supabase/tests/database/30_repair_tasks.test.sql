@@ -22,6 +22,12 @@ insert into public.partner_employees (partner_id, user_id, role) values
   ('aa000000-0000-0000-0000-0000000000aa', 'a4000000-0000-0000-0000-000000000004', 'technician'),
   ('ac000000-0000-0000-0000-0000000000cc', 'a7000000-0000-0000-0000-000000000007', 'owner');
 
+-- Requests reach only professionals that offer the repair (matching is tested in 37).
+update public.partners set offers_dropoff = true where cvr in ('39400001', '39400002', '39400003');
+insert into public.partner_services (partner_id, category_id)
+select p.id, c.id from public.partners p, public.service_categories c
+ where p.cvr in ('39400001', '39400002', '39400003') and c.slug = 'screen-replacement';
+
 create temp table ids (k text primary key, v text);
 grant all on ids to authenticated, anon;
 

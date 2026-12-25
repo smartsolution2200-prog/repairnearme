@@ -7,8 +7,11 @@ import type { Locale } from "@/i18n/routing";
 import { toLocale } from "@/lib/auth/redirects";
 import { getUserAccess } from "@/lib/auth/access";
 import { createClient } from "@/lib/supabase/server";
-import { getBrands, getCategories } from "@/lib/catalogue";
+import { getBrands, getMainCategories } from "@/lib/catalogue";
 import { oreToInput } from "@/lib/partners/services";
+import { FormMessage } from "@/components/auth/FormParts";
+import { AUTHORISATION_BADGE, AUTHORISATIONS, type AuthorisationRow } from "@/lib/partners/authorisations";
+import { saveAuthorisations } from "@/lib/partners/authorisation-actions";
 import ServicesForm from "@/components/partners/ServicesForm";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -62,15 +65,17 @@ async function Services({
   const t = await getTranslations({ locale, namespace: "Partners.services" });
   const tm = await getTranslations({ locale, namespace: "Partners.modelPrices" });
   const supabase = await createClient();
-  const [categories, brands, services, partnerBrands] = await Promise.all([
-    getCategories(locale),
+  const [groups, brands, services, partnerBrands, numbers] = await Promise.all([
+    getMainCategories(locale),
     getBrands(locale),
     supabase
       .from("partner_services")
       .select("active, price_from_ore, category:service_categories(slug)")
       .eq("partner_id", partnerId),
     supabase.from("partner_brands").select("brand:brands(slug)").eq("partner_id", partnerId),
+    supabase.from("partner_authorisations").select("partner_id, kind, number, status").eq("partner_id", partnerId),
   ]);
+  const auth = (await searchParams).auth;
 
   const header = (
     <header className="flex flex-col gap-2">
@@ -92,7 +97,7 @@ async function Services({
     </header>
   );
 
-  if (!categories || !brands || services.error || partnerBrands.error) {
+  if (!groups || !brands || services.error || partnerBrands.error) {
     console.error("partner services load failed", services.error?.code, partnerBrands.error?.code);
     return (
       <>
@@ -127,12 +132,50 @@ async function Services({
       <ServicesForm
         partnerId={partnerId}
         canEdit={canEdit}
-        categories={categories}
+        groups={groups.map((g) => ({ slug: g.slug, name: g.name, subs: g.subs.map(({ slug, name }) => ({ slug, name })) }))}
         brands={brands}
         offered={offered}
         prices={prices}
         chosenBrands={chosenBrands}
       />
+      <Authorisations locale={locale} partnerId={partnerId} canEdit={canEdit} rows={(numbers.data ?? []) as AuthorisationRow[]}
+        needed={new Set(groups.flatMap((g) => g.subs).filter((c) => offered.includes(c.slug)).map((c) => c.authorisation))}
+        notice={auth === "saved" || auth === "error" ? auth : null} />
     </>
+  );
+}
+
+/** Authorisation numbers for work that needs one; an admin checks them before offers can be sent. */
+async function Authorisations({ locale, partnerId, canEdit, rows, needed, notice }: {
+  locale: Locale; partnerId: string; canEdit: boolean; rows: AuthorisationRow[]; needed: Set<string | null>; notice: "saved" | "error" | null;
+}) {
+  const t = await getTranslations({ locale, namespace: "Partners.authorisations" });
+  const tt = await getTranslations({ locale, namespace: "Tasks" });
+  return (
+    <section id="authorisations" aria-labelledby="authorisations-heading" className="surface flex flex-col gap-4">
+      <h2 id="authorisations-heading" className="text-lg font-semibold">{t("heading")}</h2>
+      <p className="text-sm text-muted">{t("intro")}</p>
+      {notice ? <FormMessage tone={notice === "saved" ? "success" : "error"}>{t(notice)}</FormMessage> : null}
+      <form action={saveAuthorisations} className="flex flex-col gap-4">
+        <input type="hidden" name="locale" value={locale} />
+        <input type="hidden" name="partnerId" value={partnerId} />
+        <fieldset disabled={!canEdit} className="flex flex-col gap-4">
+          {AUTHORISATIONS.map((kind) => {
+            const row = rows.find((r) => r.kind === kind);
+            return (
+              <div key={kind} className="flex flex-col gap-1.5">
+                <label htmlFor={`auth-${kind}`} className="flex flex-wrap items-center gap-2 text-sm font-semibold">
+                  {tt(`authorisation.${kind}`)}
+                  {row ? <span className={AUTHORISATION_BADGE[row.status]}>{t(`status.${row.status}`)}</span>
+                    : needed.has(kind) ? <span className="badge-warning">{t("needed")}</span> : null}
+                </label>
+                <input id={`auth-${kind}`} name={`auth-${kind}`} maxLength={60} defaultValue={row?.number ?? ""} placeholder={t("placeholder")} className="field" />
+              </div>
+            );
+          })}
+        </fieldset>
+        {canEdit ? <button type="submit" className="btn-outline self-start">{t("save")}</button> : null}
+      </form>
+    </section>
   );
 }

@@ -6,7 +6,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { toLocale } from "@/lib/auth/redirects";
-import { getBrands, getCategories, getModelImages, getOffers, getPartnerProfile, getPriceList, getRatings, getReviews, type PriceListRow } from "@/lib/catalogue";
+import { getBrands, getAllCategories, getModelImages, getOffers, getPartnerProfile, getPriceList, getRatings, getReviews, type PriceListRow } from "@/lib/catalogue";
 import Image from "next/image";
 import Stars from "@/components/reviews/Stars";
 import { formatKr } from "@/lib/partners/services";
@@ -56,7 +56,7 @@ async function Shop({
   const [profile, offers, categories, brands, ratings, reviews, priceList, images, online] = await Promise.all([
     getPartnerProfile(id),
     getOffers([id]),
-    getCategories(locale),
+    getAllCategories(locale),
     getBrands(locale),
     getRatings([id]),
     getReviews(id),
@@ -87,6 +87,8 @@ async function Shop({
   const categoryNames = new Map((categories ?? []).map((c) => [c.slug, c.name]));
   const brandNames = new Map((brands ?? []).map((b) => [b.slug, b.name]));
   const repairs = (offer?.categories ?? []).filter((s) => categoryNames.has(s));
+  // Only device repairs are booked straight from the shop; other work starts with a request.
+  const bookable = (categories ?? []).some((c) => c.deviceRepair && repairs.includes(c.slug));
   const brandList = (offer?.brands ?? []).map((b) => brandNames.get(b)).filter((b): b is string => !!b);
   const place = [profile.street, [profile.postcode, profile.city].filter(Boolean).join(" ")]
     .filter(Boolean)
@@ -236,7 +238,7 @@ async function Shop({
         <h2 id="shop-book-heading" className="text-lg font-semibold">
           {t("bookHeading")}
         </h2>
-        {repairs.length && (profile.offersDropoff || profile.offersPickup || profile.offersHomeVisit) ? (
+        {bookable && (profile.offersDropoff || profile.offersPickup || profile.offersHomeVisit) ? (
           <>
             <p>{t("bookIntro")}</p>
             <p>
@@ -248,6 +250,11 @@ async function Shop({
               </Link>
             </p>
             <p className="text-sm text-muted">{t(online.data === true ? "paymentOnline" : "paymentNotYet")}</p>
+          </>
+        ) : repairs.length ? (
+          <>
+            <p>{t("requestIntro")}</p>
+            <p><Link href={{ pathname: "/tasks", query: { category: repairs[0] } }} className="btn-primary">{t("requestButton")}</Link></p>
           </>
         ) : (
           <p>{t("notBookable")}</p>

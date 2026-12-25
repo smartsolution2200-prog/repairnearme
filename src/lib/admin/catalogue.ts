@@ -37,6 +37,20 @@ export function readCatalogueItem(get: (k: string) => unknown): CatalogueInput {
 }
 
 /** Same limits as the database: names 1-120 characters, a slug, a whole sort number. */
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
+/** The extra answers for a repair category: main category, authorisation and search words. */
+export function readCategoryExtras(get: (k: string) => unknown): { main_id: string; authorisation: string | null; keywords: string } | null {
+  const main = String(get("mainId") ?? "");
+  if (!UUID.test(main)) return null;
+  const auth = String(get("authorisation") ?? "");
+  return {
+    main_id: main,
+    authorisation: ["el", "vvs", "kloak", "koel"].includes(auth) ? auth : null,
+    keywords: text(get("keywords"), 500).slice(0, 500),
+  };
+}
+
 export function catalogueProblem(c: CatalogueInput, needSlug: boolean): CatalogueProblem | null {
   if (!c.nameDa || c.nameDa.length > 120) return "nameDa";
   if (!c.nameEn || c.nameEn.length > 120) return "nameEn";

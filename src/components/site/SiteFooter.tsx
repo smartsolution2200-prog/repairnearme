@@ -48,6 +48,7 @@ export default async function SiteFooter({ locale }: { locale: Locale }) {
         <nav aria-labelledby="footer-site-heading">
           <h2 id="footer-site-heading" className="text-sm font-semibold text-white">{t("siteHeading")}</h2>
           <ul className="mt-2">
+            <li><Link href="/repairs" className={linkClass}>{nav("allRepairs")}</Link></li>
             {NAV_ITEMS.map(({ href, key }) => (
               <li key={key}>
                 <Link href={href} className={linkClass}>{nav(key)}</Link>

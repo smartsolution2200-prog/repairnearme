@@ -1,7 +1,7 @@
 {
   "Metadata": {
-    "title": "RepairNearMe – One network. Many experts. Your repair.",
-    "description": "Electronics repair in Copenhagen by approved repair shops and technicians. See the price incl. VAT and book your repair with RepairNearMe."
+    "title": "RepairNearMe – Any Repair. Any Problem. Find the Right Professional.",
+    "description": "Post your repair for free, add pictures and a budget, and get offers from local professionals across Denmark. Phones, plumbing, electrical, appliances, cars, home, garden and more."
   },
   "Layout": {
     "skipToContent": "Skip to main content",
@@ -112,8 +112,8 @@
         "intro": "You can follow every step of your repair here on your account, and you get an e-mail when something changes.",
         "steps": [
           {
-            "title": "Choose a shop",
-            "body": "Find your device and compare shops, prices and reviews near you."
+            "title": "Post or find",
+            "body": "Post your repair for free and get offers, or find a professional near you."
           },
           {
             "title": "Book and pay safely",
@@ -248,22 +248,22 @@
     "label": "Main",
     "menu": "Menu",
     "home": "Home",
-    "findRepair": "Find a repair",
+    "findRepair": "Find professionals",
     "howItWorks": "How it works",
     "business": "Business repairs",
-    "becomePartner": "Become a partner",
+    "becomePartner": "Join as a professional",
     "track": "Track my repair",
-    "tasks": "Repair tasks",
+    "tasks": "Get offers",
     "categories": "Repairs",
     "allDevices": "All devices",
     "parts": "Spare parts",
-    "devicesHeading": "Devices",
-    "repairsHeading": "Repair types",
-    "allRepairs": "All repairs"
+    "devicesHeading": "Phone and computer prices",
+    "repairsHeading": "All repairs",
+    "allRepairs": "See all categories"
   },
   "Footer": {
-    "tagline": "One network. Many experts. Your repair.",
-    "role": "RepairNearMe is a marketplace. Repairs are carried out by independent repair partners.",
+    "tagline": "Any repair. Any problem. Find the right professional.",
+    "role": "RepairNearMe is a marketplace. Repairs are carried out by independent professionals.",
     "siteHeading": "RepairNearMe",
     "legalHeading": "Legal",
     "contactHeading": "Contact",
@@ -284,14 +284,14 @@
     "contact": "Contact",
     "mobilepay": "Pay with MobilePay",
     "shop": "Physical shop",
-    "becomeTechnician": "Become a technician"
+    "becomeTechnician": "Become a technician (electronics)"
   },
   "Home": {
     "hero": {
-      "eyebrow": "Electronics repair in Copenhagen",
+      "eyebrow": "Free to post · All of Denmark",
       "title": "Find it. Fix it. Get it back.",
       "intro": "Compare approved local repair shops, see their prices incl. VAT before you book, and follow your repair step by step until your device is back.",
-      "searchLabel": "Find a repair near you",
+      "searchLabel": "Search for a repair",
       "inputLabel": "Where are you?",
       "inputPlaceholder": "e.g. 2200 København N",
       "submit": "Search",
@@ -304,23 +304,27 @@
       "mapCentre": "Copenhagen city centre",
       "mapNote": "Live from our list of approved shops. Tap a pin to open the shop and its prices.",
       "mapEmpty": "Approved shops appear here as soon as they are approved.",
-      "titleLead": "One network. Many experts.",
-      "titleAccent": "Your repair.",
-      "lead": "One place to find approved repair shops and technicians in Copenhagen. See the price incl. VAT and book in minutes.",
+      "titleLead": "Any Repair. Any Problem.",
+      "titleAccent": "Find the Right Professional.",
+      "lead": "Post your repair problem for free, upload pictures, set your budget and receive offers from local professionals across Denmark.",
       "ctaPrimary": "Choose your device",
       "ctaSecondary": "Find a shop near you",
-      "quickLabel": "Search model, repair or postcode",
-      "quickPlaceholder": "e.g. iPhone 13 screen 2200",
-      "chipShops": "{count, plural, one {# approved shop} other {# approved shops}}",
-      "chipShopsNone": "Approved local shops",
-      "chipPrice": "See the price before you book",
+      "quickLabel": "Search by repair, trade or place",
+      "quickPlaceholder": "e.g. plumber 8000 or iPhone 13 screen",
+      "chipShops": "{count, plural, one {# approved professional} other {# approved professionals}}",
+      "chipShopsNone": "Approved local professionals",
+      "chipPrice": "You know the price before you say yes",
       "chipPriceSub": "Incl. VAT",
       "ctaParts": "Find spare parts",
-      "mapHeadingPlain": "Approved shops on the map"
+      "mapHeadingPlain": "Approved professionals on the map",
+      "ctaPost": "Post a Repair Request – FREE",
+      "ctaFind": "Find Repair Professionals",
+      "ctaJoin": "Join as a Professional"
     },
     "categories": {
-      "heading": "What's wrong?",
-      "intro": "Pick the problem to see approved shops that fix it and their prices."
+      "heading": "What needs fixing?",
+      "intro": "Pick a category and get offers from professionals in your area.",
+      "all": "See all repairs"
     },
     "services": {
       "heading": "Four ways to get it repaired",
@@ -340,16 +344,16 @@
       "more": "Read more about how it works",
       "steps": [
         {
-          "title": "Choose device and repair",
-          "body": "Find your model and see approved shops and prices incl. VAT."
+          "title": "Describe the problem",
+          "body": "Pick a category, add pictures and your budget. It is free."
         },
         {
-          "title": "Book and approve the price",
-          "body": "Pick a time and a shop. No extra work without your OK."
+          "title": "Get and compare offers",
+          "body": "Professionals in your area send their price. You pick the one you like."
         },
         {
-          "title": "Track and collect",
-          "body": "Follow the status in your booking and collect your device when it is ready."
+          "title": "Book and follow along",
+          "body": "Follow the repair step by step. No extra work without your yes."
         }
       ]
     },
@@ -369,9 +373,9 @@
       "stars": "{rating} out of 5 stars"
     },
     "partner": {
-      "heading": "Become a repair partner",
-      "body": "Run a repair shop or work as a mobile technician in Copenhagen? Get found by new customers and manage bookings, prices, messages and status updates in one dashboard.",
-      "cta": "Become a partner"
+      "heading": "Are you a professional?",
+      "body": "Electrician, plumber, mechanic, carpenter, locksmith, bike repairer or anyone else who fixes things? Get requests in your trade and your area. Signing up and sending offers is free.",
+      "cta": "Join as a professional"
     },
     "protection": {
       "heading": "The RepairNearMe promise",
@@ -468,7 +472,7 @@
       "label": "Why RepairNearMe",
       "prices": {
         "title": "Prices incl. VAT",
-        "body": "See the price before you book."
+        "body": "You see the price before you say yes."
       },
       "approval": {
         "title": "Your approval first",
@@ -487,14 +491,14 @@
       }
     },
     "devices": {
-      "heading": "Which device needs fixing?",
+      "heading": "Phone or computer? See fixed prices",
       "all": "See all devices",
       "popularHeading": "Popular repairs",
       "popularItem": "{device} {repair}"
     },
     "nearby": {
-      "heading": "Repair shops near you",
-      "intro": "Every shop on the map has been reviewed and approved. Tap a shop to see prices and book."
+      "heading": "Professionals near you",
+      "intro": "Everyone on the map has been reviewed and approved. Tap one to see more."
     },
     "brands": {
       "heading": "Popular brands",
@@ -554,10 +558,10 @@
     "heading": "Your repair in seven steps",
     "journey": [
       {
-        "title": "Find a repair",
-        "body": "Search by device or by address and postcode, and see approved repair shops near you.",
-        "href": "/find-repair",
-        "link": "Find a repair"
+        "title": "Post or find",
+        "body": "Post your repair for free and get offers, or search for approved professionals near you.",
+        "href": "/tasks",
+        "link": "Post for free"
       },
       {
         "title": "Compare real prices and part quality",
@@ -595,24 +599,24 @@
   "Pages": {
     "howItWorks": {
       "title": "How it works",
-      "intro": "RepairNearMe connects you with local repair shops and technicians. Here is what happens from search to a working device.",
+      "intro": "RepairNearMe connects you with local professionals for every kind of repair. Here is what happens from request to finished repair.",
       "sections": [
         {
-          "heading": "Who repairs my device?",
+          "heading": "Who does the repair?",
           "body": [
-            "Repairs are carried out by independent repair shops that RepairNearMe has reviewed and approved before they are shown. RepairNearMe runs the marketplace: search, booking, messages and tracking."
+            "Repairs are carried out by independent professionals that RepairNearMe has reviewed and approved before they are shown. RepairNearMe runs the marketplace: requests, search, booking, messages and tracking."
           ]
         },
         {
-          "heading": "1. Find and compare",
+          "heading": "1. Post or find",
           "body": [
-            "Search by device or by address and postcode. Each shop shows its prices in Danish kroner incl. VAT, the part options it offers, its opening hours and how you can hand in your device."
+            "Post your repair for free with pictures and a budget, and get offers from professionals in your area. Or search by repair and postcode yourself. For phones and computers you can see fixed prices incl. VAT right away."
           ]
         },
         {
-          "heading": "2. Book",
+          "heading": "2. Pick and book",
           "body": [
-            "Choose your device and repair, see the price and check out in one go. With a fixed price you can pay straight away with MobilePay; the shop then confirms your booking. Repairs without a fixed price are free to book: the shop sends you a price first. You get a booking number at once."
+            "Compare the offers and pick one: the repair is then booked at that price. For devices with a fixed price you can book and pay with MobilePay straight away. You get a booking number."
           ]
         },
         {
@@ -642,7 +646,7 @@
         {
           "heading": "7. Collection and delivery",
           "body": [
-            "Today you hand in and collect your device at the shop, or book a home visit or collection where the shop itself offers it. A RepairNearMe courier service is planned but not available yet."
+            "Depending on the job, the professional comes to you, you hand it in at the workshop, or it is collected and returned where the professional offers that."
           ]
         },
         {
@@ -668,7 +672,7 @@
     },
     "business": {
       "title": "Business repairs",
-      "intro": "Repairs for companies, schools and organisations in Copenhagen.",
+      "intro": "Repairs for companies, schools and organisations.",
       "notice": "Company accounts are open: register your company, invite employees, keep a list of company devices and follow the company's repairs. Approval workflows, several locations and monthly invoices are not available yet.",
       "sections": [
         {
@@ -696,32 +700,32 @@
       "back": "Back to the homepage"
     },
     "becomePartner": {
-      "title": "Become a repair partner",
-      "intro": "For repair shops and mobile technicians in Copenhagen.",
+      "title": "Join as a professional",
+      "intro": "For everyone who fixes things: electrical, plumbing, cars, appliances, home, garden, bikes, furniture, electronics and more. All over Denmark.",
       "notice": "Applications are open. Create an account or log in, then fill in the form. It takes about five minutes.",
       "sections": [
         {
           "heading": "Why join",
           "body": [
-            "Get found by customers near you, receive bookings with the device and problem described up front, and manage jobs, prices, messages and status updates in one dashboard."
+            "Get requests in your own trades and area. The customer has described the problem, often with pictures and a budget. Send offers for free and manage bookings, messages and status in one place."
           ]
         },
         {
           "heading": "What you need",
           "body": [
-            "Your company name and CVR number, your shop address, contact details and opening hours, the repairs you offer and your prices incl. VAT. If you offer several part qualities, you list each one with its own name and price."
+            "Your company name and CVR number, address and contact details, your trades and how far you travel. For electrical, plumbing, sewer and refrigerant work we also need your authorisation number."
           ]
         },
         {
           "heading": "How it works",
           "body": [
-            "Create an account and apply. RepairNearMe reviews every application before your shop is shown to customers. When you are approved, you set up your prices, service options and service area, and start receiving bookings."
+            "Create an account and apply. RepairNearMe reviews every application. Once you are approved and have signed the agreement, you get an email each time a request matches you."
           ]
         },
         {
           "heading": "Payment and fees",
           "body": [
-            "Customers pay you directly. RepairNearMe charges a commission on completed repairs and invoices it monthly. We tell you the current rate before your shop goes live, and your statement is always visible in your dashboard."
+            "Customers pay you directly. RepairNearMe charges a commission on completed repairs and invoices it monthly. Your statement is always visible in your dashboard."
           ]
         }
       ],
@@ -762,6 +766,7 @@
           "body": [
             "When you create an account: your email address, your password (stored only in scrambled form), your name if you give it, and your preferred language.",
             "When you book a repair: your name, phone number, the device and problem, your address if you choose a home visit or collection, your messages with the shop, photos or videos the shop adds, prices you approve, payment status recorded by the shop, and any review or support case you write.",
+            "When you post a repair request: the description, your answers, pictures and videos, budget, postcode, city and preferred time.",
             "For company accounts: the company's details, its employees' email addresses and its device list.",
             "When you use the site: the technical data needed to keep you logged in and to run the site securely, such as your IP address in server logs."
           ]
@@ -775,7 +780,8 @@
         {
           "heading": "Who sees your booking",
           "body": [
-            "The shop you book sees the booking details it needs to carry out the repair: your name, phone number, device, problem and, if needed, your address. RepairNearMe administrators can see bookings to provide support."
+            "The shop you book sees the booking details it needs to carry out the repair: your name, phone number, device, problem and, if needed, your address. RepairNearMe administrators can see bookings to provide support.",
+            "If you post a repair request, approved professionals with the right trade in your area can see the description, pictures, videos, budget, postcode and city, but not your name, phone number or address. Only the one you pick gets those."
           ]
         },
         {
@@ -838,13 +844,13 @@
         {
           "heading": "Our role",
           "body": [
-            "RepairNearMe is run by ITSMARTSOLUTIONS (CVR 39832860, Thorsgade 2 kl., 2200 Copenhagen N), tel. 52 52 95 93, {email}. RepairNearMe is a marketplace. We connect customers with independent repair shops. The repair contract is between you and the shop you choose, and the shop carries out the repair."
+            "RepairNearMe is run by ITSMARTSOLUTIONS (CVR 39832860, Thorsgade 2 kl., 2200 Copenhagen N), tel. 52 52 95 93, {email}. RepairNearMe is a marketplace. We connect customers with independent professionals and repair shops for every kind of repair. The repair contract is between you and the one you choose, and they carry out the repair. In these terms \"the shop\" means the professional or business you choose."
           ]
         },
         {
           "heading": "Bookings",
           "body": [
-            "A booking is a request to the shop. It is confirmed when the shop accepts it. The shop may decline a request, for example if it cannot do the repair."
+            "A booking is a request to the shop and is confirmed when the shop accepts it. If you post a repair request and pick an offer, the repair is booked at the offered price right away. Posting a request is free, and you do not have to pick an offer."
           ]
         },
         {
@@ -895,19 +901,19 @@
         {
           "heading": "What is RepairNearMe?",
           "body": [
-            "RepairNearMe is a marketplace where you find approved repair shops nearby, compare prices and book a repair. The repair itself is done by the shop."
+            "RepairNearMe is a marketplace for every kind of repair. Post your repair for free and get offers from approved professionals, or search yourself. The repair is done by the professional you pick."
           ]
         },
         {
-          "heading": "How do I find a shop?",
+          "heading": "How do I find a professional?",
           "body": [
-            "Choose your device or search by model, repair or postcode. You see nearby shops with prices incl. VAT, distance and the ways they can help you."
+            "Post your repair and professionals in your area send you their price. You can also search by repair, trade or postcode."
           ]
         },
         {
           "heading": "What does a repair cost?",
           "body": [
-            "Each shop sets its own prices, and you see the price incl. VAT before you book. If the price changes once the shop has seen your device, the repair only continues after you approve the new price."
+            "Posting a repair is free. Each professional sets their own price, and you see it incl. VAT before you say yes. If the price changes, the repair only continues after you approve the new one."
           ]
         },
         {
@@ -935,9 +941,9 @@
           ]
         },
         {
-          "heading": "Can you collect my device, or can I post it?",
+          "heading": "Will the professional come to me?",
           "body": [
-            "Some shops come to you or collect and return themselves."
+            "Yes, when the job needs it. You choose whether it can be done at your place, at the workshop, or collected and returned."
           ]
         },
         {
@@ -947,9 +953,9 @@
           ]
         },
         {
-          "heading": "I own a repair shop. Can I become a partner?",
+          "heading": "I am a professional. Can I join?",
           "body": [
-            "Yes. Apply under \"Become a partner\". We review every shop before it is shown to customers."
+            "Yes, every trade can join and signing up is free. Apply under \"Join as a professional\". We review everyone before customers can see them."
           ]
         }
       ],
@@ -957,13 +963,13 @@
     },
     "about": {
       "title": "About RepairNearMe and contact",
-      "intro": "RepairNearMe makes it easy to get phones, tablets and other electronics repaired at an approved shop near you. We start in Copenhagen.",
+      "intro": "RepairNearMe makes it easy to find the right professional for any repair: electronics, home, car, garden, furniture and more. All over Denmark.",
       "back": "Go to the homepage",
       "sections": [
         {
           "heading": "Our aim",
           "body": [
-            "Getting your device fixed should be easier than buying a new one: clear prices incl. VAT, approved shops and a repair you can follow all the way."
+            "Getting things fixed should be easier than buying new: clear prices incl. VAT, approved professionals and a repair you can follow all the way."
           ]
         },
         {
@@ -1002,12 +1008,12 @@
     }
   },
   "Search": {
-    "title": "Find a repair",
-    "intro": "Search for approved repair partners near an address, a postcode or your current location.",
+    "title": "Find repair professionals",
+    "intro": "Search by repair, trade and place anywhere in Denmark.",
     "loading": "Loading search…",
     "formLabel": "Search for repair partners",
-    "inputLabel": "Address or postcode",
-    "inputPlaceholder": "e.g. Nørrebrogade 1 or 2200",
+    "inputLabel": "Repair, address or postcode",
+    "inputPlaceholder": "e.g. plumber 8000 or Nørrebrogade 1",
     "radiusLabel": "Distance",
     "radiusOption": "Within {km} km",
     "servicesLegend": "Service options",
@@ -1031,8 +1037,8 @@
     "searchUnavailable": "The search is not available right now. Please try again in a moment.",
     "resultCount": "{count, plural, =0 {No repair partners} one {# repair partner} other {# repair partners}} within {km} km of {place}",
     "distance": "{km} km away",
-    "empty": "There are no approved repair partners in this area yet. Try a larger distance. We are approving our first partners in Copenhagen.",
-    "emptyPartner": "Are you a repair shop? Become a partner",
+    "empty": "There are no approved professionals for this in the area yet. Try a larger distance, or post your repair so new professionals see it too.",
+    "emptyPartner": "Are you a professional? Join us",
     "categoryLabel": "Repair",
     "allCategories": "All repairs",
     "brandLabel": "Brand",
@@ -1043,19 +1049,23 @@
     "filtered": "Showing only partners who listed {names}.",
     "rating": "{average} out of 5 ({count, plural, one {# review} other {# reviews}})",
     "noReviews": "No reviews yet",
-    "deviceLabel": "Device model",
+    "deviceLabel": "Model (phone, computer)",
     "devicePlaceholder": "e.g. iPhone 11",
     "cityCentre": "central Copenhagen",
     "deviceUnknown": "We don't know the model \"{device}\" yet, so these shops are not filtered by model.",
     "modelPrices": "Prices for {model}",
     "seeAllPrices": "See all prices",
     "mapLabel": "Map of the repair shops found",
-    "openInGoogleMaps": "Open in Google Maps"
+    "openInGoogleMaps": "Open in Google Maps",
+    "allIn": "Everything in {name}",
+    "postHeading": "Want offers?",
+    "postBody": "Post your repair for free and let professionals send you their price.",
+    "postCta": "Post for free"
   },
   "Partners": {
     "apply": {
-      "title": "Apply to become a repair partner",
-      "intro": "Tell us about your repair business. We review every application before your shop is shown to customers.",
+      "title": "Join as a professional",
+      "intro": "Tell us about your business, your trades and your area. It is free. We review every application before customers can see you.",
       "loading": "Loading…",
       "alreadyPending": "Your application for {name} is waiting for review. We will contact you when it has been reviewed.",
       "toPartnerArea": "Go to the partner area",
@@ -1063,15 +1073,15 @@
       "groups": {
         "company": "Company",
         "contact": "Contact person",
-        "address": "Shop address",
-        "services": "Services you offer"
+        "address": "Business address",
+        "services": "How you work"
       },
       "fields": {
         "legalName": "Company name (legal)",
-        "displayName": "Shop name shown to customers",
+        "displayName": "Name customers see",
         "cvr": "CVR number",
         "website": "Website",
-        "description": "About your shop",
+        "description": "About your business",
         "contactName": "Name",
         "email": "Email",
         "phone": "Phone",
@@ -1087,9 +1097,9 @@
         "services": "Choose at least one."
       },
       "services": {
-        "dropoff": "Customers drop off the device at the shop",
-        "pickup": "Pickup and delivery",
-        "homeVisit": "Repair at the customer's home"
+        "dropoff": "Customers come to my workshop",
+        "pickup": "I collect and return",
+        "homeVisit": "I come to the customer"
       },
       "fieldErrors": {
         "required": "Fill in this field.",
@@ -1100,7 +1110,8 @@
         "websiteInvalid": "Enter a valid web address.",
         "postcodeInvalid": "Enter a 4-digit Danish postcode.",
         "servicesRequired": "Choose at least one service.",
-        "addressNotFound": "Address not found."
+        "addressNotFound": "Address not found.",
+        "tradesRequired": "Choose at least one repair."
       },
       "errors": {
         "fixFields": "Please correct the fields marked below.",
@@ -1114,7 +1125,16 @@
       "submit": "Send application",
       "pending": "Sending…",
       "sent": "Thank you. Your application has been sent and is waiting for review.",
-      "applyLink": "Apply to become a partner"
+      "applyLink": "Apply to become a partner",
+      "trades": {
+        "heading": "Your trades",
+        "hint": "Open the categories you work in and tick what you do. You can choose several. You only get requests that match.",
+        "all": "Choose all",
+        "none": "Clear all",
+        "count": "{n} chosen",
+        "radius": "How far do you travel?",
+        "radiusOption": "Up to {km} km"
+      }
     },
     "admin": {
       "title": "Partner shops",
@@ -1123,7 +1143,8 @@
       "done": {
         "approved": "The partner has been approved and is now shown to customers.",
         "rejected": "The application has been rejected.",
-        "suspended": "The partner has been suspended and is hidden from customers."
+        "suspended": "The partner has been suspended and is hidden from customers.",
+        "authorisation": "The authorisation is saved."
       },
       "error": "The change could not be saved. Please try again.",
       "filterLabel": "Filter by status",
@@ -1139,7 +1160,9 @@
         "address": "Address",
         "services": "Services",
         "description": "About",
-        "reason": "Reason"
+        "reason": "Reason",
+        "trades": "Trades",
+        "area": "Area"
       },
       "checkCvr": "Check in the CVR register",
       "services": {
@@ -1156,7 +1179,13 @@
       },
       "errorContract": "The shop has not signed the contract yet. It can be approved when it has.",
       "contractNote": "A shop must sign its contract before you can approve it.",
-      "contractLink": "See contracts"
+      "contractLink": "See contracts",
+      "areaKm": "{km} km around the address",
+      "authorisations": "Authorisations",
+      "authorisationHelp": "Check the number and the CVR before you approve.",
+      "authorisationRegister": "Open the authorisation register",
+      "authorisationApprove": "Approve number",
+      "authorisationReject": "Reject number"
     },
     "settings": {
       "title": "Business settings",
@@ -1221,13 +1250,13 @@
       "readOnly": "You can see these settings. Only the owner or a manager can change them.",
       "notPublicYet": "Your shop is not shown to customers until it is approved. You can prepare your repairs and prices now.",
       "repairsHeading": "Repairs you offer",
-      "repairsIntro": "Tick the repairs you do. Add a starting price, or leave it empty if you give a price after looking at the device.",
+      "repairsIntro": "Open a category and tick what you do. Add a starting price, or leave it empty if you give an offer. You get requests that match your choices.",
       "priceLabel": "Price from (kr) for {name}",
       "pricePlaceholder": "e.g. 499",
       "priceInvalid": "Enter a price in kroner, for example 499 or 499,50.",
       "priceNote": "Prices are shown to customers as \"from\" prices in Danish kroner, including VAT. The final price is agreed before the repair.",
       "brandsHeading": "Brands you repair",
-      "brandsIntro": "Customers who search for a brand only see shops that repair it.",
+      "brandsIntro": "Only for phones and computers: customers who search for a brand only see shops that repair it.",
       "save": "Save repairs and prices",
       "saving": "Saving…",
       "saved": "Saved. Customers see the changes within a few minutes.",
@@ -1246,7 +1275,8 @@
         "fill": "Fill in prices",
         "filled": "Filled in {repairs, plural, one {# repair} other {# repairs}} from {lines, plural, one {# line} other {# lines}}. {skipped, plural, =0 {} one {# line was not recognised.} other {# lines were not recognised.}} Check the prices below and press Save.",
         "nothing": "No prices were recognised. Write one repair per line with its price, for example \"battery 499\"."
-      }
+      },
+      "chosenCount": "{n} chosen"
     },
     "team": {
       "title": "Team",
@@ -1333,6 +1363,20 @@
         "tooMany": "That is too many lines for one save (at most 10,000).",
         "generic": "Something went wrong. Nothing was saved. Please try again."
       }
+    },
+    "authorisations": {
+      "heading": "Authorisations",
+      "intro": "Electrical, plumbing, sewer and refrigerant work needs an authorisation in Denmark. Enter your number and we check it in the public register. After that you can send offers on that work.",
+      "placeholder": "Authorisation number",
+      "needed": "Missing for your trades",
+      "save": "Save numbers",
+      "saved": "Saved. We check new numbers.",
+      "error": "Something could not be saved. Please try again.",
+      "status": {
+        "pending": "Being checked",
+        "approved": "Approved",
+        "rejected": "Not approved"
+      }
     }
   },
   "Shop": {
@@ -1377,7 +1421,9 @@
       "premium": "Premium"
     },
     "warrantyNote": "Any warranty is given by the shop. Ask the shop for its warranty terms before the repair. Your statutory consumer rights always apply.",
-    "paymentOnline": "Fixed prices can be paid online with MobilePay at checkout. The money is only taken when your repair is done."
+    "paymentOnline": "Fixed prices can be paid online with MobilePay at checkout. The money is only taken when your repair is done.",
+    "requestIntro": "This work is agreed with an offer. Post your repair for free and professionals in the area can send you a price.",
+    "requestButton": "Post a repair request"
   },
   "AdminUsers": {
     "title": "User accounts",
@@ -2152,7 +2198,13 @@
       "generic": "Something went wrong. Please try again."
     },
     "note": "Device models and their prices are managed through the shops' price lists.",
-    "modelPicturesLink": "Pictures of device models"
+    "modelPicturesLink": "Pictures of device models",
+    "main": "Main category",
+    "authorisation": "Needs an authorisation",
+    "noAuthorisation": "No",
+    "keywords": "Search words",
+    "keywordsHint": "Separate with commas. Used in the search.",
+    "deviceRepair": "Show in phone and computer price lists and booking"
   },
   "AdminServiceAreas": {
     "title": "Service areas",
@@ -2521,7 +2573,8 @@
       "hero_subtitle_da": "Home page intro text (Danish)",
       "hero_subtitle_en": "Home page intro text (English)",
       "job_reply_hours": "Hours a shop has to answer a new booking (empty = no warning)",
-      "job_step_hours": "Hours each repair step may take before it shows as late (empty = no warning)"
+      "job_step_hours": "Hours each repair step may take before it shows as late (empty = no warning)",
+      "task_match_km": "How many km from a workshop a customer may be to match (when the customer comes in)"
     },
     "emptyKeepsDefault": "An empty field uses the default."
   },
@@ -3221,67 +3274,116 @@
     }
   },
   "Tasks": {
-    "eyebrow": "Repair tasks",
-    "title": "Post a repair task and get offers",
-    "intro": "Describe what is wrong, say what you would like to pay, and let approved repair shops send you offers. You choose the offer you like.",
+    "eyebrow": "Get offers",
+    "title": "Post your repair and get offers",
+    "intro": "Describe what is wrong, add pictures and your budget. Professionals in your area send you their price, and you choose. It is free.",
     "steps": {
-      "post": "Describe the problem, add photos and your budget.",
-      "review": "RepairNearMe checks the task before shops see it.",
-      "offers": "Approved shops accept your price or send their own.",
-      "pick": "Pick an offer, pay securely and bring the device to the shop."
+      "post": "Pick a category and describe the problem.",
+      "review": "RepairNearMe checks the request.",
+      "offers": "Professionals with the right trade in your area send offers.",
+      "pick": "Pick an offer and follow the repair."
     },
     "loading": "Loading…",
-    "signInFirst": "Log in or create a free account to post a repair task. Your name and phone number are only shared with the shop you pick.",
+    "signInFirst": "Log in or create a free account to post your repair. Your name, phone number and address are only shared with the professional you pick.",
     "login": "Log in",
     "signup": "Create account",
     "form": {
-      "heading": "Post a new task",
+      "heading": "Post a repair request",
       "category": "What needs fixing?",
       "choose": "Choose a repair",
-      "brand": "Brand (optional)",
+      "brand": "Brand",
       "brandAny": "Other / not sure",
-      "deviceModel": "Device and model",
-      "deviceModelHint": "For example iPhone 13 Pro",
       "description": "Describe the problem",
       "descriptionHint": "At least 20 characters. What happened, what works and what does not. Do not write your phone number here.",
-      "budget": "Your budget in kr. (optional)",
-      "budgetHint": "Shops can accept your price or offer another one.",
-      "postcode": "Postcode (optional)",
-      "postcodeHint": "Only the postcode is shown to shops, never your address.",
-      "photos": "Photos (optional, up to {n})",
-      "photosHint": "Up to {n} JPG, PNG or WebP pictures, max 10 MB each.",
-      "reviewNote": "We check every task before repair shops can see it, usually within one working day.",
-      "submit": "Post task"
+      "budget": "Budget in DKK",
+      "budgetHint": "Professionals can accept your price or offer another one. Prices include VAT.",
+      "postcode": "Postcode",
+      "postcodeHint": "Professionals only see the postcode and city. Your address is shared only when you pick an offer.",
+      "photos": "Pictures and short videos",
+      "photosHint": "Up to {photos} pictures and {videos} short videos (at most 20 MB each, 30 MB in total). Pictures are made smaller and the place they were taken is removed.",
+      "reviewNote": "We check every request before professionals see it, usually within one working day. If water, gas or electricity is an emergency, call a 24-hour service right away.",
+      "submit": "Post for free",
+      "free": "Free",
+      "optional": "optional",
+      "main": "Category",
+      "chooseMain": "Choose a category",
+      "chooseMainFirst": "Choose a category first",
+      "chooseOption": "Choose",
+      "pickFirst": "Pick a category and we show the right questions.",
+      "about": {
+        "device": "About the device",
+        "vehicle": "About the vehicle",
+        "appliance": "About the appliance",
+        "property": "About the job and the property",
+        "item": "About the item"
+      },
+      "titleLabel": {
+        "device": "Model",
+        "property": "The job in a few words"
+      },
+      "titleHint": {
+        "device": "For example iPhone 13 Pro",
+        "property": "For example kitchen tap is dripping"
+      },
+      "preparing": "Preparing the pictures…",
+      "photoItem": "Picture {n} ({mb} MB)",
+      "videoItem": "Video {n} ({mb} MB)",
+      "removeFile": "Remove file {n}",
+      "budgetHeading": "Your budget",
+      "budgetTypes": {
+        "open": "Open to offers",
+        "fixed": "Fixed budget",
+        "range": "Price range"
+      },
+      "budgetFrom": "From (DKK)",
+      "budgetTo": "To (DKK)",
+      "whereHeading": "Where and when",
+      "serviceTypes": "Where can it be done?",
+      "city": "City",
+      "urgency": "How urgent is it?",
+      "preferredDate": "Preferred date",
+      "sending": "Sending…"
     },
     "errors": {
       "field": {
         "category": "Choose what needs fixing.",
         "brand": "Choose a brand from the list.",
-        "deviceModel": "Write the device and model (2 to 100 characters).",
         "description": "Describe the problem in 20 to 2,000 characters.",
-        "budget": "Write the budget as a number in kroner, for example 800.",
-        "postcode": "A postcode has 4 digits."
+        "budget": "Write an amount in kroner, for example 800.",
+        "postcode": "A postcode has 4 digits.",
+        "title": "Write 2 to 100 characters.",
+        "budgetMax": "Write an amount higher than the first one.",
+        "city": "Write the city.",
+        "preferredDate": "Pick a date from today onwards.",
+        "serviceTypes": "Pick at least one place where it can be done.",
+        "detailRequired": "Fill in this field.",
+        "detailInvalid": "Check this field."
       },
-      "photos": "Use up to 3 JPG, PNG or WebP pictures of at most 10 MB each.",
+      "photos": "You can add at most 8 pictures.",
       "tooMany": "You already have 5 tasks waiting or open. Pick an offer or cancel a task first.",
-      "contact": "Write your name and a phone number the shop can call.",
+      "contact": "Write your name and a phone number the professional can call.",
       "offerGone": "That offer is no longer open. Please choose another.",
-      "generic": "Something went wrong. Please try again."
+      "generic": "Something went wrong. Please try again.",
+      "fixFields": "Please correct the marked fields.",
+      "videos": "You can add at most 2 videos.",
+      "tooLarge": "The files are too large. At most 10 MB per picture, 20 MB per video and 30 MB in total.",
+      "fileType": "Use pictures (JPG, PNG, WebP) or videos (MP4, WebM, MOV).",
+      "address": "Write the address where the repair is to be done or collected."
     },
     "done": {
-      "posted": "Your task is posted. We will check it and then shops can send offers.",
-      "cancelled": "The task is cancelled.",
-      "photosFailed": "Some photos could not be saved."
+      "posted": "Your request is posted. We check it and pass it to professionals in your area. You get an email when there is an offer.",
+      "cancelled": "The request is cancelled.",
+      "photosFailed": "Some files could not be saved."
     },
-    "mine": "My tasks",
-    "noTasks": "You have not posted any tasks yet.",
+    "mine": "My requests",
+    "noTasks": "You have not posted any requests yet.",
     "waitingReview": "Waiting for RepairNearMe to check the task.",
     "reviewNote": "Note from RepairNearMe: {note}",
     "openBooking": "Open the booking",
     "offers": "Offers ({n})",
-    "noOffers": "No offers yet. Shops are notified when they open their task list.",
+    "noOffers": "No offers yet. You get an email when the first one arrives.",
     "matchesBudget": "Your price",
-    "shop": "Repair shop",
+    "shop": "Professional",
     "pick": "Choose this offer",
     "contactName": "Your name",
     "contactPhone": "Phone number",
@@ -3296,31 +3398,32 @@
       "cancelled": "Cancelled",
       "expired": "Expired"
     },
-    "area": "Area {postcode}",
+    "area": "{postcode}",
     "posted": "Posted {date}",
     "openUntil": "Open until {date}",
     "budget": "Budget: {price}",
-    "noBudget": "No budget given: shops send their price",
+    "noBudget": "Open to offers",
     "photos": "Photos",
     "photoAlt": "Photo {n} of the problem",
-    "partnerLink": "Repair tasks",
+    "partnerLink": "Customer requests",
     "backToPartner": "Back to partner area",
     "backToAdmin": "Back to admin",
-    "shopTitle": "Repair tasks from customers",
-    "shopIntro": "Open tasks approved by RepairNearMe. Accept the customer's price or send your own price with a short note. If the customer picks {shop}, the task becomes a normal booking (drop-off at your shop) with the agreed price.",
+    "shopTitle": "Customer requests",
+    "shopIntro": "Requests approved by RepairNearMe. Accept the customer's price or send your own with a short note. If the customer picks {shop}, it becomes a normal booking at the agreed price.",
     "shopNotApproved": "Tasks are shown once RepairNearMe has approved your shop.",
     "ownersOnly": "Only owners and managers can send offers. You can still look at the tasks.",
     "shopErrors": {
       "price": "Write a price of at least 1 kr., or accept the customer's budget.",
       "taskGone": "That task is no longer open.",
-      "generic": "Something went wrong. Please try again."
+      "generic": "Something went wrong. Please try again.",
+      "authorisation": "This work needs an authorisation that we must check first."
     },
     "shopDone": {
       "sent": "Your offer is sent to the customer.",
       "withdrawn": "Your offer is withdrawn."
     },
     "openTasks": "Open tasks ({n})",
-    "noOpenTasks": "There are no open tasks right now.",
+    "noOpenTasks": "There are no open requests in your trades and area right now. You get an email when one arrives.",
     "yourOffer": "Your offer: {price}. The customer can pick it until the task closes.",
     "withdraw": "Withdraw offer",
     "makeOffer": "Your offer",
@@ -3329,12 +3432,12 @@
     "ownPrice": "Offer my own price",
     "priceLabel": "Your price in kr. (incl. VAT)",
     "noteLabel": "Note to the customer (optional)",
-    "noteHint": "For example part quality, warranty or how quickly you can do it.",
+    "noteHint": "For example what the price includes, warranty and when you can do it.",
     "sendOffer": "Send offer",
     "closedTasks": "Closed tasks you made an offer on",
     "offerPicked": "The customer picked your offer of {price}.",
     "offerNotPicked": "Your offer was not picked.",
-    "adminTitle": "Repair tasks",
+    "adminTitle": "Repair requests",
     "adminIntro": "Check new tasks before repair shops see them. Approve tasks that describe a real repair; reject spam, personal data or anything that is not a repair. An approved task is open for offers for 14 days.",
     "filterLabel": "Show tasks",
     "filters": {
@@ -3353,7 +3456,89 @@
       "accepted": "picked",
       "declined": "not picked",
       "withdrawn": "withdrawn"
-    }
+    },
+    "details": {
+      "damage": "What happened?",
+      "age": "How old is it?",
+      "make": "Make",
+      "model": "Model",
+      "year": "Year",
+      "fuel": "Fuel",
+      "mileage": "Kilometres driven",
+      "applianceType": "Type",
+      "brand": "Brand",
+      "propertyType": "Where is it?",
+      "floor": "Floor and lift",
+      "size": "Size or measurements",
+      "itemType": "What is it?",
+      "material": "Material"
+    },
+    "detailHints": {
+      "make": "e.g. Volkswagen",
+      "year": "e.g. 2017",
+      "applianceType": "e.g. front-loading, built-in",
+      "floor": "e.g. 3rd floor, no lift",
+      "size": "e.g. 12 m² or 2 windows",
+      "itemType": "e.g. armchair, city bike, winter coat",
+      "material": "e.g. oak, leather, steel"
+    },
+    "options": {
+      "damage": {
+        "drop": "Dropped or hit",
+        "water": "Water",
+        "wear": "Worn out",
+        "power": "Won't turn on or charge",
+        "unknown": "Not sure"
+      },
+      "fuel": {
+        "petrol": "Petrol",
+        "diesel": "Diesel",
+        "electric": "Electric",
+        "hybrid": "Hybrid"
+      },
+      "propertyType": {
+        "house": "House",
+        "apartment": "Apartment",
+        "holiday": "Holiday home",
+        "business": "Business premises",
+        "outdoor": "Garden or outdoors"
+      }
+    },
+    "serviceTypes": {
+      "home_visit": "At the customer's place",
+      "dropoff": "At the workshop",
+      "pickup": "Collected and returned"
+    },
+    "urgency": {
+      "urgent": "Urgent",
+      "week": "Within a week",
+      "flexible": "Flexible"
+    },
+    "where": "Done",
+    "when": "When",
+    "budgetRange": "Budget: {from} – {to}",
+    "videos": "Videos",
+    "videoAlt": "Video {n} of the problem",
+    "openVideo": "Open video {n}",
+    "address": {
+      "street": "Street and number",
+      "postcode": "Postcode",
+      "city": "City"
+    },
+    "pickNoteAway": "This books the repair at this price. Your address is only shared with the professional you pick. You can then pay (the money is only taken when the repair is done). Other offers are declined.",
+    "authorised": "Checked: {kind}",
+    "authorisation": {
+      "el": "Electrical authorisation",
+      "vvs": "Plumbing (VVS) authorisation",
+      "kloak": "Sewer authorisation",
+      "koel": "Refrigerant certificate"
+    },
+    "needsAuthorisation": "To offer on this we first need to check: {kind}.",
+    "addAuthorisation": "Add your number",
+    "offerServiceType": "Where will you do it?",
+    "matchNote": "You see requests that match your trades and area.",
+    "matchServices": "Change your trades",
+    "matchArea": "Change your area"
   },
   "PartsReturns": {
     "heading": "Returns",
@@ -3675,7 +3860,7 @@
       }
     },
     "partnerCard": {
-      "heading": "A freelance technician without a shop?",
+      "heading": "Private electronics technician without a CVR?",
       "body": "Work under RepairNearMe. We check your experience, watch you do a test repair and approve you before you get jobs.",
       "cta": "Become a technician"
     }
@@ -4204,5 +4389,61 @@
       "length": "The text is too short or too long.",
       "generic": "That did not work. Nothing was changed. Please try again."
     }
+  },
+  "Repairs": {
+    "title": "All repairs",
+    "intro": "20 categories, one place. Pick what needs fixing, post it for free and get offers from professionals in your area.",
+    "all": "All repairs",
+    "trail": "You are here",
+    "unavailable": "The categories cannot be shown right now. Please try again in a moment.",
+    "everyTrade": "every trade",
+    "post": "Post a repair request – free",
+    "find": "Find professionals",
+    "mainTitle": "{name}: get repair offers",
+    "mainDescription": "{description} Post your repair for free and get offers from local professionals in Denmark.",
+    "mainLead": "Post your repair for free and choose between the offers yourself.",
+    "devicePrices": "See fixed prices for phones, tablets and computers",
+    "listHeading": "What is the problem?",
+    "subTitle": "{name}: get offers from professionals",
+    "subDescription": "Get offers for {name} ({main}). Free to post, with pictures and a budget, and you choose between local professionals in Denmark.",
+    "subLead": "Describe the problem, add pictures and set a budget if you like. Professionals who do exactly this in your area send you their price.",
+    "authorisation": "This work needs {kind}. Only professionals whose number we have checked can send you an offer.",
+    "more": "More in {name}",
+    "how": {
+      "heading": "How it works",
+      "post": {
+        "title": "Post for free",
+        "body": "Pictures, budget, place and when. It takes a couple of minutes."
+      },
+      "offers": {
+        "title": "Get offers",
+        "body": "We check the request and pass it to professionals with the right trade in your area."
+      },
+      "pick": {
+        "title": "Pick and book",
+        "body": "Compare price and reviews. Your address is only shown once you have picked."
+      }
+    },
+    "join": {
+      "heading": "Do you work with {name}?",
+      "body": "Get requests in your trade and area. Signing up and sending offers is free.",
+      "cta": "Join as a professional"
+    },
+    "price": {
+      "heading": "What does it cost?",
+      "free": "Free to join",
+      "signup": "Signing up is free. No subscription.",
+      "requests": "Seeing requests and sending offers is free.",
+      "commission": "You pay {percent}% of each completed repair. No job, no payment.",
+      "commissionUnknown": "You pay a commission on each completed repair. We tell you the rate before you start."
+    }
+  },
+  "TaskMail": {
+    "adminSubject": "New repair request to check: {title}",
+    "adminBody": "There is a new request: {title} ({area}).\n\nApprove or reject it here:\n{url}",
+    "matchSubject": "New request in your area: {category}",
+    "matchBody": "A customer needs help with {category} ({area}).\n\nSee the request and send your offer for free:\n{url}\n\nYou get this email because your business is a partner on RepairNearMe. You can change your trades and area in the partner area.",
+    "offerSubject": "You have an offer: {title}",
+    "offerBody": "A professional has sent you an offer for {title}.\n\nSee the price and compare your offers here:\n{url}\n\nYou decide. Nothing is booked until you say yes."
   }
 }

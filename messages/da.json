@@ -1,7 +1,7 @@
 {
   "Metadata": {
-    "title": "RepairNearMe – Ét netværk. Mange eksperter. Din reparation.",
-    "description": "Elektronikreparation i København hos godkendte værksteder og teknikere. Se prisen inkl. moms, og book din reparation hos RepairNearMe."
+    "title": "RepairNearMe – Alle slags reparationer. Find den rette fagperson.",
+    "description": "Opret din reparation gratis, tilføj billeder og budget, og få tilbud fra lokale fagfolk i hele Danmark. Mobil, VVS, el, hvidevarer, bil, hus, have og meget mere."
   },
   "Layout": {
     "skipToContent": "Gå til hovedindhold",
@@ -112,8 +112,8 @@
         "intro": "Du kan følge hvert trin i din reparation her på din konto, og du får en e-mail, når noget ændrer sig.",
         "steps": [
           {
-            "title": "Vælg et værksted",
-            "body": "Find din enhed og sammenlign værksteder, priser og anmeldelser nær dig."
+            "title": "Opret eller find",
+            "body": "Opret din reparation gratis, og få tilbud, eller find en fagperson nær dig."
           },
           {
             "title": "Book og betal trygt",
@@ -248,22 +248,22 @@
     "label": "Hovedmenu",
     "menu": "Menu",
     "home": "Forside",
-    "findRepair": "Find en reparation",
+    "findRepair": "Find fagfolk",
     "howItWorks": "Sådan virker det",
     "business": "Erhvervsreparationer",
     "becomePartner": "Bliv partner",
     "track": "Følg min reparation",
-    "tasks": "Opgaver",
+    "tasks": "Få tilbud",
     "categories": "Reparationer",
     "allDevices": "Alle enheder",
     "parts": "Reservedele",
-    "devicesHeading": "Enheder",
-    "repairsHeading": "Reparationstyper",
-    "allRepairs": "Alle reparationer"
+    "devicesHeading": "Priser på mobil og computer",
+    "repairsHeading": "Alle reparationer",
+    "allRepairs": "Se alle kategorier"
   },
   "Footer": {
-    "tagline": "Ét netværk. Mange eksperter. Din reparation.",
-    "role": "RepairNearMe er en markedsplads. Reparationerne udføres af selvstændige reparationspartnere.",
+    "tagline": "Alle slags reparationer. Find den rette fagperson.",
+    "role": "RepairNearMe er en markedsplads. Reparationerne udføres af selvstændige fagfolk.",
     "siteHeading": "RepairNearMe",
     "legalHeading": "Juridisk",
     "contactHeading": "Kontakt",
@@ -284,14 +284,14 @@
     "contact": "Kontakt",
     "mobilepay": "Betal med MobilePay",
     "shop": "Fysisk butik",
-    "becomeTechnician": "Bliv tekniker"
+    "becomeTechnician": "Bliv tekniker (elektronik)"
   },
   "Home": {
     "hero": {
-      "eyebrow": "Elektronikreparation i København",
+      "eyebrow": "Gratis at oprette · Hele Danmark",
       "title": "Find det. Fiks det. Få det tilbage.",
       "intro": "Sammenlign godkendte lokale værksteder, se deres priser inkl. moms, før du booker, og følg din reparation trin for trin, til du har din enhed tilbage.",
-      "searchLabel": "Find en reparation i nærheden",
+      "searchLabel": "Søg efter en reparation",
       "inputLabel": "Hvor er du?",
       "inputPlaceholder": "f.eks. 2200 København N",
       "submit": "Søg",
@@ -304,23 +304,27 @@
       "mapCentre": "Københavns centrum",
       "mapNote": "Direkte fra vores liste over godkendte værksteder. Tryk på en nål for at åbne værkstedet og dets priser.",
       "mapEmpty": "Godkendte værksteder vises her, så snart de er godkendt.",
-      "titleLead": "Ét netværk. Mange eksperter.",
-      "titleAccent": "Din reparation.",
-      "lead": "Ét sted at finde godkendte værksteder og teknikere i København. Se prisen inkl. moms, og book på få minutter.",
+      "titleLead": "Alle slags reparationer.",
+      "titleAccent": "Find den rette fagperson.",
+      "lead": "Opret dit reparationsproblem gratis, upload billeder, sæt dit budget, og få tilbud fra lokale fagfolk i hele Danmark.",
       "ctaPrimary": "Vælg din enhed",
       "ctaSecondary": "Find værksted nær dig",
-      "quickLabel": "Søg model, reparation eller postnummer",
-      "quickPlaceholder": "fx iPhone 13 skærm 2200",
-      "chipShops": "{count, plural, one {# godkendt værksted} other {# godkendte værksteder}}",
-      "chipShopsNone": "Godkendte lokale værksteder",
-      "chipPrice": "Se prisen, før du booker",
+      "quickLabel": "Søg på reparation, fag eller sted",
+      "quickPlaceholder": "f.eks. VVS 8000 eller iPhone 13 skærm",
+      "chipShops": "{count, plural, one {# godkendt fagperson} other {# godkendte fagfolk}}",
+      "chipShopsNone": "Godkendte lokale fagfolk",
+      "chipPrice": "Du kender prisen, før du siger ja",
       "chipPriceSub": "Inkl. moms",
       "ctaParts": "Find reservedele",
-      "mapHeadingPlain": "Godkendte værksteder på kortet"
+      "mapHeadingPlain": "Godkendte fagfolk på kortet",
+      "ctaPost": "Opret reparation – GRATIS",
+      "ctaFind": "Find fagfolk",
+      "ctaJoin": "Bliv partner"
     },
     "categories": {
-      "heading": "Hvad er der galt?",
-      "intro": "Vælg problemet, og se godkendte værksteder, der fikser det, og deres priser."
+      "heading": "Hvad skal repareres?",
+      "intro": "Vælg en kategori, og få tilbud fra fagfolk i dit område.",
+      "all": "Se alle reparationer"
     },
     "services": {
       "heading": "Fire måder at få det repareret på",
@@ -340,16 +344,16 @@
       "more": "Læs mere om, hvordan det virker",
       "steps": [
         {
-          "title": "Vælg enhed og reparation",
-          "body": "Find din model, og se godkendte værksteder og priser inkl. moms."
+          "title": "Beskriv problemet",
+          "body": "Vælg kategori, tilføj billeder, og skriv dit budget. Det er gratis."
         },
         {
-          "title": "Book og godkend prisen",
-          "body": "Vælg tid og værksted. Intet ekstra arbejde uden dit OK."
+          "title": "Få og sammenlign tilbud",
+          "body": "Fagfolk i dit område sender deres pris. Du vælger den, du kan lide."
         },
         {
-          "title": "Følg og hent",
-          "body": "Følg status i din booking, og hent din enhed, når den er klar."
+          "title": "Book og følg med",
+          "body": "Følg reparationen trin for trin. Intet ekstra arbejde uden dit ja."
         }
       ]
     },
@@ -369,8 +373,8 @@
       "stars": "{rating} ud af 5 stjerner"
     },
     "partner": {
-      "heading": "Bliv reparationspartner",
-      "body": "Har du et reparationsværksted, eller arbejder du som mobil tekniker i København? Bliv fundet af nye kunder, og styr bookinger, priser, beskeder og statusopdateringer ét sted.",
+      "heading": "Er du fagperson?",
+      "body": "Elektriker, VVS'er, mekaniker, tømrer, låsesmed, cykelsmed eller en anden, der reparerer? Få opgaver i dit fag og dit område. Det er gratis at tilmelde sig og sende tilbud.",
       "cta": "Bliv partner"
     },
     "protection": {
@@ -468,7 +472,7 @@
       "label": "Derfor RepairNearMe",
       "prices": {
         "title": "Priser inkl. moms",
-        "body": "Se prisen, før du booker."
+        "body": "Du ser prisen, før du siger ja."
       },
       "approval": {
         "title": "Din godkendelse først",
@@ -487,14 +491,14 @@
       }
     },
     "devices": {
-      "heading": "Hvilken enhed skal fikses?",
+      "heading": "Mobil eller computer? Se faste priser",
       "all": "Se alle enheder",
       "popularHeading": "Populære reparationer",
       "popularItem": "{repair} – {device}"
     },
     "nearby": {
-      "heading": "Værksteder nær dig",
-      "intro": "Alle værksteder på kortet er gennemgået og godkendt. Tryk på et værksted for at se priser og booke."
+      "heading": "Fagfolk nær dig",
+      "intro": "Alle på kortet er gennemgået og godkendt. Tryk på en for at se mere."
     },
     "brands": {
       "heading": "Populære mærker",
@@ -554,10 +558,10 @@
     "heading": "Din reparation i syv trin",
     "journey": [
       {
-        "title": "Find en reparation",
-        "body": "Søg på enhed eller på adresse og postnummer, og se godkendte værksteder i nærheden.",
-        "href": "/find-repair",
-        "link": "Find en reparation"
+        "title": "Opret eller find",
+        "body": "Opret din reparation gratis, og få tilbud, eller søg efter godkendte fagfolk nær dig.",
+        "href": "/tasks",
+        "link": "Opret gratis"
       },
       {
         "title": "Sammenlign rigtige priser og reservedele",
@@ -595,24 +599,24 @@
   "Pages": {
     "howItWorks": {
       "title": "Sådan virker det",
-      "intro": "RepairNearMe forbinder dig med lokale værksteder og teknikere. Her kan du se, hvad der sker fra søgning til en enhed, der virker.",
+      "intro": "RepairNearMe forbinder dig med lokale fagfolk til alle slags reparationer. Her er, hvad der sker fra opslag til færdig reparation.",
       "sections": [
         {
-          "heading": "Hvem reparerer min enhed?",
+          "heading": "Hvem udfører reparationen?",
           "body": [
-            "Reparationerne udføres af selvstændige værksteder, som RepairNearMe har gennemgået og godkendt, før de vises. RepairNearMe driver markedspladsen: søgning, booking, beskeder og opfølgning."
+            "Reparationer udføres af selvstændige fagfolk, som RepairNearMe har gennemgået og godkendt, før de vises. RepairNearMe driver markedspladsen: opslag, søgning, booking, beskeder og sporing."
           ]
         },
         {
-          "heading": "1. Find og sammenlign",
+          "heading": "1. Opret eller find",
           "body": [
-            "Søg på enhed eller på adresse og postnummer. Hvert værksted viser sine priser i kroner inkl. moms, de reservedele det tilbyder, åbningstider, og hvordan du kan aflevere din enhed."
+            "Opret din reparation gratis med billeder og budget, og få tilbud fra fagfolk i dit område. Eller søg selv på reparation og postnummer. Til mobiler og computere kan du se faste priser inkl. moms med det samme."
           ]
         },
         {
-          "heading": "2. Book",
+          "heading": "2. Vælg og book",
           "body": [
-            "Vælg enhed og reparation, se prisen, og gå til betaling i ét forløb. Med fast pris kan du betale med det samme med MobilePay; værkstedet bekræfter derefter din booking. Reparationer uden fast pris er gratis at booke: værkstedet sender dig først en pris. Du får et bookingnummer med det samme."
+            "Sammenlign tilbuddene, og vælg ét: så er reparationen booket til den pris. Ved enheder med fast pris kan du booke og betale med MobilePay med det samme. Du får et bookingnummer."
           ]
         },
         {
@@ -642,7 +646,7 @@
         {
           "heading": "7. Aflevering og levering",
           "body": [
-            "I dag afleverer og henter du din enhed på værkstedet, eller du booker hjemmebesøg eller afhentning, hvor værkstedet selv tilbyder det. En RepairNearMe-budservice er planlagt, men ikke tilgængelig endnu."
+            "Afhængigt af opgaven kommer fagpersonen ud til dig, du afleverer på værkstedet, eller tingen bliver hentet og bragt, hvor fagpersonen tilbyder det."
           ]
         },
         {
@@ -668,7 +672,7 @@
     },
     "business": {
       "title": "Erhvervsreparationer",
-      "intro": "Reparationer for virksomheder, skoler og organisationer i København.",
+      "intro": "Reparationer til virksomheder, skoler og organisationer.",
       "notice": "Virksomhedskonti er åbne: registrér virksomheden, invitér medarbejdere, før en liste over virksomhedens enheder, og følg virksomhedens reparationer. Godkendelsesforløb, flere adresser og månedlige fakturaer er ikke tilgængelige endnu.",
       "sections": [
         {
@@ -696,32 +700,32 @@
       "back": "Tilbage til forsiden"
     },
     "becomePartner": {
-      "title": "Bliv reparationspartner",
-      "intro": "For reparationsværksteder og mobile teknikere i København.",
+      "title": "Bliv partner",
+      "intro": "For alle, der reparerer: el, VVS, bil, hvidevarer, hus, have, cykler, møbler, elektronik og meget mere. I hele Danmark.",
       "notice": "Ansøgningen er åben. Opret en konto eller log ind, og udfyld formularen. Det tager cirka fem minutter.",
       "sections": [
         {
           "heading": "Derfor skal du være med",
           "body": [
-            "Bliv fundet af kunder i nærheden, få bookinger med enhed og problem beskrevet på forhånd, og styr opgaver, priser, beskeder og statusopdateringer ét sted."
+            "Få opgaver i netop dine fag og dit område. Kunden har beskrevet problemet, ofte med billeder og budget. Send tilbud gratis, og styr bookinger, beskeder og status ét sted."
           ]
         },
         {
           "heading": "Det skal du bruge",
           "body": [
-            "Firmanavn og CVR-nummer, værkstedets adresse, kontaktoplysninger og åbningstider, de reparationer du tilbyder, og dine priser inkl. moms. Tilbyder du flere kvaliteter af reservedele, angiver du hver med sit eget navn og sin egen pris."
+            "Firmanavn og CVR-nummer, adresse og kontaktoplysninger, dine fag og hvor langt du kører. Til el, VVS, kloak og kølemidler skal vi også bruge dit autorisationsnummer."
           ]
         },
         {
           "heading": "Sådan foregår det",
           "body": [
-            "Opret en konto, og ansøg. RepairNearMe gennemgår alle ansøgninger, før værkstedet vises for kunder. Når du er godkendt, opsætter du priser, servicemuligheder og serviceområde og begynder at modtage bookinger."
+            "Opret en konto, og ansøg. RepairNearMe gennemgår alle ansøgninger. Når du er godkendt og har underskrevet aftalen, får du en e-mail, hver gang der kommer en opgave, der passer til dig."
           ]
         },
         {
           "heading": "Betaling og gebyrer",
           "body": [
-            "Kunderne betaler dig direkte. RepairNearMe tager en provision af afsluttede reparationer og fakturerer den månedligt. Vi oplyser den aktuelle sats, før dit værksted går live, og din opgørelse kan altid ses på dit dashboard."
+            "Kunderne betaler dig direkte. RepairNearMe tager en provision af afsluttede reparationer og fakturerer den månedligt. Din opgørelse kan altid ses på dit dashboard."
           ]
         }
       ],
@@ -762,6 +766,7 @@
           "body": [
             "Når du opretter en konto: din e-mailadresse, din adgangskode (gemt kun i krypteret form), dit navn, hvis du oplyser det, og dit foretrukne sprog.",
             "Når du booker en reparation: dit navn, telefonnummer, enheden og problemet, din adresse, hvis du vælger hjemmebesøg eller afhentning, dine beskeder med værkstedet, billeder eller video, som værkstedet tilføjer, priser du godkender, betalingsstatus registreret af værkstedet og eventuelle anmeldelser eller supportsager, du skriver.",
+            "Når du opretter en reparation: beskrivelsen, dine svar, billeder og videoer, budget, postnummer, by og ønsket tidspunkt.",
             "For virksomhedskonti: virksomhedens oplysninger, medarbejdernes e-mailadresser og enhedslisten.",
             "Når du bruger siden: de tekniske data, der skal til for at holde dig logget ind og drive siden sikkert, fx din IP-adresse i serverlogs."
           ]
@@ -775,7 +780,8 @@
         {
           "heading": "Hvem ser din booking",
           "body": [
-            "Det værksted, du booker, ser de oplysninger, det skal bruge for at udføre reparationen: dit navn, telefonnummer, enhed, problem og om nødvendigt din adresse. RepairNearMes administratorer kan se bookinger for at yde support."
+            "Det værksted, du booker, ser de oplysninger, det skal bruge for at udføre reparationen: dit navn, telefonnummer, enhed, problem og om nødvendigt din adresse. RepairNearMes administratorer kan se bookinger for at yde support.",
+            "Opretter du en reparation, kan godkendte fagfolk med det rette fag i dit område se beskrivelsen, billeder, videoer, budget, postnummer og by, men ikke dit navn, telefonnummer eller din adresse. Dem får kun den, du vælger."
           ]
         },
         {
@@ -838,13 +844,13 @@
         {
           "heading": "Vores rolle",
           "body": [
-            "RepairNearMe drives af ITSMARTSOLUTIONS (CVR 39832860, Thorsgade 2 kl., 2200 København N), tlf. 52 52 95 93, {email}. RepairNearMe er en markedsplads. Vi forbinder kunder med selvstændige værksteder. Reparationsaftalen indgås mellem dig og det værksted, du vælger, og værkstedet udfører reparationen."
+            "RepairNearMe drives af ITSMARTSOLUTIONS (CVR 39832860, Thorsgade 2 kl., 2200 København N), tlf. 52 52 95 93, {email}. RepairNearMe er en markedsplads. Vi forbinder kunder med selvstændige fagfolk og værksteder inden for alle slags reparationer. Aftalen om reparationen er mellem dig og den, du vælger, og det er dem, der udfører reparationen. I disse vilkår betyder \"værkstedet\" den fagperson eller virksomhed, du vælger."
           ]
         },
         {
           "heading": "Bookinger",
           "body": [
-            "En booking er en forespørgsel til værkstedet. Den er bekræftet, når værkstedet accepterer den. Værkstedet kan afvise en forespørgsel, fx hvis det ikke kan udføre reparationen."
+            "En booking er en forespørgsel til værkstedet og er bekræftet, når værkstedet accepterer den. Opretter du en reparation og vælger et tilbud, er reparationen booket til tilbuddets pris med det samme. Det er gratis at oprette en reparation, og du er ikke forpligtet til at vælge et tilbud."
           ]
         },
         {
@@ -895,19 +901,19 @@
         {
           "heading": "Hvad er RepairNearMe?",
           "body": [
-            "RepairNearMe er en markedsplads, hvor du finder godkendte reparationsværksteder i nærheden, sammenligner priser og booker en reparation. Selve reparationen udføres af værkstedet."
+            "RepairNearMe er en markedsplads for alle slags reparationer. Opret din reparation gratis, og få tilbud fra godkendte fagfolk, eller søg selv. Reparationen udføres af fagpersonen, du vælger."
           ]
         },
         {
-          "heading": "Hvordan finder jeg et værksted?",
+          "heading": "Hvordan finder jeg en fagperson?",
           "body": [
-            "Vælg din enhed eller søg på model, reparation eller postnummer. Du ser værksteder i nærheden med priser inkl. moms, afstand og de måder, de kan hjælpe dig på."
+            "Opret din reparation, så sender fagfolk i dit område deres pris. Du kan også søge på reparation, fag eller postnummer."
           ]
         },
         {
           "heading": "Hvad koster en reparation?",
           "body": [
-            "Hvert værksted sætter sine egne priser, og du ser prisen inkl. moms, før du booker. Ændrer prisen sig, når værkstedet har set din enhed, fortsætter reparationen først, når du har godkendt den nye pris."
+            "Det er gratis at oprette en reparation. Hver fagperson sætter sin egen pris, og du ser prisen inkl. moms, før du siger ja. Ændrer prisen sig, fortsætter reparationen kun, hvis du godkender den nye."
           ]
         },
         {
@@ -935,9 +941,9 @@
           ]
         },
         {
-          "heading": "Kan I hente min enhed eller kan jeg sende den?",
+          "heading": "Kommer fagpersonen ud til mig?",
           "body": [
-            "Nogle værksteder kommer ud til dig eller henter og bringer selv."
+            "Ja, når opgaven kræver det. Du vælger selv, om det kan laves hos dig, på værkstedet, eller om det skal hentes og bringes."
           ]
         },
         {
@@ -947,9 +953,9 @@
           ]
         },
         {
-          "heading": "Jeg har et værksted. Kan jeg blive partner?",
+          "heading": "Jeg er fagperson. Kan jeg være med?",
           "body": [
-            "Ja. Send en ansøgning under \"Bliv partner\". Vi gennemgår alle værksteder, før de vises for kunder."
+            "Ja, alle fag kan være med, og det er gratis at tilmelde sig. Ansøg under \"Bliv partner\". Vi gennemgår alle, før de vises for kunder."
           ]
         }
       ],
@@ -957,13 +963,13 @@
     },
     "about": {
       "title": "Om RepairNearMe og kontakt",
-      "intro": "RepairNearMe gør det nemt at få repareret telefoner, tablets og anden elektronik hos et godkendt værksted tæt på dig. Vi starter i København.",
+      "intro": "RepairNearMe gør det nemt at finde den rette fagperson til alle slags reparationer: elektronik, bolig, bil, have, møbler og meget mere. I hele Danmark.",
       "back": "Til forsiden",
       "sections": [
         {
           "heading": "Det vil vi",
           "body": [
-            "Det skal være let at få sin enhed fikset i stedet for at købe ny: tydelige priser inkl. moms, godkendte værksteder og en reparation, du kan følge hele vejen."
+            "Det skal være let at få ting repareret i stedet for at købe nyt: tydelige priser inkl. moms, godkendte fagfolk og en reparation, du kan følge hele vejen."
           ]
         },
         {
@@ -1002,12 +1008,12 @@
     }
   },
   "Search": {
-    "title": "Find en reparation",
-    "intro": "Søg efter godkendte reparationspartnere tæt på en adresse, et postnummer eller din nuværende placering.",
+    "title": "Find fagfolk",
+    "intro": "Søg på reparation, fag og sted i hele Danmark.",
     "loading": "Henter søgning…",
     "formLabel": "Søg efter reparationspartnere",
-    "inputLabel": "Adresse eller postnummer",
-    "inputPlaceholder": "f.eks. Nørrebrogade 1 eller 2200",
+    "inputLabel": "Reparation, adresse eller postnummer",
+    "inputPlaceholder": "f.eks. VVS 8000 eller Nørrebrogade 1",
     "radiusLabel": "Afstand",
     "radiusOption": "Inden for {km} km",
     "servicesLegend": "Servicemuligheder",
@@ -1031,8 +1037,8 @@
     "searchUnavailable": "Søgningen er ikke tilgængelig lige nu. Prøv igen om lidt.",
     "resultCount": "{count, plural, =0 {Ingen reparationspartnere} one {# reparationspartner} other {# reparationspartnere}} inden for {km} km fra {place}",
     "distance": "{km} km væk",
-    "empty": "Der er endnu ingen godkendte reparationspartnere i dette område. Prøv en større afstand. Vi er ved at godkende vores første partnere i København.",
-    "emptyPartner": "Har du et værksted? Bliv partner",
+    "empty": "Der er ingen godkendte fagfolk til dette i området endnu. Prøv en større afstand, eller opret din reparation, så ser nye fagfolk den også.",
+    "emptyPartner": "Er du fagperson? Bliv partner",
     "categoryLabel": "Reparation",
     "allCategories": "Alle reparationer",
     "brandLabel": "Mærke",
@@ -1043,19 +1049,23 @@
     "filtered": "Viser kun partnere, der har angivet {names}.",
     "rating": "{average} ud af 5 ({count, plural, one {# anmeldelse} other {# anmeldelser}})",
     "noReviews": "Ingen anmeldelser endnu",
-    "deviceLabel": "Model",
+    "deviceLabel": "Model (mobil, computer)",
     "devicePlaceholder": "fx iPhone 11",
     "cityCentre": "det centrale København",
     "deviceUnknown": "Vi kender ikke modellen \"{device}\" endnu, så værkstederne er ikke filtreret efter model.",
     "modelPrices": "Priser for {model}",
     "seeAllPrices": "Se alle priser",
     "mapLabel": "Kort over de fundne værksteder",
-    "openInGoogleMaps": "Åbn i Google Maps"
+    "openInGoogleMaps": "Åbn i Google Maps",
+    "allIn": "Alt i {name}",
+    "postHeading": "Vil du have tilbud?",
+    "postBody": "Opret din reparation gratis, og lad fagfolk sende dig deres pris.",
+    "postCta": "Opret gratis"
   },
   "Partners": {
     "apply": {
-      "title": "Ansøg om at blive reparationspartner",
-      "intro": "Fortæl os om din reparationsvirksomhed. Vi gennemgår alle ansøgninger, før din butik vises for kunder.",
+      "title": "Bliv partner",
+      "intro": "Fortæl os om din virksomhed, dine fag og dit område. Det er gratis. Vi gennemgår alle ansøgninger, før kunderne kan se dig.",
       "loading": "Indlæser…",
       "alreadyPending": "Din ansøgning for {name} venter på godkendelse. Vi kontakter dig, når den er gennemgået.",
       "toPartnerArea": "Gå til partnerområdet",
@@ -1063,15 +1073,15 @@
       "groups": {
         "company": "Virksomhed",
         "contact": "Kontaktperson",
-        "address": "Butikkens adresse",
-        "services": "Ydelser I tilbyder"
+        "address": "Virksomhedens adresse",
+        "services": "Sådan arbejder du"
       },
       "fields": {
         "legalName": "Virksomhedsnavn (juridisk)",
-        "displayName": "Butiksnavn som kunderne ser",
+        "displayName": "Navn, kunderne ser",
         "cvr": "CVR-nummer",
         "website": "Hjemmeside",
-        "description": "Om din butik",
+        "description": "Om virksomheden",
         "contactName": "Navn",
         "email": "E-mail",
         "phone": "Telefon",
@@ -1087,9 +1097,9 @@
         "services": "Vælg mindst én."
       },
       "services": {
-        "dropoff": "Kunden afleverer enheden i butikken",
-        "pickup": "Afhentning og levering",
-        "homeVisit": "Reparation hjemme hos kunden"
+        "dropoff": "Kunden kommer til mit værksted",
+        "pickup": "Jeg henter og bringer",
+        "homeVisit": "Jeg kommer ud til kunden"
       },
       "fieldErrors": {
         "required": "Udfyld dette felt.",
@@ -1100,7 +1110,8 @@
         "websiteInvalid": "Skriv en gyldig webadresse.",
         "postcodeInvalid": "Skriv et dansk postnummer på 4 cifre.",
         "servicesRequired": "Vælg mindst én ydelse.",
-        "addressNotFound": "Adressen blev ikke fundet."
+        "addressNotFound": "Adressen blev ikke fundet.",
+        "tradesRequired": "Vælg mindst én reparation."
       },
       "errors": {
         "fixFields": "Ret venligst felterne markeret nedenfor.",
@@ -1114,7 +1125,16 @@
       "submit": "Send ansøgning",
       "pending": "Sender…",
       "sent": "Tak. Din ansøgning er sendt og venter på godkendelse.",
-      "applyLink": "Ansøg om at blive partner"
+      "applyLink": "Ansøg om at blive partner",
+      "trades": {
+        "heading": "Dine fag",
+        "hint": "Åbn de kategorier, du arbejder med, og sæt flueben. Du kan vælge flere. Du får kun opgaver, der passer.",
+        "all": "Vælg alle",
+        "none": "Fravælg alle",
+        "count": "{n} valgt",
+        "radius": "Hvor langt kører du?",
+        "radiusOption": "Op til {km} km"
+      }
     },
     "admin": {
       "title": "Partnerbutikker",
@@ -1123,7 +1143,8 @@
       "done": {
         "approved": "Partneren er godkendt og vises nu for kunder.",
         "rejected": "Ansøgningen er afvist.",
-        "suspended": "Partneren er suspenderet og skjult for kunder."
+        "suspended": "Partneren er suspenderet og skjult for kunder.",
+        "authorisation": "Autorisationen er gemt."
       },
       "error": "Ændringen kunne ikke gemmes. Prøv igen.",
       "filterLabel": "Filtrér efter status",
@@ -1139,7 +1160,9 @@
         "address": "Adresse",
         "services": "Ydelser",
         "description": "Om",
-        "reason": "Begrundelse"
+        "reason": "Begrundelse",
+        "trades": "Fag",
+        "area": "Område"
       },
       "checkCvr": "Tjek i CVR-registret",
       "services": {
@@ -1156,7 +1179,13 @@
       },
       "errorContract": "Butikken har ikke skrevet under på kontrakten endnu. Den kan godkendes, når det er sket.",
       "contractNote": "En butik skal skrive under på sin kontrakt, før du kan godkende den.",
-      "contractLink": "Se kontrakter"
+      "contractLink": "Se kontrakter",
+      "areaKm": "{km} km omkring adressen",
+      "authorisations": "Autorisationer",
+      "authorisationHelp": "Tjek nummeret og CVR, før du godkender.",
+      "authorisationRegister": "Åbn autorisationsregistret",
+      "authorisationApprove": "Godkend nummer",
+      "authorisationReject": "Afvis nummer"
     },
     "settings": {
       "title": "Virksomhedsindstillinger",
@@ -1221,13 +1250,13 @@
       "readOnly": "Du kan se indstillingerne. Kun ejeren eller en leder kan ændre dem.",
       "notPublicYet": "Jeres butik vises ikke for kunder, før den er godkendt. I kan forberede reparationer og priser nu.",
       "repairsHeading": "Reparationer I tilbyder",
-      "repairsIntro": "Sæt kryds ved de reparationer, I udfører. Skriv en startpris, eller lad feltet være tomt, hvis I giver pris efter at have set enheden.",
+      "repairsIntro": "Åbn en kategori, og sæt flueben ved det, du laver. Skriv en startpris, eller lad feltet stå tomt, hvis du giver et tilbud. Du får opgaver, der passer til dine valg.",
       "priceLabel": "Pris fra (kr.) for {name}",
       "pricePlaceholder": "fx 499",
       "priceInvalid": "Skriv en pris i kroner, for eksempel 499 eller 499,50.",
       "priceNote": "Priserne vises for kunderne som \"fra\"-priser i danske kroner inklusive moms. Den endelige pris aftales før reparationen.",
       "brandsHeading": "Mærker I reparerer",
-      "brandsIntro": "Kunder, der søger efter et mærke, ser kun butikker, der reparerer det.",
+      "brandsIntro": "Kun til mobiler og computere: kunder, der søger på et mærke, ser kun værksteder, der reparerer det.",
       "save": "Gem reparationer og priser",
       "saving": "Gemmer…",
       "saved": "Gemt. Kunderne ser ændringerne inden for få minutter.",
@@ -1246,7 +1275,8 @@
         "fill": "Udfyld priser",
         "filled": "Udfyldte {repairs, plural, one {# reparation} other {# reparationer}} fra {lines, plural, one {# linje} other {# linjer}}. {skipped, plural, =0 {} one {# linje blev ikke genkendt.} other {# linjer blev ikke genkendt.}} Tjek priserne nedenfor, og tryk Gem.",
         "nothing": "Ingen priser blev genkendt. Skriv én reparation pr. linje med prisen, fx \"batteri 499\"."
-      }
+      },
+      "chosenCount": "{n} valgt"
     },
     "team": {
       "title": "Team",
@@ -1333,6 +1363,20 @@
         "tooMany": "Det er for mange linjer på én gang (højst 10.000).",
         "generic": "Noget gik galt. Intet blev gemt. Prøv igen."
       }
+    },
+    "authorisations": {
+      "heading": "Autorisationer",
+      "intro": "El, VVS, kloak og kølemidler kræver en autorisation i Danmark. Skriv dit nummer, så tjekker vi det i det offentlige register. Først derefter kan du sende tilbud på det arbejde.",
+      "placeholder": "Autorisationsnummer",
+      "needed": "Mangler til dine fag",
+      "save": "Gem numre",
+      "saved": "Gemt. Vi tjekker nye numre.",
+      "error": "Noget kunne ikke gemmes. Prøv igen.",
+      "status": {
+        "pending": "Bliver tjekket",
+        "approved": "Godkendt",
+        "rejected": "Ikke godkendt"
+      }
     }
   },
   "Shop": {
@@ -1377,7 +1421,9 @@
       "premium": "Premium"
     },
     "warrantyNote": "En eventuel garanti gives af værkstedet. Spørg værkstedet om dets garantivilkår før reparationen. Dine lovbestemte forbrugerrettigheder gælder altid.",
-    "paymentOnline": "Faste priser kan betales online med MobilePay ved bookingen. Pengene trækkes først, når reparationen er færdig."
+    "paymentOnline": "Faste priser kan betales online med MobilePay ved bookingen. Pengene trækkes først, når reparationen er færdig.",
+    "requestIntro": "Dette arbejde aftales med et tilbud. Opret din reparation gratis, så kan fagfolk i området sende dig en pris.",
+    "requestButton": "Opret reparation"
   },
   "AdminUsers": {
     "title": "Brugerkonti",
@@ -2152,7 +2198,13 @@
       "generic": "Noget gik galt. Prøv igen."
     },
     "note": "Enhedsmodeller og deres priser styres via værkstedernes prislister.",
-    "modelPicturesLink": "Billeder af enhedsmodeller"
+    "modelPicturesLink": "Billeder af enhedsmodeller",
+    "main": "Hovedkategori",
+    "authorisation": "Kræver autorisation",
+    "noAuthorisation": "Nej",
+    "keywords": "Søgeord",
+    "keywordsHint": "Adskil med komma. Bruges i søgningen.",
+    "deviceRepair": "Vis i prislister og booking for mobil og computer"
   },
   "AdminServiceAreas": {
     "title": "Serviceområder",
@@ -2521,7 +2573,8 @@
       "hero_subtitle_da": "Forsidens introtekst (dansk)",
       "hero_subtitle_en": "Forsidens introtekst (engelsk)",
       "job_reply_hours": "Timer et værksted har til at svare på en ny booking (tom = ingen advarsel)",
-      "job_step_hours": "Timer hvert reparationstrin må tage, før det vises som forsinket (tom = ingen advarsel)"
+      "job_step_hours": "Timer hvert reparationstrin må tage, før det vises som forsinket (tom = ingen advarsel)",
+      "task_match_km": "Hvor mange km fra et værksted en kunde må være for at matche (når kunden selv kommer)"
     },
     "emptyKeepsDefault": "Et tomt felt bruger standardværdien."
   },
@@ -3221,67 +3274,116 @@
     }
   },
   "Tasks": {
-    "eyebrow": "Reparationsopgaver",
-    "title": "Opret en reparationsopgave og få tilbud",
-    "intro": "Beskriv hvad der er galt, skriv hvad du gerne vil betale, og lad godkendte reparationsværksteder sende dig tilbud. Du vælger det tilbud, du kan lide.",
+    "eyebrow": "Få tilbud",
+    "title": "Opret din reparation, og få tilbud",
+    "intro": "Beskriv hvad der er galt, tilføj billeder, og skriv dit budget. Fagfolk i dit område sender dig deres pris, og du vælger selv. Det er gratis.",
     "steps": {
-      "post": "Beskriv problemet, tilføj billeder og dit budget.",
-      "review": "RepairNearMe tjekker opgaven, før værkstederne ser den.",
-      "offers": "Godkendte værksteder accepterer din pris eller sender deres egen.",
-      "pick": "Vælg et tilbud, betal sikkert og aflever enheden i butikken."
+      "post": "Vælg kategori, og beskriv problemet.",
+      "review": "RepairNearMe tjekker opgaven.",
+      "offers": "Fagfolk med det rette fag i dit område sender tilbud.",
+      "pick": "Vælg et tilbud, og følg reparationen."
     },
     "loading": "Indlæser…",
-    "signInFirst": "Log ind eller opret en gratis konto for at oprette en reparationsopgave. Dit navn og telefonnummer deles kun med det værksted, du vælger.",
+    "signInFirst": "Log ind eller opret en gratis konto for at oprette din reparation. Dit navn, telefonnummer og din adresse deles kun med den, du vælger.",
     "login": "Log ind",
     "signup": "Opret konto",
     "form": {
-      "heading": "Opret en ny opgave",
+      "heading": "Opret en reparation",
       "category": "Hvad skal repareres?",
       "choose": "Vælg en reparation",
-      "brand": "Mærke (valgfrit)",
+      "brand": "Mærke",
       "brandAny": "Andet / ved ikke",
-      "deviceModel": "Enhed og model",
-      "deviceModelHint": "For eksempel iPhone 13 Pro",
       "description": "Beskriv problemet",
       "descriptionHint": "Mindst 20 tegn. Hvad skete der, hvad virker og hvad virker ikke. Skriv ikke dit telefonnummer her.",
-      "budget": "Dit budget i kr. (valgfrit)",
-      "budgetHint": "Værkstederne kan acceptere din pris eller tilbyde en anden.",
-      "postcode": "Postnummer (valgfrit)",
-      "postcodeHint": "Kun postnummeret vises for værkstederne, aldrig din adresse.",
-      "photos": "Billeder (valgfrit, op til {n})",
-      "photosHint": "Op til {n} JPG-, PNG- eller WebP-billeder, maks. 10 MB hver.",
-      "reviewNote": "Vi tjekker alle opgaver, før værkstederne kan se dem, normalt inden for én hverdag.",
-      "submit": "Opret opgave"
+      "budget": "Budget i kr.",
+      "budgetHint": "Fagfolk kan acceptere din pris eller tilbyde en anden. Priser er inkl. moms.",
+      "postcode": "Postnummer",
+      "postcodeHint": "Fagfolk ser kun postnummer og by. Din adresse deles først, når du vælger et tilbud.",
+      "photos": "Billeder og korte videoer",
+      "photosHint": "Op til {photos} billeder og {videos} korte videoer (højst 20 MB hver, 30 MB i alt). Billeder gøres mindre, og stedet, de er taget, fjernes.",
+      "reviewNote": "Vi tjekker alle opgaver, før fagfolk kan se dem, normalt inden for én hverdag. Haster det med vand, gas eller el, så ring straks til en døgnvagt.",
+      "submit": "Opret gratis",
+      "free": "Gratis",
+      "optional": "valgfrit",
+      "main": "Kategori",
+      "chooseMain": "Vælg en kategori",
+      "chooseMainFirst": "Vælg først en kategori",
+      "chooseOption": "Vælg",
+      "pickFirst": "Vælg en kategori, så viser vi de rigtige spørgsmål.",
+      "about": {
+        "device": "Om enheden",
+        "vehicle": "Om køretøjet",
+        "appliance": "Om maskinen",
+        "property": "Om opgaven og boligen",
+        "item": "Om tingen"
+      },
+      "titleLabel": {
+        "device": "Model",
+        "property": "Opgaven med få ord"
+      },
+      "titleHint": {
+        "device": "For eksempel iPhone 13 Pro",
+        "property": "For eksempel vandhane i køkkenet drypper"
+      },
+      "preparing": "Gør billederne klar…",
+      "photoItem": "Billede {n} ({mb} MB)",
+      "videoItem": "Video {n} ({mb} MB)",
+      "removeFile": "Fjern fil {n}",
+      "budgetHeading": "Dit budget",
+      "budgetTypes": {
+        "open": "Åben for tilbud",
+        "fixed": "Fast budget",
+        "range": "Fra – til"
+      },
+      "budgetFrom": "Fra (kr.)",
+      "budgetTo": "Til (kr.)",
+      "whereHeading": "Hvor og hvornår",
+      "serviceTypes": "Hvor kan det laves?",
+      "city": "By",
+      "urgency": "Hvor meget haster det?",
+      "preferredDate": "Ønsket dato",
+      "sending": "Sender…"
     },
     "errors": {
       "field": {
         "category": "Vælg hvad der skal repareres.",
         "brand": "Vælg et mærke fra listen.",
-        "deviceModel": "Skriv enhed og model (2 til 100 tegn).",
         "description": "Beskriv problemet med 20 til 2.000 tegn.",
-        "budget": "Skriv budgettet som et tal i kroner, for eksempel 800.",
-        "postcode": "Et postnummer har 4 cifre."
+        "budget": "Skriv et beløb i kroner, for eksempel 800.",
+        "postcode": "Et postnummer har 4 cifre.",
+        "title": "Skriv 2 til 100 tegn.",
+        "budgetMax": "Skriv et beløb, der er højere end det første.",
+        "city": "Skriv byen.",
+        "preferredDate": "Vælg en dato fra i dag og frem.",
+        "serviceTypes": "Vælg mindst ét sted, hvor det kan laves.",
+        "detailRequired": "Udfyld dette felt.",
+        "detailInvalid": "Tjek dette felt."
       },
-      "photos": "Brug op til 3 JPG-, PNG- eller WebP-billeder på højst 10 MB hver.",
+      "photos": "Du kan højst tilføje 8 billeder.",
       "tooMany": "Du har allerede 5 opgaver, der venter eller er åbne. Vælg et tilbud eller annullér en opgave først.",
-      "contact": "Skriv dit navn og et telefonnummer, værkstedet kan ringe til.",
+      "contact": "Skriv dit navn og et telefonnummer, fagpersonen kan ringe til.",
       "offerGone": "Det tilbud er ikke længere åbent. Vælg venligst et andet.",
-      "generic": "Noget gik galt. Prøv venligst igen."
+      "generic": "Noget gik galt. Prøv venligst igen.",
+      "fixFields": "Ret venligst de markerede felter.",
+      "videos": "Du kan højst tilføje 2 videoer.",
+      "tooLarge": "Filerne fylder for meget. Højst 10 MB pr. billede, 20 MB pr. video og 30 MB i alt.",
+      "fileType": "Brug billeder (JPG, PNG, WebP) eller videoer (MP4, WebM, MOV).",
+      "address": "Skriv adressen, hvor reparationen skal laves eller hentes."
     },
     "done": {
-      "posted": "Din opgave er oprettet. Vi tjekker den, og derefter kan værkstederne sende tilbud.",
-      "cancelled": "Opgaven er annulleret.",
-      "photosFailed": "Nogle billeder kunne ikke gemmes."
+      "posted": "Din reparation er oprettet. Vi tjekker den og sender den til fagfolk i dit område. Du får en e-mail, når der er et tilbud.",
+      "cancelled": "Reparationen er annulleret.",
+      "photosFailed": "Nogle filer kunne ikke gemmes."
     },
-    "mine": "Mine opgaver",
-    "noTasks": "Du har ikke oprettet nogen opgaver endnu.",
+    "mine": "Mine reparationer",
+    "noTasks": "Du har ikke oprettet nogen reparationer endnu.",
     "waitingReview": "Venter på at RepairNearMe tjekker opgaven.",
     "reviewNote": "Besked fra RepairNearMe: {note}",
     "openBooking": "Åbn bookingen",
     "offers": "Tilbud ({n})",
-    "noOffers": "Ingen tilbud endnu. Værkstederne ser opgaven, når de åbner deres opgaveliste.",
+    "noOffers": "Ingen tilbud endnu. Du får en e-mail, når det første kommer.",
     "matchesBudget": "Din pris",
-    "shop": "Værksted",
+    "shop": "Fagperson",
     "pick": "Vælg dette tilbud",
     "contactName": "Dit navn",
     "contactPhone": "Telefonnummer",
@@ -3296,31 +3398,32 @@
       "cancelled": "Annulleret",
       "expired": "Udløbet"
     },
-    "area": "Område {postcode}",
+    "area": "{postcode}",
     "posted": "Oprettet {date}",
     "openUntil": "Åben til {date}",
     "budget": "Budget: {price}",
-    "noBudget": "Intet budget: værkstederne sender deres pris",
+    "noBudget": "Åben for tilbud",
     "photos": "Billeder",
     "photoAlt": "Billede {n} af problemet",
-    "partnerLink": "Reparationsopgaver",
+    "partnerLink": "Opgaver fra kunder",
     "backToPartner": "Tilbage til partnerområdet",
     "backToAdmin": "Tilbage til admin",
-    "shopTitle": "Reparationsopgaver fra kunder",
-    "shopIntro": "Åbne opgaver godkendt af RepairNearMe. Acceptér kundens pris eller send din egen pris med en kort besked. Hvis kunden vælger {shop}, bliver opgaven en almindelig booking (aflevering i jeres butik) til den aftalte pris.",
+    "shopTitle": "Opgaver fra kunder",
+    "shopIntro": "Opgaver godkendt af RepairNearMe. Acceptér kundens pris, eller send din egen med en kort besked. Vælger kunden {shop}, bliver opgaven en almindelig booking til den aftalte pris.",
     "shopNotApproved": "Opgaver vises, når RepairNearMe har godkendt jeres værksted.",
     "ownersOnly": "Kun ejere og ledere kan sende tilbud. Du kan stadig se opgaverne.",
     "shopErrors": {
       "price": "Skriv en pris på mindst 1 kr., eller acceptér kundens budget.",
       "taskGone": "Den opgave er ikke længere åben.",
-      "generic": "Noget gik galt. Prøv venligst igen."
+      "generic": "Noget gik galt. Prøv venligst igen.",
+      "authorisation": "Dette arbejde kræver en autorisation, som vi skal tjekke først."
     },
     "shopDone": {
       "sent": "Dit tilbud er sendt til kunden.",
       "withdrawn": "Dit tilbud er trukket tilbage."
     },
     "openTasks": "Åbne opgaver ({n})",
-    "noOpenTasks": "Der er ingen åbne opgaver lige nu.",
+    "noOpenTasks": "Der er ingen åbne opgaver i dit fag og område lige nu. Du får en e-mail, når der kommer en.",
     "yourOffer": "Dit tilbud: {price}. Kunden kan vælge det, indtil opgaven lukker.",
     "withdraw": "Træk tilbud tilbage",
     "makeOffer": "Dit tilbud",
@@ -3329,7 +3432,7 @@
     "ownPrice": "Tilbyd min egen pris",
     "priceLabel": "Din pris i kr. (inkl. moms)",
     "noteLabel": "Besked til kunden (valgfrit)",
-    "noteHint": "For eksempel reservedelskvalitet, garanti eller hvor hurtigt I kan gøre det.",
+    "noteHint": "For eksempel hvad der er med i prisen, garanti, og hvornår du kan.",
     "sendOffer": "Send tilbud",
     "closedTasks": "Lukkede opgaver, I har givet tilbud på",
     "offerPicked": "Kunden valgte jeres tilbud på {price}.",
@@ -3353,7 +3456,89 @@
       "accepted": "valgt",
       "declined": "ikke valgt",
       "withdrawn": "trukket tilbage"
-    }
+    },
+    "details": {
+      "damage": "Hvad skete der?",
+      "age": "Hvor gammel er den?",
+      "make": "Bilmærke",
+      "model": "Model",
+      "year": "Årgang",
+      "fuel": "Drivmiddel",
+      "mileage": "Kilometer kørt",
+      "applianceType": "Type",
+      "brand": "Mærke",
+      "propertyType": "Hvor er det?",
+      "floor": "Etage og elevator",
+      "size": "Omfang eller mål",
+      "itemType": "Hvad er det?",
+      "material": "Materiale"
+    },
+    "detailHints": {
+      "make": "f.eks. Volkswagen",
+      "year": "f.eks. 2017",
+      "applianceType": "f.eks. frontbetjent, indbygget",
+      "floor": "f.eks. 3. sal, ingen elevator",
+      "size": "f.eks. 12 m² eller 2 vinduer",
+      "itemType": "f.eks. lænestol, damecykel, vinterjakke",
+      "material": "f.eks. eg, læder, stål"
+    },
+    "options": {
+      "damage": {
+        "drop": "Tabt eller slået",
+        "water": "Vand",
+        "wear": "Slidt",
+        "power": "Tænder eller lader ikke",
+        "unknown": "Ved ikke"
+      },
+      "fuel": {
+        "petrol": "Benzin",
+        "diesel": "Diesel",
+        "electric": "El",
+        "hybrid": "Hybrid"
+      },
+      "propertyType": {
+        "house": "Hus",
+        "apartment": "Lejlighed",
+        "holiday": "Sommerhus",
+        "business": "Erhverv",
+        "outdoor": "Have eller udendørs"
+      }
+    },
+    "serviceTypes": {
+      "home_visit": "Hos kunden",
+      "dropoff": "På værkstedet",
+      "pickup": "Hentes og bringes"
+    },
+    "urgency": {
+      "urgent": "Haster",
+      "week": "Inden for en uge",
+      "flexible": "Fleksibelt"
+    },
+    "where": "Udføres",
+    "when": "Hvornår",
+    "budgetRange": "Budget: {from} – {to}",
+    "videos": "Videoer",
+    "videoAlt": "Video {n} af problemet",
+    "openVideo": "Åbn video {n}",
+    "address": {
+      "street": "Gade og nummer",
+      "postcode": "Postnummer",
+      "city": "By"
+    },
+    "pickNoteAway": "Dette booker reparationen til denne pris. Din adresse deles kun med den, du vælger. Derefter kan du betale (pengene trækkes først, når reparationen er færdig). Andre tilbud afvises.",
+    "authorised": "Tjekket: {kind}",
+    "authorisation": {
+      "el": "El-autorisation",
+      "vvs": "VVS-autorisation",
+      "kloak": "Kloakautorisation",
+      "koel": "Certifikat til kølemidler"
+    },
+    "needsAuthorisation": "For at give tilbud på dette skal vi have tjekket: {kind}.",
+    "addAuthorisation": "Tilføj nummer",
+    "offerServiceType": "Hvor laver du det?",
+    "matchNote": "Du ser opgaver, der passer til dit fag og område.",
+    "matchServices": "Ret dine fag",
+    "matchArea": "Ret dit område"
   },
   "PartsReturns": {
     "heading": "Returnering",
@@ -3675,7 +3860,7 @@
       }
     },
     "partnerCard": {
-      "heading": "Selvstændig tekniker uden værksted?",
+      "heading": "Privat elektroniktekniker uden CVR?",
       "body": "Arbejd under RepairNearMe. Vi tjekker din erfaring, ser dig lave en prøvereparation og godkender dig, før du får opgaver.",
       "cta": "Bliv tekniker"
     }
@@ -4204,5 +4389,61 @@
       "length": "Teksten er for kort eller for lang.",
       "generic": "Det virkede ikke. Intet blev ændret. Prøv igen."
     }
+  },
+  "Repairs": {
+    "title": "Alle reparationer",
+    "intro": "20 kategorier, ét sted. Vælg hvad der skal repareres, opret det gratis, og få tilbud fra fagfolk i dit område.",
+    "all": "Alle reparationer",
+    "trail": "Du er her",
+    "unavailable": "Kategorierne kan ikke vises lige nu. Prøv igen om lidt.",
+    "everyTrade": "alle fag",
+    "post": "Opret reparation – gratis",
+    "find": "Find fagfolk",
+    "mainTitle": "{name}: få tilbud på reparation",
+    "mainDescription": "{description} Opret din reparation gratis, og få tilbud fra lokale fagfolk i Danmark.",
+    "mainLead": "Opret din reparation gratis, og vælg selv mellem tilbuddene.",
+    "devicePrices": "Se faste priser på mobil, tablet og computer",
+    "listHeading": "Hvad er problemet?",
+    "subTitle": "{name}: få tilbud fra fagfolk",
+    "subDescription": "Få tilbud på {name} ({main}). Gratis at oprette, billeder og budget med, og du vælger selv mellem lokale fagfolk i Danmark.",
+    "subLead": "Beskriv problemet, tilføj billeder, og sæt et budget, hvis du vil. Fagfolk, der laver netop dette i dit område, sender dig deres pris.",
+    "authorisation": "Dette arbejde kræver {kind}. Kun fagfolk, hvis nummer vi har tjekket, kan sende dig et tilbud.",
+    "more": "Mere i {name}",
+    "how": {
+      "heading": "Sådan virker det",
+      "post": {
+        "title": "Opret gratis",
+        "body": "Billeder, budget, sted og hvornår. Det tager et par minutter."
+      },
+      "offers": {
+        "title": "Få tilbud",
+        "body": "Vi tjekker opgaven og sender den til fagfolk med det rette fag i dit område."
+      },
+      "pick": {
+        "title": "Vælg og book",
+        "body": "Sammenlign pris og anmeldelser. Din adresse vises først, når du har valgt."
+      }
+    },
+    "join": {
+      "heading": "Arbejder du med {name}?",
+      "body": "Få opgaver i dit fag og område. Det er gratis at tilmelde sig og sende tilbud.",
+      "cta": "Bliv partner"
+    },
+    "price": {
+      "heading": "Hvad koster det?",
+      "free": "Gratis at være med",
+      "signup": "Det er gratis at tilmelde sig. Intet abonnement.",
+      "requests": "Det er gratis at se opgaver og sende tilbud.",
+      "commission": "Du betaler {percent} % af hver afsluttet reparation. Ingen opgave, ingen betaling.",
+      "commissionUnknown": "Du betaler en provision af hver afsluttet reparation. Vi oplyser satsen, før du starter."
+    }
+  },
+  "TaskMail": {
+    "adminSubject": "Ny reparationsopgave til tjek: {title}",
+    "adminBody": "Der er en ny opgave: {title} ({area}).\n\nGodkend eller afvis den her:\n{url}",
+    "matchSubject": "Ny opgave i dit område: {category}",
+    "matchBody": "En kunde søger hjælp til {category} ({area}).\n\nSe opgaven, og send dit tilbud gratis:\n{url}\n\nDu får denne e-mail, fordi din virksomhed er partner på RepairNearMe. Dine fag og dit område kan ændres i partnerområdet.",
+    "offerSubject": "Du har fået et tilbud: {title}",
+    "offerBody": "En fagperson har sendt dig et tilbud på {title}.\n\nSe prisen, og sammenlign dine tilbud her:\n{url}\n\nDu vælger selv. Intet er bestilt, før du siger ja."
   }
 }

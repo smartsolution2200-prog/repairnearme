@@ -11,7 +11,7 @@ const good = {
 };
 const read = (over = {}) => {
   const data = { ...good, ...over };
-  return readApplication((k) => data[k]);
+  return readApplication((k) => data[k], data.trades ?? ["tiling"], [5, 25]);
 };
 
 test("a complete application passes and is normalised", () => {
@@ -59,4 +59,11 @@ test("at least one service option", () => {
 
 test("control characters are stripped", () => {
   assert.equal(read({ city: "Køben\u0000havn" }).city, "København");
+});
+
+test("trades are needed, and only known distances count", () => {
+  assert.deepEqual(validateApplication(read({ trades: [] })), { trades: "tradesRequired" });
+  assert.deepEqual(read({ trades: ["tiling", "tiling", "Bad Slug", 7] }).trades, ["tiling"]);
+  assert.equal(read({ radiusKm: "25" }).radiusKm, 25);
+  assert.equal(read({ radiusKm: "9999" }).radiusKm, 0);
 });

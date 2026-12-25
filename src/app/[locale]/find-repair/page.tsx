@@ -6,13 +6,14 @@ import type { Locale } from "@/i18n/routing";
 import { toLocale } from "@/lib/auth/redirects";
 import {
   getBrands,
-  getCategories,
+  getMainCategories,
   getModelOffers,
   getModels,
   getOffers,
   getRatings,
   searchPartners,
   type CatalogueItem,
+  type MainCategory,
   type CatalogueModel,
   type PublicPartner,
   type Rating,
@@ -67,7 +68,7 @@ async function Search({ locale, searchParams }: { locale: Locale; searchParams: 
   const raw = await searchParams;
   const s = parseSearchParams(raw, SITE.searchRadiiKm);
   const t = await getTranslations({ locale, namespace: "Search" });
-  const [categories, brands, models] = await Promise.all([getCategories(locale), getBrands(locale), getModels()]);
+  const [mains, brands, models] = await Promise.all([getMainCategories(locale), getBrands(locale), getModels()]);
   const keep: Record<string, string | string[]> = { radius: String(s.radiusKm) };
   if (s.services.length) keep.service = s.services;
   if (s.category) keep.category = s.category;
@@ -161,7 +162,7 @@ async function Search({ locale, searchParams }: { locale: Locale; searchParams: 
               </datalist>
             ) : null}
           </div>
-          <CatalogueSelect id="search-category" name="category" label={t("categoryLabel")} all={t("allCategories")} items={categories} value={s.category} />
+          <CatalogueSelect id="search-category" name="category" label={t("categoryLabel")} all={t("allCategories")} groups={mains} allIn={(name) => t("allIn", { name })} items={mains ? [] : null} value={s.category} />
           <CatalogueSelect id="search-brand" name="brand" label={t("brandLabel")} all={t("allBrands")} items={brands} value={s.brand} />
         </div>
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
@@ -175,7 +176,7 @@ async function Search({ locale, searchParams }: { locale: Locale; searchParams: 
           <LocateButton keep={keep} />
         </div>
       </form>
-      <Results locale={locale} s={s} models={models ?? []} categories={categories ?? []} />
+      <Results locale={locale} s={s} models={models ?? []} mains={mains ?? []} />
     </>
   );
 }
@@ -184,20 +185,24 @@ async function Results({
   locale,
   s: given,
   models,
-  categories,
+  mains,
 }: {
   locale: Locale;
   s: SearchParams;
   models: CatalogueModel[];
-  categories: CatalogueItem[];
+  mains: MainCategory[];
 }) {
   const t = await getTranslations({ locale, namespace: "Search" });
   // A model or repair can be typed in the device field or in the main box
   // ("iPhone 11 screen 2200"); the rest of the main box is the place.
   const s = { ...given };
+  const categories = mains.flatMap((m) => m.subs);
   let model = s.device ? findModel(s.device, models) : null;
   if (s.q && !s.point) {
-    const parsed = parseDeviceQuery(s.q, models, categories.map((c) => c.slug), CATEGORY_KEYWORDS);
+    // Whole trades first ("plumber"), then the single repairs ("leaking tap").
+    const all = [...mains, ...categories];
+    const words = Object.fromEntries(all.map((c) => [c.slug, [c.name, ...c.keywords, ...(CATEGORY_KEYWORDS[c.slug] ?? [])]]));
+    const parsed = parseDeviceQuery(s.q, models, all.map((c) => c.slug), words);
     if (parsed.model || parsed.category) {
       model ??= parsed.model;
       s.category ??= parsed.category;
@@ -205,6 +210,17 @@ async function Results({
     }
   }
   if (model) s.brand ??= model.brand;
+  // The category can be a single repair or a whole main category.
+  const wanted = mains.find((m) => m.slug === s.category);
+  const slugs = wanted ? wanted.subs.map((c) => c.slug) : s.category ? [s.category] : [];
+  const single = wanted ? null : s.category;
+  const device = !s.category || (wanted ? wanted.formKind === "device" : categories.some((c) => c.slug === s.category && c.deviceRepair));
+  const post = (
+    <aside className="surface-muted flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <p><span className="font-semibold">{t("postHeading")}</span> {t("postBody")}</p>
+      <Link href={{ pathname: "/tasks", query: wanted ? { main: wanted.slug } : s.category ? { category: s.category } : {} }} className="btn-primary shrink-0">{t("postCta")}</Link>
+    </aside>
+  );
   const unknownDevice = s.device && !model ? s.device : null;
   const note = (text: string) => (
     <p role="status" className="rounded-card border border-border p-4 text-muted">
@@ -233,7 +249,7 @@ async function Results({
   // Repair type and brand come from what each partner listed.
   const offers = await getOffers(nearby.map((p) => p.id));
   if (offers === null) return note(t("searchUnavailable"));
-  let partners = nearby.filter((p) => matchesOffer(offers.get(p.id), s.category, s.brand));
+  let partners = nearby.filter((p) => (slugs.length ? slugs : [null]).some((c) => matchesOffer(offers.get(p.id), c, device ? s.brand : null)));
   // With a model: only shops that list a price for it (and the chosen repair).
   let modelPrices: Map<string, ModelPrice[]> | null = null;
   if (model) {
@@ -241,12 +257,12 @@ async function Results({
     if (modelPrices === null) return note(t("searchUnavailable"));
     const mp = modelPrices;
     partners = partners.filter((p) =>
-      (mp.get(p.id) ?? []).some((r) => !s.category || r.category === s.category),
+      (mp.get(p.id) ?? []).some((r) => !slugs.length || slugs.includes(r.category)),
     );
   }
   const ratings = (await getRatings(partners.map((p) => p.id))) ?? new Map<string, Rating>();
 
-  const filterNames = [...(model ? [model.name] : []), ...(await activeFilterNames(locale, s))];
+  const filterNames = [...(model ? [model.name] : []), ...(await activeFilterNames(locale, s, mains))];
   const categoryNames = new Map(categories.map((c) => [c.slug, c.name]));
   const brandNames = new Map(((await getBrands(locale)) ?? []).map((b) => [b.slug, b.name]));
   const km = new Intl.NumberFormat(locale === "da" ? "da-DK" : "en-DK", {
@@ -285,7 +301,7 @@ async function Results({
               km={km}
               offer={offers.get(p.id)}
               rating={ratings.get(p.id)}
-              category={s.category}
+              category={single}
               locale={locale}
               brandNames={brandNames}
               model={model ? { name: model.name, slug: model.slug, prices: modelPrices?.get(p.id) ?? [] } : null}
@@ -301,6 +317,7 @@ async function Results({
           </Link>
         </div>
       )}
+      {partners.length && device ? null : post}
     </section>
   );
 }
@@ -405,10 +422,10 @@ function PartnerCard({
 }
 
 /** Names of the chosen category and brand, for the "showing only" note. */
-async function activeFilterNames(locale: Locale, s: SearchParams): Promise<string[]> {
+async function activeFilterNames(locale: Locale, s: SearchParams, mains: MainCategory[]): Promise<string[]> {
   const names: string[] = [];
   if (s.category) {
-    const c = (await getCategories(locale))?.find((x) => x.slug === s.category);
+    const c = [...mains, ...mains.flatMap((m) => m.subs)].find((x) => x.slug === s.category);
     if (c) names.push(c.name);
   }
   if (s.brand) {
@@ -424,6 +441,8 @@ function CatalogueSelect({
   label,
   all,
   items,
+  groups,
+  allIn,
   value,
 }: {
   id: string;
@@ -431,6 +450,9 @@ function CatalogueSelect({
   label: string;
   all: string;
   items: CatalogueItem[] | null;
+  /** Main categories: each can be picked as a whole or by single repair. */
+  groups?: MainCategory[] | null;
+  allIn?: (name: string) => string;
   value: string | null;
 }) {
   // Without the catalogue, keep the chosen value so the search still works.
@@ -447,6 +469,12 @@ function CatalogueSelect({
         className="min-h-11 rounded-xl border border-border bg-background px-3 text-base"
       >
         <option value="">{all}</option>
+        {groups?.map((g) => (
+          <optgroup key={g.slug} label={g.name}>
+            <option value={g.slug}>{allIn?.(g.name) ?? g.name}</option>
+            {g.subs.map((c) => <option key={c.slug} value={c.slug}>{c.name}</option>)}
+          </optgroup>
+        ))}
         {items.map((i) => (
           <option key={i.slug} value={i.slug}>
             {i.name}

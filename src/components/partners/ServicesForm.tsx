@@ -7,10 +7,11 @@ import { type ServicesState, saveServices } from "@/lib/partners/services-action
 import { oreToInput, parsePastedPrices } from "@/lib/partners/services";
 
 type Item = { slug: string; name: string };
+type Group = Item & { subs: Item[] };
 type Props = {
   partnerId: string;
   canEdit: boolean;
-  categories: Item[];
+  groups: Group[];
   brands: Item[];
   /** Saved state: offered categories, price text per category, chosen brands. */
   offered: string[];
@@ -21,7 +22,8 @@ type Props = {
 const CARD = "flex flex-col gap-4 rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-5";
 
 export default function ServicesForm(props: Props) {
-  const { partnerId, canEdit, categories, brands } = props;
+  const { partnerId, canEdit, groups, brands } = props;
+  const categories = groups.flatMap((g) => g.subs);
   const t = useTranslations("Partners.services");
   const locale = useLocale();
   const [state, action] = useActionState(saveServices, { status: "idle" } as ServicesState);
@@ -105,8 +107,16 @@ export default function ServicesForm(props: Props) {
       <fieldset key={`s-${key}`} disabled={!canEdit} className={CARD}>
         <legend className="px-1 text-lg font-semibold">{t("repairsHeading")}</legend>
         <p className="text-sm text-muted">{t("repairsIntro")}</p>
-        <ul className="flex flex-col gap-4">
-          {categories.map((c) => {
+        {groups.map((g) => {
+          const chosenHere = g.subs.filter((c) => offered.includes(c.slug)).length;
+          const open = chosenHere > 0 || g.subs.some((c) => errors[c.slug]);
+          return (
+        <details key={g.slug} open={open} className="rounded-xl border border-border px-4">
+          <summary className="min-h-11 cursor-pointer content-center font-semibold">
+            {g.name}{chosenHere ? <span className="badge-success ml-2">{t("chosenCount", { n: chosenHere })}</span> : null}
+          </summary>
+        <ul className="flex flex-col gap-4 py-3">
+          {g.subs.map((c) => {
             const err = errors[c.slug] ? `price-${c.slug}-error` : undefined;
             return (
               <li key={c.slug} className="flex flex-col gap-2 border-t border-border pt-3 first:border-t-0 first:pt-0 sm:flex-row sm:items-center sm:justify-between">
@@ -140,6 +150,9 @@ export default function ServicesForm(props: Props) {
             );
           })}
         </ul>
+        </details>
+          );
+        })}
         <p className="text-sm text-muted">{t("priceNote")}</p>
       </fieldset>
 

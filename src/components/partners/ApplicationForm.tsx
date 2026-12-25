@@ -4,6 +4,7 @@ import { useActionState, useEffect, useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { type ApplicationState, submitApplication } from "@/lib/partners/actions";
 import type { ApplicationField } from "@/lib/partners/validation";
+import TradePicker, { type TradeGroup } from "./TradePicker";
 import { Field, FormMessage, SubmitButton } from "@/components/auth/FormParts";
 
 const initial: ApplicationState = { status: "idle" };
@@ -51,7 +52,7 @@ const SERVICES = [
   ["offersHomeVisit", "homeVisit"],
 ] as const;
 
-export default function ApplicationForm() {
+export default function ApplicationForm({ groups, radii }: { groups: TradeGroup[]; radii: readonly number[] }) {
   const t = useTranslations("Partners.apply");
   const locale = useLocale();
   const [state, action] = useActionState(submitApplication, initial);
@@ -67,6 +68,7 @@ export default function ApplicationForm() {
     const form = formRef.current;
     const field =
       form?.querySelector<HTMLElement>('[aria-invalid="true"]') ??
+      (state.fieldErrors?.trades ? form?.querySelector<HTMLElement>("#trades summary") : null) ??
       (state.fieldErrors?.services ? form?.querySelector<HTMLElement>('input[type="checkbox"]') : null);
     if (field) field.focus();
     else form?.querySelector<HTMLElement>('[role="alert"]')?.scrollIntoView({ block: "center" });
@@ -131,6 +133,20 @@ export default function ApplicationForm() {
           ) : null}
         </fieldset>
       ))}
+
+      <fieldset id="trades" aria-describedby={fe.trades ? "trades-error" : "trades-hint"}
+        className="flex flex-col gap-3 rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-5">
+        <legend className="px-1 text-lg font-semibold">{t("trades.heading")}</legend>
+        <p id="trades-hint" className="text-sm text-muted">{t("trades.hint")}</p>
+        <TradePicker groups={groups} chosen={v?.trades ?? []} />
+        {fe.trades ? <p id="trades-error" className="text-sm text-danger">{t("fieldErrors.tradesRequired")}</p> : null}
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="radiusKm" className="text-sm font-semibold">{t("trades.radius")}</label>
+          <select id="radiusKm" name="radiusKm" defaultValue={String(v?.radiusKm || 25)} className="field max-w-60">
+            {radii.map((r) => <option key={r} value={r}>{t("trades.radiusOption", { km: r })}</option>)}
+          </select>
+        </div>
+      </fieldset>
 
       <fieldset
         className="flex flex-col gap-3 rounded-card border border-border bg-background shadow-[0_1px_2px_rgba(45,42,42,0.05)] p-5"

@@ -6,7 +6,7 @@ export const SETTING_KEYS = [
   "support_email", "support_phone", "bookings_paused",
   "announcement_da", "announcement_en",
   "hero_title_da", "hero_title_en", "hero_subtitle_da", "hero_subtitle_en",
-  "job_reply_hours", "job_step_hours",
+  "job_reply_hours", "job_step_hours", "task_match_km",
 ] as const;
 export type SettingKey = (typeof SETTING_KEYS)[number];
 

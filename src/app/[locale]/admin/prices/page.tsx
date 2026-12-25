@@ -46,7 +46,7 @@ async function Body({ locale, searchParams }: { locale: "da" | "en"; searchParam
   const [types, brands, cats, shops, list] = await Promise.all([
     supabase.from("device_types").select("slug, name_da, name_en").eq("active", true).order("sort_order"),
     supabase.from("brands").select("slug, name_da, name_en").eq("active", true).order("sort_order"),
-    supabase.from("service_categories").select("id, name_da, name_en").eq("active", true).order("sort_order"),
+    supabase.from("service_categories").select("id, name_da, name_en").eq("active", true).eq("device_repair", true).order("sort_order"),
     supabase.from("partners").select("id, display_name").order("display_name").order("id").range(0, 999),
     supabase.rpc("default_price_list", {
       p_device_type: type || null, p_brand: brand || null, p_category: cat || null, p_search: q || null,

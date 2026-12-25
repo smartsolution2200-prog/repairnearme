@@ -56,21 +56,27 @@ async function ShopTasks({ locale, searchParams }: { locale: Locale; searchParam
   const canOffer = membership.role !== "technician";
 
   const supabase = await createClient();
-  const [tasks, mine] = await Promise.all([
-    supabase.from("repair_tasks").select(TASK_SELECT).order("created_at", { ascending: false }).limit(100),
+  const [me, matches, tasks, mine] = await Promise.all([
+    supabase.from("partners").select("offers_dropoff, offers_pickup, offers_home_visit").eq("id", partnerId).maybeSingle(),
+    // This professional's own list: their repairs, ways of working and area.
+    supabase.rpc("partner_open_tasks", { p_partner_id: partnerId }),
+    supabase.from("repair_tasks").select(TASK_SELECT).order("created_at", { ascending: false }).limit(300),
     supabase.from("repair_task_offers").select("id, task_id, amount_ore, note, status, created_at").eq("partner_id", partnerId).order("id", { ascending: false }).limit(300),
   ]);
   if (tasks.error) console.error("shop tasks load failed", tasks.error.code);
+  if (matches.error) console.error("matching requests load failed", matches.error.code);
+  const missing = new Map(((matches.data ?? []) as { task_id: string; missing_authorisation: string | null }[]).map((m) => [m.task_id, m.missing_authorisation]));
   const rows = (tasks.data ?? []) as unknown as TaskRow[];
   const offers = (mine.data ?? []) as Offer[];
+  const works = { dropoff: me.data?.offers_dropoff, pickup: me.data?.offers_pickup, home_visit: me.data?.offers_home_visit };
   // The latest offer from this shop per task.
   const latest = new Map<string, Offer>();
   for (const o of offers) if (!latest.has(o.task_id)) latest.set(o.task_id, o);
   const now = new Date();
-  const open = rows.filter((r) => r.status === "open" && r.open_until && new Date(r.open_until) > now);
+  const open = rows.filter((r) => r.status === "open" && r.open_until && new Date(r.open_until) > now && (missing.has(r.id) || latest.has(r.id)));
   const closed = rows.filter((r) => !open.includes(r) && latest.has(r.id));
   const photos = await taskPhotoUrls([...open, ...closed]);
-  const error = typeof sp.error === "string" && ["price", "taskGone", "generic"].includes(sp.error) ? sp.error : "";
+  const error = typeof sp.error === "string" && ["price", "taskGone", "authorisation", "generic"].includes(sp.error) ? sp.error : "";
   const done = typeof sp.done === "string" && ["sent", "withdrawn"].includes(sp.done) ? sp.done : "";
 
   return (
@@ -84,9 +90,16 @@ async function ShopTasks({ locale, searchParams }: { locale: Locale; searchParam
       <section aria-labelledby="open-heading" className="flex flex-col gap-4">
         <h2 id="open-heading" className="text-xl font-semibold">{t("openTasks", { n: open.length })}</h2>
         {open.length === 0 ? <p className="surface-muted text-muted">{t("noOpenTasks")}</p> : null}
+        <p className="text-sm text-muted">
+          {t("matchNote")}{" "}
+          <Link href={{ pathname: "/partner/services", query: { id: partnerId } }} className="link">{t("matchServices")}</Link>{" · "}
+          <Link href={{ pathname: "/partner/settings", query: { id: partnerId } }} className="link">{t("matchArea")}</Link>
+        </p>
         <ul className="flex flex-col gap-4">
           {open.map((task) => {
             const my = latest.get(task.id);
+            const needs = missing.get(task.id);
+            const ways = task.service_types.filter((s) => works[s]);
             const live = my?.status === "pending" ? my : undefined;
             return (
               <li key={task.id} className="surface flex flex-col gap-4">
@@ -104,7 +117,13 @@ async function ShopTasks({ locale, searchParams }: { locale: Locale; searchParam
                     ) : null}
                   </div>
                 ) : null}
-                {canOffer ? (
+                {canOffer && needs ? (
+                  <p className="alert-warning">
+                    {t("needsAuthorisation", { kind: t(`authorisation.${needs as "el"}`) })}{" "}
+                    <Link href={{ pathname: "/partner/services", query: { id: partnerId }, hash: "authorisations" }} className="link">{t("addAuthorisation")}</Link>
+                  </p>
+                ) : null}
+                {canOffer && !needs ? (
                   <form action={sendOffer} className="flex flex-col gap-3 border-t border-border pt-4">
                     <input type="hidden" name="locale" value={locale} />
                     <input type="hidden" name="partnerId" value={partnerId} />
@@ -127,6 +146,14 @@ async function ShopTasks({ locale, searchParams }: { locale: Locale; searchParam
                         <label htmlFor={`price-${task.id}`} className={LABEL}>{t("priceLabel")}</label>
                         <input id={`price-${task.id}`} name="price" inputMode="decimal" maxLength={12} className="field" />
                       </div>
+                      {ways.length > 1 ? (
+                        <div className="flex flex-col gap-1.5">
+                          <label htmlFor={`type-${task.id}`} className={LABEL}>{t("offerServiceType")}</label>
+                          <select id={`type-${task.id}`} name="serviceType" className="field">
+                            {ways.map((s) => <option key={s} value={s}>{t(`serviceTypes.${s}`)}</option>)}
+                          </select>
+                        </div>
+                      ) : null}
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label htmlFor={`note-${task.id}`} className={LABEL}>{t("noteLabel")}</label>

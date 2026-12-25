@@ -5,10 +5,10 @@ import { getSiteSettings, isPartsShopPublished } from "@/lib/site-settings";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { toLocale } from "@/lib/auth/redirects";
-import { getCategories, getFeaturedPartners, getLatestReviews, getModels } from "@/lib/catalogue";
+import { getCategories, getFeaturedPartners, getLatestReviews, getMainCategories, getModels } from "@/lib/catalogue";
 import { DeviceCards, getDeviceGroups } from "@/components/site/DeviceCards";
-import Icon, { type IconName } from "@/components/site/Icon";
-import { CATEGORY_ICON } from "@/components/site/categoryIcons";
+import Icon, { iconName, type IconName } from "@/components/site/Icon";
+import CategoryGrid from "@/components/site/CategoryGrid";
 import ShopMap from "@/components/search/ShopMap";
 import { SITE, showShopCount } from "@/lib/site";
 
@@ -43,13 +43,17 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             </h1>
             <p className="max-w-xl text-lg leading-8 text-muted">{settings[`hero_subtitle_${locale}`] || t("hero.lead")}</p>
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Link href="/devices" className="btn-primary min-h-13 whitespace-nowrap px-5 text-base">
-                {t("hero.ctaPrimary")}
+              <Link href="/tasks" className="btn-primary min-h-13 px-5 text-base">
+                {t("hero.ctaPost")}
                 <Icon name="arrowRight" className="h-5 w-5" />
               </Link>
-              <Link href="/find-repair" className="btn-outline min-h-13 whitespace-nowrap px-5 text-base">
-                <Icon name="pin" className="h-5 w-5" />
-                {t("hero.ctaSecondary")}
+              <Link href="/find-repair" className="btn-outline min-h-13 px-5 text-base">
+                <Icon name="search" className="h-5 w-5" />
+                {t("hero.ctaFind")}
+              </Link>
+              <Link href="/become-partner" className="btn-outline min-h-13 px-5 text-base">
+                <Icon name="handshake" className="h-5 w-5" />
+                {t("hero.ctaJoin")}
               </Link>
               {partsPublished ? (
                 <Link href="/parts" className="btn-outline min-h-13 whitespace-nowrap px-5 text-base">
@@ -84,11 +88,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <TrustBar locale={locale} />
 
       <Suspense fallback={null}>
-        <Devices locale={locale} />
+        <Categories locale={locale} />
       </Suspense>
 
       <Suspense fallback={null}>
-        <Categories locale={locale} />
+        <Devices locale={locale} />
       </Suspense>
 
       {/* How it works in three steps; the full journey is on /how-it-works. */}
@@ -150,32 +154,19 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 }
 
 
-// 2. Find repair near me: real repair categories, each starts a search.
+// 2. Every main category, straight from the database.
 async function Categories({ locale }: { locale: Locale }) {
-  const categories = await getCategories(locale);
-  if (!categories?.length) return null;
+  const mains = await getMainCategories(locale);
+  if (!mains?.length) return null;
   const t = await getTranslations({ locale, namespace: "Home" });
   return (
     <section aria-labelledby="categories-heading" className={section}>
-      <h2 id="categories-heading" className="section-title">
-        {t("categories.heading")}
-      </h2>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <h2 id="categories-heading" className="section-title">{t("categories.heading")}</h2>
+        <Link href="/repairs" className="link">{t("categories.all")}</Link>
+      </div>
       <p className="section-lead">{t("categories.intro")}</p>
-      <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-        {categories.map((c) => (
-          <li key={c.slug}>
-            <Link
-              href={{ pathname: "/find-repair", query: { category: c.slug } }}
-              className="group flex h-full min-h-20 items-center gap-3 rounded-card border border-border bg-background p-4 font-semibold transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md"
-            >
-              <span aria-hidden="true" className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${toneFor(c.slug).soft} ${toneFor(c.slug).icon}`}>
-                <Icon name={CATEGORY_ICON[c.slug] ?? "wrench"} className="h-6 w-6" />
-              </span>
-              <span className="min-w-0 hyphens-auto break-words text-sm leading-5 text-ink">{c.name}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <div className="mt-8"><CategoryGrid mains={mains} /></div>
     </section>
   );
 }
@@ -342,53 +333,31 @@ async function FaqTeaser({ locale }: { locale: Locale }) {
   );
 }
 
-/**
- * Right side of the hero: our own model pictures on a soft panel, with two
- * small facts that are always true (shop count from the database).
- */
+/** Right side of the hero: a wall of the categories, with two facts that are always true. */
 async function HeroVisual({ locale }: { locale: Locale }) {
-  const [groups, partners, t] = await Promise.all([
-    getDeviceGroups(locale),
+  const [mains, partners, t] = await Promise.all([
+    getMainCategories(locale),
     getFeaturedPartners(),
     getTranslations({ locale, namespace: "Home.hero" }),
   ]);
-  const found = groups.flatMap((g) => (g.image ? [{ src: g.image, label: g.label }] : [])).slice(0, 3);
-  // Main device in the middle, raised; the others either side.
-  const pics = found.length === 3 ? [found[1], found[0], found[2]] : found;
-  const main = pics.length === 3 ? 1 : 0;
   const count = partners?.length ?? 0;
-  const showCount = showShopCount(count);
+  const tiles = (mains ?? []).slice(0, 12);
   return (
-    <div aria-hidden="true" className="relative flex h-80 flex-col justify-between gap-3 overflow-hidden rounded-card bg-gradient-to-br from-card via-background to-sky-soft p-4 sm:h-[26rem] sm:p-6">
-      <div className="relative z-10 flex items-center gap-3 self-start rounded-full bg-background py-1.5 pl-1.5 pr-4 text-ink shadow-lg ring-1 ring-black/5">
+    <div aria-hidden="true" className="relative flex flex-col justify-between gap-4 overflow-hidden rounded-card bg-gradient-to-br from-card via-background to-sky-soft p-4 sm:p-6">
+      <div className="flex items-center gap-3 self-start rounded-full bg-background py-1.5 pl-1.5 pr-4 text-ink shadow-lg ring-1 ring-black/5">
         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ink text-white">
           <Icon name="shield" className="h-4 w-4" />
         </span>
-        <span className="text-sm font-bold">{showCount ? t("chipShops", { count }) : t("chipShopsNone")}</span>
+        <span className="text-sm font-bold">{showShopCount(count) ? t("chipShops", { count }) : t("chipShopsNone")}</span>
       </div>
-      {pics.length ? (
-        <div className="relative z-10 flex flex-1 items-center justify-center gap-3 sm:gap-4">
-          {pics.map((p, i) => (
-            <div
-              key={p.src}
-              className={`flex flex-col items-center rounded-2xl bg-white p-2.5 shadow-[0_18px_40px_-18px_rgba(45,42,42,0.45)] ring-1 ring-black/5 sm:p-3 ${
-                i === main ? "w-[36%] max-w-44" : "w-[28%] max-w-36 translate-y-3"
-              }`}
-            >
-              <div className="flex aspect-square w-full items-center justify-center overflow-hidden rounded-xl bg-white">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.src} alt="" className="max-h-full max-w-full object-contain mix-blend-multiply" />
-              </div>
-              <span className="mt-1.5 text-xs font-semibold text-ink sm:text-sm">{p.label}</span>
-            </div>
-          ))}
-        </div>
-      ) : (
-        <span className="relative z-10 flex flex-1 items-center justify-center text-primary/40">
-          <Icon name="wrench" className="h-32 w-32" />
-        </span>
-      )}
-      <div className="relative z-10 flex items-center gap-3 self-end rounded-full bg-background py-1.5 pl-1.5 pr-4 text-ink shadow-lg ring-1 ring-black/5">
+      <div className="grid grid-cols-4 gap-2 sm:gap-3">
+        {tiles.map((m) => (
+          <span key={m.slug} className={`flex aspect-square items-center justify-center rounded-2xl shadow-sm ring-1 ring-black/5 ${toneFor(m.slug).soft} ${toneFor(m.slug).icon}`}>
+            <Icon name={iconName(m.icon)} className="h-7 w-7 sm:h-10 sm:w-10" />
+          </span>
+        ))}
+      </div>
+      <div className="flex items-center gap-3 self-end rounded-full bg-background py-1.5 pl-1.5 pr-4 text-ink shadow-lg ring-1 ring-black/5">
         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-success-soft text-success">
           <Icon name="tag" className="h-4 w-4" />
         </span>
