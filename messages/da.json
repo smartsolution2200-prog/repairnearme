@@ -749,7 +749,7 @@
     "privacy": {
       "title": "Privatlivspolitik",
       "intro": "Sådan behandler RepairNearMe dine personoplysninger.",
-      "notice": "Denne politik beskriver, hvad hjemmesiden gør i dag. Den er endnu ikke gennemgået af en advokat og bliver gennemgået før den fulde kommercielle lancering. Spørgsmål: {email}.",
+      "notice": "Denne politik beskriver, hvad hjemmesiden gør i dag. Spørgsmål: {email}.",
       "sections": [
         {
           "heading": "Hvem er ansvarlig",
@@ -833,7 +833,7 @@
     "terms": {
       "title": "Vilkår og betingelser",
       "intro": "Vilkårene for at bruge RepairNearMe.",
-      "notice": "Disse vilkår beskriver, hvordan RepairNearMe fungerer i dag. De er endnu ikke gennemgået af en advokat og bliver gennemgået før den fulde kommercielle lancering. Spørgsmål: {email}.",
+      "notice": "Disse vilkår beskriver, hvordan RepairNearMe fungerer. Spørgsmål: {email}.",
       "sections": [
         {
           "heading": "Vores rolle",
