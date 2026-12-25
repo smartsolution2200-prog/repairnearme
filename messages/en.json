@@ -270,8 +270,7 @@
     "taskFindHint": "Approved requests in your area: send offers",
     "taskHow": "How it works",
     "taskHowHint": "Post, approval, offers, booking, payment",
-    "taskOpen": "Open requests",
-    "taskOpenHint": "All approved posts waiting for offers",
+    "taskOpen": "Posted problems",
     "findBtn": "Find a pro",
     "postBtn": "Post a request"
   },
@@ -336,7 +335,8 @@
       "ctaPost": "Post a Repair Request – FREE",
       "ctaFind": "Find Repair Professionals",
       "ctaJoin": "Join as a Professional",
-      "tilesLabel": "Repair categories"
+      "tilesLabel": "Repair categories",
+      "ctaPosted": "See posted problems"
     },
     "categories": {
       "heading": "What needs fixing?",
@@ -546,6 +546,14 @@
     "faqTeaser": {
       "heading": "Frequently asked questions",
       "all": "See all questions"
+    },
+    "posted": {
+      "heading": "Newest posted problems",
+      "intro": "Real repairs waiting for offers right now. If you are a professional, you can send a price.",
+      "all": "See all posted problems",
+      "yoursTitle": "Need something repaired yourself?",
+      "yoursBody": "Describe the problem, add pictures and get offers from approved professionals. Posting is free.",
+      "yoursCta": "Post your problem for free"
     }
   },
   "Services": {
@@ -4614,7 +4622,7 @@
   },
   "OpenTasks": {
     "eyebrow": "Requests",
-    "title": "Open requests",
+    "title": "Posted problems",
     "intro": "Approved repair requests waiting for offers. If you are a professional or a repair shop, you can send a price on requests in your area.",
     "offerCta": "Send offers as a professional",
     "postCta": "Need something repaired yourself? Post a request",
