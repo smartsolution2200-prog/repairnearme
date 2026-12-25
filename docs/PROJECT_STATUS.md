@@ -765,3 +765,11 @@ _Previous (done):_ commission on completed repairs, model pictures, SMS notices,
 **Remaining**: admin must enter the two limits; deploy needs the owner's typed OK.
 
 **Next task**: deploy PR 70 to the store PC after the owner's OK.
+
+## 2026-12-25: Email links opened localhost:3000
+
+- **Completed:** links in the sign-up and password-reset emails now end on the public address. Behind the tunnel the app sees itself as `localhost:3000`, and `/api/auth/confirm` used that; it now uses `NEXT_PUBLIC_SITE_URL`, like the payment routes. Someone who signs up from "Become a technician" now returns to that form after confirming, instead of the account page.
+- **Files changed:** src/app/api/auth/confirm/route.ts, src/lib/auth/actions.ts, src/components/auth/AuthForms.tsx, src/app/[locale]/signup/page.tsx.
+- **Tests:** production build with a local fake of Supabase: the old code redirects to `localhost:3000`, the new code to `repairnearme.dk` (sign-up, reset, expired link); links to other websites are still refused. Sign-up form submitted in a browser (da+en). Lint and typecheck clean, unit tests 160/160.
+- **Outstanding:** must be deployed on the store PC (rebuild, no migration); a real email on the live site is not tested yet.
+- **Next task:** deploy, then one real sign-up from "Become a technician".

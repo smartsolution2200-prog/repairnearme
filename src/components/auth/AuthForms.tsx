@@ -94,6 +94,7 @@ export function LoginForm() {
 export function SignupForm() {
   const t = useTranslations("Auth");
   const locale = useLocale();
+  const searchParams = useSearchParams();
   const [state, action] = useActionState(signUp, initialState);
 
   if (state.status === "success") {
@@ -110,6 +111,7 @@ export function SignupForm() {
   return (
     <form action={action} className="flex flex-col gap-4" noValidate>
       <input type="hidden" name="locale" value={locale} />
+      <input type="hidden" name="next" value={searchParams.get("next") ?? ""} />
       {state.status === "error" && state.error ? (
         <FormMessage id={ERROR_ID} tone="error">
           {t(`errors.${state.error}`, { min: PASSWORD_MIN_LENGTH })}
