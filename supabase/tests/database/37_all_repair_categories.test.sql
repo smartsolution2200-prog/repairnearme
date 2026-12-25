@@ -113,6 +113,8 @@ create temp table ids (k text primary key, v text);
 insert into ids select 'open', public.create_repair_task('tiling', null, 'Tiles', 'Some tiles have come loose here', null, '2200', p_service_types => array['home_visit'], p_lat => 55.7, p_lng => 12.55)::text;
 select lives_ok(format($$select public.set_repair_task_photos(%L, array[%L, %L])$$, v, 'tasks/' || v || '/a.jpg', 'tasks/' || v || '/b.mp4'), 'photos and a video') from ids;
 select throws_ok(format($$select public.set_repair_task_photos(%L, array[%L, %L, %L])$$, v, 'tasks/' || v || '/a.mp4', 'tasks/' || v || '/b.mp4', 'tasks/' || v || '/c.mov'), '22023', null, 'at most 2 videos') from ids;
+select throws_ok(format($$select public.set_repair_task_photos(%L, (select array_agg('tasks/%s/p' || n || '.jpg') from generate_series(1, 16) n))$$, v, v), '22023', null, 'at most 15 pictures') from ids;
+select lives_ok(format($$select public.set_repair_task_photos(%L, (select array_agg('tasks/%s/p' || n || case when n > 15 then '.mp4' else '.jpg' end) from generate_series(1, 17) n))$$, v, v), '15 pictures and 2 videos') from ids;
 set local request.jwt.claims = '{"sub": "b1000000-0000-0000-0000-000000000001", "role": "authenticated"}';
 select is(public.review_repair_task(v::uuid, true), 'open', 'approved') from ids;
 

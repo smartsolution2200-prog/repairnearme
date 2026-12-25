@@ -3356,7 +3356,10 @@
       "city": "By",
       "urgency": "Hvor meget haster det?",
       "preferredDate": "Ønsket dato",
-      "sending": "Sender…"
+      "sending": "Sender…",
+      "addPhotos": "Tilføj billeder",
+      "addPhotosHelp": "Tryk for at vælge eller tage billeder, eller træk dem hertil. Du kan vælge flere på én gang.",
+      "photoCount": "{n} af {max} billeder tilføjet"
     },
     "errors": {
       "field": {
@@ -3373,7 +3376,7 @@
         "detailRequired": "Udfyld dette felt.",
         "detailInvalid": "Tjek dette felt."
       },
-      "photos": "Du kan højst tilføje 8 billeder.",
+      "photos": "Du kan højst tilføje {photos} billeder.",
       "tooMany": "Du har allerede 5 opgaver, der venter eller er åbne. Vælg et tilbud eller annullér en opgave først.",
       "contact": "Skriv dit navn og et telefonnummer, fagpersonen kan ringe til.",
       "offerGone": "Det tilbud er ikke længere åbent. Vælg venligst et andet.",

@@ -19,7 +19,10 @@ import { sealSupplierKeys, supplierKeys } from "./supplier";
 import { beginPartsPayment, markSyncStarted, refreshProducts, refundPartsReturn, settlePartsPayment, syncCatalogue } from "./server";
 import { resendPartsInvoice, sendPartsMails, sendPartsStepMails, sendReturnMails } from "./mail";
 import { TRACKING_RE, capturesAt, orderDirect } from "./steps";
-import { TASK_PHOTO_MAX, TASK_PHOTO_TYPES, TASK_PHOTOS, looksLikeImage } from "@/lib/tasks/tasks";
+import { TASK_PHOTO_MAX, TASK_PHOTO_TYPES, looksLikeImage } from "@/lib/tasks/tasks";
+
+/** Pictures per spare parts return: set_parts_return_photos has the same limit. */
+const RETURN_PHOTOS = 3;
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
@@ -344,7 +347,7 @@ export async function requestPartsReturn(formData: FormData): Promise<void> {
   if (!items.length) return back({ ret: "1", rerr: "qty" });
   // Check the photos before anything is stored.
   const files = formData.getAll("photos").filter((f): f is File => f instanceof File && f.size > 0);
-  if (files.length > TASK_PHOTOS) return back({ ret: "1", rerr: "photos" });
+  if (files.length > RETURN_PHOTOS) return back({ ret: "1", rerr: "photos" });
   const photos: { bytes: Uint8Array; type: keyof typeof TASK_PHOTO_TYPES }[] = [];
   for (const f of files) {
     const type = f.type as keyof typeof TASK_PHOTO_TYPES;

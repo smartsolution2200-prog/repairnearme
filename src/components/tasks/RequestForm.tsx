@@ -1,8 +1,9 @@
 "use client";
 
-import { type ChangeEvent, type FormEvent, startTransition, useActionState, useEffect, useRef, useState } from "react";
+import { type DragEvent, type FormEvent, startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { FormMessage } from "@/components/auth/FormParts";
+import Icon from "@/components/site/Icon";
 import { shrinkImage } from "@/lib/shrink-image";
 import { type PostTaskState, postTask } from "@/lib/tasks/actions";
 import {
@@ -27,7 +28,8 @@ export default function RequestForm({ mains, brands, main: givenMain, category: 
   const [state, action, pending] = useActionState(postTask, {} as PostTaskState);
   const [mainSlug, setMain] = useState(givenMain);
   const [budgetType, setBudgetType] = useState<BudgetType>("open");
-  const [files, setFiles] = useState<File[]>([]);
+  const [files, setFiles] = useState<{ file: File; url: string }[]>([]);
+  const [dragging, setDragging] = useState(false);
   const [fileError, setFileError] = useState<MediaProblem | null>(null);
   const [preparing, setPreparing] = useState(false);
   const form = useRef<HTMLFormElement>(null);
@@ -45,22 +47,41 @@ export default function RequestForm({ mains, brands, main: givenMain, category: 
     e.preventDefault();
     const data = new FormData(e.currentTarget);
     data.delete("photos");
-    for (const f of files) data.append("photos", f);
+    for (const f of files) data.append("photos", f.file);
     startTransition(() => action(data));
   }
 
-  async function pick(e: ChangeEvent<HTMLInputElement>) {
-    const input = e.currentTarget;
-    const chosen = [...(input.files ?? [])];
-    input.value = ""; // the same file can be picked again after removing it
-    if (!chosen.length) return;
+  /** Keeps the files that fit; the message says why the others were left out. */
+  async function add(chosen: File[]) {
+    if (!chosen.length || preparing) return;
     setPreparing(true);
-    const all = [...files, ...(await Promise.all(chosen.map((f) => shrinkImage(f, MAX_SIDE))))];
+    const next = [...files];
+    let problem: MediaProblem | null = null;
+    // One at a time: many large phone pictures at once can use up the phone's memory.
+    for (const f of chosen) {
+      const file = await shrinkImage(f, MAX_SIDE);
+      const p = mediaProblem([...next.map((n) => n.file), file]);
+      if (p) problem = p;
+      else next.push({ file, url: URL.createObjectURL(file) });
+    }
     setPreparing(false);
-    const problem = mediaProblem(all);
     setFileError(problem);
-    if (!problem) setFiles(all);
+    setFiles(next);
   }
+
+  function drop(e: DragEvent) {
+    e.preventDefault();
+    setDragging(false);
+    void add([...e.dataTransfer.files]);
+  }
+
+  function remove(i: number) {
+    URL.revokeObjectURL(files[i].url);
+    setFiles(files.filter((_, n) => n !== i));
+    setFileError(null);
+  }
+
+  const photoCount = files.filter((f) => !f.file.type.startsWith("video/")).length;
 
   const err = (field: TaskField) => (errors[field] ? `rq-${field}-error` : undefined);
   const bad = (field: TaskField, hint?: string) => ({
@@ -99,7 +120,7 @@ export default function RequestForm({ mains, brands, main: givenMain, category: 
     <form ref={form} action={action} onSubmit={submit} className="flex flex-col gap-6">
       <input type="hidden" name="locale" value={locale} />
       {state.errors ? <FormMessage tone="error">{t("errors.fixFields")}</FormMessage> : null}
-      {state.error ? <FormMessage tone="error">{t(`errors.${state.error}`)}</FormMessage> : null}
+      {state.error ? <FormMessage tone="error">{t(`errors.${state.error}`, { photos: TASK_PHOTOS })}</FormMessage> : null}
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="flex flex-col gap-1.5">
@@ -144,30 +165,52 @@ export default function RequestForm({ mains, brands, main: givenMain, category: 
               ) : null}
               {DETAIL_FIELDS[kind].map(detail)}
             </div>
+            <div className="flex flex-col gap-2">
+              <p className={LABEL}>{optional(t("form.photos"))}</p>
+              <input id="rq-photos" name="photos" type="file" multiple accept={Object.keys(TASK_MEDIA_TYPES).join(",")} disabled={preparing}
+                onChange={(e) => { const chosen = [...(e.target.files ?? [])]; e.target.value = ""; void add(chosen); }}
+                aria-describedby="rq-photos-hint" aria-invalid={fileError ? true : undefined} className="peer sr-only" />
+              <label htmlFor="rq-photos" onDragOver={(e) => { e.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={drop}
+                className={`flex cursor-pointer flex-col items-center gap-2 rounded-card border-2 border-dashed px-4 py-6 text-center transition-colors hover:border-primary hover:bg-secondary-soft peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus-ring ${dragging ? "border-primary bg-secondary-soft" : "border-border bg-card"}`}>
+                <span aria-hidden="true" className="flex h-12 w-12 items-center justify-center rounded-full bg-secondary-soft text-primary">
+                  <Icon name="camera" className="h-6 w-6" />
+                </span>
+                <span className="text-base font-semibold text-secondary">{t("form.addPhotos")}</span>
+                <span className="text-sm text-muted">{t("form.addPhotosHelp")}</span>
+              </label>
+              <p role="status" className="text-sm font-semibold">
+                {preparing ? t("form.preparing") : files.length ? t("form.photoCount", { n: photoCount, max: TASK_PHOTOS }) : ""}
+              </p>
+              {fileError ? <p role="alert" className="text-sm text-danger">{t(`errors.${fileError}`, { photos: TASK_PHOTOS })}</p> : null}
+              {files.length ? (
+                <ul className="grid grid-cols-3 gap-3 sm:grid-cols-5">
+                  {files.map(({ file, url }, i) => {
+                    const video = file.type.startsWith("video/");
+                    const label = t(video ? "form.videoItem" : "form.photoItem", { n: i + 1, mb: (file.size / 1048576).toFixed(1) });
+                    return (
+                      <li key={url} className="relative aspect-square overflow-hidden rounded-xl border border-border bg-card">
+                        {video ? (
+                          <video src={url} aria-label={label} muted playsInline preload="metadata" className="h-full w-full object-cover" />
+                        ) : (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={url} alt={label} className="h-full w-full object-cover" />
+                        )}
+                        <button type="button" disabled={preparing} aria-label={t("form.removeFile", { n: i + 1 })} onClick={() => remove(i)}
+                          className="absolute right-0 top-0 flex h-11 w-11 items-center justify-center">
+                          <span aria-hidden="true" className="flex h-7 w-7 items-center justify-center rounded-full bg-ink text-lg leading-none text-white">×</span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : null}
+              <p id="rq-photos-hint" className="text-sm text-muted">{t("form.photosHint", { photos: TASK_PHOTOS, videos: TASK_VIDEOS })}</p>
+            </div>
             <div className="flex flex-col gap-1.5">
               <label htmlFor="rq-description" className={LABEL}>{t("form.description")}</label>
               <textarea id="rq-description" name="description" required minLength={20} maxLength={2000} rows={5} className="field py-2" {...bad("description", "rq-description-hint")} />
               <p id="rq-description-hint" className="text-sm text-muted">{t("form.descriptionHint")}</p>
               {message("description")}
-            </div>
-            <div className="flex flex-col gap-2">
-              <label htmlFor="rq-photos" className={LABEL}>{optional(t("form.photos"))}</label>
-              <input id="rq-photos" name="photos" type="file" multiple accept={Object.keys(TASK_MEDIA_TYPES).join(",")} onChange={pick}
-                aria-describedby="rq-photos-hint" aria-invalid={fileError ? true : undefined} className="text-sm" />
-              <p id="rq-photos-hint" className="text-sm text-muted">{t("form.photosHint", { photos: TASK_PHOTOS, videos: TASK_VIDEOS })}</p>
-              <p role="status" className="text-sm">{preparing ? t("form.preparing") : ""}</p>
-              {fileError ? <p role="alert" className="text-sm text-danger">{t(`errors.${fileError}`)}</p> : null}
-              {files.length ? (
-                <ul className="flex flex-wrap gap-2">
-                  {files.map((f, i) => (
-                    <li key={i} className="flex items-center gap-2 rounded-full border border-border px-3 text-sm">
-                      {t(f.type.startsWith("video/") ? "form.videoItem" : "form.photoItem", { n: i + 1, mb: (f.size / 1048576).toFixed(1) })}
-                      <button type="button" className="min-h-11 px-1 font-semibold text-primary" aria-label={t("form.removeFile", { n: i + 1 })}
-                        onClick={() => { setFiles(files.filter((_, n) => n !== i)); setFileError(null); }}>×</button>
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
             </div>
           </fieldset>
 

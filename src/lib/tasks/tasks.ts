@@ -31,7 +31,7 @@ export const TASK_PHOTO_MAX = 10 * 1024 * 1024;
 export const TASK_VIDEO_MAX = 20 * 1024 * 1024;
 /** All files together: the site accepts 32 MB per form. */
 export const TASK_TOTAL_MAX = 30 * 1024 * 1024;
-export const TASK_PHOTOS = 8;
+export const TASK_PHOTOS = 15;
 export const TASK_VIDEOS = 2;
 
 export const isVideoPath = (path: string) => /\.(mp4|webm|mov)$/.test(path);
