@@ -14,13 +14,13 @@ import { orderDirect, trackingLink } from "./steps";
 type Db = NonNullable<ReturnType<typeof createServiceClient>>;
 type OrderRow = {
   id: string; reference: string; customer_id: string; delivery: "pickup" | "shipping"; contact_name: string; contact_phone: string;
-  contact_email: string | null; bill_address: string | null; bill_postcode: string | null; bill_city: string | null;
+  contact_email: string | null; bill_address: string | null; bill_postcode: string | null; bill_city: string | null; bill_country: string;
   buyer_company: string | null; buyer_cvr: string | null; ship_address: string | null; ship_postcode: string | null; ship_city: string | null;
   shipping_ore: number; total_ore: number; invoice_no: number | null; invoiced_at: string | null; created_at: string;
   vat_bp: number | null; shipping_carrier: string | null; reverse_charge: boolean; buyer_vat_no: string | null;
   track_token: string; tracking: string | null;
 };
-const ORDER_COLS = "id, reference, customer_id, delivery, contact_name, contact_phone, contact_email, bill_address, bill_postcode, bill_city, buyer_company, buyer_cvr, ship_address, ship_postcode, ship_city, shipping_ore, total_ore, invoice_no, invoiced_at, created_at, vat_bp, shipping_carrier, reverse_charge, buyer_vat_no, track_token, tracking";
+const ORDER_COLS = "id, reference, customer_id, delivery, contact_name, contact_phone, contact_email, bill_address, bill_postcode, bill_city, bill_country, buyer_company, buyer_cvr, ship_address, ship_postcode, ship_city, shipping_ore, total_ore, invoice_no, invoiced_at, created_at, vat_bp, shipping_carrier, reverse_charge, buyer_vat_no, track_token, tracking";
 
 function siteUrl(): string {
   return (process.env.NEXT_PUBLIC_SITE_URL || "https://repairnearme.dk").replace(/\/$/, "");
@@ -61,6 +61,8 @@ export async function loadInvoiceData(db: Pick<Db, "from">, orderId: string, loc
       buyer: {
         name: order.contact_name, company: order.buyer_company, cvr: order.buyer_cvr, email: order.contact_email, phone: order.contact_phone,
         street: order.bill_address ?? order.ship_address, postcode: order.bill_postcode ?? order.ship_postcode, city: order.bill_city ?? order.ship_city,
+        // The country only for buyers abroad.
+        country: order.bill_country === "DK" ? null : (new Intl.DisplayNames([locale === "da" ? "da" : "en"], { type: "region" }).of(order.bill_country) ?? order.bill_country),
       },
       lines: ((items.data ?? []) as { name: string; sku: string | null; quantity: number; unit_price_ore: number }[])
         .map((i) => ({ name: i.name, sku: i.sku, qty: i.quantity, unitInclOre: i.unit_price_ore })),

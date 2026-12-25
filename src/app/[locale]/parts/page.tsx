@@ -8,6 +8,8 @@ import { pageAddress } from "@/lib/seo";
 import { toLocale } from "@/lib/auth/redirects";
 import { formatKr } from "@/lib/partners/services";
 import { createClient } from "@/lib/supabase/server";
+import { categorySearchName } from "@/lib/parts/category-name";
+import { getCategoryTrail, getIndexableCategories } from "@/lib/parts/search-pages";
 import { toPartType } from "@/lib/parts/part-types";
 import { AddToCart, CartLink } from "./Cart";
 import { CategoryView } from "./CategoryView";
@@ -20,11 +22,34 @@ import Icon from "@/components/site/Icon";
 // the database (supplier price x rate x markup x VAT). "Coming soon" until
 // an admin has connected MobileSentrix and switched the shop on.
 
-export async function generateMetadata({ params }: PageProps<"/[locale]/parts">): Promise<Metadata> {
+const toCategoryId = (v: unknown) => (typeof v === "string" && /^[A-Za-z0-9_-]{1,40}$/.test(v) ? v : "");
+const toPage = (v: unknown) => Math.max(1, Math.min(500, Math.floor(Number(v)) || 1));
+
+export async function generateMetadata({ params, searchParams }: PageProps<"/[locale]/parts">): Promise<Metadata> {
   const locale = toLocale((await params).locale);
   const t = await getTranslations({ locale, namespace: "Parts" });
+  const closed: Metadata = { title: t("title"), description: t("intro"), ...pageAddress(locale, "/parts"), robots: { index: false } };
   // Search engines wait until the shop is open.
-  return { title: t("title"), description: t("intro"), ...pageAddress(locale, "/parts"), ...((await isPartsShopPublished()) ? {} : { robots: { index: false } }) };
+  if (!(await isPartsShopPublished())) return closed;
+  const sp = await searchParams;
+  const cat = toCategoryId(sp.cat);
+  const page = sp.type ? 1 : toPage(sp.page); // a part-type filter belongs to its category page
+  const paged = (title: string) => (page > 1 ? t("metaPage", { title, page }) : title);
+  // Search results are not pages of their own.
+  const robots = sp.q ? { robots: { index: false } } : {};
+  if (!cat) {
+    return { title: paged(t("title")), description: t("intro"), ...pageAddress(locale, `/parts${page > 1 ? `?page=${page}` : ""}`), ...robots };
+  }
+  const [trail, listed] = await Promise.all([getCategoryTrail(cat), getIndexableCategories()]);
+  if (!trail.length) return closed;
+  const name = categorySearchName(trail);
+  return {
+    title: paged(t("cat.title", { name })),
+    description: t("cat.metaDescription", { name }),
+    ...pageAddress(locale, `/parts?cat=${cat}${page > 1 ? `&page=${page}` : ""}`),
+    // Categories without parts stay out of the search results.
+    ...(listed && !listed.includes(cat) ? { robots: { index: false } } : robots),
+  };
 }
 
 export default async function PartsPage({ params, searchParams }: PageProps<"/[locale]/parts">) {
@@ -47,8 +72,8 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
   const t = await getTranslations({ locale, namespace: "Parts" });
   const sp = await searchParams;
   const q = typeof sp.q === "string" ? sp.q.slice(0, 100) : "";
-  const cat = typeof sp.cat === "string" && /^[A-Za-z0-9_-]{1,40}$/.test(sp.cat) ? sp.cat : "";
-  const page = Math.max(1, Math.min(500, Number(sp.page) || 1));
+  const cat = toCategoryId(sp.cat);
+  const page = toPage(sp.page);
   const supabase = await createClient();
   const [{ data: pub }, { data: own }] = await Promise.all([
     supabase.rpc("parts_shop_public"),
@@ -72,12 +97,11 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
   const freeNote = info.shipping_enabled && info.free_shipping_from_ore ? t("freeShippingOver", { amount: formatKr(info.free_shipping_from_ore, locale) }) : null;
   // The category menu (group -> brand -> series -> model) comes level by level
   // from database functions: customers may not read unticked parents directly.
-  const id = (v: unknown) => (typeof v === "string" && /^[A-Za-z0-9_-]{1,40}$/.test(v) ? v : "");
   const level = async (parent: string | null) => ((await supabase.rpc("parts_browse_level", { p_parent: parent })).data ?? []) as Cat[];
   if (cat) {
     return (
       <>
-        <Header title={t("title")} cart={t("cart")} free={freeNote} />
+        <Header title={t("title")} cart={t("cart")} free={freeNote} inCategory />
         {preview ? <p role="status" className="alert-warning">{t("preview")}</p> : null}
         <CategoryView locale={locale} cat={cat} q={q} type={toPartType(sp.type)} page={page} />
       </>
@@ -89,7 +113,7 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
   ]);
   const tabs = groups.filter((g) => g.children > 0);
   const deviceRoot = tabs.find((g) => /replacement|reservedel/i.test(g.name)) ?? tabs[0];
-  const tab = tabs.find((g) => g.id === id(sp.g)) ?? deviceRoot;
+  const tab = tabs.find((g) => g.id === toCategoryId(sp.g)) ?? deviceRoot;
   const tabItems = tab ? await level(tab.id) : [];
   const tools = groups.find((c) => /tool|supplie|værktøj/i.test(c.name));
   const items = (rows.data ?? []) as Row[];
@@ -243,10 +267,12 @@ function InfoCard({ icon, title, text, href }: { icon: keyof typeof ICONS; title
 
 
 /** Page title with the cart button (only once the shop is open). */
-function Header({ title, cart, free }: { title: string; cart: string; free: string | null }) {
+function Header({ title, cart, free, inCategory }: { title: string; cart: string; free: string | null; inCategory?: boolean }) {
+  // On a category page the category name is the main heading.
+  const Title = inCategory ? "p" : "h1";
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
-      <h1 className="page-title">{title}</h1>
+      <Title className="page-title">{title}</Title>
       <div className="flex flex-wrap items-center gap-3">
         {free ? <p className="inline-flex items-center gap-1.5 rounded-full bg-[#15803d]/10 px-3 py-1 text-sm font-semibold text-[#15803d]"><Icon name="truck" className="h-4 w-4" />{free}</p> : null}
         <CartLink label={cart} />

@@ -809,3 +809,27 @@ _Previous (done):_ commission on completed repairs, model pictures, SMS notices,
 **Tests**: tsc and lint clean, unit 160/160, DB test 36 6/6. DB test 33 gives the same result with and without this change on the simplified local database (some checks cannot run there). Not clicked through in a browser.
 **Remaining**: the customer's agreement and payment are still with the booked shop, as shown at booking. The agreements are still closed.
 **Next task**: owner reads the technician agreement in Admin → Contracts before opening it for signing.
+
+## 2026-12-25: Webshop pages for search engines, shipping only
+
+**Completed**
+- Each webshop category with parts for sale (brand, series, model) has its own title, description, canonical address, language links and breadcrumb data. Part-type filters point to the category page, search results are noindex, categories without parts are noindex.
+- The sitemap lists the webshop and those categories only while the shop is published. While it is hidden, nothing changes for search engines.
+- Owner's decision: the webshop only ships. The settings on the live site were changed the same day (pickup off, UPS on); the texts no longer promise pickup. Pickup texts for older pickup orders stay.
+
+**Files changed**: supabase/migrations/20270107090000_parts_search_engine_pages.sql (new read-only function), supabase/tests/database/39_parts_indexable_categories.test.sql, src/lib/parts/category-name.ts, src/lib/parts/search-pages.ts, tests/unit/category-name.test.mjs, src/app/[locale]/parts/page.tsx, src/app/[locale]/parts/CategoryView.tsx, src/app/sitemap.ts, messages/da.json, messages/en.json.
+**Tests**: DB test 39 6/6, unit 169/169, tsc, lint and build. In a local copy with 41,000 products: published through the admin page, then 11 webshop addresses and the sitemap checked as Googlebot. Checkout in a browser: only UPS, 80 kr. in Denmark, 150 kr. for an EU company; the database refuses a pickup order and accepts a shipping order.
+**Remaining**: no real payment or MobileSentrix stock check was run (the copy has no keys). There are no pages for single parts. Not deployed yet (migration first, then build).
+**Next task**: deploy, then one real test order.
+
+## 2026-12-25: Webshop: private customers in all EU countries
+
+**Completed** (owner's decision)
+- Private customers in the 26 other EU countries can order. They pay the price incl. Danish VAT and the carrier's EU price. Checkout asks "Private / Company with an EU VAT number"; companies work as before (VIES, reverse charge).
+- Yearly limit for these sales is a setting on Admin > Parts (EUR ex VAT, set to 10,000; empty = off), with this year's and last year's sales next to it. The checkout stops offering it and the database refuses the order when the limit would be passed this year or was passed last year.
+- Fixed: the messages for an invalid or unavailable VAT number were never shown at checkout. Invoices show the country for buyers abroad.
+
+**Files changed**: supabase/migrations/20270108090000_parts_eu_private.sql, supabase/tests/database/40_parts_eu_private.test.sql, src/app/[locale]/parts/order/CheckoutForm.tsx, src/app/[locale]/parts/order/page.tsx, src/app/[locale]/admin/parts/page.tsx, src/lib/parts/actions.ts, src/lib/parts/mail.ts, src/lib/parts/invoice.ts, a unit test, messages/da.json, messages/en.json.
+**Tests**: DB test 40 15/15, 39 6/6, 31 19/19, 34 9/9; unit 170/170, tsc, lint, build. Checkout and the admin setting clicked through in a browser on a local copy (Denmark, private in Germany, company in Germany). DB test 29 stops on the local copy (it still expects delivery without an active carrier).
+**Remaining**: no real payment tested. The limit only knows the webshop's own sales; the EU rule covers the whole company, so the owner should lower it if there are other EU sales. Above the limit the owner needs One Stop Shop and each country's VAT rate, which is not built.
+**Next task**: deploy (migrations first, then build), then one real test order.

@@ -2833,7 +2833,7 @@
     "seeOrder": "Se din ordre",
     "adminSubject": "Ny reservedelsordre {ref}",
     "adminText": "Ny betalt reservedelsordre {ref} fra {name}: {total} kr. ({delivery}). Bestil delene hos MobileSentrix og opdatér ordren.",
-    "notYet": "Fakturaen laves, når betalingen er trukket (når delene er klar eller sendt).",
+    "notYet": "Fakturaen laves, når betalingen er trukket (når delene er sendt).",
     "back": "Tilbage til ordren",
     "print": "Udskriv eller gem som PDF",
     "reverseCharge": "Omvendt betalingspligt / Reverse charge",
@@ -2887,16 +2887,17 @@
     "address": "Adresse",
     "postcode": "Postnr.",
     "city": "By",
-    "payNote": "MobilePay reserverer kun beløbet. Pengene trækkes, når dine dele er sendt eller klar til afhentning.",
+    "payNote": "MobilePay reserverer kun beløbet. Pengene trækkes, når dine dele er sendt.",
     "payMobilePay": "Betal med MobilePay",
     "payCard": "Betal med kort",
     "error": {
       "supplier": "Vi kunne ikke tjekke lagerstatus hos vores leverandør lige nu. Intet er bestilt. Prøv igen senere.",
       "stock": "Beklager, delen er netop udsolgt. Intet er bestilt.",
-      "details": "Tjek dine oplysninger (adresse og 4-cifret postnr. ved levering).",
+      "details": "Tjek dine oplysninger (navn, adresse og postnr.).",
       "failed": "Ordren kunne ikke oprettes. Der er ikke trukket penge.",
       "vat_invalid": "EU's momssystem (VIES) godkender ikke momsnummeret for det land. Tjek nummeret. Intet er bestilt.",
-      "vat_unavailable": "Vi kunne ikke tjekke momsnummeret hos EU (VIES) lige nu. Prøv igen om lidt. Intet er bestilt."
+      "vat_unavailable": "Vi kunne ikke tjekke momsnummeret hos EU (VIES) lige nu. Prøv igen om lidt. Intet er bestilt.",
+      "eu_limit": "Vi kan desværre ikke sælge til private i andre EU-lande lige nu. Intet er bestilt. Firmaer med EU-momsnummer kan stadig bestille."
     },
     "orderNumber": "Ordrenummer",
     "payProblem": "Betalingen kunne ikke startes. Du kan prøve igen herunder.",
@@ -2907,7 +2908,7 @@
       "ordered": "Bestilt hos leverandør",
       "ready": "Klar til afhentning",
       "shipped": "Sendt",
-      "completed": "Leveret/Afhentet",
+      "completed": "Leveret",
       "cancelled": "Annulleret",
       "supplier_received": "Modtaget fra leverandør",
       "packed": "Pakket"
@@ -2967,7 +2968,7 @@
       "total": "Total inkl. moms",
       "pay": "Betal",
       "paying": "Sender dig til betaling …",
-      "payNote": "Beløbet reserveres først og trækkes, når delene er klar eller sendt. Ordrebekræftelse og faktura kommer på e-mail.",
+      "payNote": "Beløbet reserveres først og trækkes, når delene er sendt. Ordrebekræftelse og faktura kommer på e-mail.",
       "empty": "Kurven er tom.",
       "continue": "Fortsæt med at handle",
       "tradeNote": "Du handler som firma: priserne vises ekskl. moms, og du betaler inkl. moms. Faktura med CVR sendes på e-mail.",
@@ -2979,7 +2980,11 @@
       "shippingEu": "Vi sender delene til dit firma i EU og giver dig et sporingsnummer.",
       "freeOver": "Gratis fragt ved køb over {amount}.",
       "freeLeft": "Køb for {amount} mere, så er fragten gratis.",
-      "freeReached": "Du får gratis fragt."
+      "freeReached": "Du får gratis fragt.",
+      "buyerType": "Køber du privat eller som firma?",
+      "buyerPrivate": "Privat",
+      "buyerCompany": "Firma med EU-momsnummer",
+      "euPrivateNote": "Priserne er inkl. dansk moms. Vi sender med fragtfirma til din adresse."
     },
     "received": {
       "title": "Tak for din ordre!",
@@ -3008,7 +3013,8 @@
       "searchIn": "Søg i resultaterne",
       "showing": "Viser {from}–{to} af {total} ({pages, plural, one {# side} other {# sider}})",
       "pages": "Sider",
-      "pageOf": "Side {page} af {pages}"
+      "pageOf": "Side {page} af {pages}",
+      "metaDescription": "Dele til {name}: se priser inkl. moms og lagerstatus, og bestil online hos RepairNearMe."
     },
     "type": {
       "screen": "Skærm",
@@ -3050,7 +3056,7 @@
       "ask": "Stil os et spørgsmål",
       "faq": {
         "payQ": "Hvornår betaler jeg?",
-        "payA": "MobilePay eller dit kort reserverer kun beløbet. Det trækkes, når dine dele er klar til afhentning eller sendt.",
+        "payA": "MobilePay eller dit kort reserverer kun beløbet. Det trækkes, når dine dele er sendt.",
         "batteryQ": "Dele med batterier",
         "batteryA": "Batterier pakkes og håndteres sikkert. Montér dem forsigtigt, og brug ikke et batteri, der er beskadiget eller opsvulmet.",
         "returnsQ": "Retur og reklamation",
@@ -3063,7 +3069,8 @@
     "track": "Følg din ordre",
     "trackShort": "Følg ordren",
     "downloadPdf": "Download faktura (PDF)",
-    "downloadPdfShort": "Faktura (PDF)"
+    "downloadPdfShort": "Faktura (PDF)",
+    "metaPage": "{title} – side {page}"
   },
   "AdminParts": {
     "backToAdmin": "Tilbage til admin",
@@ -3225,7 +3232,7 @@
     "carrierCode": "Kode (fx postnord)",
     "carrierName": "Navn",
     "carrierPriceDk": "Pris Danmark (kr.)",
-    "carrierPriceEu": "Pris EU (kr., uden moms)",
+    "carrierPriceEu": "Pris EU (kr.; firmaer uden moms, private inkl. moms)",
     "carrierFree": "Fri fragt fra (EUR)",
     "carrierTrackingUrl": "Sporingslink (med '{tracking}')",
     "carrierBookingUrl": "Link til at booke label",
@@ -3274,7 +3281,10 @@
       "badName": "Skriv et navn på 2 til 200 tegn.",
       "originalName": "Originalt navn: {name}",
       "listRenamed": "Egne navne ({count})"
-    }
+    },
+    "euPrivateLimit": "Grænse for salg til private i andre EU-lande (EUR pr. år, ekskl. moms)",
+    "euPrivateHelp": "EU's grænse er 10.000 EUR for hele firmaet (CVR), også andre webshops. Sæt den lavere, hvis firmaet har andet salg til private i EU. Tom = intet salg til private i udlandet.",
+    "euPrivateUsed": "Brugt i år: {now}. Sidste år: {last}."
   },
   "Tasks": {
     "eyebrow": "Få tilbud",
@@ -4029,7 +4039,7 @@
     "free": "Gratis",
     "total": "I alt",
     "downloadInvoice": "Download faktura {no} (PDF)",
-    "invoiceLater": "Fakturaen kommer, når delene er sendt eller hentet.",
+    "invoiceLater": "Fakturaen kommer, når delene er sendt.",
     "orderPage": "Ordre og returnering",
     "myOrders": "Mine ordrer",
     "help": "Spørgsmål til ordren?",
@@ -4042,7 +4052,7 @@
       "readySubject": "Din ordre {ref} er klar til afhentning",
       "readyText": "Hej {name}\n\nDin ordre {ref} er klar til afhentning hos {shop}.\nHusk ordrenummeret. Pengene trækkes, når du henter delene.",
       "completedSubject": "Ordre {ref} er afsluttet",
-      "completedText": "Hej {name}\n\nDin ordre {ref} er leveret/afhentet. Tak for handlen.\nEr der noget galt med en del, kan du bede om en returnering på ordresiden.",
+      "completedText": "Hej {name}\n\nDin ordre {ref} er leveret. Tak for handlen.\nEr der noget galt med en del, kan du bede om en returnering på ordresiden.",
       "cancelledSubject": "Ordre {ref} er annulleret",
       "cancelledText": "Hej {name}\n\nDin ordre {ref} er annulleret. Har du betalt, er pengene givet tilbage til din MobilePay eller dit kort.",
       "directAll": "Delene sendes direkte fra vores leverandør til dig.",

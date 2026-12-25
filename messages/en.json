@@ -2833,7 +2833,7 @@
     "seeOrder": "See your order",
     "adminSubject": "New spare parts order {ref}",
     "adminText": "New paid spare parts order {ref} from {name}: DKK {total} ({delivery}). Order the parts at MobileSentrix and update the order.",
-    "notYet": "The invoice is made when the payment has been taken (when the parts are ready or sent).",
+    "notYet": "The invoice is made when the payment has been taken (when the parts are sent).",
     "back": "Back to the order",
     "print": "Print or save as PDF",
     "reverseCharge": "Omvendt betalingspligt / Reverse charge",
@@ -2887,16 +2887,17 @@
     "address": "Address",
     "postcode": "Postcode",
     "city": "City",
-    "payNote": "MobilePay only reserves the money. It is taken when your parts are sent or ready for pickup.",
+    "payNote": "MobilePay only reserves the money. It is taken when your parts are sent.",
     "payMobilePay": "Pay with MobilePay",
     "payCard": "Pay by card",
     "error": {
       "supplier": "We could not check stock with our supplier right now. Nothing was ordered. Please try again later.",
       "stock": "Sorry, this part just sold out. Nothing was ordered.",
-      "details": "Please check your details (address and 4-digit postcode for delivery).",
+      "details": "Please check your details (name, address and postcode).",
       "failed": "The order could not be placed. Nothing was charged.",
       "vat_invalid": "The EU VAT system (VIES) does not confirm this VAT number for that country. Please check it. Nothing was ordered.",
-      "vat_unavailable": "We could not check the VAT number with the EU (VIES) right now. Please try again shortly. Nothing was ordered."
+      "vat_unavailable": "We could not check the VAT number with the EU (VIES) right now. Please try again shortly. Nothing was ordered.",
+      "eu_limit": "Sorry, we cannot sell to private customers in other EU countries right now. Nothing was ordered. Companies with an EU VAT number can still order."
     },
     "orderNumber": "Order number",
     "payProblem": "The payment could not be started. You can try again below.",
@@ -2907,7 +2908,7 @@
       "ordered": "Ordered from supplier",
       "ready": "Ready for pickup",
       "shipped": "Sent",
-      "completed": "Delivered/Picked up",
+      "completed": "Delivered",
       "cancelled": "Cancelled",
       "supplier_received": "Received from supplier",
       "packed": "Packed"
@@ -2967,7 +2968,7 @@
       "total": "Total incl. VAT",
       "pay": "Pay",
       "paying": "Taking you to payment …",
-      "payNote": "The amount is reserved first and taken when the parts are ready or sent. The order confirmation and invoice come by email.",
+      "payNote": "The amount is reserved first and taken when the parts are sent. The order confirmation and invoice come by email.",
       "empty": "Your cart is empty.",
       "continue": "Continue shopping",
       "tradeNote": "You are buying as a company: prices are shown excl. VAT and you pay incl. VAT. An invoice with your CVR is sent by email.",
@@ -2979,7 +2980,11 @@
       "shippingEu": "We ship the parts to your company in the EU and give you a tracking number.",
       "freeOver": "Free shipping on orders over {amount}.",
       "freeLeft": "Add {amount} more for free shipping.",
-      "freeReached": "You get free shipping."
+      "freeReached": "You get free shipping.",
+      "buyerType": "Are you buying privately or as a company?",
+      "buyerPrivate": "Private",
+      "buyerCompany": "Company with an EU VAT number",
+      "euPrivateNote": "Prices include Danish VAT. We ship to your address."
     },
     "received": {
       "title": "Thank you for your order!",
@@ -3008,7 +3013,8 @@
       "searchIn": "Search within results",
       "showing": "Showing {from}–{to} of {total} ({pages, plural, one {# page} other {# pages}})",
       "pages": "Pages",
-      "pageOf": "Page {page} of {pages}"
+      "pageOf": "Page {page} of {pages}",
+      "metaDescription": "Parts for {name}: see prices incl. VAT and stock, and order online from RepairNearMe."
     },
     "type": {
       "screen": "Screen",
@@ -3050,7 +3056,7 @@
       "ask": "Ask us a question",
       "faq": {
         "payQ": "When do I pay?",
-        "payA": "MobilePay or your card only reserves the money. It is taken when your parts are ready for pickup or sent.",
+        "payA": "MobilePay or your card only reserves the money. It is taken when your parts are sent.",
         "batteryQ": "Parts with batteries",
         "batteryA": "Batteries are packed and handled safely. Fit them carefully and don't use a battery that is damaged or swollen.",
         "returnsQ": "Returns and complaints",
@@ -3063,7 +3069,8 @@
     "track": "Track your order",
     "trackShort": "Track order",
     "downloadPdf": "Download invoice (PDF)",
-    "downloadPdfShort": "Invoice (PDF)"
+    "downloadPdfShort": "Invoice (PDF)",
+    "metaPage": "{title} – page {page}"
   },
   "AdminParts": {
     "backToAdmin": "Back to admin",
@@ -3225,7 +3232,7 @@
     "carrierCode": "Code (e.g. postnord)",
     "carrierName": "Name",
     "carrierPriceDk": "Price Denmark (DKK)",
-    "carrierPriceEu": "Price EU (DKK, no VAT)",
+    "carrierPriceEu": "Price EU (DKK; companies without VAT, private customers incl. VAT)",
     "carrierFree": "Free shipping from (EUR)",
     "carrierTrackingUrl": "Tracking link (with '{tracking}')",
     "carrierBookingUrl": "Link to book a label",
@@ -3274,7 +3281,10 @@
       "badName": "Write a name of 2 to 200 characters.",
       "originalName": "Original name: {name}",
       "listRenamed": "Own names ({count})"
-    }
+    },
+    "euPrivateLimit": "Limit for sales to private customers in other EU countries (EUR per year, ex VAT)",
+    "euPrivateHelp": "The EU limit is EUR 10,000 for the whole company (CVR), including other webshops. Set it lower if the company has other sales to private customers in the EU. Empty = no private sales abroad.",
+    "euPrivateUsed": "Used this year: {now}. Last year: {last}."
   },
   "Tasks": {
     "eyebrow": "Get offers",
@@ -4029,7 +4039,7 @@
     "free": "Free",
     "total": "Total",
     "downloadInvoice": "Download invoice {no} (PDF)",
-    "invoiceLater": "The invoice comes once the parts are sent or picked up.",
+    "invoiceLater": "The invoice comes once the parts are sent.",
     "orderPage": "Order and returns",
     "myOrders": "My orders",
     "help": "Questions about the order?",
@@ -4042,7 +4052,7 @@
       "readySubject": "Your order {ref} is ready for pickup",
       "readyText": "Hi {name}\n\nYour order {ref} is ready for pickup at {shop}.\nBring the order number. The money is taken when you pick up the parts.",
       "completedSubject": "Order {ref} is complete",
-      "completedText": "Hi {name}\n\nYour order {ref} has been delivered/picked up. Thank you for your order.\nIf something is wrong with a part, you can ask for a return on the order page.",
+      "completedText": "Hi {name}\n\nYour order {ref} has been delivered. Thank you for your order.\nIf something is wrong with a part, you can ask for a return on the order page.",
       "cancelledSubject": "Order {ref} is cancelled",
       "cancelledText": "Hi {name}\n\nYour order {ref} is cancelled. If you paid, the money has been returned to your MobilePay or card.",
       "directAll": "Your parts are sent directly from our supplier to you.",
