@@ -269,7 +269,9 @@
     "taskFind": "Find work (professionals)",
     "taskFindHint": "Approved requests in your area: send offers",
     "taskHow": "How it works",
-    "taskHowHint": "Post, approval, offers, booking, payment"
+    "taskHowHint": "Post, approval, offers, booking, payment",
+    "taskOpen": "Open requests",
+    "taskOpenHint": "All approved posts waiting for offers"
   },
   "Footer": {
     "tagline": "Any repair. Any problem. Find the right professional.",
@@ -3643,7 +3645,8 @@
       "take": "Take picture",
       "done": "Done",
       "failed": "The camera cannot be opened. Allow this site to use the camera in your browser, or close this window and choose pictures instead."
-    }
+    },
+    "noAreaWarning": "You have not set a service area. You only see requests close to your shop. Set an area to see more."
   },
   "PartsReturns": {
     "heading": "Returns",
@@ -4594,5 +4597,25 @@
     "signedOut": "Log in to get notices about your repairs.",
     "login": "Log in",
     "empty": "No notices yet. New ones appear here and pop up in the corner."
+  },
+  "OpenTasks": {
+    "eyebrow": "Requests",
+    "title": "Open requests",
+    "intro": "Approved repair requests waiting for offers. If you are a professional or a repair shop, you can send a price on requests in your area.",
+    "offerCta": "Send offers as a professional",
+    "postCta": "Need something repaired yourself? Post a request",
+    "loading": "Loading requests…",
+    "notAvailable": "The list of open requests is not available yet.",
+    "empty": "There are no open requests right now. Check back later.",
+    "count": "{count, plural, one {# open request} other {# open requests}}",
+    "budget": "Budget",
+    "budgetNone": "Name your price",
+    "area": "Area",
+    "areaNone": "Not given",
+    "posted": "Posted",
+    "open": "Open",
+    "daysLeft": "{days, plural, =0 {last day} one {# more day} other {# more days}}",
+    "offer": "See the request and send an offer",
+    "privacy": "We only show the type, device, budget and postcode. The customer's name, phone and address are shared only when the customer picks an offer. Only approved professionals covering the area can see the full request and send offers."
   }
 }
