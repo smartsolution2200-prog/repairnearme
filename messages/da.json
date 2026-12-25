@@ -2893,10 +2893,11 @@
     "error": {
       "supplier": "Vi kunne ikke tjekke lagerstatus hos vores leverandør lige nu. Intet er bestilt. Prøv igen senere.",
       "stock": "Beklager, delen er netop udsolgt. Intet er bestilt.",
-      "details": "Tjek dine oplysninger (adresse og 4-cifret postnr. ved levering).",
+      "details": "Tjek dine oplysninger (navn, adresse og postnr.).",
       "failed": "Ordren kunne ikke oprettes. Der er ikke trukket penge.",
       "vat_invalid": "EU's momssystem (VIES) godkender ikke momsnummeret for det land. Tjek nummeret. Intet er bestilt.",
-      "vat_unavailable": "Vi kunne ikke tjekke momsnummeret hos EU (VIES) lige nu. Prøv igen om lidt. Intet er bestilt."
+      "vat_unavailable": "Vi kunne ikke tjekke momsnummeret hos EU (VIES) lige nu. Prøv igen om lidt. Intet er bestilt.",
+      "eu_limit": "Vi kan desværre ikke sælge til private i andre EU-lande lige nu. Intet er bestilt. Firmaer med EU-momsnummer kan stadig bestille."
     },
     "orderNumber": "Ordrenummer",
     "payProblem": "Betalingen kunne ikke startes. Du kan prøve igen herunder.",
@@ -2979,7 +2980,11 @@
       "shippingEu": "Vi sender delene til dit firma i EU og giver dig et sporingsnummer.",
       "freeOver": "Gratis fragt ved køb over {amount}.",
       "freeLeft": "Køb for {amount} mere, så er fragten gratis.",
-      "freeReached": "Du får gratis fragt."
+      "freeReached": "Du får gratis fragt.",
+      "buyerType": "Køber du privat eller som firma?",
+      "buyerPrivate": "Privat",
+      "buyerCompany": "Firma med EU-momsnummer",
+      "euPrivateNote": "Priserne er inkl. dansk moms. Vi sender med fragtfirma til din adresse."
     },
     "received": {
       "title": "Tak for din ordre!",
@@ -3227,7 +3232,7 @@
     "carrierCode": "Kode (fx postnord)",
     "carrierName": "Navn",
     "carrierPriceDk": "Pris Danmark (kr.)",
-    "carrierPriceEu": "Pris EU (kr., uden moms)",
+    "carrierPriceEu": "Pris EU (kr.; firmaer uden moms, private inkl. moms)",
     "carrierFree": "Fri fragt fra (EUR)",
     "carrierTrackingUrl": "Sporingslink (med '{tracking}')",
     "carrierBookingUrl": "Link til at booke label",
@@ -3276,7 +3281,10 @@
       "badName": "Skriv et navn på 2 til 200 tegn.",
       "originalName": "Originalt navn: {name}",
       "listRenamed": "Egne navne ({count})"
-    }
+    },
+    "euPrivateLimit": "Grænse for salg til private i andre EU-lande (EUR pr. år, ekskl. moms)",
+    "euPrivateHelp": "EU's grænse er 10.000 EUR for hele firmaet (CVR), også andre webshops. Sæt den lavere, hvis firmaet har andet salg til private i EU. Tom = intet salg til private i udlandet.",
+    "euPrivateUsed": "Brugt i år: {now}. Sidste år: {last}."
   },
   "Tasks": {
     "eyebrow": "Få tilbud",

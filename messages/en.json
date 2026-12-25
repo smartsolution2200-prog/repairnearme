@@ -2893,10 +2893,11 @@
     "error": {
       "supplier": "We could not check stock with our supplier right now. Nothing was ordered. Please try again later.",
       "stock": "Sorry, this part just sold out. Nothing was ordered.",
-      "details": "Please check your details (address and 4-digit postcode for delivery).",
+      "details": "Please check your details (name, address and postcode).",
       "failed": "The order could not be placed. Nothing was charged.",
       "vat_invalid": "The EU VAT system (VIES) does not confirm this VAT number for that country. Please check it. Nothing was ordered.",
-      "vat_unavailable": "We could not check the VAT number with the EU (VIES) right now. Please try again shortly. Nothing was ordered."
+      "vat_unavailable": "We could not check the VAT number with the EU (VIES) right now. Please try again shortly. Nothing was ordered.",
+      "eu_limit": "Sorry, we cannot sell to private customers in other EU countries right now. Nothing was ordered. Companies with an EU VAT number can still order."
     },
     "orderNumber": "Order number",
     "payProblem": "The payment could not be started. You can try again below.",
@@ -2979,7 +2980,11 @@
       "shippingEu": "We ship the parts to your company in the EU and give you a tracking number.",
       "freeOver": "Free shipping on orders over {amount}.",
       "freeLeft": "Add {amount} more for free shipping.",
-      "freeReached": "You get free shipping."
+      "freeReached": "You get free shipping.",
+      "buyerType": "Are you buying privately or as a company?",
+      "buyerPrivate": "Private",
+      "buyerCompany": "Company with an EU VAT number",
+      "euPrivateNote": "Prices include Danish VAT. We ship to your address."
     },
     "received": {
       "title": "Thank you for your order!",
@@ -3227,7 +3232,7 @@
     "carrierCode": "Code (e.g. postnord)",
     "carrierName": "Name",
     "carrierPriceDk": "Price Denmark (DKK)",
-    "carrierPriceEu": "Price EU (DKK, no VAT)",
+    "carrierPriceEu": "Price EU (DKK; companies without VAT, private customers incl. VAT)",
     "carrierFree": "Free shipping from (EUR)",
     "carrierTrackingUrl": "Tracking link (with '{tracking}')",
     "carrierBookingUrl": "Link to book a label",
@@ -3276,7 +3281,10 @@
       "badName": "Write a name of 2 to 200 characters.",
       "originalName": "Original name: {name}",
       "listRenamed": "Own names ({count})"
-    }
+    },
+    "euPrivateLimit": "Limit for sales to private customers in other EU countries (EUR per year, ex VAT)",
+    "euPrivateHelp": "The EU limit is EUR 10,000 for the whole company (CVR), including other webshops. Set it lower if the company has other sales to private customers in the EU. Empty = no private sales abroad.",
+    "euPrivateUsed": "Used this year: {now}. Last year: {last}."
   },
   "Tasks": {
     "eyebrow": "Get offers",

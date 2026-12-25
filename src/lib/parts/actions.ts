@@ -70,9 +70,12 @@ export async function savePartsSettings(formData: FormData): Promise<void> {
   const days = num(formData.get("returnDays"));
   const rd = error ? null : await supabase.rpc("admin_save_parts_return_days", { p_days: days === null ? 14 : Math.round(days) });
   if (rd?.error) console.error("parts return days", rd.error.code);
+  const euLimit = num(formData.get("euPrivateLimit"));
+  const el = error ? null : await supabase.rpc("admin_save_parts_eu_private_limit", { p_eur: euLimit !== null && euLimit > 0 ? euLimit : null });
+  if (el?.error) console.error("parts eu private limit", el.error.code);
   if (error) console.error("parts settings", error.code, error.message);
   updateTag(SETTINGS_TAG);
-  return toAdmin(locale, { saved: error || rd?.error ? "0" : "1" });
+  return toAdmin(locale, { saved: error || rd?.error || el?.error ? "0" : "1" });
 }
 
 /** Admin: MobileSentrix consumer key/secret (+ optional ms-token), sealed before they reach the database. */
@@ -256,8 +259,9 @@ export async function placePartsOrder(formData: FormData): Promise<void> {
   // VAT number first; the answer is recorded and parts_place_order checks it.
   const country = String(formData.get("country") ?? "DK").toUpperCase();
   let vatNo: string | null = null;
-  if (country !== "DK") {
-    if (!isEuCountry(country)) return back("failed");
+  if (country !== "DK" && !isEuCountry(country)) return back("failed");
+  // A private customer in another EU country needs no VAT number (Danish VAT).
+  if (isEuCountry(country) && formData.get("buyerType") !== "private") {
     const check = await checkVatNumber(country, field("vatNo", 30));
     if (check.state !== "valid") return back(check.state === "invalid" ? "vat_invalid" : "vat_unavailable");
     const db = createServiceClient();
@@ -290,7 +294,7 @@ export async function placePartsOrder(formData: FormData): Promise<void> {
   });
   if (error || typeof data !== "string") {
     console.error("parts place", error?.code, error?.message);
-    return back(error?.code === "P0003" ? "stock" : error?.code === "23514" ? (vatNo ? "vat_invalid" : "details") : "failed");
+    return back(error?.code === "P0003" ? "stock" : error?.code === "P0004" ? "eu_limit" : error?.code === "23514" ? (vatNo ? "vat_invalid" : "details") : "failed");
   }
   // The order exists: let the browser empty its cart on the next parts page it shows.
   if (fromCart) (await cookies()).set(CART_DONE_COOKIE, "1", { path: "/", maxAge: 86400, sameSite: "lax", httpOnly: false });

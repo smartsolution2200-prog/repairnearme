@@ -12,7 +12,7 @@ const formatKr = (ore: number, locale: string) =>
   new Intl.NumberFormat(locale === "da" ? "da-DK" : "en-DK", { style: "currency", currency: "DKK", minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(ore / 100);
 
 export type InvoiceLine = { name: string; sku: string | null; qty: number; unitInclOre: number };
-export type Party = { name: string; company?: string | null; cvr?: string | null; street?: string | null; postcode?: string | null; city?: string | null; email?: string | null; phone?: string | null };
+export type Party = { name: string; company?: string | null; cvr?: string | null; street?: string | null; postcode?: string | null; city?: string | null; country?: string | null; email?: string | null; phone?: string | null };
 export type InvoiceData = {
   invoiceNo: number | null; date: string; orderRef: string; delivery: "pickup" | "shipping";
   seller: Party; buyer: Party; lines: InvoiceLine[]; shippingInclOre: number; vatBp: number;
@@ -53,7 +53,7 @@ const esc = (s: string | number | null | undefined) =>
 
 export function partyLines(p: Party, l: InvoiceLabels): string[] {
   return [p.company ?? "", p.company ? p.name : p.name, p.cvr ? `${l.cvr} ${p.cvr}` : "", p.street ?? "",
-    [p.postcode, p.city].filter(Boolean).join(" "), p.email ?? "", p.phone ?? ""].filter((x, i, a) => x && a.indexOf(x) === i);
+    [p.postcode, p.city].filter(Boolean).join(" "), p.country ?? "", p.email ?? "", p.phone ?? ""].filter((x, i, a) => x && a.indexOf(x) === i);
 }
 
 /** Invoice (or order confirmation, when invoiceNo is null) as an HTML e-mail and a plain-text version. */

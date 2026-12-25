@@ -34,7 +34,7 @@ type Settings = {
   pickup_enabled: boolean; shipping_enabled: boolean; shipping_ore: number | null; supplier_base_url: string; consumer_name: string | null;
   last_sync_at: string | null; last_sync_note: string | null;
   shipping_carrier: string; free_shipping_from_eur: number | null; eu_shipping_ore: number | null; reverse_charge_enabled: boolean; return_days: number;
-  ship_direct_default: boolean;
+  ship_direct_default: boolean; eu_private_limit_eur: number | null;
 };
 type Order = { id: string; reference: string; status: string; delivery: string; total_ore: number; contact_name: string; contact_phone: string;
   ship_address: string | null; ship_postcode: string | null; ship_city: string | null; supplier_order_ref: string | null; created_at: string;
@@ -49,7 +49,7 @@ async function Body({ locale, searchParams }: { locale: "da" | "en"; searchParam
   const tp = await getTranslations({ locale, namespace: "Parts" });
   const sp = await searchParams;
   const supabase = await createClient();
-  const [st, keys, shops, cats, orders, count, carriers] = await Promise.all([
+  const [st, keys, shops, cats, orders, count, carriers, euSales] = await Promise.all([
     supabase.from("parts_shop_settings").select("*").maybeSingle(),
     supabase.rpc("admin_parts_credentials_status"),
     supabase.from("partners").select("id, display_name").eq("status", "approved").order("display_name"),
@@ -59,10 +59,14 @@ async function Body({ locale, searchParams }: { locale: "da" | "en"; searchParam
       .neq("status", "completed").neq("status", "cancelled").order("created_at", { ascending: false }).limit(50),
     supabase.from("parts_products").select("id", { count: "exact", head: true }).eq("active", true),
     supabase.from("parts_carriers").select("code, name, booking_url").order("position"),
+    supabase.rpc("admin_parts_eu_private_sales"),
   ]);
   const s = st.data as Settings | null;
   const carrierList = (carriers.data ?? []) as { code: string; name: string; booking_url: string | null }[];
   const key = (keys.data as { key_hint: string | null; connected: boolean }[] | null)?.[0];
+  // Webshop sales to private customers in other EU countries, in EUR ex VAT.
+  const euUsed = (euSales.data as { this_year_ore: number; last_year_ore: number }[] | null)?.[0];
+  const eur = (ore: number) => new Intl.NumberFormat(locale === "da" ? "da-DK" : "en-GB", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(ore / 100 / (s?.eur_dkk ?? 1));
   const syncing = isSyncRunning(s?.last_sync_note);
   const notice = ["saved", "keys", "cats", "sync", "connect", "order", "ret", "shop", "carrier"].map((k) => (typeof sp[k] === "string" ? `${k}.${sp[k]}` : null)).find(Boolean);
   const when = new Intl.DateTimeFormat(locale === "da" ? "da-DK" : "en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Copenhagen" });
@@ -114,6 +118,9 @@ async function Body({ locale, searchParams }: { locale: "da" | "en"; searchParam
           <input type="hidden" name="euShippingKr" value={s?.eu_shipping_ore != null ? s.eu_shipping_ore / 100 : ""} />
           {s?.shipping_enabled ? <input type="hidden" name="shipping" value="on" /> : null}
           <label className="flex items-center gap-2"><input type="checkbox" name="reverseCharge" defaultChecked={s?.reverse_charge_enabled} />{t("reverseCharge")}</label>
+          <label className={label}>{t("euPrivateLimit")}<input name="euPrivateLimit" inputMode="decimal" defaultValue={s?.eu_private_limit_eur ?? ""} aria-describedby="eu-private-help" className="field" />
+            <span id="eu-private-help" className="text-xs font-normal text-muted">{t("euPrivateHelp")}{" "}
+              {euUsed && s?.eur_dkk ? t("euPrivateUsed", { now: eur(euUsed.this_year_ore), last: eur(euUsed.last_year_ore) }) : null}</span></label>
           <label className={label}>{t("returnDays")}<input name="returnDays" inputMode="numeric" defaultValue={s?.return_days ?? 14} className="field" /></label>
           <label className="flex items-center gap-2"><input type="checkbox" name="ending9" defaultChecked={s?.price_ending_9} />{t("ending9")}</label>
           <label className="flex items-center gap-2"><input type="checkbox" name="pickup" defaultChecked={s?.pickup_enabled ?? true} />{t("pickup")}</label>

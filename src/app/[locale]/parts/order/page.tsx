@@ -52,14 +52,15 @@ async function Body({ locale, searchParams }: { locale: Locale; searchParams: SP
 }
 
 type Pub = { ready: boolean; pickup_enabled: boolean; shipping_enabled: boolean; shipping_ore: number | null; seller_name: string | null;
-  shipping_carrier: string; free_shipping_from_ore: number | null; eu_enabled: boolean; eu_shipping_ore: number | null };
+  shipping_carrier: string; free_shipping_from_ore: number | null; eu_enabled: boolean; eu_shipping_ore: number | null; eu_private_enabled?: boolean };
 type CatRow = { id: string; name: string; sku: string | null; image_url: string | null; in_stock: boolean; quantity: number | null; price_ore: number; price_ex_vat_ore: number; trade: boolean };
 
 const CO_KEYS = ["home", "cart", "checkout", "billing", "name", "company", "cvr", "cvrHelp", "street", "postcode", "city", "phone", "email",
   "sameAddress", "shipTo", "useSaved", "useNew", "pickSaved", "deliveryMethod", "pickup", "pickupInfo", "shipping", "shippingInfo",
   "free", "payMethod", "mobilepay", "mobilepayInfo", "card", "cardInfo", "yourCart", "each", "less", "more", "remove",
   "subtotalEx", "delivery", "vat", "total", "pay", "paying", "payNote", "empty", "continue", "tradeNote",
-  "country", "vatNo", "vatHelp", "euNote", "reverseCharge", "shippingEu", "freeOver", "freeLeft", "freeReached"] as const;
+  "country", "vatNo", "vatHelp", "euNote", "reverseCharge", "shippingEu", "freeOver", "freeLeft", "freeReached",
+  "buyerType", "buyerPrivate", "buyerCompany", "euPrivateNote"] as const;
 
 /**
  * Checkout (cart or one part). Names, prices and stock are read again from the
@@ -110,14 +111,15 @@ async function Checkout({ locale, cart, single, sp }: { locale: Locale; cart: Ca
     postcode: company?.postcode ?? home?.postcode ?? "",
     city: company?.city ?? home?.city ?? "",
   };
-  const error = typeof sp.error === "string" && ["supplier", "stock", "details", "failed"].includes(sp.error) ? sp.error : null;
+  const error = typeof sp.error === "string" && ["supplier", "stock", "details", "failed", "vat_invalid", "vat_unavailable", "eu_limit"].includes(sp.error) ? sp.error : null;
   // {amount} is filled in by the form (it changes with the cart).
   const labels = Object.fromEntries(CO_KEYS.map((k) => [k, k === "pickupInfo" ? tc(k, { shop: shop.seller_name ?? "" })
     : k === "freeOver" || k === "freeLeft" ? tc(k, { amount: "{amount}" }) : tc(k)])) as CoLabels;
-  // Denmark first; other EU countries only when reverse charge is offered.
+  // Denmark first; other EU countries when the shop sells to companies (reverse charge) or private customers there.
+  const abroad = shop.eu_enabled || (Boolean(shop.eu_private_enabled) && !trade);
   const names = new Intl.DisplayNames([locale === "da" ? "da" : "en"], { type: "region" });
   const countries = [{ code: "DK", name: names.of("DK") ?? "DK" },
-    ...(shop.eu_enabled ? [...EU_COUNTRIES].map((c) => ({ code: c, name: names.of(c) ?? c })).sort((a, b) => a.name.localeCompare(b.name, locale)) : [])];
+    ...(abroad ? [...EU_COUNTRIES].map((c) => ({ code: c, name: names.of(c) ?? c })).sort((a, b) => a.name.localeCompare(b.name, locale)) : [])];
   return (
     <>
       <nav aria-label={tc("crumbs")} className="text-sm text-muted">
@@ -133,7 +135,7 @@ async function Checkout({ locale, cart, single, sp }: { locale: Locale; cart: Ca
       {error ? <p role="alert" className="alert-danger">{t(`error.${error as "failed"}`)}</p> : null}
       {lines.length < cart.length ? <p role="status" className="alert-warning">{t("cartGone")}</p> : null}
       <CheckoutForm locale={locale} lines={lines} single={single} trade={trade} saved={saved} prefill={prefill} labels={labels} countries={countries}
-        shop={{ pickup: shop.pickup_enabled, shipping: shop.shipping_enabled, seller: shop.seller_name ?? "", eu: shop.eu_enabled,
+        shop={{ pickup: shop.pickup_enabled, shipping: shop.shipping_enabled, seller: shop.seller_name ?? "", eu: shop.eu_enabled, euPrivate: Boolean(shop.eu_private_enabled),
           carriers: ((carriers.data ?? []) as { code: string; name: string; price_dk_ore: number | null; price_eu_ore: number | null; free_from_ore: number | null }[])
             .map((c) => ({ code: c.code, name: c.name, dkOre: c.price_dk_ore, euOre: c.price_eu_ore, freeFromOre: c.free_from_ore })) }} />
     </>
