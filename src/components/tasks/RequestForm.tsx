@@ -3,6 +3,7 @@
 import { type DragEvent, type FormEvent, startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { FormMessage } from "@/components/auth/FormParts";
+import CameraDialog from "@/components/tasks/CameraDialog";
 import Icon from "@/components/site/Icon";
 import { shrinkImage } from "@/lib/shrink-image";
 import { type PostTaskState, postTask } from "@/lib/tasks/actions";
@@ -30,6 +31,8 @@ export default function RequestForm({ mains, brands, main: givenMain, category: 
   const [budgetType, setBudgetType] = useState<BudgetType>("open");
   const [files, setFiles] = useState<{ file: File; url: string }[]>([]);
   const [dragging, setDragging] = useState(false);
+  const [camera, setCamera] = useState(false);
+  const cameraInput = useRef<HTMLInputElement>(null);
   const [fileError, setFileError] = useState<MediaProblem | null>(null);
   const [preparing, setPreparing] = useState(false);
   const form = useRef<HTMLFormElement>(null);
@@ -75,6 +78,12 @@ export default function RequestForm({ mains, brands, main: givenMain, category: 
     void add([...e.dataTransfer.files]);
   }
 
+  /** Phones and tablets open their own camera app; computers use the camera window. */
+  function openCamera() {
+    if (window.matchMedia("(pointer: coarse)").matches) cameraInput.current?.click();
+    else setCamera(true);
+  }
+
   function remove(i: number) {
     URL.revokeObjectURL(files[i].url);
     setFiles(files.filter((_, n) => n !== i));
@@ -82,6 +91,7 @@ export default function RequestForm({ mains, brands, main: givenMain, category: 
   }
 
   const photoCount = files.filter((f) => !f.file.type.startsWith("video/")).length;
+  const countText = preparing ? t("form.preparing") : files.length ? t("form.photoCount", { n: photoCount, max: TASK_PHOTOS }) : "";
 
   const err = (field: TaskField) => (errors[field] ? `rq-${field}-error` : undefined);
   const bad = (field: TaskField, hint?: string) => ({
@@ -167,20 +177,30 @@ export default function RequestForm({ mains, brands, main: givenMain, category: 
             </div>
             <div className="flex flex-col gap-2">
               <p className={LABEL}>{optional(t("form.photos"))}</p>
-              <input id="rq-photos" name="photos" type="file" multiple accept={Object.keys(TASK_MEDIA_TYPES).join(",")} disabled={preparing}
-                onChange={(e) => { const chosen = [...(e.target.files ?? [])]; e.target.value = ""; void add(chosen); }}
-                aria-describedby="rq-photos-hint" aria-invalid={fileError ? true : undefined} className="peer sr-only" />
-              <label htmlFor="rq-photos" onDragOver={(e) => { e.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={drop}
-                className={`flex cursor-pointer flex-col items-center gap-2 rounded-card border-2 border-dashed px-4 py-6 text-center transition-colors hover:border-primary hover:bg-secondary-soft peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus-ring ${dragging ? "border-primary bg-secondary-soft" : "border-border bg-card"}`}>
-                <span aria-hidden="true" className="flex h-12 w-12 items-center justify-center rounded-full bg-secondary-soft text-primary">
-                  <Icon name="camera" className="h-6 w-6" />
-                </span>
-                <span className="text-base font-semibold text-secondary">{t("form.addPhotos")}</span>
+              <input ref={cameraInput} type="file" accept="image/*" capture="environment" tabIndex={-1} aria-hidden="true" className="hidden"
+                onChange={(e) => { const chosen = [...(e.target.files ?? [])]; e.target.value = ""; void add(chosen); }} />
+              <div onDragOver={(e) => { e.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={drop}
+                className={`flex flex-col items-center gap-4 rounded-card border-2 border-dashed px-4 py-6 text-center transition-colors ${dragging ? "border-primary bg-secondary-soft" : "border-border bg-card"}`}>
+                <div className="flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
+                  <button type="button" onClick={openCamera} disabled={preparing} className="btn-primary min-h-12 text-base disabled:opacity-70">
+                    <Icon name="camera" className="h-5 w-5" />
+                    {t("form.takePhoto")}
+                  </button>
+                  <input id="rq-photos" name="photos" type="file" multiple accept={Object.keys(TASK_MEDIA_TYPES).join(",")} disabled={preparing}
+                    onChange={(e) => { const chosen = [...(e.target.files ?? [])]; e.target.value = ""; void add(chosen); }}
+                    aria-describedby="rq-photos-hint" aria-invalid={fileError ? true : undefined} className="peer sr-only" />
+                  <label htmlFor="rq-photos" className="btn-outline min-h-12 text-base peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus-ring">
+                    <Icon name="grid" className="h-5 w-5" />
+                    {t("form.addPhotos")}
+                  </label>
+                </div>
                 <span className="text-sm text-muted">{t("form.addPhotosHelp")}</span>
-              </label>
-              <p role="status" className="text-sm font-semibold">
-                {preparing ? t("form.preparing") : files.length ? t("form.photoCount", { n: photoCount, max: TASK_PHOTOS }) : ""}
-              </p>
+              </div>
+              <p role="status" className="text-sm font-semibold">{countText}</p>
+              {camera ? (
+                <CameraDialog onPicture={(f) => void add([f])} onClose={() => setCamera(false)} full={photoCount >= TASK_PHOTOS} busy={preparing}
+                  status={fileError ? t(`errors.${fileError}`, { photos: TASK_PHOTOS }) : countText} />
+              ) : null}
               {fileError ? <p role="alert" className="text-sm text-danger">{t(`errors.${fileError}`, { photos: TASK_PHOTOS })}</p> : null}
               {files.length ? (
                 <ul className="grid grid-cols-3 gap-3 sm:grid-cols-5">
