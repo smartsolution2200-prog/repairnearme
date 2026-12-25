@@ -749,7 +749,7 @@
     "privacy": {
       "title": "Privacy policy",
       "intro": "How RepairNearMe processes your personal data.",
-      "notice": "This policy describes what the website does today. It has not yet been reviewed by a lawyer and will be reviewed before the full commercial launch. Questions: {email}.",
+      "notice": "This policy describes what the website does today. Questions: {email}.",
       "sections": [
         {
           "heading": "Who is responsible",
@@ -833,7 +833,7 @@
     "terms": {
       "title": "Terms and conditions",
       "intro": "The terms for using RepairNearMe.",
-      "notice": "These terms describe how RepairNearMe works today. They have not yet been reviewed by a lawyer and will be reviewed before the full commercial launch. Questions: {email}.",
+      "notice": "These terms describe how RepairNearMe works. Questions: {email}.",
       "sections": [
         {
           "heading": "Our role",

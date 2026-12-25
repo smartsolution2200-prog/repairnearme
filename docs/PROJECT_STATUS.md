@@ -773,3 +773,11 @@ _Previous (done):_ commission on completed repairs, model pictures, SMS notices,
 - **Tests:** production build with a local fake of Supabase: the old code redirects to `localhost:3000`, the new code to `repairnearme.dk` (sign-up, reset, expired link); links to other websites are still refused. Sign-up form submitted in a browser (da+en). Lint and typecheck clean, unit tests 160/160.
 - **Outstanding:** must be deployed on the store PC (rebuild, no migration); a real email on the live site is not tested yet.
 - **Next task:** deploy, then one real sign-up from "Become a technician".
+
+## 2026-12-25: Lawyer notes removed from Terms and Privacy (live)
+
+**Completed**: owner's request: removed "not yet reviewed by a lawyer" from the Privacy and Terms notices (da + en). Live on the store PC (built there as commit 283aa9d); this commit is the same text, so the files match live byte for byte.
+**Files changed**: messages/en.json, messages/da.json, docs/PROJECT_STATUS.md.
+**Tests**: unit tests 160/160; live pages checked after deploy.
+**Remaining**: the owner wants partners to be responsible for their own repairs. The Terms wording for that is on hold, because the technician agreement says the customer's agreement is with the company shown at booking. The owner must choose which one applies.
+**Next task**: align Terms with the partner agreements once the owner decides.
