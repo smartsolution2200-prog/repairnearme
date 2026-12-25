@@ -177,12 +177,20 @@ function NavLinks({ parts, bar = false }: { parts: boolean; bar?: boolean }) {
         );
       })}
       {bar ? null : (
-        <li>
-          <Link href="/how-it-works" className={`${linkBase} gap-3 text-ink`}>
-            <Icon name={NAV_ICONS.howItWorks} className="h-5 w-5 shrink-0 text-primary" />
-            {t("howItWorks")}
-          </Link>
-        </li>
+        <>
+          <li>
+            <Link href="/how-it-works" className={`${linkBase} gap-3 text-ink`}>
+              <Icon name={NAV_ICONS.howItWorks} className="h-5 w-5 shrink-0 text-primary" />
+              {t("howItWorks")}
+            </Link>
+          </li>
+          <li>
+            <Link href="/app" className={`${linkBase} gap-3 text-ink`}>
+              <Icon name="phone" className="h-5 w-5 shrink-0 text-primary" />
+              {t("app")}
+            </Link>
+          </li>
+        </>
       )}
     </>
   );

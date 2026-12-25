@@ -260,7 +260,8 @@
     "devicesHeading": "Phone and computer prices",
     "repairsHeading": "All repairs",
     "allRepairs": "See all categories",
-    "post": "Post a repair"
+    "post": "Post a repair",
+    "app": "Get the app"
   },
   "Footer": {
     "tagline": "Any repair. Any problem. Find the right professional.",
@@ -285,7 +286,8 @@
     "contact": "Contact",
     "mobilepay": "Pay with MobilePay",
     "shop": "Physical shop",
-    "becomeTechnician": "Become a technician (electronics)"
+    "becomeTechnician": "Become a technician (electronics)",
+    "app": "Get the app"
   },
   "Home": {
     "hero": {
@@ -1007,6 +1009,45 @@
       "shopsBody": "Read how to become a partner and apply online.",
       "shopsCta": "Become a partner",
       "back": "Back to the front page"
+    },
+    "app": {
+      "title": "Get RepairNearMe as an app",
+      "intro": "Put RepairNearMe on your home screen. The app is free, takes up almost no space and is always up to date.",
+      "install": "Install the app",
+      "installed": "You are already using the app.",
+      "guide": "Follow the steps for your device below.",
+      "sections": [
+        {
+          "heading": "iPhone and iPad",
+          "body": [
+            "1. Open repairnearme.dk in Safari.",
+            "2. Tap Share (the square with an arrow pointing up).",
+            "3. Choose “Add to Home Screen” and tap “Add”."
+          ]
+        },
+        {
+          "heading": "Android",
+          "body": [
+            "1. Open repairnearme.dk in Chrome.",
+            "2. Tap the menu with the three dots.",
+            "3. Choose “Install app” or “Add to Home screen”."
+          ]
+        },
+        {
+          "heading": "Computer",
+          "body": [
+            "Chrome and Edge: Click the install icon at the right of the address bar.",
+            "Safari on Mac: Choose File, then “Add to Dock”."
+          ]
+        },
+        {
+          "heading": "Good to know",
+          "body": [
+            "The app is the same site as repairnearme.dk, so you need internet to use it. You get it here from the site, not from the App Store or Google Play."
+          ]
+        }
+      ],
+      "back": "To the front page"
     }
   },
   "Search": {
@@ -3357,9 +3398,10 @@
       "urgency": "How urgent is it?",
       "preferredDate": "Preferred date",
       "sending": "Sending…",
-      "addPhotos": "Add pictures",
-      "addPhotosHelp": "Tap to choose or take pictures, or drag them here. You can choose several at once.",
-      "photoCount": "{n} of {max} pictures added"
+      "addPhotos": "Choose pictures",
+      "addPhotosHelp": "You can choose several at once or drag them here.",
+      "photoCount": "{n} of {max} pictures added",
+      "takePhoto": "Take a picture"
     },
     "errors": {
       "field": {
@@ -3555,7 +3597,15 @@
     "offerServiceType": "Where will you do it?",
     "matchNote": "You see requests that match your trades and area.",
     "matchServices": "Change your trades",
-    "matchArea": "Change your area"
+    "matchArea": "Change your area",
+    "camera": {
+      "title": "Take pictures",
+      "preview": "Camera picture",
+      "starting": "Opening the camera…",
+      "take": "Take picture",
+      "done": "Done",
+      "failed": "The camera cannot be opened. Allow this site to use the camera in your browser, or close this window and choose pictures instead."
+    }
   },
   "PartsReturns": {
     "heading": "Returns",

@@ -260,7 +260,8 @@
     "devicesHeading": "Priser på mobil og computer",
     "repairsHeading": "Alle reparationer",
     "allRepairs": "Se alle kategorier",
-    "post": "Opret reparation"
+    "post": "Opret reparation",
+    "app": "Hent appen"
   },
   "Footer": {
     "tagline": "Alle slags reparationer. Find den rette fagperson.",
@@ -285,7 +286,8 @@
     "contact": "Kontakt",
     "mobilepay": "Betal med MobilePay",
     "shop": "Fysisk butik",
-    "becomeTechnician": "Bliv tekniker (elektronik)"
+    "becomeTechnician": "Bliv tekniker (elektronik)",
+    "app": "Hent appen"
   },
   "Home": {
     "hero": {
@@ -1007,6 +1009,45 @@
       "shopsBody": "Læs hvordan du bliver partner, og ansøg online.",
       "shopsCta": "Bliv partner",
       "back": "Tilbage til forsiden"
+    },
+    "app": {
+      "title": "Hent RepairNearMe som app",
+      "intro": "Læg RepairNearMe på din hjemmeskærm. Appen er gratis, fylder næsten ingenting og er altid opdateret.",
+      "install": "Installer appen",
+      "installed": "Du bruger allerede appen.",
+      "guide": "Følg vejledningen til din enhed herunder.",
+      "sections": [
+        {
+          "heading": "iPhone og iPad",
+          "body": [
+            "1. Åbn repairnearme.dk i Safari.",
+            "2. Tryk på Del (firkanten med en pil op).",
+            "3. Vælg “Føj til hjemmeskærm”, og tryk på “Tilføj”."
+          ]
+        },
+        {
+          "heading": "Android",
+          "body": [
+            "1. Åbn repairnearme.dk i Chrome.",
+            "2. Tryk på menuen med de tre prikker.",
+            "3. Vælg “Installer app” eller “Føj til startskærm”."
+          ]
+        },
+        {
+          "heading": "Computer",
+          "body": [
+            "Chrome og Edge: Tryk på installationsikonet til højre i adresselinjen.",
+            "Safari på Mac: Vælg Arkiv og derefter “Føj til Dock”."
+          ]
+        },
+        {
+          "heading": "Godt at vide",
+          "body": [
+            "Appen er den samme side som repairnearme.dk, så du skal have internet for at bruge den. Den hentes her fra siden og ikke i App Store eller Google Play."
+          ]
+        }
+      ],
+      "back": "Til forsiden"
     }
   },
   "Search": {
@@ -3357,9 +3398,10 @@
       "urgency": "Hvor meget haster det?",
       "preferredDate": "Ønsket dato",
       "sending": "Sender…",
-      "addPhotos": "Tilføj billeder",
-      "addPhotosHelp": "Tryk for at vælge eller tage billeder, eller træk dem hertil. Du kan vælge flere på én gang.",
-      "photoCount": "{n} af {max} billeder tilføjet"
+      "addPhotos": "Vælg billeder",
+      "addPhotosHelp": "Du kan vælge flere på én gang eller trække dem hertil.",
+      "photoCount": "{n} af {max} billeder tilføjet",
+      "takePhoto": "Tag et billede"
     },
     "errors": {
       "field": {
@@ -3555,7 +3597,15 @@
     "offerServiceType": "Hvor laver du det?",
     "matchNote": "Du ser opgaver, der passer til dit fag og område.",
     "matchServices": "Ret dine fag",
-    "matchArea": "Ret dit område"
+    "matchArea": "Ret dit område",
+    "camera": {
+      "title": "Tag billeder",
+      "preview": "Kamerabillede",
+      "starting": "Åbner kameraet…",
+      "take": "Tag billede",
+      "done": "Færdig",
+      "failed": "Kameraet kan ikke åbnes. Giv siden lov til at bruge kameraet i browseren, eller luk vinduet og vælg billeder i stedet."
+    }
   },
   "PartsReturns": {
     "heading": "Returnering",

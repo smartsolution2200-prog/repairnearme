@@ -99,8 +99,8 @@ async function CustomerTasks({ locale, searchParams }: { locale: Locale; searchP
     getMessages(),
   ]);
   const authorisations = (checked.data ?? []) as { partner_id: string; kind: string }[];
-  const { form, errors, details, detailHints, options, serviceTypes, urgency } = messages.Tasks;
-  const formTexts = { form, errors, details, detailHints, options, serviceTypes, urgency };
+  const { form, camera, errors, details, detailHints, options, serviceTypes, urgency } = messages.Tasks;
+  const formTexts = { form, camera, errors, details, detailHints, options, serviceTypes, urgency };
   const picked = mains?.find((m) => m.subs.some((c) => c.slug === category)) ?? mains?.find((m) => m.slug === slug(sp.main));
   const date = new Intl.DateTimeFormat(locale === "da" ? "da-DK" : "en-GB", { dateStyle: "medium", timeZone: "Europe/Copenhagen" });
   const error = typeof sp.error === "string" ? sp.error : "";

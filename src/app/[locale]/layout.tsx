@@ -1,5 +1,5 @@
 import type { Locale } from "@/i18n/routing";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Poppins } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
@@ -15,6 +15,7 @@ import MobileNav, { MainNavBar } from "@/components/site/MainNav";
 import Icon from "@/components/site/Icon";
 import SiteFooter from "@/components/site/SiteFooter";
 import MobileBookBar from "@/components/site/MobileBookBar";
+import { KEEP_INSTALL_OFFER } from "@/components/app/InstallApp";
 import ShopAlert from "@/components/live/ShopAlert";
 import { Suspense } from "react";
 import "../globals.css";
@@ -42,6 +43,8 @@ export function generateStaticParams() {
 
 import { siteBaseUrl } from "@/lib/site";
 
+export const viewport: Viewport = { themeColor: "#ffffff" };
+
 export async function generateMetadata({
   params,
 }: LayoutProps<"/[locale]">): Promise<Metadata> {
@@ -51,6 +54,10 @@ export async function generateMetadata({
   const base = siteBaseUrl();
   return {
     metadataBase: new URL(base),
+    // The site as an app on the home screen (the kiosk page has its own).
+    manifest: `/api/app/manifest?l=${locale}`,
+    icons: { apple: "/api/app/icon?size=180" },
+    appleWebApp: { capable: true, title: "RepairNearMe" },
     title: { default: t("title"), template: `%s | RepairNearMe` },
     description: t("description"),
     openGraph: { type: "website", siteName: "RepairNearMe", locale: locale === "da" ? "da_DK" : "en_GB", title: t("title"), description: t("description") },
@@ -105,6 +112,7 @@ export default async function LocaleLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${display.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-page font-sans text-foreground">
+        <script dangerouslySetInnerHTML={{ __html: KEEP_INSTALL_OFFER }} />
         <NextIntlClientProvider messages={clientMessages}>
           <a
             href="#main"

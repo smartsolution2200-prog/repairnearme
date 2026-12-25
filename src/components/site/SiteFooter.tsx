@@ -13,6 +13,7 @@ const LEGAL = [
 ] as const;
 
 const HELP = [
+  { href: "/app", key: "app" },
   { href: "/faq", key: "faq" },
   { href: "/about", key: "about" },
   { href: "/support", key: "support" },
