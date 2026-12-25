@@ -7,7 +7,31 @@ import { createClient } from "@/lib/supabase/client";
 
 type Tone = "green" | "red" | "blue" | "amber";
 type Href = "/bookings" | "/booking" | "/tasks" | "/admin/tasks" | "/partner/tasks";
-type Toast = { id: string; tone: Tone; title: string; body: string; href: Href; query?: Record<string, string> };
+export type Toast = { id: string; tone: Tone; title: string; body: string; href: Href; query?: Record<string, string> };
+/** A notice kept for the header bell, with when it arrived and if it was read. */
+export type Notice = Toast & { at: number; read: boolean };
+export const NOTICES_EVENT = "rnm-notices";
+export type NoticesDetail = { uid: string | null; notices: Notice[] };
+
+const inboxKey = (uid: string) => `rnm-notices:${uid}`;
+function loadInbox(uid: string): Notice[] {
+  try {
+    return JSON.parse(localStorage.getItem(inboxKey(uid)) ?? "[]") as Notice[];
+  } catch {
+    return [];
+  }
+}
+/** Saves the inbox and tells the header bell. */
+export function saveInbox(uid: string | null, notices: Notice[]) {
+  if (uid) {
+    try {
+      localStorage.setItem(inboxKey(uid), JSON.stringify(notices.slice(0, 30)));
+    } catch {
+      // storage is optional
+    }
+  }
+  window.dispatchEvent(new CustomEvent<NoticesDetail>(NOTICES_EVENT, { detail: { uid, notices: notices.slice(0, 30) } }));
+}
 
 const TONE: Record<Tone, string> = {
   green: "border-l-success bg-success-soft",
@@ -52,7 +76,11 @@ export default function LiveToasts() {
     const check = async () => {
       const { data: auth } = await supabase.auth.getUser();
       const uid = auth.user?.id;
-      if (!uid || stopped) return;
+      if (stopped) return;
+      if (!uid) {
+        saveInbox(null, []);
+        return;
+      }
       if (!roles) {
         const [r, e] = await Promise.all([
           supabase.from("user_roles").select("role_code").eq("user_id", uid),
@@ -140,7 +168,10 @@ export default function LiveToasts() {
 
       if (stopped) return;
       snap.current = now;
-      push(out);
+      const inbox = loadInbox(uid);
+      const fresh = out.filter((x) => !inbox.some((n) => n.id === x.id));
+      saveInbox(uid, [...fresh.map((x) => ({ ...x, at: Date.now(), read: false })), ...inbox]);
+      push(fresh);
     };
 
     void check();

@@ -4549,6 +4549,12 @@
     "shopNewTitle": "New repair request",
     "offerAcceptedTitle": "Your offer was accepted",
     "offerDeclinedTitle": "Your offer was not chosen",
-    "offerAnswerBody": "See the details in repair requests."
+    "offerAnswerBody": "See the details in repair requests.",
+    "bell": "Notifications",
+    "bellUnread": "{count, plural, one {Notifications, # unread} other {Notifications, # unread}}",
+    "markRead": "Mark all as read",
+    "signedOut": "Log in to get notices about your repairs.",
+    "login": "Log in",
+    "empty": "No notices yet. New ones appear here and pop up in the corner."
   }
 }

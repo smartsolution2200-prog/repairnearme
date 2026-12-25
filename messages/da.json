@@ -4549,6 +4549,12 @@
     "shopNewTitle": "Ny reparationsforespørgsel",
     "offerAcceptedTitle": "Dit tilbud blev accepteret",
     "offerDeclinedTitle": "Dit tilbud blev ikke valgt",
-    "offerAnswerBody": "Se detaljerne under reparationsforespørgsler."
+    "offerAnswerBody": "Se detaljerne under reparationsforespørgsler.",
+    "bell": "Notifikationer",
+    "bellUnread": "{count, plural, one {Notifikationer, # ulæst} other {Notifikationer, # ulæste}}",
+    "markRead": "Markér alle som læst",
+    "signedOut": "Log ind for at få besked om dine reparationer.",
+    "login": "Log ind",
+    "empty": "Ingen beskeder endnu. Nye vises her og dukker op i hjørnet."
   }
 }

@@ -18,6 +18,7 @@ import MobileBookBar from "@/components/site/MobileBookBar";
 import { KEEP_INSTALL_OFFER } from "@/components/app/InstallApp";
 import ShopAlert from "@/components/live/ShopAlert";
 import LiveToasts from "@/components/live/LiveToasts";
+import NotificationBell from "@/components/live/NotificationBell";
 import { Suspense } from "react";
 import "../globals.css";
 
@@ -175,6 +176,7 @@ export default async function LocaleLayout({
                 >
                   <AuthNav locale={locale} />
                 </Suspense>
+                <NotificationBell />
                 <LanguageSwitcher />
                 <Link href="/tasks" className="btn-primary hidden min-h-12 whitespace-nowrap px-6 text-base xl:inline-flex">
                   {tNav("post")}
