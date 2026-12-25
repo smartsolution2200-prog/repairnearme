@@ -25,6 +25,13 @@ type PublicTask = {
   category: (NonNullable<Named> & { main: Named }) | null; brand: Named;
 };
 
+/** "Samsung Galaxy S21", but not "Apple / iPhone iPhone 13" when the customer already typed the brand. */
+function deviceTitle(brand: string, model: string) {
+  const typed = model.toLowerCase().split(/\s+/);
+  const repeated = brand.toLowerCase().split(/[\s/]+/).some((word) => word && typed.includes(word));
+  return [repeated ? "" : brand, model].filter(Boolean).join(" ");
+}
+
 export async function generateMetadata({ params }: PageProps<"/[locale]/tasks/open">): Promise<Metadata> {
   const locale = toLocale((await params).locale);
   const t = await getTranslations({ locale, namespace: "OpenTasks" });
@@ -89,7 +96,7 @@ async function Board({ locale }: { locale: Locale }) {
               <p className="text-xs font-bold uppercase tracking-wider text-primary">
                 {[name(task.category?.main ?? null), name(task.category)].filter(Boolean).join(" · ")}
               </p>
-              <h2 className="text-lg font-semibold">{[name(task.brand), task.device_model].filter(Boolean).join(" ")}</h2>
+              <h2 className="text-lg font-semibold">{deviceTitle(name(task.brand), task.device_model)}</h2>
               <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
                 <dt className="text-muted">{t("budget")}</dt><dd className="font-semibold">{budget}</dd>
                 <dt className="text-muted">{t("area")}</dt><dd>{[task.postcode, task.city].filter(Boolean).join(" ") || t("areaNone")}</dd>
