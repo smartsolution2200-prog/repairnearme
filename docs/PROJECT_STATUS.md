@@ -1,6 +1,6 @@
 # RepairNearMe: Project Status
 
-_Last updated: 2026-12-18 (contracts and signing)_
+_Last updated: 2026-12-25 (all repair categories)_
 
 ## Current phase
 **Phase 2 is in progress. Step 1 (partner registration with admin approval, PR 7) step 2 (partner business settings, PR 8) step 3 (repairs, prices and brands, with search filters, PR 8) step 4 (team members) step 5 (public repair shop page) and step 6 (job allocation) are built and tested, together with Phase 3 step 1 (booking system and customer tracking, without payment) Phase 3 step 2 (quote approval) and step 3 (booking messages). The step 4 database change was applied by the owner on 2026-12-04.** Phase 1 is complete and live, except the map view (needs a map provider account).
@@ -8,6 +8,15 @@ _Last updated: 2026-12-18 (contracts and signing)_
 Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built and tested (PR 6).** Steps 1 to 5 are merged and live. After step 6, Phase 1 is complete except the map view (needs a map provider account). Step 3 (auth) is merged and live. Step 1 (project setup) is done. Step 2 (database schema) is **applied to the cloud Supabase project and tested** (see Tests, 2026-12-03). The site is hosted on Vercel and connected to Supabase. Step 3 (sign up, log in, log out, password reset) is **built and checked locally and on a Vercel preview, in PR 2. The full email flow against Supabase is not tested yet** (needs the Supabase URL settings below and a test by the owner).
 
 ## Completed work
+
+- 2026-12-25: All repair categories (owner; plan approved, commission stays 10%). NOT live yet, waits for the owner's OK:
+  - 20 main categories, 149 repairs in the database, editable in Admin > Catalogue. Pages `/repairs`, `/repairs/<main>`, `/repairs/<main>/<repair>`, in the sitemap. New home page, menu, footer, search by trade ("VVS 8000"), Danish and English texts.
+  - Request form `/tasks` adapts to the category: own questions, up to 8 pictures and 2 videos, fixed budget / range / open, city, urgency, date, on-site / workshop / collection. Free.
+  - Professionals pick trades and distance when they apply; `/partner/tasks` shows only matching requests. Regulated trades need an authorisation number approved in Admin > Partners. E-mails: new request to admins, approved request to matching professionals, new offer to the customer.
+  - Files: `src/lib/tasks/*`, `src/lib/catalogue.ts`, `src/lib/partners/authorisation*.ts`, `src/components/tasks/RequestForm.tsx`, `src/components/partners/TradePicker.tsx`, `src/components/site/CategoryGrid.tsx`, `src/app/[locale]/repairs/**` and the pages they are used on. Migration `20270104090000_all_repair_categories`. No new dependencies.
+  - Tests: pgTAP 37 35/35 (every repair from request to booking); the other DB files pass, except 03, 11, 24 and 29, which stop in the cloud container's simplified database both with and without this change (run them on a copy of the live database at deploy). npm test 164/164, typecheck, lint, production build. Browser run on a local copy as customer, admin, two professionals and an applicant: 5 kinds of request, pictures and video, approval, matching, authorisation, offer, booking, application, e-mails to a test server; no overflow at 390px.
+  - Outstanding: real e-mails and real addresses not tested; instant booking only for electronics; professionals must be recruited in the new trades; existing shops keep their electronics repairs until they tick more; saved home texts in Admin > Website content override the new headline.
+  - Next: the owner's OK, then deploy to the store PC.
 
 - 2026-12-18: Contracts and signing (owner: shops, private technicians and kiosks sign; technicians do not get all tasks at first):
   - Three contracts in Danish and English (`contract_versions`; version 1 texts in the migration, standard clauses, not checked by a lawyer). Admin > Contracts (`/admin/contracts`): read, edit (a new version when one is open), "Open for signing", ID/CVR check, who has signed, PDFs.

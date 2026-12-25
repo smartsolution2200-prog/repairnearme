@@ -336,7 +336,7 @@
       "dropoff": "Indlevering i butik",
       "pickup": "Afhentning og levering",
       "homeVisit": "Hjemmebesøg",
-      "empty": "Vi er ved at godkende vores første reparationspartnere i København. De vises her, så snart de er godkendt.",
+      "empty": "Vi er ved at godkende vores første fagfolk. De vises her, så snart de er godkendt.",
       "emptyCta": "Har du et værksted?"
     },
     "how": {
@@ -975,7 +975,7 @@
         {
           "heading": "Hvem står bag?",
           "body": [
-            "RepairNearMe drives af ITSMARTSOLUTIONS i København. Reparationerne udføres af selvstændige reparationspartnere, som vi har godkendt."
+            "RepairNearMe drives af ITSMARTSOLUTIONS i København. Reparationerne udføres af selvstændige fagfolk, som vi har godkendt."
           ]
         },
         {
@@ -1011,7 +1011,7 @@
     "title": "Find fagfolk",
     "intro": "Søg på reparation, fag og sted i hele Danmark.",
     "loading": "Henter søgning…",
-    "formLabel": "Søg efter reparationspartnere",
+    "formLabel": "Søg efter fagfolk",
     "inputLabel": "Reparation, adresse eller postnummer",
     "inputPlaceholder": "f.eks. VVS 8000 eller Nørrebrogade 1",
     "radiusLabel": "Afstand",
@@ -1031,11 +1031,11 @@
       "unsupported": "Din browser kan ikke dele din placering. Skriv en adresse eller et postnummer i stedet."
     },
     "yourLocation": "din placering",
-    "prompt": "Skriv en adresse eller et postnummer, eller brug din nuværende placering, for at se reparationspartnere i nærheden.",
+    "prompt": "Skriv en adresse eller et postnummer, eller brug din nuværende placering, for at se fagfolk i nærheden.",
     "notFound": "Vi kunne ikke finde \"{q}\" i Danmark. Tjek stavningen, eller prøv et postnummer.",
     "geocodeUnavailable": "Adressesøgning er ikke tilgængelig lige nu. Prøv igen om lidt, eller brug din nuværende placering.",
     "searchUnavailable": "Søgningen er ikke tilgængelig lige nu. Prøv igen om lidt.",
-    "resultCount": "{count, plural, =0 {Ingen reparationspartnere} one {# reparationspartner} other {# reparationspartnere}} inden for {km} km fra {place}",
+    "resultCount": "{count, plural, =0 {Ingen fagfolk} one {# fagperson} other {# fagfolk}} inden for {km} km fra {place}",
     "distance": "{km} km væk",
     "empty": "Der er ingen godkendte fagfolk til dette i området endnu. Prøv en større afstand, eller opret din reparation, så ser nye fagfolk den også.",
     "emptyPartner": "Er du fagperson? Bliv partner",
@@ -1467,7 +1467,7 @@
     "rejectedHelp": "Du kan booke en anden butik. Vores team kan også flytte din forespørgsel til en anden butik og giver besked her.",
     "cancelledHelp": "Der sker ikke mere med denne booking.",
     "repair": "Reparation",
-    "device": "Enhed",
+    "device": "Det, der repareres",
     "problem": "Problem",
     "service": "Service",
     "preferredTime": "Ønsket tidspunkt",
@@ -1578,7 +1578,7 @@
       "in_repair": {
         "dropoff": "Din enhed bliver repareret.",
         "pickup": "Din enhed bliver repareret.",
-        "home_visit": "Din enhed bliver repareret."
+        "home_visit": "Fagpersonen er i gang hos dig."
       },
       "repair_completed": {
         "dropoff": "Butikken giver besked, når du kan hente den.",
@@ -1689,7 +1689,7 @@
       "heading": "Reparationsoversigt",
       "intro": "Et overblik over reparationen ud fra oplysningerne i din booking. Du kan udskrive den.",
       "reference": "Bookingnummer",
-      "device": "Enhed",
+      "device": "Det, der repareres",
       "shop": "Værksted",
       "work": "Reparation",
       "parts": "Reservedel (som værkstedet kalder den)",
@@ -2441,7 +2441,7 @@
     "markPaid": "Markér som betalt",
     "markUnpaid": "Fortryd betalt",
     "heading": "Billeder og videoer",
-    "intro": "Værkstedet tilføjer billeder eller korte videoer, når enheden modtages, og før og efter reparationen. De viser enhedens stand for alle på denne reparation.",
+    "intro": "Værkstedet tilføjer billeder eller korte videoer før og efter reparationen. De viser standen for alle på denne reparation.",
     "empty": "Ingen billeder eller videoer endnu.",
     "stage": "Trin",
     "file": "Billede eller video",

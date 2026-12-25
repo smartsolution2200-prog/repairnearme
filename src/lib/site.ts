@@ -29,7 +29,7 @@ export const SITE = {
   featuredRadiusKm: 15,
   featuredLimit: 6,
   /** Radius choices on the search page (km); the first is the default. */
-  searchRadiiKm: [5, 2, 10, 25, 50, 100] as const,
+  searchRadiiKm: [25, 2, 5, 10, 50, 100] as const,
   /** Maximum partners returned by one search. */
   searchLimit: 50,
   /** Service radius choices (km) a partner can pick for pickup and home visits. */

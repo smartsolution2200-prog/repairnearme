@@ -1467,7 +1467,7 @@
     "rejectedHelp": "You can book another shop. Our team may also move your request to another shop and will tell you here.",
     "cancelledHelp": "Nothing more will happen with this booking.",
     "repair": "Repair",
-    "device": "Device",
+    "device": "What is being repaired",
     "problem": "Problem",
     "service": "Service",
     "preferredTime": "Preferred time",
@@ -1578,7 +1578,7 @@
       "in_repair": {
         "dropoff": "Your device is being repaired.",
         "pickup": "Your device is being repaired.",
-        "home_visit": "Your device is being repaired."
+        "home_visit": "The professional is working at your place."
       },
       "repair_completed": {
         "dropoff": "The shop will tell you when you can collect it.",
@@ -1689,7 +1689,7 @@
       "heading": "Repair record",
       "intro": "A summary of this repair from the records in your booking. You can print it.",
       "reference": "Reference",
-      "device": "Device",
+      "device": "What is being repaired",
       "shop": "Repair shop",
       "work": "Repair",
       "parts": "Part (as named by the shop)",
@@ -2441,7 +2441,7 @@
     "markPaid": "Mark as paid",
     "markUnpaid": "Undo paid",
     "heading": "Photos and videos",
-    "intro": "The shop adds photos or short videos when the device is received and before and after the repair. They show the device's condition to everyone on this repair.",
+    "intro": "The shop adds pictures or short videos before and after the repair. They show the condition to everyone on this repair.",
     "empty": "No photos or videos yet.",
     "stage": "Stage",
     "file": "Photo or video",

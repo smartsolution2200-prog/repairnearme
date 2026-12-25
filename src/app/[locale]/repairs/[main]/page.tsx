@@ -19,6 +19,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return main ? { title: t("mainTitle", { name: main.name }), description: t("mainDescription", { name: main.name, description: main.description }) } : { title: t("title") };
 }
 
+// The categories live in the database; one placeholder lets the page shell be built.
+export function generateStaticParams() {
+  return [{ main: "-" }];
+}
+
 export default function MainCategoryPage({ params }: Props) {
   // The category comes from the address and the database, so the page streams in.
   return (

@@ -23,6 +23,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return main && sub ? { title: t("subTitle", { name: sub.name }), description: t("subDescription", { name: sub.name, main: main.name }) } : { title: t("title") };
 }
 
+// The categories live in the database; one placeholder lets the page shell be built.
+export function generateStaticParams() {
+  return [{ main: "-", sub: "-" }];
+}
+
 export default function SubCategoryPage({ params }: Props) {
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-10 px-4 py-10 sm:px-6 sm:py-12">

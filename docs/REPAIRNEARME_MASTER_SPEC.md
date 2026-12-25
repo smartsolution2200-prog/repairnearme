@@ -8,7 +8,7 @@ I want you to design and build a complete, professional, production-ready web ap
 
 This must NOT be a simple website or static design.
 
-It must be a fully functional, multi-vendor, location-based repair marketplace inspired by the customer experience of Wolt, Just Eat and Uber, but specifically designed for mobile phone, tablet and electronics repairs.
+It must be a fully functional, multi-vendor, location-based repair marketplace inspired by the customer experience of Wolt, Just Eat and Uber, designed for every kind of repair. It started with mobile phones, tablets and electronics; since 2026-12-25 (owner's decision) it covers 20 main categories across Denmark. See "All repair categories" below.
 
 The platform connects customers with independent repair shops, repair technicians, courier services and business customers.
 
@@ -24,7 +24,14 @@ Brand: RepairNearMe
 
 Tagline: Find it. Fix it. Get it back.
 
-Initial launch market: Copenhagen, Denmark.
+Initial launch market: Copenhagen, Denmark. The marketplace is open to customers and professionals in all of Denmark.
+
+### All repair categories (owner, 2026-12-25)
+
+- The categories live in the database (`main_categories`, `service_categories`) and are edited in Admin > Catalogue. Where the rest of this spec says phone or device, the same flow covers every trade, unless it is about models, IMEI or fixed model prices.
+- Electronics keep instant booking and fixed prices. All other trades work through repair requests: the customer posts for free, matching professionals send offers, and the picked offer becomes a booking.
+- Professionals see only requests in their trades and area. Regulated work (electrical, plumbing, sewer, cooling) needs an authorisation number that an admin has checked.
+- Posting, signing up and sending offers are free. The commission on completed repairs is set in Admin > Commissions (10% at launch). No subscriptions, credits or paywalls.
 
 Future market: All Denmark and eventually other European countries.
 
