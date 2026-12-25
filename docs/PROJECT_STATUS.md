@@ -9,14 +9,16 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
 
 ## Completed work
 
-- 2026-12-25: All repair categories (owner; plan approved, commission stays 10%). NOT live yet, waits for the owner's OK:
+- 2026-12-25: Fix: a new professional in another trade no longer gets all phone repairs and standard prices (found at deploy). Standard prices come with the repairs ticked in the application; "send to all shops" only reaches shops that offer the repair. Existing shops unchanged. Migration `20270105090000_default_prices_by_trade`. Tests: pgTAP 28, 30 and 37, with a filled standard price list.
+
+- 2026-12-25: All repair categories (owner; plan approved, commission stays 10%). Live on the store PC 2026-12-25 (3993f9c, PR 74):
   - 20 main categories, 149 repairs in the database, editable in Admin > Catalogue. Pages `/repairs`, `/repairs/<main>`, `/repairs/<main>/<repair>`, in the sitemap. New home page, menu, footer, search by trade ("VVS 8000"), Danish and English texts.
   - Request form `/tasks` adapts to the category: own questions, up to 8 pictures and 2 videos, fixed budget / range / open, city, urgency, date, on-site / workshop / collection. Free.
   - Professionals pick trades and distance when they apply; `/partner/tasks` shows only matching requests. Regulated trades need an authorisation number approved in Admin > Partners. E-mails: new request to admins, approved request to matching professionals, new offer to the customer.
   - Files: `src/lib/tasks/*`, `src/lib/catalogue.ts`, `src/lib/partners/authorisation*.ts`, `src/components/tasks/RequestForm.tsx`, `src/components/partners/TradePicker.tsx`, `src/components/site/CategoryGrid.tsx`, `src/app/[locale]/repairs/**` and the pages they are used on. Migration `20270104090000_all_repair_categories`. No new dependencies.
   - Tests: pgTAP 37 35/35 (every repair from request to booking); the other DB files pass, except 03, 11, 24 and 29, which stop in the cloud container's simplified database both with and without this change (run them on a copy of the live database at deploy). npm test 164/164, typecheck, lint, production build. Browser run on a local copy as customer, admin, two professionals and an applicant: 5 kinds of request, pictures and video, approval, matching, authorisation, offer, booking, application, e-mails to a test server; no overflow at 390px.
   - Outstanding: real e-mails and real addresses not tested; instant booking only for electronics; professionals must be recruited in the new trades; existing shops keep their electronics repairs until they tick more; saved home texts in Admin > Website content override the new headline.
-  - Next: the owner's OK, then deploy to the store PC.
+  - Deploy note: apply migrations that change the catalogue before building the web image.
 
 - 2026-12-18: Contracts and signing (owner: shops, private technicians and kiosks sign; technicians do not get all tasks at first):
   - Three contracts in Danish and English (`contract_versions`; version 1 texts in the migration, standard clauses, not checked by a lawyer). Admin > Contracts (`/admin/contracts`): read, edit (a new version when one is open), "Open for signing", ID/CVR check, who has signed, PDFs.

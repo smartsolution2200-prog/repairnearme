@@ -1,4 +1,4 @@
--- Standard price list: new shops start with it, admins change it in bulk and push it. Run with: npm run db:test
+-- Standard price list: new shops start with it for the repairs they tick, admins change it in bulk and push it. Run with: npm run db:test
 begin;
 create extension if not exists pgtap with schema extensions;
 select * from no_plan();
@@ -28,6 +28,12 @@ insert into public.partners (id, legal_name, display_name, cvr, email, contact_n
 values ('d9000000-0000-0000-0000-000000000009', 'Test ApS', 'Test shop', '99887766', 'shop@test.invalid', 'Test');
 insert into public.partner_employees (partner_id, user_id, role)
 values ('d9000000-0000-0000-0000-000000000009', 'd2000000-0000-0000-0000-000000000002', 'owner');
+select is((select count(*)::int from public.partner_model_prices where partner_id = 'd9000000-0000-0000-0000-000000000009'), 0,
+  'no prices before the shop has said what it repairs');
+set local role authenticated;
+set local request.jwt.claims = '{"sub": "d2000000-0000-0000-0000-000000000002", "role": "authenticated"}';
+select is(public.set_application_trades('d9000000-0000-0000-0000-000000000009', array['tiling', 'battery-replacement'], 25), 2, 'the ticked repairs are saved');
+reset role;
 select is((select count(*)::int from public.partner_model_prices where partner_id = 'd9000000-0000-0000-0000-000000000009'), 3,
   'a new shop gets the standard prices');
 select is((select price_from_ore from public.partner_services ps join _x on ps.category_id = _x.cat
@@ -71,7 +77,23 @@ select is((select count(*)::int from public.partner_model_prices where partner_i
 update public.default_model_prices set price_ore = 77700 where model_id = (select m2 from _x);
 select is(public.copy_partner_prices_to_default('d9000000-0000-0000-0000-000000000009'), 3, 'copy shop prices to standard');
 select is((select price_ore from public.default_model_prices where model_id = (select m2 from _x)), 60000, 'standard follows the shop');
+
+-- Another trade never gets phone repairs or prices, not even when sent to all shops.
 reset role;
+insert into public.partners (id, legal_name, display_name, cvr, email, contact_name)
+values ('d8000000-0000-0000-0000-000000000008', 'Tiler ApS', 'Tiler', '99887755', 'tiler@test.invalid', 'Test');
+insert into public.partner_employees (partner_id, user_id, role)
+values ('d8000000-0000-0000-0000-000000000008', 'd3000000-0000-0000-0000-000000000003', 'owner');
+set local role authenticated;
+set local request.jwt.claims = '{"sub": "d3000000-0000-0000-0000-000000000003", "role": "authenticated"}';
+select is(public.set_application_trades('d8000000-0000-0000-0000-000000000008', array['tiling'], 25), 1, 'the tiler ticks tiling');
+set local request.jwt.claims = '{"sub": "d1000000-0000-0000-0000-000000000001", "role": "authenticated"}';
+select lives_ok($$select public.apply_default_prices(null, 'missing')$$, 'admin sends missing prices to all shops');
+select lives_ok($$select public.apply_default_prices(null, 'replace')$$, 'admin sends all prices to all shops');
+reset role;
+select is((select count(*)::int from public.partner_model_prices where partner_id = 'd8000000-0000-0000-0000-000000000008'), 0, 'the tiler has no phone prices');
+select results_eq($$select c.slug from public.partner_services s join public.service_categories c on c.id = s.category_id
+  where s.partner_id = 'd8000000-0000-0000-0000-000000000008' and s.active$$, $$values ('tiling'::text)$$, 'the tiler only does tiling');
 
 select * from finish();
 rollback;
