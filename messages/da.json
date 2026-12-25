@@ -250,9 +250,9 @@
     "home": "Forside",
     "findRepair": "Find fagfolk",
     "howItWorks": "Sådan virker det",
-    "business": "Erhvervsreparationer",
+    "business": "Erhverv",
     "becomePartner": "Bliv partner",
-    "track": "Følg min reparation",
+    "track": "Følg reparation",
     "tasks": "Opgaver",
     "categories": "Reparationer",
     "allDevices": "Alle enheder",
@@ -271,7 +271,9 @@
     "taskHow": "Sådan virker det",
     "taskHowHint": "Opret, godkendelse, tilbud, booking, betaling",
     "taskOpen": "Åbne opgaver",
-    "taskOpenHint": "Alle godkendte opslag, der venter på tilbud"
+    "taskOpenHint": "Alle godkendte opslag, der venter på tilbud",
+    "findBtn": "Find fagfolk",
+    "postBtn": "Opret opgave"
   },
   "Footer": {
     "tagline": "Alle slags reparationer. Find den rette fagperson.",

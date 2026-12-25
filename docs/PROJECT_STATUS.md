@@ -869,3 +869,8 @@ _Previous (done):_ commission on completed repairs, model pictures, SMS notices,
 - Completed: migration 20270110090000_task_match_shop_distance (shop without a service area also matches pickup/home-visit requests within task_match_km of its shop); warning on /partner/tasks when no service area is set; public board /tasks/open (only category, device, budget, postcode/city, dates; no customer data, description or photos; read server-side with the service key) linked from the Opgaver menu and sitemap; /admin/tasks opens on "open" when nothing waits for approval.
 - Tests: matching function on local Postgres 16 + PostGIS (near pickup without area: match; far: no; area set elsewhere: no; inside area: yes). npm test 0 failures, typecheck/lint clean, build ok, Playwright /da/tasks/open at 1280 and 390 px (no sideways scroll).
 - Remaining: the existing request's match e-mail was already claimed (notified_at), so shops won't get an e-mail for it; they see it on /partner/tasks and /tasks/open.
+
+## 2026-12-25: Standard menu bar
+- Completed: header has two equal-size buttons, "Find fagfolk / Find a pro" (outlined) and "Opret opgave / Post a request" (filled); menu row uses one size and weight for every item, left-aligned, no pill on Spare parts; shorter standard labels (Erhverv/Business, Bliv partner/Become a partner, Følg reparation/Track repair).
+- Files: src/app/[locale]/layout.tsx, src/components/site/MainNav.tsx, messages/da.json, messages/en.json.
+- Tests: npm test 0 failures, typecheck/lint clean, build ok; Playwright header at 1280 (da), 1440 and 1700 (en), no sideways scroll.

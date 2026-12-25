@@ -178,8 +178,14 @@ export default async function LocaleLayout({
                 </Suspense>
                 <NotificationBell />
                 <LanguageSwitcher />
-                <Link href="/tasks" className="btn-primary hidden min-h-12 whitespace-nowrap px-6 text-base xl:inline-flex">
-                  {tNav("post")}
+                {/* The two main actions: same size, one outlined and one filled. */}
+                <Link href="/find-repair" className="hidden h-10 items-center gap-2 whitespace-nowrap rounded-full border-2 border-ink px-4 text-sm font-semibold text-ink transition-colors hover:border-primary hover:text-primary xl:inline-flex">
+                  <Icon name="search" className="h-4 w-4" />
+                  {tNav("findBtn")}
+                </Link>
+                <Link href="/tasks" className="btn-primary hidden h-10 min-h-0 items-center gap-2 whitespace-nowrap border-2 border-primary px-4 text-sm xl:inline-flex">
+                  <Icon name="plus" className="h-4 w-4" />
+                  {tNav("postBtn")}
                 </Link>
               </div>
             </div>
