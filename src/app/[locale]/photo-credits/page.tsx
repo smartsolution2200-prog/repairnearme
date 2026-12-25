@@ -7,6 +7,13 @@ export function generateMetadata({ params }: PageProps<"/[locale]/photo-credits"
   return infoPageMetadata(params, "photoCredits");
 }
 
+/** "CC BY-SA 4.0" -> the licence text at Creative Commons; null for anything else. */
+function licenceUrl(license: string | null): string | null {
+  const cc = license?.match(/^CC (BY(?:-SA)?) (\d\.\d)$/i);
+  if (cc) return `https://creativecommons.org/licenses/${cc[1].toLowerCase()}/${cc[2]}/`;
+  return license?.toUpperCase().startsWith("CC0") ? "https://creativecommons.org/publicdomain/zero/1.0/" : null;
+}
+
 export default async function Page({ params }: PageProps<"/[locale]/photo-credits">) {
   const locale = toLocale((await params).locale);
   const t = await getTranslations({ locale, namespace: "Pages.photoCredits" });
@@ -33,7 +40,11 @@ export default async function Page({ params }: PageProps<"/[locale]/photo-credit
                 <tr key={`${c.brand}/${c.model}`} className="border-t border-border align-top">
                   <td className="p-3">{c.brand} {c.model}</td>
                   <td className="p-3 break-words">{c.author}</td>
-                  <td className="p-3">{c.license ?? ""}</td>
+                  <td className="p-3">
+                    {licenceUrl(c.license) ? (
+                      <a href={licenceUrl(c.license)!} rel="noopener noreferrer nofollow" target="_blank" className="link">{c.license}</a>
+                    ) : c.license ?? ""}
+                  </td>
                   <td className="p-3">
                     {c.sourceUrl ? (
                       <a href={c.sourceUrl} rel="noopener noreferrer nofollow" target="_blank" className="link">

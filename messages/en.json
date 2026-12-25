@@ -1092,7 +1092,7 @@
     },
     "photoCredits": {
       "title": "Photo credits",
-      "intro": "Some device pictures on RepairNearMe are photos shared under free licences. Here are the photographers, the licences and where each photo comes from.",
+      "intro": "Some device pictures on RepairNearMe are photos shared under free licences. Here are the photographers, the licences and where each photo comes from. The pictures have been made smaller and in some cases cropped.",
       "empty": "No credited photos yet.",
       "model": "Device",
       "author": "Photo",

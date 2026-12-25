@@ -9,7 +9,7 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
 
 ## Completed work
 
-- 2026-12-25: Photo credits page (`/photo-credits`, in the footer and sitemap): photographer, licence and source for device pictures under free licences. Replaces PR 54, brought up to date with main. Migration `20270111090000_model_image_credits` (three columns on `device_models`); run it before the web build. The credit data itself still has to be loaded on the store PC. Also: notices read the roles again when another user logs in. Tests: typecheck, lint, 170 unit tests, build; page in both languages at 360 and 1280 px with a credited picture.
+- 2026-12-25: Photo credits page (`/photo-credits`, in the footer and sitemap): photographer, licence and source for device pictures under free licences. Replaces PR 54, brought up to date with main. Migration `20270111090000_model_image_credits` (three columns on `device_models`, and a trigger that clears a credit when its picture is replaced); run it before the web build. The credit data itself still has to be loaded on the store PC. Also: notices read the roles again when another user logs in. Tests: typecheck, lint, 170 unit tests, build; page in both languages at 360 and 1280 px with a credited picture.
 
 - 2026-12-25: The repair request form says what is shown on the public list of open requests (`Tasks.form.reviewNote`, both languages), and the list no longer shows the brand twice ("Apple / iPhone iPhone 13"). No migration.
 

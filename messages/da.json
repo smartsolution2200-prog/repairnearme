@@ -1092,7 +1092,7 @@
     },
     "photoCredits": {
       "title": "Fotokreditering",
-      "intro": "Nogle billeder af enheder på RepairNearMe er fotos delt under frie licenser. Her er fotograferne, licenserne og hvor hvert foto kommer fra.",
+      "intro": "Nogle billeder af enheder på RepairNearMe er fotos delt under frie licenser. Her er fotograferne, licenserne og hvor hvert foto kommer fra. Billederne er gjort mindre og i nogle tilfælde beskåret.",
       "empty": "Ingen krediterede fotos endnu.",
       "model": "Enhed",
       "author": "Foto",
