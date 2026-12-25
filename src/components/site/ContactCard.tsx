@@ -17,10 +17,13 @@ export async function ContactCard() {
         <Icon name="chat" className="h-5 w-5 text-primary" />
         {email}
       </a>
-      <a href={`tel:+45${phone.replace(/[^\d]/g, "").slice(-8)}`} className={item}>
-        <Icon name="phone" className="h-5 w-5 text-primary" />
-        {t("phone", { phone })}
-      </a>
+      <div>
+        <a href={`tel:+45${phone.replace(/[^\d]/g, "").slice(-8)}`} className={item}>
+          <Icon name="phone" className="h-5 w-5 text-primary" />
+          {t("phone", { phone })}
+        </a>
+        <p className="pl-8 text-sm text-muted">{t("phoneHours", SITE.company.phoneHours)}</p>
+      </div>
       <p className="flex items-start gap-3 text-muted sm:col-span-2">
         <Icon name="pin" className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
         <span>

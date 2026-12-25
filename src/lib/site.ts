@@ -13,6 +13,8 @@ export const SITE = {
     postcode: "2200",
     city: "København N",
     phone: "52 52 95 93",
+    /** Phone support, Monday to Friday (not the shop's opening hours). */
+    phoneHours: { from: "12:00", to: "17:00" },
   },
   /**
    * What public pages show. Features that are not built yet ("coming later")
