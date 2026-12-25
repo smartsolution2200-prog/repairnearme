@@ -6,6 +6,13 @@ import { createPublicClient } from "@/lib/supabase/public";
 import type { Offer } from "@/lib/partners/services";
 import type { ModelItem, ModelPrice } from "@/lib/search/device";
 
+/**
+ * How long a failed read is kept: tried again after 30 seconds. The menu on every
+ * page uses these reads, and Next.js only builds pages whose data may live for at
+ * least 5 minutes, so a shorter time would stop the whole build.
+ */
+const FAILED = { stale: 30, revalidate: 30, expire: 300 };
+
 export type CatalogueItem = { slug: string; name: string };
 /** Cache tag for categories and brands; admin catalogue changes refresh it. */
 export const CATALOGUE_TAG = "catalogue";
@@ -44,7 +51,7 @@ async function readCatalogue(
   } catch {
     // fall through
   }
-  cacheLife("seconds"); // do not keep a failure cached for hours
+  cacheLife(FAILED); // do not keep a failure cached for hours
   return null;
 }
 
@@ -99,7 +106,7 @@ export async function getMainCategories(locale: Locale): Promise<MainCategory[] 
   } catch {
     // fall through
   }
-  cacheLife("seconds"); // do not keep a failure cached for hours
+  cacheLife(FAILED); // do not keep a failure cached for hours
   return null;
 }
 
@@ -162,7 +169,7 @@ async function searchNear(
   } catch {
     // fall through
   }
-  cacheLife("seconds");
+  cacheLife(FAILED);
   return null;
 }
 
@@ -222,7 +229,7 @@ export async function getOffers(
   } catch {
     // fall through
   }
-  cacheLife("seconds");
+  cacheLife(FAILED);
   return null;
 }
 
@@ -248,7 +255,7 @@ export async function getRatings(partnerIds: string[]): Promise<Map<string, Rati
   } catch {
     // fall through
   }
-  cacheLife("seconds");
+  cacheLife(FAILED);
   return null;
 }
 
@@ -273,7 +280,7 @@ export async function getReviews(partnerId: string): Promise<PublicReview[] | nu
   } catch {
     // fall through
   }
-  cacheLife("seconds");
+  cacheLife(FAILED);
   return null;
 }
 
@@ -327,7 +334,7 @@ export async function getPartnerProfile(id: string): Promise<PartnerProfile | "m
   } catch {
     // fall through
   }
-  cacheLife("seconds");
+  cacheLife(FAILED);
   return null;
 }
 
@@ -366,7 +373,7 @@ export async function getModels(): Promise<CatalogueModel[] | null> {
   } catch {
     // fall through
   }
-  cacheLife("seconds");
+  cacheLife(FAILED);
   return null;
 }
 
@@ -400,7 +407,7 @@ export async function getModelOffers(
   } catch {
     // fall through
   }
-  cacheLife("seconds");
+  cacheLife(FAILED);
   return null;
 }
 
@@ -452,7 +459,7 @@ export async function getPriceList(partnerId: string, locale: Locale): Promise<P
   } catch {
     // fall through
   }
-  cacheLife("seconds");
+  cacheLife(FAILED);
   return null;
 }
 
