@@ -10,7 +10,21 @@ import { toneFor } from "@/lib/category-colors";
 const HEADER_ITEMS = NAV_ITEMS.filter((i) => !("footerOnly" in i && i.footerOnly));
 
 const linkBase =
-  "inline-flex min-h-11 w-full items-center whitespace-nowrap rounded-full px-2.5 text-[0.9rem] font-semibold 2xl:px-3 2xl:text-[0.95rem] hover:bg-card hover:text-primary";
+  "inline-flex min-h-12 w-full items-center whitespace-nowrap rounded-xl px-3 text-base font-semibold hover:bg-card hover:text-primary";
+
+/** A link in the wide menu row: the current page has a pink line under it. */
+const barLink = (active: boolean) =>
+  `inline-flex h-14 items-center gap-2 whitespace-nowrap border-b-[3px] border-t-[3px] border-t-transparent px-2 text-base font-semibold transition-colors hover:border-b-primary hover:text-primary ${active ? "border-b-primary text-primary" : "border-b-transparent text-ink"}`;
+
+const NAV_ICONS = {
+  parts: "cart",
+  tasks: "tag",
+  findRepair: "users",
+  howItWorks: "list",
+  business: "building",
+  becomePartner: "handshake",
+  track: "parcel",
+} as const;
 
 const menuItem = "flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold text-ink hover:bg-card hover:text-primary";
 const menuHeading = "px-3 pb-1 pt-2 text-xs font-bold uppercase tracking-wider text-muted";
@@ -109,8 +123,9 @@ function CategoriesMenu({ categories, repairs }: { categories: NavCategory[]; re
         aria-expanded={open}
         aria-controls="nav-categories"
         onClick={() => setOpen((o) => !o)}
-        className={`${linkBase} gap-1 ${active || open ? "bg-secondary-soft text-primary" : "text-ink"}`}
+        className={barLink(active || open)}
       >
+        <Icon name="wrench" className="h-5 w-5 shrink-0 text-primary" />
         {t("categories")}
         <svg aria-hidden="true" viewBox="0 0 24 24" className={`h-4 w-4 transition ${open ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
           <path d="m6 9 6 6 6-6" />
@@ -119,7 +134,7 @@ function CategoriesMenu({ categories, repairs }: { categories: NavCategory[]; re
       <div
         id="nav-categories"
         hidden={!open}
-        className={`absolute left-0 top-full z-50 mt-2 max-h-[75vh] overflow-y-auto rounded-card border border-border bg-background p-2 shadow-xl ${repairs.length ? "grid w-[54rem] grid-cols-[2fr_1fr] gap-2" : "w-72"}`}
+        className={`absolute left-0 top-full z-50 mt-1 max-h-[70vh] overflow-y-auto rounded-card border border-border bg-background p-2 shadow-xl ${repairs.length ? "grid w-[54rem] grid-cols-[2fr_1fr] gap-2" : "w-72"}`}
       >
         {repairs.length ? (
           <div>
@@ -136,8 +151,8 @@ function CategoriesMenu({ categories, repairs }: { categories: NavCategory[]; re
   );
 }
 
-/** The webshop link only shows while the shop is open. On wide screens two links have short texts, so all fit. */
-function NavLinks({ parts, onDark = false }: { parts: boolean; onDark?: boolean }) {
+/** The webshop link only shows while the shop is open. `bar` is the wide menu row, otherwise the phone menu. */
+function NavLinks({ parts, bar = false }: { parts: boolean; bar?: boolean }) {
   const t = useTranslations("Nav");
   const pathname = usePathname();
   const items = parts ? [{ href: "/parts", key: "parts" } as const, ...HEADER_ITEMS] : HEADER_ITEMS;
@@ -150,28 +165,38 @@ function NavLinks({ parts, onDark = false }: { parts: boolean; onDark?: boolean 
             <Link
               href={href}
               aria-current={active ? "page" : undefined}
-              className={`${linkBase} ${active ? "bg-secondary-soft text-primary" : "text-ink"}`}
+              className={bar ? barLink(active) : `${linkBase} ${active ? "bg-secondary-soft text-primary" : "text-ink"}`}
             >
-              {t(!onDark && (key === "business" || key === "becomePartner") ? `${key}Short` : key)}
+              {/* The webshop stands out with a soft pink background. */}
+              <span className={`inline-flex items-center ${bar ? "gap-2" : "gap-3"} ${key === "parts" ? `rounded-full bg-secondary-soft text-secondary ${bar ? "px-3.5 py-1.5" : "-ml-1.5 py-1.5 pl-1.5 pr-4"}` : ""}`}>
+                <Icon name={NAV_ICONS[key]} className="h-5 w-5 shrink-0 text-primary" />
+                {t(key)}
+              </span>
             </Link>
           </li>
         );
       })}
-      {onDark ? (
+      {bar ? null : (
         <li>
-          <Link href="/how-it-works" className={`${linkBase} text-ink`}>{t("howItWorks")}</Link>
+          <Link href="/how-it-works" className={`${linkBase} gap-3 text-ink`}>
+            <Icon name={NAV_ICONS.howItWorks} className="h-5 w-5 shrink-0 text-primary" />
+            {t("howItWorks")}
+          </Link>
         </li>
-      ) : null}
+      )}
     </>
   );
 }
 
 /** An expandable group in the mobile menu (works without JavaScript). */
-function MobileGroup({ label, children }: { label: string; children: React.ReactNode }) {
+function MobileGroup({ label, icon, children }: { label: string; icon: "wrench" | "phone"; children: React.ReactNode }) {
   return (
     <details className="group/cat">
       <summary className={`${linkBase} cursor-pointer list-none justify-between text-ink [&::-webkit-details-marker]:hidden`}>
-        {label}
+        <span className="inline-flex items-center gap-3">
+          <Icon name={icon} className="h-5 w-5 shrink-0 text-primary" />
+          {label}
+        </span>
         <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 transition group-open/cat:rotate-180" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
           <path d="m6 9 6 6 6-6" />
         </svg>
@@ -181,11 +206,27 @@ function MobileGroup({ label, children }: { label: string; children: React.React
   );
 }
 
-/**
- * Main navigation. Wide screens show the links inline; small screens get a
- * disclosure ("Menu") built on <details>, so it also works without JavaScript.
- */
-export default function MainNav({ categories, repairs, parts }: { categories: NavCategory[]; repairs: NavRepair[]; parts: boolean }) {
+type NavProps = { categories: NavCategory[]; repairs: NavRepair[]; parts: boolean };
+
+/** Wide screens: the menu row under the logo and search. */
+export function MainNavBar({ categories, repairs, parts }: NavProps) {
+  const t = useTranslations("Nav");
+  return (
+    <nav aria-label={t("label")} className="hidden xl:block">
+      <ul className="-mx-2 flex items-center justify-between">
+        {categories.length > 0 || repairs.length > 0 ? (
+          <li>
+            <CategoriesMenu categories={categories} repairs={repairs} />
+          </li>
+        ) : null}
+        <NavLinks parts={parts} bar />
+      </ul>
+    </nav>
+  );
+}
+
+/** Small screens: a "Menu" button built on <details>, so it also works without JavaScript. */
+export default function MobileNav({ categories, repairs, parts }: NavProps) {
   const t = useTranslations("Nav");
   const pathname = usePathname();
   const details = useRef<HTMLDetailsElement>(null);
@@ -195,18 +236,9 @@ export default function MainNav({ categories, repairs, parts }: { categories: Na
     if (details.current) details.current.open = false;
   }, [pathname]);
 
-  const hasCategories = categories.length > 0 || repairs.length > 0;
   return (
-    <nav aria-label={t("label")} className="order-last xl:order-none xl:flex xl:flex-1 xl:justify-center">
-      <ul className="hidden items-center gap-0.5 xl:flex">
-        {hasCategories ? (
-          <li>
-            <CategoriesMenu categories={categories} repairs={repairs} />
-          </li>
-        ) : null}
-        <NavLinks parts={parts} />
-      </ul>
-      <details ref={details} className="group xl:hidden">
+    <nav aria-label={t("label")} className="order-last xl:hidden">
+      <details ref={details} className="group">
         <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-full border border-border px-3 text-sm font-semibold text-ink [&::-webkit-details-marker]:hidden">
           <Icon name="menu" className="h-5 w-5" />
           <span className="sr-only sm:not-sr-only">{t("menu")}</span>
@@ -215,19 +247,19 @@ export default function MainNav({ categories, repairs, parts }: { categories: Na
           <ul className="flex flex-col gap-1">
             {repairs.length ? (
               <li>
-                <MobileGroup label={t("repairsHeading")}>
+                <MobileGroup label={t("repairsHeading")} icon="wrench">
                   <RepairLinks repairs={repairs} />
                 </MobileGroup>
               </li>
             ) : null}
             {categories.length > 0 ? (
               <li>
-                <MobileGroup label={t("devicesHeading")}>
+                <MobileGroup label={t("devicesHeading")} icon="phone">
                   <CategoryLinks categories={categories} />
                 </MobileGroup>
               </li>
             ) : null}
-            <NavLinks parts={parts} onDark />
+            <NavLinks parts={parts} />
           </ul>
         </div>
       </details>

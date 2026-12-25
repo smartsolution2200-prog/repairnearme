@@ -5,7 +5,7 @@ import { isSignedIn } from "@/lib/auth/user";
 import Icon from "@/components/site/Icon";
 
 const linkClass =
-  "inline-flex min-h-11 min-w-11 items-center justify-center gap-2 whitespace-nowrap rounded-full px-2 text-sm font-semibold text-ink hover:bg-card sm:px-3";
+  "inline-flex min-h-11 min-w-11 items-center justify-center gap-2 whitespace-nowrap rounded-full px-2 text-sm font-semibold text-ink hover:bg-card sm:px-3 xl:text-base";
 
 /** Header link: "Log in" for visitors, "My account" when signed in. */
 export default async function AuthNav({ locale }: { locale: Locale }) {
