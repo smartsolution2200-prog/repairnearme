@@ -288,6 +288,7 @@
     "company": "RepairNearMe er en del af {name}",
     "cvr": "CVR {cvr}",
     "phone": "Tlf. {phone}",
+    "phoneHours": "Telefonsupport: mandag til fredag kl. {from}–{to}",
     "helpHeading": "Hjælp",
     "faq": "Ofte stillede spørgsmål",
     "about": "Om os og kontakt",

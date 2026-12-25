@@ -288,6 +288,7 @@
     "company": "RepairNearMe is part of {name}",
     "cvr": "CVR {cvr}",
     "phone": "Tel. {phone}",
+    "phoneHours": "Phone support: Monday to Friday, {from}–{to}",
     "helpHeading": "Help",
     "faq": "Frequently asked questions",
     "about": "About and contact",
