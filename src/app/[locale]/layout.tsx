@@ -17,6 +17,8 @@ import SiteFooter from "@/components/site/SiteFooter";
 import MobileBookBar from "@/components/site/MobileBookBar";
 import { KEEP_INSTALL_OFFER } from "@/components/app/InstallApp";
 import ShopAlert from "@/components/live/ShopAlert";
+import LiveToasts from "@/components/live/LiveToasts";
+import NotificationBell from "@/components/live/NotificationBell";
 import { Suspense } from "react";
 import "../globals.css";
 
@@ -103,6 +105,8 @@ export default async function LocaleLayout({
     Addresses: allMessages.Addresses,
     Business: allMessages.Business,
     ShopAlert: allMessages.ShopAlert,
+    Toasts: allMessages.Toasts,
+    Jobs: { status: allMessages.Jobs.status },
     ErrorPage: allMessages.ErrorPage,
   };
 
@@ -172,6 +176,7 @@ export default async function LocaleLayout({
                 >
                   <AuthNav locale={locale} />
                 </Suspense>
+                <NotificationBell />
                 <LanguageSwitcher />
                 <Link href="/tasks" className="btn-primary hidden min-h-12 whitespace-nowrap px-6 text-base xl:inline-flex">
                   {tNav("post")}
@@ -188,6 +193,7 @@ export default async function LocaleLayout({
             <Announcement locale={locale} />
           </Suspense>
           <ShopAlert />
+          <LiveToasts />
           <main id="main" tabIndex={-1} className="flex flex-1 flex-col">
             {children}
           </main>

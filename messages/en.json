@@ -4532,5 +4532,29 @@
       "imageSize": "The picture is too big. Try another one.",
       "generic": "The picture could not be saved. Try again."
     }
+  },
+  "Toasts": {
+    "open": "Open",
+    "close": "Close notice",
+    "jobTitle": "Booking {ref}",
+    "task": {
+      "open": "Approved: shops can now send offers.",
+      "rejected": "Your request was not approved.",
+      "assigned": "You picked an offer. The booking is created."
+    },
+    "newOfferTitle": "New offer on your request",
+    "reviewWaitingTitle": "{count, plural, one {# repair request waits for approval} other {# repair requests wait for approval}}",
+    "reviewWaitingBody": "Approve them so shops can send offers.",
+    "reviewNewTitle": "New repair request to approve",
+    "shopNewTitle": "New repair request",
+    "offerAcceptedTitle": "Your offer was accepted",
+    "offerDeclinedTitle": "Your offer was not chosen",
+    "offerAnswerBody": "See the details in repair requests.",
+    "bell": "Notifications",
+    "bellUnread": "{count, plural, one {Notifications, # unread} other {Notifications, # unread}}",
+    "markRead": "Mark all as read",
+    "signedOut": "Log in to get notices about your repairs.",
+    "login": "Log in",
+    "empty": "No notices yet. New ones appear here and pop up in the corner."
   }
 }
