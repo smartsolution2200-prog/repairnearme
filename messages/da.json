@@ -4532,5 +4532,23 @@
       "imageSize": "Billedet er for stort. Prøv et andet.",
       "generic": "Billedet kunne ikke gemmes. Prøv igen."
     }
+  },
+  "Toasts": {
+    "open": "Åbn",
+    "close": "Luk besked",
+    "jobTitle": "Booking {ref}",
+    "task": {
+      "open": "Godkendt: værksteder kan nu sende tilbud.",
+      "rejected": "Din forespørgsel blev ikke godkendt.",
+      "assigned": "Du har valgt et tilbud. Bookingen er oprettet."
+    },
+    "newOfferTitle": "Nyt tilbud på din forespørgsel",
+    "reviewWaitingTitle": "{count, plural, one {# reparationsforespørgsel venter på godkendelse} other {# reparationsforespørgsler venter på godkendelse}}",
+    "reviewWaitingBody": "Godkend dem, så værksteder kan sende tilbud.",
+    "reviewNewTitle": "Ny reparationsforespørgsel at godkende",
+    "shopNewTitle": "Ny reparationsforespørgsel",
+    "offerAcceptedTitle": "Dit tilbud blev accepteret",
+    "offerDeclinedTitle": "Dit tilbud blev ikke valgt",
+    "offerAnswerBody": "Se detaljerne under reparationsforespørgsler."
   }
 }
