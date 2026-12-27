@@ -256,6 +256,7 @@
     "tasks": "Requests",
     "categories": "Repairs",
     "allDevices": "All devices",
+    "accessories": "Accessories",
     "parts": "Spare parts",
     "devicesHeading": "Phone and computer prices",
     "repairsHeading": "All repairs",
@@ -2961,6 +2962,8 @@
     "all": "All",
     "count": "{count, plural, =0 {No parts found} one {# part} other {# parts}}",
     "sku": "Item no.",
+    "shopTitle": "Webshop",
+    "toOrder": "Order item – we confirm delivery",
     "inStock": "In stock",
     "outOfStock": "Out of stock",
     "stockQty": "{count} in stock",
@@ -3119,6 +3122,7 @@
       "showing": "Showing {from}–{to} of {total} ({pages, plural, one {# page} other {# pages}})",
       "pages": "Pages",
       "pageOf": "Page {page} of {pages}",
+      "accessoriesDescription": "{name} for phones, tablets and computers. Prices include VAT. Pay with MobilePay or card.",
       "metaDescription": "Parts for {name}: see prices incl. VAT and stock, and order online from RepairNearMe."
     },
     "type": {

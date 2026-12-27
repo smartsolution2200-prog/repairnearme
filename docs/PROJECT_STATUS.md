@@ -895,3 +895,10 @@ _Previous (done):_ commission on completed repairs, model pictures, SMS notices,
 - Files: Dockerfile, selfhost/docker-compose.yml, selfhost/.env.example, selfhost/scripts/action-key.sh, install.sh, update.sh, src/app/[locale]/error.tsx, messages/da.json, messages/en.json.
 - Tests: local copy in a browser: page opened, site rebuilt, button clicked: failed before, works with the fixed key, reload message with another key. Mark invoiced, paid, undo and the CSV download work. DB test 25 16/16, unit 170/170, typecheck, lint, build.
 - Remaining: pages opened before the first update with the fixed key need one reload.
+
+## 2026-12-27: Accessories from itsmartsolutions.dk in the webshop
+- Completed (owner's request): "Tilbehør / Accessories" in the menu and an accessories section (12 categories) in the existing webshop, with the same cart, checkout and MobilePay. Items keep the itsmartsolutions.dk price incl. VAT and are shown as order items, because that shop does not know the wholesaler's stock. MobileSentrix's sync, stock check and direct shipping leave them alone.
+- Files: supabase/migrations/20270112090000_accessories.sql, supabase/tests/database/41_accessories.test.sql, selfhost/scripts/import-accessories.mjs, src/lib/parts/accessories.ts, src/lib/parts/server.ts, src/lib/parts/actions.ts, src/app/[locale]/parts/{page,CategoryView,ui}.tsx, src/components/site/MainNav.tsx, messages/da.json, messages/en.json.
+- Tests: DB test 41 8/8, 31, 34, 39, 40 pass; unit 170/170, typecheck, lint, build; browser at 1280 and 390 px on a local copy with sample items.
+- Remaining: no real order tested. Prices are copied once: run the import script again after changing them on itsmartsolutions.dk. DB test 29 still stops at "delivery not offered" on a local copy (known).
+- Next: one real accessory order.

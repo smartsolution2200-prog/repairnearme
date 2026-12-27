@@ -1,4 +1,5 @@
 import { Link } from "@/i18n/navigation";
+import { isAccessorySku } from "@/lib/parts/accessories";
 import { toneAt, toneFor } from "@/lib/category-colors";
 
 export type Cat = { id: string; parent_id: string | null; name: string; depth: number; image_url: string | null; children: number };
@@ -27,8 +28,9 @@ export function PictureTile({ c, i, href, small }: { c: Cat; i: number; href: { 
 }
 
 /** Stock line on a part: "5 på lager", "10+ på lager", or the plain in/out-of-stock text. */
-export function stockLabel(p: { in_stock: boolean; quantity?: number | null }, t: (key: "inStock" | "outOfStock" | "stockMany" | "stockQty", values?: { count: number }) => string) {
+export function stockLabel(p: { in_stock: boolean; sku?: string | null; quantity?: number | null }, t: (key: "inStock" | "outOfStock" | "stockMany" | "stockQty" | "toOrder", values?: { count: number }) => string) {
   if (!p.in_stock) return t("outOfStock");
+  if (isAccessorySku(p.sku)) return t("toOrder"); // the supplier's stock is not known
   const n = p.quantity ?? 0;
   if (n > 10) return t("stockMany");
   return n > 0 ? t("stockQty", { count: n }) : t("inStock");

@@ -15,7 +15,7 @@ import { isEuCountry } from "./eu";
 import { checkVatNumber } from "./vies";
 import { cleanKey } from "@/lib/payments/key-box";
 import { keySecret } from "@/lib/payments/mobilepay";
-import { sealSupplierKeys, supplierKeys } from "./supplier";
+import { sealSupplierKeys } from "./supplier";
 import { beginPartsPayment, markSyncStarted, refreshProducts, refundPartsReturn, settlePartsPayment, syncCatalogue } from "./server";
 import { resendPartsInvoice, sendPartsMails, sendPartsStepMails, sendReturnMails } from "./mail";
 import { TRACKING_RE, capturesAt, orderDirect } from "./steps";
@@ -253,7 +253,7 @@ export async function placePartsOrder(formData: FormData): Promise<void> {
   const page: Record<string, string> = fromCart ? { cart: encodeCart(items) } : { product: productId, qty: String(qty) };
   const back = (error: string) => redirect({ href: { pathname: "/parts/order", query: { ...page, error } }, locale });
   if (!(await getUserAccess())) return redirect({ href: { pathname: "/login", query: { next: `/${locale}/parts/order?${new URLSearchParams(page)}` } }, locale });
-  if (!(await supplierKeys()) || !(await refreshProducts(items.map((i) => i.id)))) return back("supplier");
+  if (!(await refreshProducts(items.map((i) => i.id)))) return back("supplier");
   const supabase = await createClient();
   const field = (k: string, max: number) => String(formData.get(k) ?? "").trim().slice(0, max);
   // "Same as billing address": ship to the billing address.
