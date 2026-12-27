@@ -5,7 +5,7 @@
 export const SITE = {
   /** Public contact address shown in the footer and on info pages. */
   contactEmail: "info@repairnearme.dk",
-  /** Company behind the site (footer, Terms, Privacy). Admin > Settings phone wins. */
+  /** Company behind the site (About page, Terms, Privacy). Admin > Settings phone wins. */
   company: {
     name: "ITSMARTSOLUTIONS",
     cvr: "39832860",

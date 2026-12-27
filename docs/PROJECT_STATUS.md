@@ -9,6 +9,8 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
 
 ## Completed work
 
+- 2026-12-27: Footer no longer shows the shop address and CVR (owner). It keeps the company name, email and phone, and has a link "Adresse og firmaoplysninger" to `/about`, where address and CVR still are (a webshop must show them there or on the front page). Files: `src/components/site/SiteFooter.tsx`, messages. No migration, no new dependencies. Tests: npm test 170/170, typecheck, lint, build; browser at 360 and 1280 px in both languages: address and CVR gone from the footer, the link opens the page that shows both.
+
 - 2026-12-27: The browser tab and Google now get RepairNearMe's own icon (white wrench on pink, same as the app icon) instead of the Next.js default. File: `src/app/favicon.ico` (16, 32, 48 and 96 px). No migration. Tests: typecheck, lint, unit tests, build; `/favicon.ico` is served and linked on the pages. Google Search Console: /da, /en, /da/parts and /da/tasks/open are on Google, /da/repairs requested.
 
 - 2026-12-25: The contact page shows when phone support answers: Monday to Friday 12:00-17:00 (owner). The times are in `SITE.company.phoneHours` (`src/lib/site.ts`), shown in `src/components/site/ContactCard.tsx`; texts `Footer.phoneHours`. These are not the shop's opening hours. No migration. Tests: typecheck, lint, unit tests, build; both languages at 360 and 1280 px. Next: owner confirms the shop's normal Thursday and Friday hours, which differ between Google and the websites.
