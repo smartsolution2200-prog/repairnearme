@@ -163,12 +163,14 @@ export async function CategoryView({ locale, cat, q, type, page }: { locale: Loc
             return (
               <li key={p.id} className="flex flex-col gap-2 rounded-2xl border border-border bg-background p-3 transition-colors hover:border-primary sm:p-4">
                 <div className={`flex flex-1 flex-col gap-2 ${admin.byId.get(p.id)?.hidden ? "opacity-50" : ""}`}>
-                {p.image_url ? (
+                <Link href={`/parts/item/${p.id}`} tabIndex={-1} aria-hidden className="block">
+                  {p.image_url ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={p.image_url} alt="" loading="lazy" decoding="async" width={160} height={160} className="mx-auto aspect-square w-full max-w-40 rounded-lg bg-white object-contain" />
                 ) : <div className="mx-auto aspect-square w-full max-w-40 rounded-lg bg-card" aria-hidden />}
+                  </Link>
                 {quality ? <span className={`w-fit rounded-full px-3 py-0.5 text-xs font-semibold ${quality.cls}`}>{quality.label}</span> : null}
-                <p className="line-clamp-3 text-sm font-semibold leading-snug" title={p.name}>{p.name}</p>
+                <p className="line-clamp-3 text-sm font-semibold leading-snug" title={p.name}><Link href={`/parts/item/${p.id}`} className="hover:text-primary hover:underline">{p.name}</Link></p>
                 {p.sku ? <p className="text-xs text-muted">{t("sku")}: {p.sku}</p> : null}
                 <p className="mt-auto text-base font-bold">{p.trade ? <>{formatKr(p.price_ex_vat_ore, locale)} <span className="text-xs font-normal text-muted">{t("exVat")}</span></> : formatKr(p.price_ore, locale)}</p>
                 <p className={`${p.in_stock && !isAccessorySku(p.sku) ? "badge-success" : "badge-neutral"} w-fit`}>{stockLabel(p, t)}</p>

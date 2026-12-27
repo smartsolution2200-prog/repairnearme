@@ -32,6 +32,9 @@ export type SupplierProduct = {
   manufacturer: string | null;
   model: string | null;
   imageUrl: string | null;
+  /** The supplier's text as it came (HTML); see plainDescription. */
+  descriptionHtml: string | null;
+  details: { color?: string; grade?: string; size?: string; apn?: string };
 };
 
 export type SupplierCategory = { id: string; parentId: string | null; name: string; depth: number; position: number; hasChildren: boolean; imageUrl?: string | null };
@@ -157,6 +160,10 @@ export function mapProduct(v: unknown): SupplierProduct | null {
     manufacturer: text(r, ["manufacturer_text", "device_manufacturer_text", "manufacturer"])?.slice(0, 100) ?? null,
     model: (Array.isArray(r.model_text) ? r.model_text.map(String).join(", ") : text(r, ["model_text", "device_model_text"]))?.slice(0, 200) || null,
     imageUrl: safeImageUrl(text(r, ["image_link", "image_url", "default_image", "image"])),
+    descriptionHtml: text(r, ["description"]),
+    details: Object.fromEntries(Object.entries({
+      color: text(r, ["device_color_text", "color_text"]), grade: text(r, ["device_grade_text"]), size: text(r, ["device_size_text"]), apn: text(r, ["apn"]),
+    }).filter(([, v]) => v).map(([k, v]) => [k, v!.slice(0, 200)])),
   };
 }
 

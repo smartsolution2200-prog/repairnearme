@@ -39,3 +39,17 @@ export async function getCategoryTrail(id: string): Promise<{ id: string; name: 
     return [];
   }
 }
+
+/** Name and picture of one product as a visitor sees it, for the page title; null when it is not for sale. */
+export async function getProductHead(id: string): Promise<{ name: string; image: string | null } | null> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag(SETTINGS_TAG);
+  try {
+    const { data } = await createPublicClient().rpc("parts_product", { p_id: id });
+    const p = (data as { name: string; image_url: string | null }[] | null)?.[0];
+    return p ? { name: p.name, image: p.image_url } : null;
+  } catch {
+    return null;
+  }
+}
