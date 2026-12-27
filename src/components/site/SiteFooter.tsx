@@ -86,13 +86,7 @@ export default async function SiteFooter({ locale }: { locale: Locale }) {
         <div>
           <h2 className="text-sm font-semibold text-white">{t("contactHeading")}</h2>
           <address className="mt-2 text-sm not-italic leading-6 text-white/80">
-            <span className="font-semibold text-white">{t("shop")}</span>
-            <br />
             {t("company", { name: SITE.company.name })}
-            <br />
-            {SITE.company.street}, {SITE.company.postcode} {SITE.company.city}
-            <br />
-            {t("cvr", { cvr: SITE.company.cvr })}
           </address>
           <div>
             <a href={`mailto:${email}`} className={linkClass}>
@@ -104,11 +98,14 @@ export default async function SiteFooter({ locale }: { locale: Locale }) {
               {t("phone", { phone })}
             </a>
           </div>
+          {/* Address and CVR are on the About page; webshops must link to them from every page. */}
+          <div>
+            <Link href="/about" className={linkClass}>{t("companyDetails")}</Link>
+          </div>
         </div>
       </div>
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-2 border-t border-white/15 px-4 py-6 text-xs text-white/70 sm:flex-row sm:justify-between sm:px-6">
+      <div className="mx-auto w-full max-w-7xl border-t border-white/15 px-4 py-6 text-xs text-white/70 sm:px-6">
         <p>{t("copyright")}</p>
-        <p>{t("cvr", { cvr: SITE.company.cvr })} · {SITE.company.city}</p>
       </div>
     </footer>
   );

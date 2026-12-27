@@ -279,6 +279,7 @@
     "role": "RepairNearMe er en markedsplads. Reparationerne udføres af selvstændige fagfolk.",
     "siteHeading": "RepairNearMe",
     "legalHeading": "Juridisk",
+    "companyDetails": "Adresse og firmaoplysninger",
     "contactHeading": "Kontakt",
     "city": "København, Danmark",
     "privacy": "Privatlivspolitik",
@@ -297,7 +298,6 @@
     "companyHeading": "Virksomhed",
     "contact": "Kontakt",
     "mobilepay": "Betal med MobilePay",
-    "shop": "Fysisk butik",
     "becomeTechnician": "Bliv tekniker (elektronik)",
     "app": "Hent appen",
     "photoCredits": "Fotokreditering"
