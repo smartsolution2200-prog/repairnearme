@@ -3801,7 +3801,10 @@
     "title": "Something went wrong",
     "body": "Sorry, the page could not be shown right now. Please try again in a moment.",
     "retry": "Try again",
-    "home": "Front page"
+    "home": "Front page",
+    "outdatedTitle": "The website has just been updated",
+    "outdatedBody": "Your last click was not saved. Reload the page and try again.",
+    "reload": "Reload the page"
   },
   "TechnicianApply": {
     "title": "Become a RepairNearMe technician",
