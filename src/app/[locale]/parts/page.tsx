@@ -8,6 +8,7 @@ import { pageAddress } from "@/lib/seo";
 import { toLocale } from "@/lib/auth/redirects";
 import { formatKr } from "@/lib/partners/services";
 import { createClient } from "@/lib/supabase/server";
+import { isAccessoryId, isAccessorySku, localNames } from "@/lib/parts/accessories";
 import { categorySearchName } from "@/lib/parts/category-name";
 import { getCategoryTrail, getIndexableCategories } from "@/lib/parts/search-pages";
 import { toPartType } from "@/lib/parts/part-types";
@@ -42,10 +43,10 @@ export async function generateMetadata({ params, searchParams }: PageProps<"/[lo
   }
   const [trail, listed] = await Promise.all([getCategoryTrail(cat), getIndexableCategories()]);
   if (!trail.length) return closed;
-  const name = categorySearchName(trail);
+  const name = categorySearchName(localNames(trail, locale));
   return {
-    title: paged(t("cat.title", { name })),
-    description: t("cat.metaDescription", { name }),
+    title: paged(isAccessoryId(cat) ? name : t("cat.title", { name })),
+    description: t(isAccessoryId(cat) ? "cat.accessoriesDescription" : "cat.metaDescription", { name }),
     ...pageAddress(locale, `/parts?cat=${cat}${page > 1 ? `&page=${page}` : ""}`),
     // Categories without parts stay out of the search results.
     ...(listed && !listed.includes(cat) ? { robots: { index: false } } : robots),
@@ -97,11 +98,11 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
   const freeNote = info.shipping_enabled && info.free_shipping_from_ore ? t("freeShippingOver", { amount: formatKr(info.free_shipping_from_ore, locale) }) : null;
   // The category menu (group -> brand -> series -> model) comes level by level
   // from database functions: customers may not read unticked parents directly.
-  const level = async (parent: string | null) => ((await supabase.rpc("parts_browse_level", { p_parent: parent })).data ?? []) as Cat[];
+  const level = async (parent: string | null) => localNames(((await supabase.rpc("parts_browse_level", { p_parent: parent })).data ?? []) as Cat[], locale);
   if (cat) {
     return (
       <>
-        <Header title={t("title")} cart={t("cart")} free={freeNote} inCategory />
+        <Header title={t(isAccessoryId(cat) ? "shopTitle" : "title")} cart={t("cart")} free={freeNote} inCategory />
         {preview ? <p role="status" className="alert-warning">{t("preview")}</p> : null}
         <CategoryView locale={locale} cat={cat} q={q} type={toPartType(sp.type)} page={page} />
       </>
@@ -199,7 +200,7 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
             <p className="line-clamp-3 text-sm font-semibold leading-snug" title={p.name}>{p.name}</p>
             {p.sku ? <p className="text-xs text-muted">{t("sku")}: {p.sku}</p> : null}
             <p className="mt-auto text-base font-bold">{p.trade ? <>{formatKr(p.price_ex_vat_ore, locale)} <span className="text-sm font-normal text-muted">{t("exVat")}</span></> : formatKr(p.price_ore, locale)}</p>
-            <p className={p.in_stock ? "badge-success w-fit" : "badge-neutral w-fit"}>{stockLabel(p, t)}</p>
+            <p className={p.in_stock && !isAccessorySku(p.sku) ? "badge-success w-fit" : "badge-neutral w-fit"}>{stockLabel(p, t)}</p>
             </div>
             {p.in_stock && !admin.byId.get(p.id)?.hidden ? (
               <AddToCart id={p.id} max={p.quantity || 20} labels={{ add: t("addToCart"), inCart: t.raw("inCart") as string, qty: t("qty"), less: t("less"), more: t("more") }} />

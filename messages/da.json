@@ -256,6 +256,7 @@
     "tasks": "Opgaver",
     "categories": "Reparationer",
     "allDevices": "Alle enheder",
+    "accessories": "Tilbehør",
     "parts": "Reservedele",
     "devicesHeading": "Priser på mobil og computer",
     "repairsHeading": "Alle reparationer",
@@ -2961,6 +2962,8 @@
     "all": "Alle",
     "count": "{count, plural, =0 {Ingen dele fundet} one {# del} other {# dele}}",
     "sku": "Varenr.",
+    "shopTitle": "Webshop",
+    "toOrder": "Bestillingsvare – vi bekræfter levering",
     "inStock": "På lager",
     "outOfStock": "Ikke på lager",
     "stockQty": "{count} på lager",
@@ -3119,6 +3122,7 @@
       "showing": "Viser {from}–{to} af {total} ({pages, plural, one {# side} other {# sider}})",
       "pages": "Sider",
       "pageOf": "Side {page} af {pages}",
+      "accessoriesDescription": "{name} til mobil, tablet og computer. Priser inkl. moms. Betal med MobilePay eller kort.",
       "metaDescription": "Dele til {name}: se priser inkl. moms og lagerstatus, og bestil online hos RepairNearMe."
     },
     "type": {
