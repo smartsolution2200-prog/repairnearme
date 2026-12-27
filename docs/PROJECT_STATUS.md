@@ -9,6 +9,8 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
 
 ## Completed work
 
+- 2026-12-27: The nightly backup can put a second copy on another disk (owner chose drive E:). `BACKUP_COPY_DIR` in `selfhost/.env`; the copy is compared with the original, kept 14 days, and a failed copy is written as "COPY FAILED" in `backup.log`. Files: `selfhost/scripts/backup.sh`, `selfhost/.env.example`, `selfhost/README.md`. No migration, no website change. Tests: script run with a stand-in database: no setting, copy, old copies removed, missing disk.
+
 - 2026-12-27: Footer no longer shows the shop address and CVR (owner). It keeps the company name, email and phone, and has a link "Adresse og firmaoplysninger" to `/about`, where address and CVR still are (a webshop must show them there or on the front page). Files: `src/components/site/SiteFooter.tsx`, messages. No migration, no new dependencies. Tests: npm test 170/170, typecheck, lint, build; browser at 360 and 1280 px in both languages: address and CVR gone from the footer, the link opens the page that shows both.
 
 - 2026-12-27: The browser tab and Google now get RepairNearMe's own icon (white wrench on pink, same as the app icon) instead of the Next.js default. File: `src/app/favicon.ico` (16, 32, 48 and 96 px). No migration. Tests: typecheck, lint, unit tests, build; `/favicon.ico` is served and linked on the pages. Google Search Console: /da, /en, /da/parts and /da/tasks/open are on Google, /da/repairs requested.

@@ -46,7 +46,7 @@ that already has users.
 | --- | --- |
 | `selfhost/scripts/start.sh` | Start everything |
 | `selfhost/scripts/update.sh` | Backup, pull new code, apply new migrations, rebuild the site |
-| `selfhost/scripts/backup.sh` | Backup now (database dump + uploaded pictures) |
+| `selfhost/scripts/backup.sh` | Backup now (database dump + uploaded pictures); second copy on another disk if `BACKUP_COPY_DIR` is set in `selfhost/.env` |
 | `selfhost/scripts/apply-migrations.sh` | Apply new files from `supabase/migrations` |
 
 Restore one table from a backup, for example the prices:
