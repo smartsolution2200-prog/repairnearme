@@ -9,6 +9,8 @@ Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built an
 
 ## Completed work
 
+- 2026-12-27: The browser tab and Google now get RepairNearMe's own icon (white wrench on pink, same as the app icon) instead of the Next.js default. File: `src/app/favicon.ico` (16, 32, 48 and 96 px). No migration. Tests: typecheck, lint, unit tests, build; `/favicon.ico` is served and linked on the pages. Google Search Console: /da, /en, /da/parts and /da/tasks/open are on Google, /da/repairs requested.
+
 - 2026-12-25: The contact page shows when phone support answers: Monday to Friday 12:00-17:00 (owner). The times are in `SITE.company.phoneHours` (`src/lib/site.ts`), shown in `src/components/site/ContactCard.tsx`; texts `Footer.phoneHours`. These are not the shop's opening hours. No migration. Tests: typecheck, lint, unit tests, build; both languages at 360 and 1280 px. Next: owner confirms the shop's normal Thursday and Friday hours, which differ between Google and the websites.
 
 - 2026-12-25: The list of posted repairs has its own clearly visible button, "Opslåede problemer" / "Posted problems" (owner): filled dark at the right of the wide menu row, first in the phone menu and second on the front page. It moved out of the "Opgaver" menu, and the page `/tasks/open` has the same title. The front page also shows the up to three newest posted problems with the same public fields as the list (no names, descriptions or pictures); hidden while none are open. Files: `src/components/tasks/OpenTasks.tsx`, `src/components/site/MainNav.tsx`, `src/app/[locale]/page.tsx`, messages. No migration. Tests: typecheck, lint, unit tests, build; browser at 320 to 1440 px in both languages.
