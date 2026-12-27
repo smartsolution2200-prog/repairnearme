@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { factsFromName, plainDescription } from "../../src/lib/parts/product-text.ts";
+import { factsFromName, partFits, plainDescription } from "../../src/lib/parts/product-text.ts";
 import { mapProduct } from "../../src/lib/parts/core.ts";
 
 test("supplier HTML becomes plain lines", () => {
@@ -22,4 +22,16 @@ test("the product keeps the supplier's text and details", () => {
   const p = mapProduct({ entity_id: "5", name: "Lens", price: "1", description: "<p>Hi</p>", device_color_text: "Gold", apn: "661-1" });
   assert.equal(p.descriptionHtml, "<p>Hi</p>");
   assert.deepEqual(p.details, { color: "Gold", apn: "661-1" });
+});
+
+test("what it fits is complete or left out", () => {
+  const fits = (n) => factsFromName(n, "en").find((f) => f.key === "fits")?.value;
+  assert.equal(fits("Cable for iPhone 15, 16, 17 Series"), undefined);
+  assert.equal(fits("Case iPhone 14 Pro / Pro Max"), undefined);
+  assert.equal(fits("Case Galaxy S24/S25"), undefined);
+  assert.equal(fits("Case iPhone 15 / iPhone 16"), "iPhone 15, iPhone 16");
+  assert.equal(fits("Case iPhone 16, Black"), "iPhone 16");
+  assert.equal(partFits("Replacement Battery For iPhone 12 / 12 Pro (Used OEM Pull: Grade B)"), "iPhone 12 / 12 Pro");
+  assert.equal(partFits('LCD For iPad Pro 11" (2021) (Refurbished)'), 'iPad Pro 11" (2021)');
+  assert.equal(partFits("Screwdriver set"), null);
 });

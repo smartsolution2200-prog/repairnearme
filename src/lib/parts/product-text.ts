@@ -39,12 +39,28 @@ const CONNECTORS: [RegExp, string][] = [[/usb-?c\b/i, "USB-C"], [/usb-?a\b/i, "U
 
 const uniq = (a: string[]) => [...new Map(a.map((x) => [x.toLowerCase(), x])).values()];
 
+/** The devices named in full, or nothing when the name goes on with more models ("iPhone 15, 16, 17"): half a list would mislead. */
+function devices(name: string): string {
+  const found = [...name.matchAll(DEVICE)];
+  const cut = found.some((m) => {
+    const rest = name.slice(m.index + m[0].length).match(/^\s*(?:[/,&+-]|and\b|og\b)\s*(.*)$/i)?.[1];
+    return rest !== undefined && /^(?:\d|pro\b|plus\b|max\b|mini\b|air\b|ultra\b|x[rs]?\b|se\b|[a-z]{1,2}\d)/i.test(rest);
+  });
+  return cut ? "" : uniq(found.map((m) => m[0].trim())).join(", ");
+}
+
+/** What a spare part fits, word for word from its name: everything after "For", without the quality in brackets. */
+export function partFits(name: string): string | null {
+  const after = name.match(/\bfor\s+(.+)$/i)?.[1];
+  return after?.replace(/\s*\([^)]*\b(?:oem|aftermarket|pull|refurb\w*|premium|grade|genuine|service pack|incell|soft|hard)\b[^)]*\)/gi, "").trim() || null;
+}
+
 /** Facts that are written in the product's name (length, power, colour, connectors, device). */
 export function factsFromName(name: string, locale: string): Fact[] {
   const out: Fact[] = [];
   const add = (key: Fact["key"], value: string | undefined) => { if (value) out.push({ key, value }); };
   const num = (v: string) => (locale === "da" ? v.replace(".", ",") : v.replace(",", "."));
-  add("fits", uniq(name.match(DEVICE)?.map((m) => m.trim()) ?? []).join(", "));
+  add("fits", devices(name));
   const color = COLORS.filter((c) => new RegExp(`\\b${c}\\b`, "i").test(name));
   add("color", uniq(color.map((c) => (locale === "da" ? COLOR_DA[c] : c))).join(", "));
   add("connectors", CONNECTORS.filter(([re]) => re.test(name)).map(([, l]) => (locale === "da" ? l : l.replace(",", "."))).join(", "));

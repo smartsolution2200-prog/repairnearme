@@ -7,7 +7,7 @@ import { toLocale } from "@/lib/auth/redirects";
 import { formatKr } from "@/lib/partners/services";
 import { isAccessoryCategory, localNames } from "@/lib/parts/accessories";
 import { PART_TYPES, type PartType, partQuality } from "@/lib/parts/part-types";
-import { factsFromName } from "@/lib/parts/product-text";
+import { factsFromName, partFits } from "@/lib/parts/product-text";
 import { getProductHead } from "@/lib/parts/search-pages";
 import { refreshProducts } from "@/lib/parts/server";
 import { pageAddress, structuredData } from "@/lib/seo";
@@ -81,10 +81,10 @@ async function Item({ params }: { params: Promise<{ locale: string; id: string }
   const rows: [string, string | null | undefined][] = [
     [t("sku"), p.sku],
     [t("item.category"), category?.name],
-    [t("item.fits"), p.own ? fact("fits") : p.model ?? fact("fits")],
+    [t("item.fits"), p.own ? fact("fits") : partFits(p.name)],
     [t("item.quality"), quality?.label ?? p.details.grade],
     [t("item.brand"), p.manufacturer],
-    [t("item.color"), fact("color") ?? p.details.color],
+    [t("item.color"), fact("color") ?? (/^all colou?rs$/i.test(p.details.color ?? "") ? null : p.details.color)],
     [t("item.size"), p.details.size],
     [t("item.connectors"), fact("connectors")],
     [t("item.length"), fact("length")],
