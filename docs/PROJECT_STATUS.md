@@ -888,3 +888,10 @@ _Previous (done):_ commission on completed repairs, model pictures, SMS notices,
 - Completed: header has two equal-size buttons, "Find fagfolk / Find a pro" (outlined) and "Opret opgave / Post a request" (filled); menu row uses one size and weight for every item, left-aligned, no pill on Spare parts; shorter standard labels (Erhverv/Business, Bliv partner/Become a partner, Følg reparation/Track repair).
 - Files: src/app/[locale]/layout.tsx, src/components/site/MainNav.tsx, messages/da.json, messages/en.json.
 - Tests: npm test 0 failures, typecheck/lint clean, build ok; Playwright header at 1280 (da), 1440 and 1700 (en), no sideways scroll.
+
+## 2026-12-27: Buttons keep working when the site is updated
+- Cause: "Mark as invoiced" / "Mark as paid" on /admin/commissions/statements failed because the page was open while the site was rebuilt. Each build made its own button (Server Action) IDs, so every form on an open page stopped working after an update.
+- Completed: one fixed NEXT_SERVER_ACTIONS_ENCRYPTION_KEY for all builds on the store PC (made once by selfhost/scripts/action-key.sh, called by install.sh and update.sh). If a button is still unknown after an update, the error page says the website was updated and offers "Reload the page".
+- Files: Dockerfile, selfhost/docker-compose.yml, selfhost/.env.example, selfhost/scripts/action-key.sh, install.sh, update.sh, src/app/[locale]/error.tsx, messages/da.json, messages/en.json.
+- Tests: local copy in a browser: page opened, site rebuilt, button clicked: failed before, works with the fixed key, reload message with another key. Mark invoiced, paid, undo and the CSV download work. DB test 25 16/16, unit 170/170, typecheck, lint, build.
+- Remaining: pages opened before the first update with the fixed key need one reload.

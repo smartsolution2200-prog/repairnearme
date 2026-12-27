@@ -3801,7 +3801,10 @@
     "title": "Noget gik galt",
     "body": "Beklager, siden kunne ikke vises lige nu. Prøv igen om lidt.",
     "retry": "Prøv igen",
-    "home": "Forside"
+    "home": "Forside",
+    "outdatedTitle": "Siden er lige blevet opdateret",
+    "outdatedBody": "Dit sidste klik blev ikke gemt. Genindlæs siden, og prøv igen.",
+    "reload": "Genindlæs siden"
   },
   "TechnicianApply": {
     "title": "Bliv RepairNearMe-tekniker",
