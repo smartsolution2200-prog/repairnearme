@@ -234,7 +234,7 @@ function NavLinks({ parts, bar = false }: { parts: boolean; bar?: boolean }) {
   const pathname = usePathname();
   // "tasks" is its own menu (TasksMenu / mobile group); on wide screens "find" is a header button.
   const rest = HEADER_ITEMS.filter((i) => i.key !== "tasks" && !(bar && i.key === "findRepair"));
-  const items = parts ? [{ href: "/parts?cat=acc", key: "accessories" } as const, { href: "/parts", key: "parts" } as const, ...rest] : rest;
+  const items = parts ? [{ href: "/parts?cat=tilbehor", key: "accessories" } as const, { href: "/parts", key: "parts" } as const, ...rest] : rest;
   return (
     <>
       {items.map(({ href, key }) => {

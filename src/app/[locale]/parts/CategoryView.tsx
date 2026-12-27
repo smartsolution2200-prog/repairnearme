@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { formatKr } from "@/lib/partners/services";
-import { isAccessoryId, isAccessorySku, localNames } from "@/lib/parts/accessories";
+import { isAccessoryCategory, isAccessorySku, localNames } from "@/lib/parts/accessories";
 import { PART_TYPES, type PartType, partQuality } from "@/lib/parts/part-types";
 import { structuredData } from "@/lib/seo";
 import { siteBaseUrl } from "@/lib/site";
@@ -26,7 +26,7 @@ export async function CategoryView({ locale, cat, q, type, page }: { locale: Loc
   const supabase = await createClient();
   const level = async (parent: string | null) => localNames(((await supabase.rpc("parts_browse_level", { p_parent: parent })).data ?? []) as Cat[], locale);
   const trail = localNames(((await supabase.rpc("parts_browse_trail", { p_id: cat })).data ?? []) as Cat[], locale);
-  const accessories = isAccessoryId(cat); // no brands, models or part types
+  const accessories = isAccessoryCategory(cat); // no brands, models or part types
   const current = trail.find((c) => c.id === cat);
   if (!current) {
     return (

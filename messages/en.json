@@ -2963,7 +2963,7 @@
     "count": "{count, plural, =0 {No parts found} one {# part} other {# parts}}",
     "sku": "Item no.",
     "shopTitle": "Webshop",
-    "toOrder": "Order item – we confirm delivery",
+    "toOrder": "Ordered for you",
     "inStock": "In stock",
     "outOfStock": "Out of stock",
     "stockQty": "{count} in stock",

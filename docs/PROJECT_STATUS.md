@@ -897,8 +897,9 @@ _Previous (done):_ commission on completed repairs, model pictures, SMS notices,
 - Remaining: pages opened before the first update with the fixed key need one reload.
 
 ## 2026-12-27: Accessories from itsmartsolutions.dk in the webshop
-- Completed (owner's request): "Tilbehør / Accessories" in the menu and an accessories section (12 categories) in the existing webshop, with the same cart, checkout and MobilePay. Items keep the itsmartsolutions.dk price incl. VAT and are shown as order items, because that shop does not know the wholesaler's stock. MobileSentrix's sync, stock check and direct shipping leave them alone.
-- Files: supabase/migrations/20270112090000_accessories.sql, supabase/tests/database/41_accessories.test.sql, selfhost/scripts/import-accessories.mjs, src/lib/parts/accessories.ts, src/lib/parts/server.ts, src/lib/parts/actions.ts, src/app/[locale]/parts/{page,CategoryView,ui}.tsx, src/components/site/MainNav.tsx, messages/da.json, messages/en.json.
-- Tests: DB test 41 8/8, 31, 34, 39, 40 pass; unit 170/170, typecheck, lint, build; browser at 1280 and 390 px on a local copy with sample items.
-- Remaining: no real order tested. Prices are copied once: run the import script again after changing them on itsmartsolutions.dk. DB test 29 still stops at "delivery not offered" on a local copy (known).
+- Completed (owner's request): "Tilbehør / Accessories" in the menu and an accessories section (12 categories, 3,609 items) in the existing webshop, with the same cart, checkout and MobilePay. Prices incl. VAT are the ones on itsmartsolutions.dk, kept as manual prices. Items show as "Bestillingsvare", because that shop has no stock numbers. MobileSentrix's sync, stock check and direct shipping leave them alone.
+- Built twice by accident (PR 97 here, another version on the store PC). This is the combined version: the live ids and migration (category "tilbehor", supplier_id "own-…", item number "ACC-…"), and PR 97's pages and import script.
+- Files: supabase/migrations/20270112090000_parts_own_goods.sql, supabase/tests/database/41_accessories.test.sql, selfhost/scripts/import-accessories.mjs, src/lib/parts/accessories.ts, src/lib/parts/server.ts, src/lib/parts/actions.ts, src/app/[locale]/parts/{page,CategoryView,ui}.tsx, src/components/site/MainNav.tsx, messages/da.json, messages/en.json.
+- Tests: DB test 41 7/7, unit 170/170, typecheck, lint, build; browser on a local copy with sample items.
+- Remaining: no real order tested. Prices are copied once: run the import script again after changing them on itsmartsolutions.dk.
 - Next: one real accessory order.
