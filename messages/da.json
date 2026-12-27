@@ -2963,7 +2963,7 @@
     "count": "{count, plural, =0 {Ingen dele fundet} one {# del} other {# dele}}",
     "sku": "Varenr.",
     "shopTitle": "Webshop",
-    "toOrder": "Bestillingsvare – vi bekræfter levering",
+    "toOrder": "Bestillingsvare",
     "inStock": "På lager",
     "outOfStock": "Ikke på lager",
     "stockQty": "{count} på lager",

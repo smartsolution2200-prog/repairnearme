@@ -8,7 +8,7 @@ import { pageAddress } from "@/lib/seo";
 import { toLocale } from "@/lib/auth/redirects";
 import { formatKr } from "@/lib/partners/services";
 import { createClient } from "@/lib/supabase/server";
-import { isAccessoryId, isAccessorySku, localNames } from "@/lib/parts/accessories";
+import { isAccessoryCategory, isAccessorySku, localNames } from "@/lib/parts/accessories";
 import { categorySearchName } from "@/lib/parts/category-name";
 import { getCategoryTrail, getIndexableCategories } from "@/lib/parts/search-pages";
 import { toPartType } from "@/lib/parts/part-types";
@@ -45,8 +45,8 @@ export async function generateMetadata({ params, searchParams }: PageProps<"/[lo
   if (!trail.length) return closed;
   const name = categorySearchName(localNames(trail, locale));
   return {
-    title: paged(isAccessoryId(cat) ? name : t("cat.title", { name })),
-    description: t(isAccessoryId(cat) ? "cat.accessoriesDescription" : "cat.metaDescription", { name }),
+    title: paged(isAccessoryCategory(cat) ? name : t("cat.title", { name })),
+    description: t(isAccessoryCategory(cat) ? "cat.accessoriesDescription" : "cat.metaDescription", { name }),
     ...pageAddress(locale, `/parts?cat=${cat}${page > 1 ? `&page=${page}` : ""}`),
     // Categories without parts stay out of the search results.
     ...(listed && !listed.includes(cat) ? { robots: { index: false } } : robots),
@@ -102,7 +102,7 @@ async function Shop({ locale, searchParams }: { locale: Locale; searchParams: Pr
   if (cat) {
     return (
       <>
-        <Header title={t(isAccessoryId(cat) ? "shopTitle" : "title")} cart={t("cart")} free={freeNote} inCategory />
+        <Header title={t(isAccessoryCategory(cat) ? "shopTitle" : "title")} cart={t("cart")} free={freeNote} inCategory />
         {preview ? <p role="status" className="alert-warning">{t("preview")}</p> : null}
         <CategoryView locale={locale} cat={cat} q={q} type={toPartType(sp.type)} page={page} />
       </>

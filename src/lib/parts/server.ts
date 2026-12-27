@@ -6,7 +6,7 @@ import { createServiceClient } from "@/lib/supabase/service";
 import { toE164 } from "@/lib/notify/sms-text";
 import { MobilePayError, cancelPayment, capturePayment, createPayment, credentials, getPayment, refundPayment } from "@/lib/payments/mobilepay";
 import { toMobilePayPhone, toPaymentState } from "@/lib/payments/mobilepay-core";
-import { isAccessoryId } from "./accessories";
+import { isAccessoryCategory, isOwnProduct, OWN_PREFIX } from "./accessories";
 import { fetchCategories, fetchCategoryProducts, fetchProduct, SupplierError } from "./supplier";
 import type { SupplierProduct } from "./core";
 
@@ -53,7 +53,7 @@ export async function syncCatalogue(): Promise<{ ok: boolean; note: string }> {
   let ok = false;
   try {
     const { data: ticked } = await db.from("parts_categories").select("id").eq("selected", true);
-    const cats = await fetchCategories(3, new Set((ticked ?? []).map((c) => String(c.id)).filter((id) => !isAccessoryId(id))));
+    const cats = await fetchCategories(3, new Set((ticked ?? []).map((c) => String(c.id)).filter((id) => !isAccessoryCategory(id))));
     for (let i = 0; i < cats.length; i += 500) {
       const { error } = await db.from("parts_categories").upsert(
         cats.slice(i, i + 500).map((c) => ({ id: c.id, parent_id: c.parentId, name: c.name, depth: c.depth, position: c.position, image_url: c.imageUrl ?? null, synced_at: started })),
@@ -66,7 +66,7 @@ export async function syncCatalogue(): Promise<{ ok: boolean; note: string }> {
     // stopping the whole fetch; parts are then not switched off this time.
     const skipped: string[] = [];
     for (const c of selected ?? []) {
-      if (isAccessoryId(String(c.id))) continue; // not from MobileSentrix
+      if (isAccessoryCategory(String(c.id))) continue; // not from MobileSentrix
       let found: SupplierProduct[];
       try {
         found = await fetchCategoryProducts(String(c.id));
@@ -85,7 +85,7 @@ export async function syncCatalogue(): Promise<{ ok: boolean; note: string }> {
       const { error } = await db.from("parts_products").upsert(rows.slice(i, i + 500), { onConflict: "supplier_id" });
       if (error) throw new Error(`products ${error.code}`);
     }
-    if (!skipped.length) await db.from("parts_products").update({ active: false }).lt("synced_at", started).eq("active", true).not("supplier_id", "like", "acc-%");
+    if (!skipped.length) await db.from("parts_products").update({ active: false }).lt("synced_at", started).eq("active", true).not("supplier_id", "like", `${OWN_PREFIX}%`);
     note = `${cats.length} categories, ${rows.length} products${skipped.length ? `, skipped ${skipped.length}: ${skipped.slice(0, 10).join(" ")}` : ""}`;
     ok = true;
   } catch (e) {
@@ -109,7 +109,7 @@ export async function refreshProducts(productIds: string[]): Promise<boolean> {
   try {
     const now = new Date().toISOString();
     for (const row of data ?? []) {
-      if (isAccessoryId(String(row.supplier_id))) continue;
+      if (isOwnProduct(String(row.supplier_id))) continue;
       const p = await fetchProduct(String(row.supplier_id));
       if (!p) {
         await db.from("parts_products").update({ in_stock: false, synced_at: now }).eq("id", row.id);
