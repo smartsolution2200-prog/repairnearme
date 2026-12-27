@@ -9,6 +9,7 @@ import { toMobilePayPhone, toPaymentState } from "@/lib/payments/mobilepay-core"
 import { isAccessoryCategory, isOwnProduct, OWN_PREFIX } from "./accessories";
 import { fetchCategories, fetchCategoryProducts, fetchProduct, SupplierError } from "./supplier";
 import type { SupplierProduct } from "./core";
+import { plainDescription } from "./product-text";
 
 function siteUrl(): string {
   return (process.env.NEXT_PUBLIC_SITE_URL || "https://repairnearme.dk").replace(/\/$/, "");
@@ -18,7 +19,7 @@ function productRow(p: SupplierProduct, now: string) {
   return {
     supplier_id: p.supplierId, sku: p.sku, name: p.name, category_ids: p.categoryIds, manufacturer: p.manufacturer,
     model: p.model, image_url: p.imageUrl, cost_cents: p.costCents, in_stock: p.inStock, quantity: p.quantity,
-    active: true, synced_at: now,
+    active: true, synced_at: now, description: plainDescription(p.descriptionHtml, p.name), details: p.details,
   };
 }
 

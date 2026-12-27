@@ -1,6 +1,6 @@
 # RepairNearMe: Project Status
 
-_Last updated: 2026-12-25 (all repair categories)_
+_Last updated: 2026-12-27 (webshop product pages)_
 
 ## Current phase
 **Phase 2 is in progress. Step 1 (partner registration with admin approval, PR 7) step 2 (partner business settings, PR 8) step 3 (repairs, prices and brands, with search filters, PR 8) step 4 (team members) step 5 (public repair shop page) and step 6 (job allocation) are built and tested, together with Phase 3 step 1 (booking system and customer tracking, without payment) Phase 3 step 2 (quote approval) and step 3 (booking messages). The step 4 database change was applied by the owner on 2026-12-04.** Phase 1 is complete and live, except the map view (needs a map provider account).
@@ -8,6 +8,8 @@ _Last updated: 2026-12-25 (all repair categories)_
 Phase 1 (spec section 19) is in progress. **Step 6 (location search) is built and tested (PR 6).** Steps 1 to 5 are merged and live. After step 6, Phase 1 is complete except the map view (needs a map provider account). Step 3 (auth) is merged and live. Step 1 (project setup) is done. Step 2 (database schema) is **applied to the cloud Supabase project and tested** (see Tests, 2026-12-03). The site is hosted on Vercel and connected to Supabase. Step 3 (sign up, log in, log out, password reset) is **built and checked locally and on a Vercel preview, in PR 2. The full email flow against Supabase is not tested yet** (needs the Supabase URL settings below and a test by the owner).
 
 ## Completed work
+
+- 2026-12-27: Every accessory and part in the webshop has its own page, `/parts/item/[id]`, opened by clicking its picture or name (owner). It shows the picture, price, stock, cart button, a description and a details table. Parts show MobileSentrix's own text (as plain text, in English, without their warranty lines) and details; it is stored at every sync, and asked for once when a product without it is opened. Accessories have no text at the source, so they get a short description per category plus the facts in their name (connector, length, power, colour, device). Files: `src/app/[locale]/parts/item/[id]/page.tsx`, `src/lib/parts/product-text.ts`, `core.ts`, `server.ts`, `search-pages.ts`, the two product lists, messages `Parts.item`. Migration `20270113090000_parts_product_page` (columns `description`, `details`; function `parts_product`). No new dependencies. Tests: DB test 42 (8/8), 31, 34, 40, 41; unit tests; typecheck, lint, build; in a browser at 1280 and 390 px with sample products. Outstanding: the text from the real MobileSentrix connection is first seen on the live site. Next: one real test order.
 
 - 2026-12-27: The nightly backup can put a second copy on another disk (owner chose drive E:). `BACKUP_COPY_DIR` in `selfhost/.env`; the copy is compared with the original, kept 14 days, and a failed copy is written as "COPY FAILED" in `backup.log`. Files: `selfhost/scripts/backup.sh`, `selfhost/.env.example`, `selfhost/README.md`. No migration, no website change. Tests: script run with a stand-in database: no setting, copy, old copies removed, missing disk.
 
